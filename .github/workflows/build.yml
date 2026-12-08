@@ -37,6 +37,15 @@ jobs:
         run: |
           mkdir -p build/data
           gh release download emb-cache --repo "$GITHUB_REPOSITORY" -p emb_cache.npz -D build/data || echo "no cache yet"
+      - name: Day
+        id: day
+        run: echo "day=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+      - name: Same-day HTTP cache (a re-run the same day doesn't fetch everything again)
+        uses: actions/cache@v4
+        with:
+          path: build/cache/http
+          key: http-${{ steps.day.outputs.day }}-${{ github.run_id }}
+          restore-keys: http-${{ steps.day.outputs.day }}-
       - name: Fetch sources (polite, 2 s between requests)
         run: python pipeline/fetch_sources.py --refresh-titles
       - name: Parse

@@ -87,6 +87,8 @@ def calendar(src: dict) -> list[dict]:
     for r in src["aim"]["schedule"]:
         if not re.match(r"^(Basic|Change)", r["edition"]):
             continue
+        if not re.search(r"\d", r["cutoff"] + r["effective"]):
+            continue  # the table's own header row ("Basic or Change | Cutoff Date … | Effective Date …")
         eff = us_date(r["effective"])
         fix = ov.get(f"{r['edition']}|{r['cutoff']}")
         if fix and r["effective"] == fix["raw"]:
