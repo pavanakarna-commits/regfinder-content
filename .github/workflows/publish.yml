@@ -59,8 +59,21 @@ jobs:
       - name: Release
         working-directory: repo
         run: |
-          gh release create "$TAG-$CHANNEL" out/assets/* --repo "$GITHUB_REPOSITORY" --target "$(git rev-parse HEAD)" \
-            --title "Content $TAG ($CHANNEL)" --notes "Signed RegFinder content pack. Assets are raw-DEFLATE files named by the SHA-256 of their content."
+          # create empty, then upload in small batches (GitHub's secondary rate limit trips on hundreds of uploads at once)
+          gh release view "$TAG-$CHANNEL" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create "$TAG-$CHANNEL" --repo "$GITHUB_REPOSITORY" --target "$(git rev-parse HEAD)" \
+              --title "Content $TAG ($CHANNEL)" --notes "Signed RegFinder content pack. Assets are raw-DEFLATE files named by the SHA-256 of their content."
+          have=$(gh release view "$TAG-$CHANNEL" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name' | sort)
+          todo=()
+          for f in out/assets/*; do grep -qxF "$(basename "$f")" <<< "$have" || todo+=("$f"); done
+          echo "uploading ${#todo[@]} assets"
+          for ((i = 0; i < ${#todo[@]}; i += 15)); do
+            for attempt in 1 2 3 4; do
+              gh release upload "$TAG-$CHANNEL" "${todo[@]:i:15}" --clobber --repo "$GITHUB_REPOSITORY" && break
+              echo "retry in $((attempt * 60)) s"; sleep $((attempt * 60))
+            done
+            sleep 20
+          done
       - name: Pages index
         working-directory: repo
         run: |
