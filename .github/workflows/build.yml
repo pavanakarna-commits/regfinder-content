@@ -85,6 +85,7 @@ jobs:
           d=reports/pack-$v
           mkdir -p $d
           cp build/reports/qa.json build/reports/eval_python.json build/reports/pack_metrics.json build/reports/calibrate.txt $d/ 2>/dev/null || true
+          cp Tests/Fixtures/reference_eval.json Tests/Fixtures/citations_corpus.json $d/ 2>/dev/null || true
           python - "$v" "$GITHUB_RUN_ID" > $d/build.json <<'PY'
           import json, sys
           m = json.load(open("build/pack/manifest.json"))
