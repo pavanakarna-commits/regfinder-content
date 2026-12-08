@@ -1,0 +1,50 @@
+{
+ "chunks": 29678,
+ "by_kind": {
+  "14C/regulation": 21981,
+  "14C/table": 79,
+  "49C/regulation": 466,
+  "AIM/aim": 5226,
+  "AIM/table": 117,
+  "AIM/figure": 247,
+  "PCG/glossary": 1562
+ },
+ "nodes": 4512,
+ "blocks": 34609,
+ "tables": 196,
+ "figures": 275,
+ "units": 4217,
+ "term_spans": 11542,
+ "xrefs": {
+  "part_out_of_corpus": 348,
+  "part_in_corpus": 993,
+  "section_resolved": 2942,
+  "section_out_of_corpus": 376,
+  "para_resolved": 2166,
+  "para_para_missing": 13,
+  "section_para_missing": 14,
+  "section_section_missing": 10,
+  "aim_cfr_resolved": 249,
+  "aim_other_anchor": 134,
+  "aim_resolved": 570,
+  "aim_cfr_para_casefold": 1,
+  "pcg_see_resolved": 1003,
+  "pcg_see_unresolved": 53
+ },
+ "style_mismatch": 0,
+ "inline_images": 28,
+ "inline_images_missing": 0,
+ "db_bytes_no_fts": 32899072,
+ "db_bytes": 47869952,
+ "fts_prefix": "3",
+ "figure_bytes": 14188331,
+ "figure_files": 291,
+ "study_list_rows": 115,
+ "pending_amendments": 1,
+ "pending_dropped_no_corpus_sections": [
+  "2026-20974",
+  "2026-21179",
+  "2026-23900"
+ ],
+ "table_patches_applied": true
+}

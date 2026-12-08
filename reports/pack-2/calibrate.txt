@@ -1,0 +1,86 @@
+{
+ "R@1": 0.681,
+ "R@5": 0.931,
+ "R@10": 0.944,
+ "weak_threshold": 0.9438068917819432,
+ "calibration_ooc_n": 20,
+ "positives_flagged_weak": 0.167,
+ "gold_negatives_weak_rate": 0.8,
+ "misses@5": [
+  {
+   "id": "G06",
+   "q": "Do I need an alternate?",
+   "rank": 6,
+   "top5": [
+    "AIM 5-4-21",
+    "14 CFR 121.617",
+    "14 CFR 121.621",
+    "14 CFR 121.619",
+    "14 CFR 121.623"
+   ],
+   "weak_score": 0.9999
+  },
+  {
+   "id": "G22",
+   "q": "bottle to throttle",
+   "rank": 18,
+   "top5": [
+    "AIM 8-1-1",
+    "AIM 6-3-3",
+    "14 CFR 135.167",
+    "AIM 7-6-12",
+    "AIM 7-4-3"
+   ],
+   "weak_score": 0.9016
+  },
+  {
+   "id": "G49",
+   "q": "Do I need an IFR clearance in Class E when it's IMC?",
+   "rank": 12,
+   "top5": [
+    "AIM 5-1-6",
+    "AIM 3-2-3",
+    "AIM 4-4-6",
+    "AIM 3-2-1",
+    "AIM 4-4-11"
+   ],
+   "weak_score": 1.0122
+  },
+  {
+   "id": "G62",
+   "q": "Is a prop strike an accident I have to report?",
+   "rank": 13,
+   "top5": [
+    "AIM 7-5-3",
+    "AIM 7-7-3",
+    "AIM 11-8-4",
+    "AIM 7-7-2",
+    "49 CFR 830.15"
+   ],
+   "weak_score": 0.9422
+  },
+  {
+   "id": "G66",
+   "q": "How long do I have to keep my students' training records?",
+   "rank": 12,
+   "top5": [
+    "14 CFR 141.101",
+    "14 CFR 61.423",
+    "49 CFR 1552.15",
+    "14 CFR 91.1027",
+    "14 CFR 65.131"
+   ],
+   "weak_score": 1.004
+  }
+ ],
+ "persona_R@5": {
+  "C": 1.0,
+  "F": 0.833,
+  "I": 0.833,
+  "P": 0.933,
+  "R": 1.0,
+  "S": 1.0
+ }
+}
+negatives: [('N01', True, 0.8696), ('N02', False, 0.9474), ('N03', True, 0.8805), ('N04', True, 0.8372), ('N05', True, 0.8729), ('N06', True, 0.8938), ('N07', True, 0.935), ('N08', False, 0.9657), ('N09', True, 0.8042), ('N10', True, 0.757)]
+citations: 2690 failed 0 []

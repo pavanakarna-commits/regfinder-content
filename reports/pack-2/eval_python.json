@@ -1,0 +1,1094 @@
+{
+ "R@1": 0.681,
+ "R@5": 0.931,
+ "R@10": 0.944,
+ "weak_threshold": 0.9438068917819432,
+ "calibration_ooc_n": 20,
+ "positives_flagged_weak": 0.167,
+ "gold_negatives_weak_rate": 0.8,
+ "misses@5": [
+  {
+   "id": "G06",
+   "q": "Do I need an alternate?",
+   "rank": 6,
+   "top5": [
+    "AIM 5-4-21",
+    "14 CFR 121.617",
+    "14 CFR 121.621",
+    "14 CFR 121.619",
+    "14 CFR 121.623"
+   ],
+   "weak_score": 0.9999
+  },
+  {
+   "id": "G22",
+   "q": "bottle to throttle",
+   "rank": 18,
+   "top5": [
+    "AIM 8-1-1",
+    "AIM 6-3-3",
+    "14 CFR 135.167",
+    "AIM 7-6-12",
+    "AIM 7-4-3"
+   ],
+   "weak_score": 0.9016
+  },
+  {
+   "id": "G49",
+   "q": "Do I need an IFR clearance in Class E when it's IMC?",
+   "rank": 12,
+   "top5": [
+    "AIM 5-1-6",
+    "AIM 3-2-3",
+    "AIM 4-4-6",
+    "AIM 3-2-1",
+    "AIM 4-4-11"
+   ],
+   "weak_score": 1.0122
+  },
+  {
+   "id": "G62",
+   "q": "Is a prop strike an accident I have to report?",
+   "rank": 13,
+   "top5": [
+    "AIM 7-5-3",
+    "AIM 7-7-3",
+    "AIM 11-8-4",
+    "AIM 7-7-2",
+    "49 CFR 830.15"
+   ],
+   "weak_score": 0.9422
+  },
+  {
+   "id": "G66",
+   "q": "How long do I have to keep my students' training records?",
+   "rank": 12,
+   "top5": [
+    "14 CFR 141.101",
+    "14 CFR 61.423",
+    "49 CFR 1552.15",
+    "14 CFR 91.1027",
+    "14 CFR 65.131"
+   ],
+   "weak_score": 1.004
+  }
+ ],
+ "negatives": [
+  {
+   "id": "N01",
+   "q": "What is the Vne of a Cessna 172?",
+   "weak_score": 0.8696,
+   "weak": true,
+   "top1": "14 CFR 1.2"
+  },
+  {
+   "id": "N02",
+   "q": "Cessna 172S oil capacity",
+   "weak_score": 0.9474,
+   "weak": false,
+   "top1": "14 CFR 125.137"
+  },
+  {
+   "id": "N03",
+   "q": "What's the METAR at KAUS right now?",
+   "weak_score": 0.8805,
+   "weak": true,
+   "top1": "AIM 7-1-29"
+  },
+  {
+   "id": "N04",
+   "q": "ForeFlight subscription price",
+   "weak_score": 0.8372,
+   "weak": true,
+   "top1": "AIM 11-2-2"
+  },
+  {
+   "id": "N05",
+   "q": "best airport restaurant near Austin",
+   "weak_score": 0.8729,
+   "weak": true,
+   "top1": "AIM 3-2-4"
+  },
+  {
+   "id": "N06",
+   "q": "How do I load an approach in a Garmin G1000?",
+   "weak_score": 0.8938,
+   "weak": true,
+   "top1": "AIM 1-1-19"
+  },
+  {
+   "id": "N07",
+   "q": "Transport Canada medical renewal",
+   "weak_score": 0.935,
+   "weak": true,
+   "top1": "14 CFR 47.40"
+  },
+  {
+   "id": "N08",
+   "q": "EASA Part-FCL night rating requirements",
+   "weak_score": 0.9657,
+   "weak": false,
+   "top1": "14 CFR 61.31"
+  },
+  {
+   "id": "N09",
+   "q": "Price of 100LL at KGTU",
+   "weak_score": 0.8042,
+   "weak": true,
+   "top1": "49 CFR 1552.37"
+  },
+  {
+   "id": "N10",
+   "q": "how to bake sourdough bread",
+   "weak_score": 0.757,
+   "weak": true,
+   "top1": "14 CFR 61.87"
+  }
+ ],
+ "per_query": [
+  {
+   "id": "G01",
+   "q": "VFR cloud clearance class E below 10,000",
+   "rank": 2,
+   "top5": [
+    "AIM 4-4-6",
+    "AIM 3-1-4",
+    "AIM 3-2-3",
+    "14 CFR 91.155",
+    "AIM 4-4-8"
+   ],
+   "weak_score": 1.0066
+  },
+  {
+   "id": "G02",
+   "q": "Can I carry passengers at night if I landed 3 times last month at dusk?",
+   "rank": 2,
+   "top5": [
+    "14 CFR 91.146",
+    "14 CFR 61.57",
+    "14 CFR 91.209",
+    "AIM 11-8-3",
+    "14 CFR 135.159"
+   ],
+   "weak_score": 0.9387
+  },
+  {
+   "id": "G03",
+   "q": "Required equipment day VFR",
+   "rank": 1,
+   "top5": [
+    "14 CFR 91.205",
+    "14 CFR 91.507",
+    "AIM 5-1-5",
+    "AIM 4-4-6",
+    "14 CFR 135.159"
+   ],
+   "weak_score": 1.072
+  },
+  {
+   "id": "G04",
+   "q": "What do I need to do after an accident?",
+   "rank": 2,
+   "top5": [
+    "AIM 7-7-2",
+    "49 CFR 830.15",
+    "AIM 6-2-6",
+    "AIM 6-3-2",
+    "49 CFR 830.5"
+   ],
+   "weak_score": 1.0081
+  },
+  {
+   "id": "G05",
+   "q": "fuel requirements IFR",
+   "rank": 1,
+   "top5": [
+    "14 CFR 91.167",
+    "AIM Appendix 5",
+    "AIM 6-3-5",
+    "14 CFR 135.209",
+    "14 CFR 135.223"
+   ],
+   "weak_score": 1.071
+  },
+  {
+   "id": "G06",
+   "q": "Do I need an alternate?",
+   "rank": 6,
+   "top5": [
+    "AIM 5-4-21",
+    "14 CFR 121.617",
+    "14 CFR 121.621",
+    "14 CFR 121.619",
+    "14 CFR 121.623"
+   ],
+   "weak_score": 0.9999
+  },
+  {
+   "id": "G07",
+   "q": "Private pilot share expenses",
+   "rank": 2,
+   "top5": [
+    "14 CFR 61.315",
+    "14 CFR 61.113",
+    "14 CFR 61.101",
+    "14 CFR 91.501",
+    "14 CFR 61.117"
+   ],
+   "weak_score": 1.0519
+  },
+  {
+   "id": "G08",
+   "q": "Instrument currency lapsed 8 months",
+   "rank": 1,
+   "top5": [
+    "14 CFR 61.57",
+    "14 CFR 91.1715",
+    "AIM 5-4-22",
+    "AIM 1-1-9",
+    "AIM 11-5-1"
+   ],
+   "weak_score": 0.9509
+  },
+  {
+   "id": "G09",
+   "q": "Light gun signals",
+   "rank": 1,
+   "top5": [
+    "AIM 4-3-13",
+    "14 CFR 91.125",
+    "P/CG LIGHT GUN",
+    "AIM 2-1-1",
+    "AIM 5-6-16"
+   ],
+   "weak_score": 1.0804
+  },
+  {
+   "id": "G10",
+   "q": "Endorsement for solo cross-country",
+   "rank": 1,
+   "top5": [
+    "14 CFR 61.93",
+    "14 CFR 61.51",
+    "14 CFR 61.195",
+    "14 CFR 61.415",
+    "14 CFR 61.87"
+   ],
+   "weak_score": 1.0813
+  },
+  {
+   "id": "G11",
+   "q": "Mode C veil requirements",
+   "rank": 1,
+   "top5": [
+    "AIM 4-1-20",
+    "AIM 3-2-3",
+    "14 CFR 91.215",
+    "AIM 3-2-4",
+    "14 CFR 91.217"
+   ],
+   "weak_score": 1.0632
+  },
+  {
+   "id": "G12",
+   "q": "Lost comms IFR",
+   "rank": 1,
+   "top5": [
+    "14 CFR 91.185",
+    "AIM 6-4-1",
+    "P/CG TWO‐WAY RADIO COMMUNICATIONS FAILURE",
+    "AIM 6-4-2",
+    "AIM 6-4-3"
+   ],
+   "weak_score": 0.98
+  },
+  {
+   "id": "G13",
+   "q": "TSA training for foreign student",
+   "rank": 1,
+   "top5": [
+    "49 CFR 1552.31",
+    "49 CFR 1552.37",
+    "49 CFR 1552.3",
+    "AIM 11-5-4",
+    "AIM 5-6-10"
+   ],
+   "weak_score": 0.9853
+  },
+  {
+   "id": "G14",
+   "q": "BasicMed requirements",
+   "rank": 1,
+   "top5": [
+    "14 CFR 68.3",
+    "14 CFR 68.7",
+    "14 CFR 68.5",
+    "14 CFR 68.1",
+    "14 CFR 67.405"
+   ],
+   "weak_score": 0.9686
+  },
+  {
+   "id": "G15",
+   "q": "How long is a third class medical good for if I'm over 40?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 61.23",
+    "14 CFR 67.301",
+    "14 CFR 67.405",
+    "14 CFR 67.313",
+    "14 CFR 67.311"
+   ],
+   "weak_score": 0.9053
+  },
+  {
+   "id": "G16",
+   "q": "When is my BFR due?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 61.56",
+    "AIM 5-1-6",
+    "AIM Appendix 4",
+    "49 CFR 1552.51",
+    "14 CFR 91.169"
+   ],
+   "weak_score": 0.8666
+  },
+  {
+   "id": "G17",
+   "q": "Does passing a checkride count as a flight review?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 61.56",
+    "AIM 4-3-25",
+    "14 CFR 91.1713",
+    "14 CFR 91.1093",
+    "14 CFR 91.1715"
+   ],
+   "weak_score": 0.9404
+  },
+  {
+   "id": "G18",
+   "q": "high performance endorsement",
+   "rank": 1,
+   "top5": [
+    "14 CFR 61.31",
+    "14 CFR 61.327",
+    "14 CFR 61.421",
+    "P/CG HIGH UPDATE RATE SURVEILLANCE",
+    "14 CFR 61.195"
+   ],
+   "weak_score": 0.9509
+  },
+  {
+   "id": "G19",
+   "q": "complex airplane endorsement",
+   "rank": 1,
+   "top5": [
+    "14 CFR 61.31",
+    "14 CFR 61.421",
+    "14 CFR 61.1",
+    "14 CFR 61.93",
+    "14 CFR 61.327"
+   ],
+   "weak_score": 1.0433
+  },
+  {
+   "id": "G20",
+   "q": "tailwheel endorsement",
+   "rank": 1,
+   "top5": [
+    "14 CFR 61.31",
+    "14 CFR 61.69",
+    "14 CFR 61.327",
+    "14 CFR 61.57",
+    "AIM 10-2-3"
+   ],
+   "weak_score": 1.0031
+  },
+  {
+   "id": "G21",
+   "q": "When do I need to use oxygen?",
+   "rank": 2,
+   "top5": [
+    "14 CFR 135.89",
+    "14 CFR 91.211",
+    "14 CFR 121.574",
+    "14 CFR 121.333",
+    "14 CFR 135.91"
+   ],
+   "weak_score": 1.0382
+  },
+  {
+   "id": "G22",
+   "q": "bottle to throttle",
+   "rank": 18,
+   "top5": [
+    "AIM 8-1-1",
+    "AIM 6-3-3",
+    "14 CFR 135.167",
+    "AIM 7-6-12",
+    "AIM 7-4-3"
+   ],
+   "weak_score": 0.9016
+  },
+  {
+   "id": "G23",
+   "q": "How low can I fly over a town?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 91.119",
+    "AIM 7-6-7",
+    "AIM 3-2-1",
+    "AIM 11-4-6",
+    "AIM 7-5-6"
+   ],
+   "weak_score": 0.9602
+  },
+  {
+   "id": "G24",
+   "q": "What's the speed limit below 10,000 feet?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 91.117",
+    "AIM 4-4-12",
+    "AIM 5-5-9",
+    "AIM 3-5-2",
+    "AIM 5-4-7"
+   ],
+   "weak_score": 1.0329
+  },
+  {
+   "id": "G25",
+   "q": "speed limit under a Class B shelf",
+   "rank": 2,
+   "top5": [
+    "AIM 4-4-12",
+    "14 CFR 91.117",
+    "AIM 5-4-7",
+    "AIM 3-2-5",
+    "AIM 3-2-4"
+   ],
+   "weak_score": 0.9618
+  },
+  {
+   "id": "G26",
+   "q": "Who has the right of way when two planes are converging?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 91.113",
+    "14 CFR 91.115",
+    "AIM 7-6-1",
+    "14 CFR 107.37",
+    "AIM 7-6-9"
+   ],
+   "weak_score": 0.993
+  },
+  {
+   "id": "G27",
+   "q": "How much fuel reserve do I need for a VFR flight at night?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 91.151",
+    "14 CFR 91.205",
+    "14 CFR 91.507",
+    "14 CFR 91.153",
+    "14 CFR 135.209"
+   ],
+   "weak_score": 1.0411
+  },
+  {
+   "id": "G28",
+   "q": "What altitude should I cruise at heading west VFR?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 91.159",
+    "AIM 3-1-5",
+    "AIM 5-1-5",
+    "14 CFR 91.179",
+    "AIM 5-1-2"
+   ],
+   "weak_score": 0.9701
+  },
+  {
+   "id": "G29",
+   "q": "Can I get special VFR at night?",
+   "rank": 4,
+   "top5": [
+    "AIM 10-2-2",
+    "14 CFR 91.507",
+    "14 CFR 91.205",
+    "14 CFR 91.157",
+    "AIM 4-4-6"
+   ],
+   "weak_score": 1.0368
+  },
+  {
+   "id": "G30",
+   "q": "What do I need to fly into Class B?",
+   "rank": 2,
+   "top5": [
+    "AIM 5-3-4",
+    "14 CFR 91.131",
+    "AIM 3-2-3",
+    "14 CFR 61.95",
+    "14 CFR Part 141, Appendix E to Part 141"
+   ],
+   "weak_score": 1.0584
+  },
+  {
+   "id": "G31",
+   "q": "Can a student pilot fly solo in Class B airspace?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 61.95",
+    "14 CFR 61.87",
+    "14 CFR 91.131",
+    "14 CFR 141.79",
+    "14 CFR 61.93"
+   ],
+   "weak_score": 1.0628
+  },
+  {
+   "id": "G32",
+   "q": "Do I need to talk to ATC before entering Class C?",
+   "rank": 2,
+   "top5": [
+    "AIM 3-2-3",
+    "AIM 3-2-4",
+    "14 CFR 91.130",
+    "AIM 3-2-5",
+    "AIM 5-1-6"
+   ],
+   "weak_score": 1.0072
+  },
+  {
+   "id": "G33",
+   "q": "When does the ELT battery need replacing?",
+   "rank": 2,
+   "top5": [
+    "AIM 6-2-4",
+    "14 CFR 91.207",
+    "P/CG EMERGENCY LOCATOR TRANSMITTER (ELT)",
+    "P/CG ELT",
+    "14 CFR 135.168"
+   ],
+   "weak_score": 1.0236
+  },
+  {
+   "id": "G34",
+   "q": "How often does the ELT have to be inspected?",
+   "rank": 2,
+   "top5": [
+    "AIM 6-2-4",
+    "14 CFR 91.207",
+    "P/CG EMERGENCY LOCATOR TRANSMITTER (ELT)",
+    "P/CG ELT",
+    "14 CFR 91.205"
+   ],
+   "weak_score": 0.9747
+  },
+  {
+   "id": "G35",
+   "q": "Does my plane need a 100-hour inspection if I give flight lessons in it?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 91.409",
+    "14 CFR 91.326",
+    "14 CFR 91.1713",
+    "14 CFR 61.64",
+    "14 CFR 61.159"
+   ],
+   "weak_score": 1.0091
+  },
+  {
+   "id": "G36",
+   "q": "transponder check every 24 months",
+   "rank": 1,
+   "top5": [
+    "14 CFR 91.413",
+    "14 CFR 91.207",
+    "14 CFR Part 43, Appendix F to Part 43",
+    "AIM 4-4-5",
+    "14 CFR Part 91, Appendix A to Part 91"
+   ],
+   "weak_score": 0.9566
+  },
+  {
+   "id": "G37",
+   "q": "Can I fly with an inoperative landing light and no MEL?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 91.213",
+    "AIM 1-1-9",
+    "14 CFR 91.1115",
+    "AIM 10-1-1",
+    "14 CFR 91.205"
+   ],
+   "weak_score": 0.919
+  },
+  {
+   "id": "G38",
+   "q": "ARROW documents required on board",
+   "rank": 3,
+   "top5": [
+    "14 CFR 91.327",
+    "14 CFR 47.69",
+    "14 CFR 91.203",
+    "14 CFR 91.319",
+    "14 CFR 21.221"
+   ],
+   "weak_score": 0.9011
+  },
+  {
+   "id": "G39",
+   "q": "Can I change my own oil?",
+   "rank": 2,
+   "top5": [
+    "14 CFR 91.421",
+    "14 CFR 43.3",
+    "14 CFR Part 43, Appendix A to Part 43",
+    "14 CFR 121.239",
+    "14 CFR 121.374"
+   ],
+   "weak_score": 0.8124
+  },
+  {
+   "id": "G40",
+   "q": "How long do I have to tell the FAA I moved?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 61.60",
+    "14 CFR 91.415",
+    "14 CFR 61.427",
+    "AIM 5-3-2",
+    "14 CFR 107.77"
+   ],
+   "weak_score": 0.9335
+  },
+  {
+   "id": "G41",
+   "q": "How many hours do I need for a private pilot certificate?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 61.109",
+    "14 CFR 61.113",
+    "14 CFR 61.69",
+    "14 CFR Part 141, Appendix I to Part 141",
+    "14 CFR 61.99"
+   ],
+   "weak_score": 1.08
+  },
+  {
+   "id": "G42",
+   "q": "Can a student pilot carry passengers?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 61.89",
+    "14 CFR 61.51",
+    "14 CFR 91.523",
+    "14 CFR 125.313",
+    "14 CFR 91.525"
+   ],
+   "weak_score": 1.064
+  },
+  {
+   "id": "G43",
+   "q": "How many hours can a CFI instruct in one day?",
+   "rank": 3,
+   "top5": [
+    "14 CFR 61.167",
+    "14 CFR 61.412",
+    "14 CFR 61.195",
+    "14 CFR 61.415",
+    "14 CFR 61.109"
+   ],
+   "weak_score": 0.9867
+  },
+  {
+   "id": "G44",
+   "q": "Does a CFI need a medical to teach?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 61.23",
+    "14 CFR 61.407",
+    "14 CFR 61.3",
+    "14 CFR 68.3",
+    "14 CFR 91.1091"
+   ],
+   "weak_score": 0.972
+  },
+  {
+   "id": "G45",
+   "q": "Do flight instructor certificates still expire?",
+   "rank": 4,
+   "top5": [
+    "14 CFR 61.19",
+    "14 CFR 61.11",
+    "14 CFR 61.17",
+    "14 CFR 61.197",
+    "14 CFR 61.425"
+   ],
+   "weak_score": 1.0395
+  },
+  {
+   "id": "G46",
+   "q": "Do we need parachutes to do spins with a passenger?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 91.307",
+    "14 CFR 105.45",
+    "14 CFR 105.3",
+    "AIM 3-2-1",
+    "14 CFR 105.49"
+   ],
+   "weak_score": 0.9954
+  },
+  {
+   "id": "G47",
+   "q": "Can I descend below DA without the runway in sight?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 91.175",
+    "14 CFR 91.176",
+    "AIM 5-4-7",
+    "AIM 5-4-21",
+    "AIM 5-2-9"
+   ],
+   "weak_score": 0.9858
+  },
+  {
+   "id": "G48",
+   "q": "alternate airport weather minimums 600-2 800-2",
+   "rank": 1,
+   "top5": [
+    "14 CFR 91.169",
+    "AIM 5-1-10",
+    "14 CFR 91.1039",
+    "14 CFR 125.369",
+    "14 CFR 135.221"
+   ],
+   "weak_score": 1.0131
+  },
+  {
+   "id": "G49",
+   "q": "Do I need an IFR clearance in Class E when it's IMC?",
+   "rank": 12,
+   "top5": [
+    "AIM 5-1-6",
+    "AIM 3-2-3",
+    "AIM 4-4-6",
+    "AIM 3-2-1",
+    "AIM 4-4-11"
+   ],
+   "weak_score": 1.0122
+  },
+  {
+   "id": "G50",
+   "q": "Who can be my safety pilot for simulated instrument flight?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 91.109",
+    "AIM 4-3-16",
+    "14 CFR 61.57",
+    "14 CFR 91.1089",
+    "14 CFR 61.65"
+   ],
+   "weak_score": 1.0572
+  },
+  {
+   "id": "G51",
+   "q": "When can I log instrument time?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 61.51",
+    "14 CFR 61.65",
+    "14 CFR 61.109",
+    "AIM 5-3-2",
+    "14 CFR 91.205"
+   ],
+   "weak_score": 1.0368
+  },
+  {
+   "id": "G52",
+   "q": "What are the symptoms of hypoxia?",
+   "rank": 1,
+   "top5": [
+    "AIM 8-1-2",
+    "AIM 8-1-3",
+    "AIM 8-1-4",
+    "14 CFR 61.31",
+    "AIM 8-1-1"
+   ],
+   "weak_score": 1.0174
+  },
+  {
+   "id": "G53",
+   "q": "Landing behind a heavy jet, how do I avoid wake turbulence?",
+   "rank": 2,
+   "top5": [
+    "AIM 7-4-8",
+    "AIM 7-4-6",
+    "AIM 7-4-5",
+    "AIM 7-4-9",
+    "AIM 7-4-1"
+   ],
+   "weak_score": 1.0163
+  },
+  {
+   "id": "G54",
+   "q": "How many clicks to turn on the runway lights?",
+   "rank": 1,
+   "top5": [
+    "AIM 2-1-8",
+    "AIM 4-3-24",
+    "AIM 2-1-5",
+    "AIM 4-3-13",
+    "AIM 2-1-6"
+   ],
+   "weak_score": 1.0234
+  },
+  {
+   "id": "G55",
+   "q": "holding pattern entry procedures",
+   "rank": 1,
+   "top5": [
+    "AIM 5-3-8",
+    "AIM 5-4-9",
+    "AIM 5-4-6",
+    "AIM 4-4-3",
+    "AIM 4-4-15"
+   ],
+   "weak_score": 1.0828
+  },
+  {
+   "id": "G56",
+   "q": "How do I enter the pattern at a non-towered airport?",
+   "rank": 1,
+   "top5": [
+    "AIM 4-1-9",
+    "AIM 4-3-3",
+    "AIM 4-3-2",
+    "AIM 4-2-13",
+    "AIM 4-3-4"
+   ],
+   "weak_score": 1.0458
+  },
+  {
+   "id": "G57",
+   "q": "What should I do if a laser hits my aircraft?",
+   "rank": 1,
+   "top5": [
+    "AIM 7-6-13",
+    "AIM 5-6-16",
+    "AIM 4-3-24",
+    "AIM 7-6-14",
+    "AIM 7-7-2"
+   ],
+   "weak_score": 1.0043
+  },
+  {
+   "id": "G58",
+   "q": "Can I fly my drone at night under Part 107?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 107.29",
+    "14 CFR 107.74",
+    "14 CFR 107.73",
+    "14 CFR 107.125",
+    "14 CFR 107.205"
+   ],
+   "weak_score": 1.0354
+  },
+  {
+   "id": "G59",
+   "q": "How often do remote pilots need recurrent training?",
+   "rank": 2,
+   "top5": [
+    "14 CFR 91.1107",
+    "14 CFR 107.65",
+    "14 CFR 91.1703",
+    "14 CFR 121.427",
+    "AIM 11-5-1"
+   ],
+   "weak_score": 1.0183
+  },
+  {
+   "id": "G60",
+   "q": "What's the maximum altitude for a Part 107 drone?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 107.51",
+    "14 CFR 107.74",
+    "14 CFR 107.3",
+    "14 CFR 107.73",
+    "AIM 11-1-1"
+   ],
+   "weak_score": 1.0108
+  },
+  {
+   "id": "G61",
+   "q": "Does my drone need Remote ID?",
+   "rank": 1,
+   "top5": [
+    "AIM 11-4-4",
+    "14 CFR 107.7",
+    "14 CFR 107.12",
+    "14 CFR 107.19",
+    "14 CFR 48.200"
+   ],
+   "weak_score": 0.989
+  },
+  {
+   "id": "G62",
+   "q": "Is a prop strike an accident I have to report?",
+   "rank": 13,
+   "top5": [
+    "AIM 7-5-3",
+    "AIM 7-7-3",
+    "AIM 11-8-4",
+    "AIM 7-7-2",
+    "49 CFR 830.15"
+   ],
+   "weak_score": 0.9422
+  },
+  {
+   "id": "G63",
+   "q": "What does \"cleared as filed\" mean?",
+   "rank": 1,
+   "top5": [
+    "AIM 5-2-6",
+    "P/CG CLEARED AS FILED",
+    "P/CG ATC CLEARS",
+    "P/CG FILED",
+    "14 CFR 1.1"
+   ],
+   "weak_score": 1.0611
+  },
+  {
+   "id": "G64",
+   "q": "minimum fuel definition",
+   "rank": 1,
+   "top5": [
+    "AIM 5-5-15",
+    "P/CG MINIMUM FUEL",
+    "14 CFR 1.2",
+    "P/CG FUEL REMAINING",
+    "14 CFR 1.1"
+   ],
+   "weak_score": 1.0272
+  },
+  {
+   "id": "G65",
+   "q": "Do I have to file a flight plan for a VFR flight?",
+   "rank": 1,
+   "top5": [
+    "AIM 5-1-5",
+    "AIM 5-1-8",
+    "14 CFR 91.153",
+    "AIM 5-1-9",
+    "AIM 5-6-4"
+   ],
+   "weak_score": 1.095
+  },
+  {
+   "id": "G66",
+   "q": "How long do I have to keep my students' training records?",
+   "rank": 12,
+   "top5": [
+    "14 CFR 141.101",
+    "14 CFR 61.423",
+    "49 CFR 1552.15",
+    "14 CFR 91.1027",
+    "14 CFR 65.131"
+   ],
+   "weak_score": 1.004
+  },
+  {
+   "id": "G67",
+   "q": "Can I get an FAA private certificate based on my EASA licence?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 61.75",
+    "14 CFR 61.103",
+    "14 CFR 61.105",
+    "14 CFR 61.107",
+    "14 CFR 61.109"
+   ],
+   "weak_score": 0.9342
+  },
+  {
+   "id": "G68",
+   "q": "DC SFRA requirements",
+   "rank": 1,
+   "top5": [
+    "14 CFR 93.339",
+    "AIM 3-5-8",
+    "14 CFR 93.335",
+    "14 CFR 93.337",
+    "AIM 3-5-7"
+   ],
+   "weak_score": 1.0759
+  },
+  {
+   "id": "G69",
+   "q": "What should I do if I'm intercepted by a military aircraft?",
+   "rank": 1,
+   "top5": [
+    "AIM 5-6-13",
+    "AIM 6-2-3",
+    "AIM 5-6-16",
+    "AIM 5-6-14",
+    "AIM 5-6-2"
+   ],
+   "weak_score": 1.0022
+  },
+  {
+   "id": "G70",
+   "q": "What can a commercial pilot do without an instrument rating?",
+   "rank": 4,
+   "top5": [
+    "14 CFR 61.195",
+    "14 CFR 61.3",
+    "14 CFR 61.73",
+    "14 CFR 61.133",
+    "14 CFR 61.63"
+   ],
+   "weak_score": 1.0198
+  },
+  {
+   "id": "G71",
+   "q": "Where is ADS-B Out required?",
+   "rank": 1,
+   "top5": [
+    "14 CFR 91.225",
+    "14 CFR 91.227",
+    "P/CG AUTOMATIC DEPENDENT SURVEILLANCE-BROADCAST OUT (ADS",
+    "AIM 4-5-7",
+    "P/CG AUTOMATIC DEPENDENT SURVEILLANCE-BROADCAST IN (ADS"
+   ],
+   "weak_score": 1.1078
+  },
+  {
+   "id": "G72",
+   "q": "Can I use my iPad in flight? (PED)",
+   "rank": 1,
+   "top5": [
+    "14 CFR 91.21",
+    "14 CFR 61.56",
+    "14 CFR 61.129",
+    "14 CFR 61.64",
+    "AIM 5-5-14"
+   ],
+   "weak_score": 0.885
+  }
+ ],
+ "persona_R@5": {
+  "C": 1.0,
+  "F": 0.833,
+  "I": 0.833,
+  "P": 0.933,
+  "R": 1.0,
+  "S": 1.0
+ }
+}
