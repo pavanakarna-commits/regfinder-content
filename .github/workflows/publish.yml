@@ -1,0 +1,76 @@
+name: publish
+# Runs only when an allow-listed account labels the PR `tier1-approved` (Tier 1 never auto-publishes), or by hand for
+# the dev channel. Signs with the key from the repository secret (written to a 0600 temp file, never printed), creates
+# the GitHub Release with content-addressed raw-DEFLATE assets, and publishes the signed index on GitHub Pages.
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      pr: { description: "PR number of the pack to publish", required: true }
+      channel: { description: "prod (v1/, production key) or dev (dev/v1/, dev key)", required: true, default: dev }
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+concurrency: { group: content, cancel-in-progress: false }
+jobs:
+  publish:
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner) ||
+      (github.event_name == 'pull_request' && github.event.label.name == 'tier1-approved' &&
+       github.actor == github.repository_owner && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CHANNEL: ${{ inputs.channel || 'prod' }}
+      PR: ${{ inputs.pr || github.event.pull_request.number }}
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -q cryptography==51.0.1
+      - name: Check out the PR branch
+        run: |
+          branch=$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json headRefName -q .headRefName)
+          git clone -q --branch "$branch" "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" repo
+      - name: Download the built pack
+        working-directory: repo
+        run: |
+          b=$(ls reports/*/build.json | sort -V | tail -1)
+          run=$(python -c "import json; print(json.load(open('$b'))['run_id'])")
+          name=$(python -c "import json; print(json.load(open('$b'))['artifact'])")
+          echo "TAG=$name" >> "$GITHUB_ENV"
+          gh run download "$run" --repo "$GITHUB_REPOSITORY" -n "$name" -D build/pack
+      - name: Sign and build the index
+        working-directory: repo
+        env:
+          PROD_KEY: ${{ secrets.REGFINDER_PACK_KEY }}
+          DEV_KEY: ${{ secrets.REGFINDER_PACK_KEY_DEV }}
+        run: |
+          umask 077
+          k="$RUNNER_TEMP/k.pem"
+          if [ "$CHANNEL" = prod ]; then printf '%s\n' "$PROD_KEY" > "$k"; else printf '%s\n' "$DEV_KEY" > "$k"; fi
+          [ -s "$k" ] || { echo "signing key secret for $CHANNEL is not set"; exit 1; }
+          sub=v1; [ "$CHANNEL" = dev ] && sub=dev/v1
+          curl -fsS "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/$sub/manifest.json" -o "$RUNNER_TEMP/prev.json" || true
+          python pipeline/publish.py sign --key "$k" --pack build/pack
+          python pipeline/publish.py index --key "$k" --tag "$TAG-$CHANNEL" --out out --pack build/pack --channel "$CHANNEL" --previous-index "$RUNNER_TEMP/prev.json"
+          rm -f "$k"
+      - name: Release
+        working-directory: repo
+        run: |
+          gh release create "$TAG-$CHANNEL" out/assets/* --repo "$GITHUB_REPOSITORY" --target "$(git rev-parse HEAD)" \
+            --title "Content $TAG ($CHANNEL)" --notes "Signed RegFinder content pack. Assets are raw-DEFLATE files named by the SHA-256 of their content."
+      - name: Pages index
+        working-directory: repo
+        run: |
+          git fetch -q origin gh-pages && git worktree add -q pages origin/gh-pages || { git worktree add -q --orphan -b gh-pages pages; }
+          cp -R out/site/. pages/
+          touch pages/.nojekyll
+          cd pages
+          git config user.name "regfinder-content-bot"
+          git config user.email "regfinder-content-bot@users.noreply.github.com"
+          git add -A && git commit -q -m "Publish $TAG ($CHANNEL)" && git push -q origin HEAD:gh-pages
+      - name: Merge the PR (prod only)
+        if: env.CHANNEL == 'prod'
+        run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --delete-branch

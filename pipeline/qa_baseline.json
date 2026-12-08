@@ -1,0 +1,6 @@
+{
+ "_doc": "Committed QA baselines. New entries need a reason. tables_blank_header_known is EMPTY since M1b: the AIM tables whose FAA HTML header row is blank are patched verbatim from the FAA PDF of the same edition (pipeline/table_patches.json, QA G10).",
+ "xref_min_rate": 0.99,
+ "tables_blank_header_known": {},
+ "exact_text_known": {}
+}

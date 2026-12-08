@@ -1,0 +1,93 @@
+name: build
+# Fetch -> parse -> pack -> QA gates -> embed (cached) -> calibrate -> unsigned manifest. Never publishes:
+# it opens a PR with the QA report; publishing needs the `tier1-approved` label (publish.yml).
+on:
+  workflow_dispatch:
+    inputs:
+      pack_version: { description: "Pack version (default: published + 1)", required: false }
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: { group: content, cancel-in-progress: false }
+env:
+  PIPELINE_PYTHON: python
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq librsvg2-bin >/dev/null
+          pip install -q torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+          grep -v -E '^(torch|coremltools)==' pipeline/requirements.txt > /tmp/req.txt
+          pip install -q -r /tmp/req.txt
+      - name: Pack version
+        id: v
+        run: |
+          if [ -n "${{ inputs.pack_version }}" ]; then v="${{ inputs.pack_version }}"; else
+            prev=$(curl -fsS "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/v1/manifest.json" | python -c 'import json,sys; print(json.load(sys.stdin)["current"]["pack_version"])' || echo 1)
+            v=$((prev + 1)); fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - name: Embedding cache (so unchanged chunks keep identical vectors)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p build/data
+          gh release download emb-cache --repo "$GITHUB_REPOSITORY" -p emb_cache.npz -D build/data || echo "no cache yet"
+      - name: Fetch sources (polite, 2 s between requests)
+        run: python pipeline/fetch_sources.py --refresh-titles
+      - name: Parse
+        run: python pipeline/parse_ecfr.py && python pipeline/parse_aim.py && python pipeline/goldset.py > /dev/null
+      - name: Build pack
+        run: python pipeline/build_pack.py
+      - name: Embed
+        run: python pipeline/embed.py
+      - name: Calibrate + gold set
+        run: python pipeline/calibrate.py | tee build/reports/calibrate.txt
+      - name: QA gates + unsigned manifest
+        run: python pipeline/sign.py --unsigned --pack-version ${{ steps.v.outputs.version }}
+      - name: Gold-set bar (R@5 >= 0.90)
+        run: |
+          python - <<'PY'
+          import json, sys
+          r = json.load(open("build/reports/eval_python.json"))
+          r5 = r.get("R@5")
+          print("gold-set R@5:", r5)
+          sys.exit(0 if r5 is not None and r5 >= 0.90 else 1)
+          PY
+      - name: Update the embedding cache asset
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view emb-cache --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create emb-cache --repo "$GITHUB_REPOSITORY" --title "Embedding cache (build input, not a content pack)" --notes "gte-small vectors keyed by input hash." --prerelease
+          gh release upload emb-cache build/data/emb_cache.npz --clobber --repo "$GITHUB_REPOSITORY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pack-${{ steps.v.outputs.version }}
+          path: build/pack
+          retention-days: 30
+      - name: Open the approval PR (QA report)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          v=${{ steps.v.outputs.version }}
+          d=reports/pack-$v
+          mkdir -p $d
+          cp build/reports/qa.json build/reports/eval_python.json build/reports/pack_metrics.json build/reports/calibrate.txt $d/ 2>/dev/null || true
+          python - "$v" "$GITHUB_RUN_ID" > $d/build.json <<'PY'
+          import json, sys
+          m = json.load(open("build/pack/manifest.json"))
+          print(json.dumps({"pack_version": int(sys.argv[1]), "run_id": int(sys.argv[2]), "artifact": f"pack-{sys.argv[1]}",
+                            "documents": [{k: d[k] for k in ("id", "edition_label", "up_to_date_as_of", "source_sha256")} for d in m["documents"]],
+                            "qa": m["qa"], "files": len(m["files"])}, indent=1))
+          PY
+          git config user.name "regfinder-content-bot"
+          git config user.email "regfinder-content-bot@users.noreply.github.com"
+          git checkout -b content/pack-$v
+          git add reports state 2>/dev/null || git add reports
+          git commit -m "Pack $v: QA report"
+          git push -u origin content/pack-$v
+          gh pr create --title "Content pack $v" --body "Built by run $GITHUB_RUN_ID. QA gates and gold set passed (see reports/pack-$v). Tier 1: publishing needs the \`tier1-approved\` label from the studio QA agent; nothing is published automatically." --label "tier1-pending" || \
+          gh pr create --title "Content pack $v" --body "Built by run $GITHUB_RUN_ID. QA gates and gold set passed (see reports/pack-$v). Tier 1: publishing needs the \`tier1-approved\` label."

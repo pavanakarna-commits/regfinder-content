@@ -1,0 +1,464 @@
+{
+ "_doc": "Gold set for the spike. expected = any-of section keys (CFR section, AIM paragraph, P/CG term) or 'part:<title>:<part>' (any section in that part). primary = the one a CFI would point to first. source: prd = PRD section 13, spike = written for the spike. uncertain = expected citation is a judgment call.",
+ "in_corpus": [
+  {
+   "q": "VFR cloud clearance class E below 10,000",
+   "expected": [
+    "14 CFR 91.155",
+    "AIM 3-1-4"
+   ],
+   "source": "prd"
+  },
+  {
+   "q": "Can I carry passengers at night if I landed 3 times last month at dusk?",
+   "expected": [
+    "14 CFR 61.57",
+    "14 CFR 1.1"
+   ],
+   "source": "prd"
+  },
+  {
+   "q": "Required equipment day VFR",
+   "expected": [
+    "14 CFR 91.205"
+   ],
+   "source": "prd"
+  },
+  {
+   "q": "What do I need to do after an accident?",
+   "expected": [
+    "49 CFR 830.5",
+    "49 CFR 830.10",
+    "49 CFR 830.15",
+    "49 CFR 830.2"
+   ],
+   "source": "prd"
+  },
+  {
+   "q": "fuel requirements IFR",
+   "expected": [
+    "14 CFR 91.167"
+   ],
+   "source": "prd",
+   "note": "PRD also lists 'AIM 5-1-x' (vague); not counted"
+  },
+  {
+   "q": "Do I need an alternate?",
+   "expected": [
+    "14 CFR 91.169"
+   ],
+   "source": "prd"
+  },
+  {
+   "q": "Private pilot share expenses",
+   "expected": [
+    "14 CFR 61.113"
+   ],
+   "source": "prd"
+  },
+  {
+   "q": "Instrument currency lapsed 8 months",
+   "expected": [
+    "14 CFR 61.57"
+   ],
+   "source": "prd"
+  },
+  {
+   "q": "Light gun signals",
+   "expected": [
+    "14 CFR 91.125",
+    "AIM 4-3-13"
+   ],
+   "source": "prd"
+  },
+  {
+   "q": "Endorsement for solo cross-country",
+   "expected": [
+    "14 CFR 61.93"
+   ],
+   "source": "prd",
+   "note": "AC 61-65 not in Tier 1"
+  },
+  {
+   "q": "Mode C veil requirements",
+   "expected": [
+    "14 CFR 91.215",
+    "AIM 3-2-3",
+    "AIM 4-1-20"
+   ],
+   "source": "prd"
+  },
+  {
+   "q": "Lost comms IFR",
+   "expected": [
+    "14 CFR 91.185",
+    "AIM 6-4-1"
+   ],
+   "source": "prd"
+  },
+  {
+   "q": "TSA training for foreign student",
+   "expected": [
+    "part:49:1552"
+   ],
+   "source": "prd"
+  },
+  {
+   "q": "BasicMed requirements",
+   "expected": [
+    "part:14:68",
+    "14 CFR 61.113",
+    "14 CFR 61.23"
+   ],
+   "source": "prd"
+  },
+  {
+   "q": "How long is a flight review good for?",
+   "expected": [
+    "14 CFR 61.56"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "How long is a third class medical valid if I'm over 40?",
+   "expected": [
+    "14 CFR 61.23"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "fuel requirements VFR at night",
+   "expected": [
+    "14 CFR 91.151"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "minimum safe altitude over a congested area",
+   "expected": [
+    "14 CFR 91.119"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "how many hours after drinking alcohol can I fly",
+   "expected": [
+    "14 CFR 91.17",
+    "AIM 8-1-1"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "when do I need supplemental oxygen",
+   "expected": [
+    "14 CFR 91.211"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "right of way rules converging aircraft",
+   "expected": [
+    "14 CFR 91.113"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "speed limit below 10,000 feet",
+   "expected": [
+    "14 CFR 91.117"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "when must the ELT battery be replaced",
+   "expected": [
+    "14 CFR 91.207"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "annual and 100-hour inspection requirements",
+   "expected": [
+    "14 CFR 91.409"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "transponder test every 24 calendar months",
+   "expected": [
+    "14 CFR 91.413"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "VOR equipment check for IFR operations",
+   "expected": [
+    "14 CFR 91.171"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "IFR takeoff minimums for part 91",
+   "expected": [
+    "14 CFR 91.175"
+   ],
+   "source": "spike",
+   "uncertain": true
+  },
+  {
+   "q": "what preflight action is required before a flight",
+   "expected": [
+    "14 CFR 91.103"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "passenger briefing on seat belts",
+   "expected": [
+    "14 CFR 91.107"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "when are parachutes required for passengers",
+   "expected": [
+    "14 CFR 91.307"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "can a student pilot carry passengers",
+   "expected": [
+    "14 CFR 61.89"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "complex airplane endorsement",
+   "expected": [
+    "14 CFR 61.31"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "tailwheel endorsement",
+   "expected": [
+    "14 CFR 61.31"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "logging simulated instrument time with a safety pilot",
+   "expected": [
+    "14 CFR 61.51"
+   ],
+   "source": "spike",
+   "uncertain": true
+  },
+  {
+   "q": "private pilot flight hours required for airplane rating",
+   "expected": [
+    "14 CFR 61.109"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "flying a drone at night",
+   "expected": [
+    "14 CFR 107.29"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "maximum altitude for a small unmanned aircraft",
+   "expected": [
+    "14 CFR 107.51"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "I moved, how long do I have to tell the FAA my new address",
+   "expected": [
+    "14 CFR 61.60"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "airspace where ADS-B Out is required",
+   "expected": [
+    "14 CFR 91.225",
+    "AIM 4-1-20"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "do I need a clearance to enter class B airspace",
+   "expected": [
+    "14 CFR 91.131",
+    "AIM 3-2-3"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "wake turbulence avoidance behind a heavy jet",
+   "expected": [
+    "AIM 7-4-6",
+    "AIM 7-4-1",
+    "AIM 4-6-7"
+   ],
+   "source": "spike",
+   "uncertain": true
+  },
+  {
+   "q": "symptoms of hypoxia",
+   "expected": [
+    "AIM 8-1-2"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "what is a ceiling",
+   "expected": [
+    "14 CFR 1.1",
+    "P/CG CEILING"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "special VFR clearance",
+   "expected": [
+    "14 CFR 91.157",
+    "AIM 4-4-6"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "squawk code for an emergency",
+   "expected": [
+    "AIM 6-2-2",
+    "14 CFR 91.215"
+   ],
+   "source": "spike",
+   "uncertain": true
+  },
+  {
+   "q": "report an overdue aircraft to the NTSB",
+   "expected": [
+    "49 CFR 830.5"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "temporary flight restrictions",
+   "expected": [
+    "14 CFR 91.137",
+    "AIM 3-5-3"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "pilot in command final authority",
+   "expected": [
+    "14 CFR 91.3"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "accepting a visual approach",
+   "expected": [
+    "AIM 5-4-23"
+   ],
+   "source": "spike"
+  },
+  {
+   "q": "VFR cruising altitude heading east",
+   "expected": [
+    "14 CFR 91.159"
+   ],
+   "source": "spike"
+  }
+ ],
+ "out_of_corpus": [
+  {
+   "q": "best recipe for chocolate chip cookies",
+   "kind": "off-topic"
+  },
+  {
+   "q": "how do I change the oil in my car",
+   "kind": "off-topic"
+  },
+  {
+   "q": "who won the 2022 world cup",
+   "kind": "off-topic"
+  },
+  {
+   "q": "how to file my taxes online",
+   "kind": "off-topic"
+  },
+  {
+   "q": "python list comprehension syntax",
+   "kind": "off-topic"
+  },
+  {
+   "q": "symptoms of the flu in children",
+   "kind": "off-topic"
+  },
+  {
+   "q": "what is the capital of France",
+   "kind": "off-topic"
+  },
+  {
+   "q": "how to train a puppy to sit",
+   "kind": "off-topic"
+  },
+  {
+   "q": "best running shoes for a marathon",
+   "kind": "off-topic"
+  },
+  {
+   "q": "how to make sourdough bread starter",
+   "kind": "off-topic"
+  },
+  {
+   "q": "how do I convert my EASA PPL to a UK licence",
+   "kind": "aviation-adjacent"
+  },
+  {
+   "q": "Transport Canada category 3 medical renewal",
+   "kind": "aviation-adjacent"
+  },
+  {
+   "q": "how much does a used Cessna 172 cost",
+   "kind": "aviation-adjacent"
+  },
+  {
+   "q": "best noise cancelling aviation headset",
+   "kind": "aviation-adjacent"
+  },
+  {
+   "q": "ForeFlight subscription price",
+   "kind": "aviation-adjacent"
+  },
+  {
+   "q": "tower frequency at Austin Bergstrom",
+   "kind": "aviation-adjacent"
+  },
+  {
+   "q": "how does the Boeing 737 MAX MCAS system work",
+   "kind": "aviation-adjacent"
+  },
+  {
+   "q": "how do airline frequent flyer miles expire",
+   "kind": "aviation-adjacent",
+   "note": "replaced 2026-12-08: original query (carry-on baggage) is actually covered by 14 CFR 121.589"
+  },
+  {
+   "q": "average flight school cost for a private pilot license",
+   "kind": "aviation-adjacent"
+  },
+  {
+   "q": "how to become an air traffic controller salary",
+   "kind": "aviation-adjacent"
+  }
+ ]
+}

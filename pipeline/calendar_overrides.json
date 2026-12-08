@@ -1,0 +1,11 @@
+{
+ "_doc": "Reviewed fixes for FAA AIM publication-schedule typos (chap0_faa_desc.html). Key = '<edition>|<cutoff>' as printed. Applied only while the raw value is still exactly 'raw'; any other anomaly fails sign.py so a human reviews it (SPEC caveat 2). Metadata only; never regulation text.",
+ "overrides": {
+  "Change 1|12/24/26": {
+   "raw": "6/10727",
+   "effective": "6/10/27",
+   "reason": "Typo in the FAA schedule table (seen 2026-12-08). The next row (Change 2) lists cutoff 6/10/27, which by the table's own pattern is Change 1's effective date; 6/10/2027 is also an AIRAC date.",
+   "reviewed": "2026-12-08 ios-engineer (M1b)"
+  }
+ }
+}
