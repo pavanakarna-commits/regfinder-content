@@ -12,7 +12,7 @@ signed Pages index the app reads.
       Re-verifies a published index like the app does (signature over the exact bytes).
 
 The private key is read from the PEM path only; it is never printed or written anywhere else. The prod channel
-(Pages path v1/) refuses any key that isn't the production key pinned in Sources/Support/PackKeys.swift.
+(Pages path v1/) refuses any key that isn't a production (or backup) key pinned in Sources/Support/PackKeys.swift.
 """
 from __future__ import annotations
 
@@ -53,15 +53,15 @@ def pub_b64(k: Ed25519PrivateKey) -> str:
     return base64.b64encode(k.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)).decode()
 
 
-def production_pub() -> str:
+def production_pubs() -> set[str]:
+    """Production + offline backup public keys pinned in the app."""
     s = (C.ROOT / "Sources" / "Support" / "PackKeys.swift").read_text()
-    m = re.search(r'productionPublicKey = "([^"]+)"', s)
-    return m.group(1) if m else ""
+    return {k for k in re.findall(r'(?:production|backup)PublicKey = "([^"]+)"', s)}
 
 
 def key_id(k: Ed25519PrivateKey) -> str:
     raw = k.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
-    prefix = "prod" if pub_b64(k) == production_pub() else "dev"
+    prefix = "prod" if pub_b64(k) in production_pubs() else "dev"
     return f"{prefix}-" + hashlib.sha256(raw).hexdigest()[:12]
 
 

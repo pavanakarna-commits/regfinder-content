@@ -1,6 +1,7 @@
-"""Generate the PRODUCTION Ed25519 pack-signing key (run once; DECISIONS 2026-12-08 M1a review).
+"""Generate the PRODUCTION (or BACKUP) Ed25519 pack-signing key (run once each; DECISIONS 2026-12-08).
 
-  python pipeline/keygen.py <absolute path of the new private-key file>
+  python pipeline/keygen.py <absolute path of the new private-key file>            production slot
+  python pipeline/keygen.py --backup <absolute path of the new private-key file>   backup slot (offline only, never CI)
 
 - Refuses to overwrite an existing file. The private key is written with mode 0600 (umask 077) and is NEVER printed,
   logged or committed. Upload it to CI with `gh secret set REGFINDER_PACK_KEY < <file>` (stdin; nothing printed).
@@ -25,19 +26,25 @@ def key_id(pub: bytes, prefix: str = "prod") -> str:
     return f"{prefix}-" + hashlib.sha256(pub).hexdigest()[:12]
 
 
-def pin(pub_b64: str, kid: str) -> None:
+def pin(pub_b64: str, kid: str, slot: str = "production") -> None:
     p = ROOT / "Sources" / "Support" / "PackKeys.swift"
     s = p.read_text()
-    s = re.sub(r'static let productionKeyID = "[^"]*"', f'static let productionKeyID = "{kid}"', s)
-    s = re.sub(r'static let productionPublicKey = "[^"]*"', f'static let productionPublicKey = "{pub_b64}"', s)
+    if f"static let {slot}KeyID" not in s:
+        raise SystemExit(f"PackKeys.swift has no {slot} slot")
+    s = re.sub(rf'static let {slot}KeyID = "[^"]*"', f'static let {slot}KeyID = "{kid}"', s)
+    s = re.sub(rf'static let {slot}PublicKey = "[^"]*"', f'static let {slot}PublicKey = "{pub_b64}"', s)
     p.write_text(s)
 
 
 def main() -> int:
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    slot = "production"
+    if args[:1] == ["--backup"]:
+        slot, args = "backup", args[1:]
+    if len(args) != 1:
         print(__doc__)
         return 2
-    out = Path(sys.argv[1])
+    out = Path(args[0])
     if out.exists():
         print(f"refusing: {out.name} exists (rotate keys deliberately, never overwrite)")
         return 1
@@ -54,8 +61,8 @@ def main() -> int:
     pub = k.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw)
     b64 = base64.b64encode(pub).decode()
     kid = key_id(pub)
-    pin(b64, kid)
-    print(f"production public key {b64} id {kid} (private key written, mode 600)")
+    pin(b64, kid, slot)
+    print(f"{slot} public key {b64} id {kid} (private key written, mode 600)")
     return 0
 
 

@@ -51,15 +51,15 @@ def load_key(path: str | None) -> Ed25519PrivateKey:
     return serialization.load_pem_private_key(p.read_bytes(), password=None)
 
 
-def pinned_production_key() -> str:
+def pinned_production_keys() -> set[str]:
+    """The production and backup public keys pinned in the app (either may sign a production pack)."""
     s = (C.ROOT / "Sources" / "Support" / "PackKeys.swift").read_text()
-    m = re.search(r'productionPublicKey = "([^"]*)"', s)
-    return m.group(1) if m else ""
+    return {k for k in re.findall(r'(?:production|backup)PublicKey = "([^"]*)"', s) if k}
 
 
 def key_id_for(pub: bytes) -> str:
     b64 = base64.b64encode(pub).decode()
-    prefix = "prod" if b64 == pinned_production_key() else "dev"
+    prefix = "prod" if b64 in pinned_production_keys() else "dev"
     return f"{prefix}-" + hashlib.sha256(pub).hexdigest()[:12]
 
 
