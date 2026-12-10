@@ -29,7 +29,12 @@ jobs:
         id: v
         run: |
           if [ -n "${{ inputs.pack_version }}" ]; then v="${{ inputs.pack_version }}"; else
-            prev=$(curl -fsS "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/v1/manifest.json" | python -c 'import json,sys; print(json.load(sys.stdin)["current"]["pack_version"])' || echo 1)
+            # highest of: prod, dev channel, existing content/pack-N branches (prod may be unpublished; a reused
+            # number collides with an open approval PR's branch)
+            site="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
+            pv() { curl -fsS "$site/$1/manifest.json" 2>/dev/null | python -c 'import json,sys; print(json.load(sys.stdin)["current"]["pack_version"])' 2>/dev/null || echo 1; }
+            br=$(git ls-remote --heads origin 'content/pack-*' | sed -E 's|.*content/pack-([0-9]+)$|\1|' | sort -n | tail -1)
+            prev=$(printf '%s\n' "$(pv v1)" "$(pv dev/v1)" "${br:-1}" | sort -n | tail -1)
             v=$((prev + 1)); fi
           echo "version=$v" >> "$GITHUB_OUTPUT"
       - name: Embedding cache (so unchanged chunks keep identical vectors)
