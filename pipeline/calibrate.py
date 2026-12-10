@@ -1,9 +1,10 @@
 """Step 6: calibrate + evaluate retrieval with the Python reference search, then write the ranking config
 (incl. the weak-match threshold, RES-4) into the pack's meta table. Also exports the citation-jump test list (A2.1).
 
-Weak-match threshold: feature = top dense cosine + 0.15 * query-word coverage of the top-3 dense chunks (spike: AUC
-0.975). Calibrated on the spike's 20 out-of-corpus questions ONLY (>= 95% of them at or below the threshold);
-the gold set's 10 negatives (N01-N10) stay held out and are reported separately.
+Weak-match threshold: feature = top dense cosine + coverage_weight * query-word coverage of the top-3 dense chunks
+(spike: AUC 0.975). Calibrated on the spike's 20 out-of-corpus questions plus the gold set's DEV negatives (>= 95% of
+them at or below the threshold). Held-out rows (split "holdout") are never used for calibration; they are scored
+and reported separately.
 """
 from __future__ import annotations
 
@@ -71,35 +72,49 @@ def main() -> None:
     spike = json.loads((C.ROOT / "research/spike/scripts/eval_queries.json").read_text())
     calib_ooc = [q["q"] for q in spike["out_of_corpus"]]
     per, ranks = [], []
-    for g in gold["positives"]:
+    dev_pos = [g for g in gold["positives"] if g.get("split", "dev") == "dev"]
+    hold_pos = [g for g in gold["positives"] if g.get("split") == "holdout"]
+    dev_neg = [g for g in gold["negatives"] if g.get("split", "dev") == "dev"]
+    for g in dev_pos + hold_pos:
         r = R.search(cp, g["q"], embed)
         keys = [k for k, _, _ in r["sections"]][:20]
         rk = first_rank(keys, g["expected"])
         ranks.append(rk)
         per.append({"id": g["id"], "q": g["q"], "rank": rk, "top5": keys[:5], "weak_score": round(r["weak_score"], 4)})
-    ooc_scores = [R.search(cp, q, embed)["weak_score"] for q in calib_ooc]
-    o = np.sort(np.array(ooc_scores))
-    thr = float(o[int(np.ceil(0.95 * len(o))) - 1])
+    # the threshold must flag >= 95% of the spike's out-of-corpus questions AND >= 95% of the gold DEV negatives (NFR-6)
+    ooc = np.sort(np.array([R.search(cp, q, embed)["weak_score"] for q in calib_ooc]))
+    devn = np.sort(np.array([R.search(cp, g["q"], embed)["weak_score"] for g in dev_neg]))
+    o = np.sort(np.concatenate([ooc, devn]))
+    thr = max(float(a[int(np.ceil(0.95 * len(a))) - 1]) for a in (ooc, devn))
     R.RANKING["weak_threshold"] = round(thr, 4)
     neg = []
     for g in gold["negatives"]:
         r = R.search(cp, g["q"], embed)
         neg.append({"id": g["id"], "q": g["q"], "weak_score": round(r["weak_score"], 4), "weak": r["weak_score"] <= thr,
-                    "top1": r["sections"][0][0] if r["sections"] else None})
+                    "top1": r["sections"][0][0] if r["sections"] else None, "split": g.get("split", "dev")})
     pos_weak = sum(1 for p in per if p["weak_score"] <= thr)
-    n = len(ranks)
-    rep = {"R@1": round(sum(1 for r in ranks if r and r <= 1) / n, 3),
-           "R@5": round(sum(1 for r in ranks if r and r <= 5) / n, 3),
-           "R@10": round(sum(1 for r in ranks if r and r <= 10) / n, 3),
-           "weak_threshold": thr, "calibration_ooc_n": len(o),
-           "positives_flagged_weak": round(pos_weak / n, 3),
-           "gold_negatives_weak_rate": round(sum(1 for x in neg if x["weak"]) / len(neg), 3),
-           "misses@5": [p for p in per if not p["rank"] or p["rank"] > 5], "negatives": neg, "per_query": per}
-    # persona slices
+    nd = len(dev_pos)
+
+    def recall(rs, k):
+        return round(sum(1 for r in rs if r and r <= k) / max(1, len(rs)), 3)
+
+    def flag_rate(split):
+        xs = [x for x in neg if x["split"] == split]
+        return round(sum(1 for x in xs if x["weak"]) / max(1, len(xs)), 3)
+
+    dev_ranks, hold_ranks = ranks[:nd], ranks[nd:]
+    rep = {"R@1": recall(dev_ranks, 1), "R@5": recall(dev_ranks, 5), "R@10": recall(dev_ranks, 10),
+           "split": "dev (gates); held-out reported separately",
+           "holdout_R@5": recall(hold_ranks, 5), "holdout_negatives_weak_rate": flag_rate("holdout"),
+           "weak_threshold": thr, "calibration_n": len(o),
+           "positives_flagged_weak": round(pos_weak / len(per), 3),
+           "gold_negatives_weak_rate": flag_rate("dev"),
+           "misses@5": [p for p in per[:nd] if not p["rank"] or p["rank"] > 5], "negatives": neg, "per_query": per}
+    # persona slices (dev)
     by = {}
-    for g, rk in zip(gold["positives"], ranks):
+    for g, rk in zip(dev_pos, dev_ranks):
         by.setdefault(g["persona"], []).append(rk)
-    rep["persona_R@5"] = {k: round(sum(1 for r in v if r and r <= 5) / len(v), 3) for k, v in sorted(by.items())}
+    rep["persona_R@5"] = {k: recall(v, 5) for k, v in sorted(by.items())}
     C.write_json(C.REPORTS / "eval_python.json", rep)
     C.write_json(C.FIXTURES / "reference_eval.json", {"_doc": "pipeline/calibrate.py (Python reference path, PyTorch query vectors)",
                                                       **{k: v for k, v in rep.items() if k not in ("per_query",)},

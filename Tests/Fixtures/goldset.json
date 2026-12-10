@@ -10,7 +10,8 @@
     "14 CFR 91.155",
     "AIM 3-1-4"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G02",
@@ -21,7 +22,8 @@
     "14 CFR 61.57",
     "14 CFR 1.1"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G03",
@@ -31,7 +33,8 @@
    "expected": [
     "14 CFR 91.205"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G04",
@@ -44,7 +47,8 @@
     "49 CFR 830.15",
     "49 CFR 830.2"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G05",
@@ -54,7 +58,8 @@
    "expected": [
     "14 CFR 91.167"
    ],
-   "uncertain": true
+   "uncertain": true,
+   "split": "dev"
   },
   {
    "id": "G06",
@@ -64,7 +69,8 @@
    "expected": [
     "14 CFR 91.169"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G07",
@@ -74,7 +80,8 @@
    "expected": [
     "14 CFR 61.113"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G08",
@@ -84,7 +91,8 @@
    "expected": [
     "14 CFR 61.57"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G09",
@@ -95,7 +103,8 @@
     "14 CFR 91.125",
     "AIM 4-3-13"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G10",
@@ -105,7 +114,8 @@
    "expected": [
     "14 CFR 61.93"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G11",
@@ -117,7 +127,8 @@
     "AIM 4-1-20",
     "AIM 3-2-3"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G12",
@@ -128,7 +139,8 @@
     "14 CFR 91.185",
     "AIM 6-4-1"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G13",
@@ -140,7 +152,8 @@
     "49 CFR 1552.3",
     "49 CFR 1552.13"
    ],
-   "uncertain": true
+   "uncertain": true,
+   "split": "dev"
   },
   {
    "id": "G14",
@@ -155,7 +168,8 @@
     "14 CFR 68.5",
     "14 CFR 68.7"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G15",
@@ -165,7 +179,8 @@
    "expected": [
     "14 CFR 61.23"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G16",
@@ -175,7 +190,8 @@
    "expected": [
     "14 CFR 61.56"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G17",
@@ -185,7 +201,8 @@
    "expected": [
     "14 CFR 61.56"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G18",
@@ -195,7 +212,8 @@
    "expected": [
     "14 CFR 61.31"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G19",
@@ -205,7 +223,8 @@
    "expected": [
     "14 CFR 61.31"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G20",
@@ -215,7 +234,8 @@
    "expected": [
     "14 CFR 61.31"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G21",
@@ -226,7 +246,8 @@
     "14 CFR 91.211",
     "AIM 8-1-2"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G22",
@@ -236,7 +257,8 @@
    "expected": [
     "14 CFR 91.17"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G23",
@@ -246,7 +268,8 @@
    "expected": [
     "14 CFR 91.119"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G24",
@@ -256,7 +279,8 @@
    "expected": [
     "14 CFR 91.117"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G25",
@@ -266,7 +290,8 @@
    "expected": [
     "14 CFR 91.117"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G26",
@@ -276,7 +301,8 @@
    "expected": [
     "14 CFR 91.113"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G27",
@@ -286,7 +312,8 @@
    "expected": [
     "14 CFR 91.151"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G28",
@@ -297,7 +324,8 @@
     "14 CFR 91.159",
     "AIM 3-1-5"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G29",
@@ -308,7 +336,8 @@
     "14 CFR 91.157",
     "AIM 4-4-6"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G30",
@@ -319,7 +348,8 @@
     "14 CFR 91.131",
     "AIM 3-2-3"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G31",
@@ -330,7 +360,8 @@
     "14 CFR 61.95",
     "14 CFR 91.131"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G32",
@@ -341,7 +372,8 @@
     "14 CFR 91.130",
     "AIM 3-2-4"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G33",
@@ -351,7 +383,8 @@
    "expected": [
     "14 CFR 91.207"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G34",
@@ -361,7 +394,8 @@
    "expected": [
     "14 CFR 91.207"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G35",
@@ -371,7 +405,8 @@
    "expected": [
     "14 CFR 91.409"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G36",
@@ -381,7 +416,8 @@
    "expected": [
     "14 CFR 91.413"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G37",
@@ -391,7 +427,8 @@
    "expected": [
     "14 CFR 91.213"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G38",
@@ -403,7 +440,8 @@
     "14 CFR 91.9",
     "14 CFR 61.3"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G39",
@@ -414,7 +452,8 @@
     "14 CFR 43.3",
     "14 CFR Part 43, Appendix A to Part 43"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G40",
@@ -424,7 +463,8 @@
    "expected": [
     "14 CFR 61.60"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G41",
@@ -434,7 +474,8 @@
    "expected": [
     "14 CFR 61.109"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G42",
@@ -444,7 +485,8 @@
    "expected": [
     "14 CFR 61.89"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G43",
@@ -454,7 +496,8 @@
    "expected": [
     "14 CFR 61.195"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G44",
@@ -464,7 +507,8 @@
    "expected": [
     "14 CFR 61.23"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G45",
@@ -475,7 +519,8 @@
     "14 CFR 61.197",
     "14 CFR 61.199"
    ],
-   "uncertain": true
+   "uncertain": true,
+   "split": "dev"
   },
   {
    "id": "G46",
@@ -485,7 +530,8 @@
    "expected": [
     "14 CFR 91.307"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G47",
@@ -495,7 +541,8 @@
    "expected": [
     "14 CFR 91.175"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G48",
@@ -505,7 +552,8 @@
    "expected": [
     "14 CFR 91.169"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G49",
@@ -515,7 +563,8 @@
    "expected": [
     "14 CFR 91.173"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G50",
@@ -525,7 +574,8 @@
    "expected": [
     "14 CFR 91.109"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G51",
@@ -535,7 +585,8 @@
    "expected": [
     "14 CFR 61.51"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G52",
@@ -545,7 +596,8 @@
    "expected": [
     "AIM 8-1-2"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G53",
@@ -555,7 +607,8 @@
    "expected": [
     "AIM 7-4-6"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G54",
@@ -565,7 +618,8 @@
    "expected": [
     "AIM 2-1-8"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G55",
@@ -575,7 +629,8 @@
    "expected": [
     "AIM 5-3-8"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G56",
@@ -587,7 +642,8 @@
     "AIM 4-1-9",
     "14 CFR 91.126"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G57",
@@ -597,7 +653,8 @@
    "expected": [
     "AIM 7-6-13"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G58",
@@ -607,7 +664,8 @@
    "expected": [
     "14 CFR 107.29"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G59",
@@ -617,7 +675,8 @@
    "expected": [
     "14 CFR 107.65"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G60",
@@ -627,7 +686,8 @@
    "expected": [
     "14 CFR 107.51"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G61",
@@ -638,7 +698,8 @@
     "AIM 11-4-4",
     "part:14:89"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G62",
@@ -648,7 +709,8 @@
    "expected": [
     "49 CFR 830.2"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G63",
@@ -659,7 +721,8 @@
     "P/CG CLEARED AS FILED",
     "AIM 5-2-6"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G64",
@@ -670,7 +733,8 @@
     "P/CG MINIMUM FUEL",
     "AIM 5-5-15"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G65",
@@ -681,7 +745,8 @@
     "AIM 5-1-5",
     "14 CFR 99.11"
    ],
-   "uncertain": true
+   "uncertain": true,
+   "split": "dev"
   },
   {
    "id": "G66",
@@ -691,7 +756,8 @@
    "expected": [
     "14 CFR 61.189"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G67",
@@ -701,7 +767,8 @@
    "expected": [
     "14 CFR 61.75"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G68",
@@ -713,7 +780,8 @@
     "14 CFR 93.339",
     "AIM 3-5-8"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G69",
@@ -724,7 +792,8 @@
     "AIM 5-6-13",
     "AIM 5-6-14"
    ],
-   "uncertain": false
+   "uncertain": false,
+   "split": "dev"
   },
   {
    "id": "G70",
@@ -734,7 +803,8 @@
    "expected": [
     "14 CFR 61.133"
    ],
-   "uncertain": true
+   "uncertain": true,
+   "split": "dev"
   },
   {
    "id": "G71",
@@ -746,7 +816,8 @@
     "AIM 4-1-20",
     "AIM 4-5-7"
    ],
-   "uncertain": true
+   "uncertain": true,
+   "split": "dev"
   },
   {
    "id": "G72",
@@ -756,59 +827,2398 @@
    "expected": [
     "14 CFR 91.21"
    ],
-   "uncertain": true
+   "uncertain": true,
+   "split": "dev"
+  },
+  {
+   "id": "G73",
+   "persona": "S",
+   "style": "Q",
+   "q": "How old do I have to be to solo?",
+   "expected": [
+    "14 CFR 61.83"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G74",
+   "persona": "S",
+   "style": "Q",
+   "q": "What does my instructor have to sign off before my first solo?",
+   "expected": [
+    "14 CFR 61.87"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G76",
+   "persona": "S",
+   "style": "Q",
+   "q": "How long does the solo cross-country for the private pilot have to be?",
+   "expected": [
+    "14 CFR 61.109"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G77",
+   "persona": "S",
+   "style": "Q",
+   "q": "What is the minimum age to get a private pilot certificate?",
+   "expected": [
+    "14 CFR 61.103"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G79",
+   "persona": "S",
+   "style": "Q",
+   "q": "How much night training do I need for my private?",
+   "expected": [
+    "14 CFR 61.109"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G80",
+   "persona": "S",
+   "style": "Q",
+   "q": "What score do I need to pass the written test?",
+   "expected": [
+    "14 CFR 61.35"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G82",
+   "persona": "S",
+   "style": "Q",
+   "q": "What counts as cross-country time for my private pilot hours?",
+   "expected": [
+    "14 CFR 61.1"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G83",
+   "persona": "S",
+   "style": "Q",
+   "q": "How far do I have to stay from clouds in Class G during the day?",
+   "expected": [
+    "14 CFR 91.155",
+    "AIM 3-1-4"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G85",
+   "persona": "S",
+   "style": "Q",
+   "q": "What is a MOA and can I fly through one VFR?",
+   "expected": [
+    "AIM 3-4-5"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G86",
+   "persona": "S",
+   "style": "K",
+   "q": "TFR rules",
+   "expected": [
+    "14 CFR 91.137",
+    "AIM 3-5-3"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G88",
+   "persona": "S",
+   "style": "Q",
+   "q": "What color are taxiway edge lights?",
+   "expected": [
+    "AIM 2-1-10"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G89",
+   "persona": "S",
+   "style": "Q",
+   "q": "What does red over white mean on a VASI?",
+   "expected": [
+    "AIM 2-1-2"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G91",
+   "persona": "S",
+   "style": "Q",
+   "q": "What do I set my altimeter to before takeoff?",
+   "expected": [
+    "14 CFR 91.121"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G92",
+   "persona": "S",
+   "style": "Q",
+   "q": "What preflight action is required before every flight?",
+   "expected": [
+    "14 CFR 91.103"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G94",
+   "persona": "S",
+   "style": "Q",
+   "q": "How do I make radio calls at an airport without a tower?",
+   "expected": [
+    "AIM 4-1-9"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G95",
+   "persona": "S",
+   "style": "Q",
+   "q": "What frequency do I use at an airport with no tower and no UNICOM?",
+   "expected": [
+    "AIM 4-1-9",
+    "AIM 4-1-11"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G97",
+   "persona": "S",
+   "style": "Q",
+   "q": "Which way do I turn in the pattern at an uncontrolled airport?",
+   "expected": [
+    "14 CFR 91.126",
+    "AIM 4-3-3"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G98",
+   "persona": "S",
+   "style": "A",
+   "q": "SVFR wx mins",
+   "expected": [
+    "14 CFR 91.157",
+    "AIM 4-4-6"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G100",
+   "persona": "S",
+   "style": "Q",
+   "q": "Do I have to read back a hold short instruction?",
+   "expected": [
+    "AIM 4-3-18"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G101",
+   "persona": "S",
+   "style": "Q",
+   "q": "How much instrument training does the private pilot certificate require?",
+   "expected": [
+    "14 CFR 61.109"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G103",
+   "persona": "S",
+   "style": "Q",
+   "q": "Who has the right of way, a glider or an airplane?",
+   "expected": [
+    "14 CFR 91.113"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G104",
+   "persona": "S",
+   "style": "Q",
+   "q": "How close can I fly to another airplane?",
+   "expected": [
+    "14 CFR 91.111"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G106",
+   "persona": "P",
+   "style": "Q",
+   "q": "Can I fly for a charity fundraiser as a private pilot?",
+   "expected": [
+    "14 CFR 61.113",
+    "14 CFR 91.146"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G107",
+   "persona": "P",
+   "style": "Q",
+   "q": "What do I need to tow a glider?",
+   "expected": [
+    "14 CFR 61.69"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G109",
+   "persona": "P",
+   "style": "Q",
+   "q": "Does my pilot certificate expire?",
+   "expected": [
+    "14 CFR 61.19"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G110",
+   "persona": "P",
+   "style": "Q",
+   "q": "I lost my pilot certificate, how do I get a replacement?",
+   "expected": [
+    "14 CFR 61.29"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G112",
+   "persona": "P",
+   "style": "Q",
+   "q": "Can I fly while taking cold medicine?",
+   "expected": [
+    "14 CFR 91.17",
+    "14 CFR 61.53",
+    "AIM 8-1-1"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G113",
+   "persona": "P",
+   "style": "K",
+   "q": "blood alcohol limit for pilots",
+   "expected": [
+    "14 CFR 91.17"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G115",
+   "persona": "P",
+   "style": "Q",
+   "q": "Can I fly if I know I have a medical problem but my medical hasn't expired?",
+   "expected": [
+    "14 CFR 61.53"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G116",
+   "persona": "P",
+   "style": "Q",
+   "q": "When does my second class medical turn into third class privileges?",
+   "expected": [
+    "14 CFR 61.23"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G118",
+   "persona": "P",
+   "style": "Q",
+   "q": "What lights do I need on at night?",
+   "expected": [
+    "14 CFR 91.209"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G119",
+   "persona": "P",
+   "style": "Q",
+   "q": "How much fuel reserve is required for a day VFR flight?",
+   "expected": [
+    "14 CFR 91.151"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G121",
+   "persona": "P",
+   "style": "Q",
+   "q": "Do my passengers need oxygen above 15,000 feet?",
+   "expected": [
+    "14 CFR 91.211"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G122",
+   "persona": "P",
+   "style": "Q",
+   "q": "Is it legal to do aerobatics over a city?",
+   "expected": [
+    "14 CFR 91.303"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G124",
+   "persona": "P",
+   "style": "Q",
+   "q": "Can I take off with frost on the wings?",
+   "expected": [
+    "14 CFR 91.527",
+    "AIM 7-6-15"
+   ],
+   "uncertain": true,
+   "split": "dev"
+  },
+  {
+   "id": "G125",
+   "persona": "P",
+   "style": "Q",
+   "q": "How do I recognize carbon monoxide poisoning?",
+   "expected": [
+    "AIM 8-1-4"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G127",
+   "persona": "P",
+   "style": "Q",
+   "q": "How long should I wait to fly after scuba diving?",
+   "expected": [
+    "AIM 8-1-2"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G128",
+   "persona": "P",
+   "style": "A",
+   "q": "IMSAFE checklist",
+   "expected": [
+    "AIM 8-1-1"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G130",
+   "persona": "P",
+   "style": "Q",
+   "q": "How do I report a near midair collision?",
+   "expected": [
+    "AIM 7-7-3"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G131",
+   "persona": "P",
+   "style": "A",
+   "q": "Should I file a NASA report after an airspace bust?",
+   "expected": [
+    "AIM 7-7-1",
+    "14 CFR 91.25"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G133",
+   "persona": "P",
+   "style": "Q",
+   "q": "When is my annual inspection due?",
+   "expected": [
+    "14 CFR 91.409"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G134",
+   "persona": "I",
+   "style": "Q",
+   "q": "How often does the pitot-static system need to be checked for IFR?",
+   "expected": [
+    "14 CFR 91.411"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G136",
+   "persona": "P",
+   "style": "Q",
+   "q": "Do I need to record AD compliance in the aircraft logbooks?",
+   "expected": [
+    "14 CFR 91.417"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G137",
+   "persona": "P",
+   "style": "Q",
+   "q": "How do I register my airplane with the FAA?",
+   "expected": [
+    "14 CFR 47.31",
+    "14 CFR 47.3"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G139",
+   "persona": "P",
+   "style": "Q",
+   "q": "How tall do the N-numbers on my plane have to be?",
+   "expected": [
+    "14 CFR 45.29"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G140",
+   "persona": "P",
+   "style": "Q",
+   "q": "What counts as a serious injury for NTSB reporting?",
+   "expected": [
+    "49 CFR 830.2"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G142",
+   "persona": "P",
+   "style": "Q",
+   "q": "How long after an accident do I have to file the NTSB report?",
+   "expected": [
+    "49 CFR 830.15",
+    "AIM 7-7-2"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G143",
+   "persona": "P",
+   "style": "Q",
+   "q": "What are the operating limits for an experimental amateur-built airplane?",
+   "expected": [
+    "14 CFR 91.319"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G145",
+   "persona": "P",
+   "style": "Q",
+   "q": "What does a sport pilot need to fly into Class B airspace?",
+   "expected": [
+    "14 CFR 61.325",
+    "14 CFR 91.131"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G146",
+   "persona": "P",
+   "style": "K",
+   "q": "ultralight rules",
+   "expected": [
+    "part:14:103",
+    "14 CFR 103.1"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G148",
+   "persona": "P",
+   "style": "Q",
+   "q": "Tips for flying in the mountains",
+   "expected": [
+    "AIM 7-6-7"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G149",
+   "persona": "P",
+   "style": "Q",
+   "q": "When should I use 121.5?",
+   "expected": [
+    "AIM 6-3-1",
+    "AIM 6-3-2"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G151",
+   "persona": "I",
+   "style": "K",
+   "q": "squawk 7600 lost radio",
+   "expected": [
+    "AIM 6-4-2",
+    "AIM 6-4-1",
+    "14 CFR 91.185"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G152",
+   "persona": "P",
+   "style": "Q",
+   "q": "How do I ditch in the water?",
+   "expected": [
+    "AIM 6-3-3"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G154",
+   "persona": "I",
+   "style": "A",
+   "q": "IPC requirements",
+   "expected": [
+    "14 CFR 61.57"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G155",
+   "persona": "I",
+   "style": "Q",
+   "q": "How much cross-country PIC time do I need for the instrument rating?",
+   "expected": [
+    "14 CFR 61.65"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G157",
+   "persona": "I",
+   "style": "Q",
+   "q": "How often do I need a VOR check for IFR?",
+   "expected": [
+    "14 CFR 91.171"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G158",
+   "persona": "I",
+   "style": "Q",
+   "q": "What is the allowed error for a VOT check?",
+   "expected": [
+    "14 CFR 91.171",
+    "AIM 1-1-4"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G160",
+   "persona": "I",
+   "style": "Q",
+   "q": "What altitudes do I fly IFR going east?",
+   "expected": [
+    "14 CFR 91.179"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G161",
+   "persona": "I",
+   "style": "Q",
+   "q": "What do I have to report to ATC without being asked on an IFR flight?",
+   "expected": [
+    "14 CFR 91.183",
+    "14 CFR 91.187",
+    "AIM 5-3-3"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G163",
+   "persona": "I",
+   "style": "Q",
+   "q": "What do I need to see to continue below DA?",
+   "expected": [
+    "14 CFR 91.175"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G164",
+   "persona": "I",
+   "style": "Q",
+   "q": "When must I go missed?",
+   "expected": [
+    "14 CFR 91.175",
+    "AIM 5-4-21"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G166",
+   "persona": "I",
+   "style": "Q",
+   "q": "What's the difference between a contact approach and a visual approach?",
+   "expected": [
+    "AIM 5-4-25",
+    "AIM 5-4-23"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G167",
+   "persona": "S",
+   "style": "Q",
+   "q": "What does \"cleared for the option\" mean?",
+   "expected": [
+    "AIM 4-3-23"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G169",
+   "persona": "I",
+   "style": "Q",
+   "q": "What is a clearance void time?",
+   "expected": [
+    "AIM 5-2-7",
+    "P/CG CLEARANCE VOID IF NOT OFF BY (TIME)"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G170",
+   "persona": "I",
+   "style": "Q",
+   "q": "Can I fly an RNAV GPS approach without WAAS?",
+   "expected": [
+    "AIM 1-1-17",
+    "AIM 1-1-18"
+   ],
+   "uncertain": true,
+   "split": "dev"
+  },
+  {
+   "id": "G172",
+   "persona": "I",
+   "style": "Q",
+   "q": "What is VFR on top?",
+   "expected": [
+    "AIM 4-4-8"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G173",
+   "persona": "I",
+   "style": "Q",
+   "q": "When is a procedure turn not required?",
+   "expected": [
+    "AIM 5-4-9",
+    "14 CFR 91.175"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G175",
+   "persona": "I",
+   "style": "K",
+   "q": "cold temperature airport altitude correction",
+   "expected": [
+    "AIM 7-3-4",
+    "AIM 7-3-5"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G176",
+   "persona": "I",
+   "style": "Q",
+   "q": "How much fuel do I need for an IFR flight with an alternate?",
+   "expected": [
+    "14 CFR 91.167"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G178",
+   "persona": "I",
+   "style": "Q",
+   "q": "Do I need DME above FL240?",
+   "expected": [
+    "14 CFR 91.205"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G179",
+   "persona": "I",
+   "style": "Q",
+   "q": "What instruments are required for IFR flight?",
+   "expected": [
+    "14 CFR 91.205"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G181",
+   "persona": "I",
+   "style": "Q",
+   "q": "What should I do if I suspect GPS jamming?",
+   "expected": [
+    "AIM 1-2-4"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G182",
+   "persona": "I",
+   "style": "Q",
+   "q": "What is a safety alert from ATC?",
+   "expected": [
+    "AIM 4-1-16",
+    "AIM 5-5-7",
+    "P/CG SAFETY ALERT"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G184",
+   "persona": "I",
+   "style": "Q",
+   "q": "Do I have to fly the obstacle departure procedure?",
+   "expected": [
+    "AIM 5-2-9"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G185",
+   "persona": "I",
+   "style": "Q",
+   "q": "Can I use a simulator for my instrument currency?",
+   "expected": [
+    "14 CFR 61.57"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G187",
+   "persona": "I",
+   "style": "K",
+   "q": "side-step maneuver",
+   "expected": [
+    "AIM 5-4-19"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G188",
+   "persona": "I",
+   "style": "Q",
+   "q": "How long are the holding legs above 14,000 feet?",
+   "expected": [
+    "AIM 5-3-8"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G190",
+   "persona": "I",
+   "style": "A",
+   "q": "MEA vs MOCA",
+   "expected": [
+    "14 CFR 91.177",
+    "P/CG MINIMUM OBSTRUCTION CLEARANCE ALTITUDE (MOCA)",
+    "P/CG MOCA",
+    "P/CG MINIMUM EN ROUTE IFR ALTITUDE (MEA)"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G191",
+   "persona": "C",
+   "style": "Q",
+   "q": "How many hours do I need for a commercial pilot certificate?",
+   "expected": [
+    "14 CFR 61.129"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G193",
+   "persona": "C",
+   "style": "Q",
+   "q": "Can I fly banner towing with just a commercial certificate?",
+   "expected": [
+    "14 CFR 119.1",
+    "14 CFR 91.311"
+   ],
+   "uncertain": true,
+   "split": "dev"
+  },
+  {
+   "id": "G194",
+   "persona": "C",
+   "style": "Q",
+   "q": "Can I fly sightseeing rides for hire without a Part 135 certificate?",
+   "expected": [
+    "14 CFR 91.147",
+    "14 CFR 119.1"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G196",
+   "persona": "C",
+   "style": "Q",
+   "q": "What are the duty and rest limits for Part 135 pilots?",
+   "expected": [
+    "14 CFR 135.267"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G197",
+   "persona": "C",
+   "style": "Q",
+   "q": "How many hours does a Part 135 VFR PIC need?",
+   "expected": [
+    "14 CFR 135.243"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G199",
+   "persona": "C",
+   "style": "Q",
+   "q": "How often does a Part 135 pilot need a competency check?",
+   "expected": [
+    "14 CFR 135.293"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G200",
+   "persona": "C",
+   "style": "Q",
+   "q": "Can a commercial pilot get paid to fly someone else's plane?",
+   "expected": [
+    "14 CFR 61.133"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G202",
+   "persona": "C",
+   "style": "Q",
+   "q": "What is the age limit for airline pilots?",
+   "expected": [
+    "14 CFR 121.383"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G203",
+   "persona": "C",
+   "style": "Q",
+   "q": "How much rest does an airline pilot need before a flight duty period?",
+   "expected": [
+    "14 CFR 117.25"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G205",
+   "persona": "C",
+   "style": "Q",
+   "q": "How many hours do I need for an ATP?",
+   "expected": [
+    "14 CFR 61.159"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G206",
+   "persona": "C",
+   "style": "A",
+   "q": "What is an R-ATP?",
+   "expected": [
+    "14 CFR 61.160"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G208",
+   "persona": "C",
+   "style": "Q",
+   "q": "How do I add a multiengine rating to my commercial?",
+   "expected": [
+    "14 CFR 61.63"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G209",
+   "persona": "C",
+   "style": "Q",
+   "q": "Can I count SIC time toward the ATP?",
+   "expected": [
+    "14 CFR 61.159"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G211",
+   "persona": "C",
+   "style": "Q",
+   "q": "Can I log PIC as sole manipulator in an airplane I'm rated for even if I'm not the PIC?",
+   "expected": [
+    "14 CFR 61.51"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G212",
+   "persona": "C",
+   "style": "Q",
+   "q": "What maneuvers are on the commercial pilot practical test?",
+   "expected": [
+    "14 CFR 61.127"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G214",
+   "persona": "F",
+   "style": "Q",
+   "q": "What endorsement does my student need before the private checkride?",
+   "expected": [
+    "14 CFR 61.39",
+    "14 CFR 61.103"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G215",
+   "persona": "F",
+   "style": "Q",
+   "q": "Who can endorse a student for the knowledge test?",
+   "expected": [
+    "14 CFR 61.35"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G217",
+   "persona": "F",
+   "style": "Q",
+   "q": "What does a CFI need to give instrument training?",
+   "expected": [
+    "14 CFR 61.195"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G218",
+   "persona": "F",
+   "style": "Q",
+   "q": "How do I keep my flight instructor certificate current?",
+   "expected": [
+    "14 CFR 61.197"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G220",
+   "persona": "F",
+   "style": "Q",
+   "q": "What does a CFI need to teach in a twin?",
+   "expected": [
+    "14 CFR 61.195"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G221",
+   "persona": "F",
+   "style": "Q",
+   "q": "Can a CFI give an endorsement to fly a high performance airplane?",
+   "expected": [
+    "14 CFR 61.31",
+    "14 CFR 61.195"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G223",
+   "persona": "R",
+   "style": "Q",
+   "q": "Do I have to register my drone?",
+   "expected": [
+    "14 CFR 107.13",
+    "part:14:48"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G224",
+   "persona": "R",
+   "style": "Q",
+   "q": "Can I fly my drone over people?",
+   "expected": [
+    "14 CFR 107.39"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G226",
+   "persona": "R",
+   "style": "Q",
+   "q": "Can I fly my drone in Class C airspace?",
+   "expected": [
+    "14 CFR 107.41"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G227",
+   "persona": "R",
+   "style": "Q",
+   "q": "Can I fly my drone from a moving car?",
+   "expected": [
+    "14 CFR 107.25"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G229",
+   "persona": "R",
+   "style": "Q",
+   "q": "What's the minimum visibility to fly a drone?",
+   "expected": [
+    "14 CFR 107.51"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G230",
+   "persona": "R",
+   "style": "Q",
+   "q": "How far from clouds does my drone need to stay?",
+   "expected": [
+    "14 CFR 107.51"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G232",
+   "persona": "R",
+   "style": "Q",
+   "q": "Do I need a spotter if I'm flying with FPV goggles?",
+   "expected": [
+    "14 CFR 107.31",
+    "14 CFR 107.33"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G233",
+   "persona": "R",
+   "style": "Q",
+   "q": "Do I have to report a drone crash to the FAA?",
+   "expected": [
+    "14 CFR 107.9"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G235",
+   "persona": "R",
+   "style": "Q",
+   "q": "Do I need anti-collision lights for night drone flights?",
+   "expected": [
+    "14 CFR 107.29"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G236",
+   "persona": "R",
+   "style": "Q",
+   "q": "How old do I have to be to get a remote pilot certificate?",
+   "expected": [
+    "14 CFR 107.61",
+    "AIM 11-5-1"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G238",
+   "persona": "R",
+   "style": "Q",
+   "q": "Can I drop a package from my drone?",
+   "expected": [
+    "14 CFR 107.23"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G239",
+   "persona": "R",
+   "style": "Q",
+   "q": "Can I fly my drone after a couple of beers?",
+   "expected": [
+    "14 CFR 107.27",
+    "14 CFR 91.17"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G241",
+   "persona": "R",
+   "style": "Q",
+   "q": "How do I get a waiver to fly my drone beyond visual line of sight?",
+   "expected": [
+    "14 CFR 107.200",
+    "14 CFR 107.205"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G242",
+   "persona": "R",
+   "style": "Q",
+   "q": "I only fly my drone for fun, do I need Part 107?",
+   "expected": [
+    "AIM 11-4-1",
+    "AIM 11-2-1",
+    "AIM 11-5-1"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G244",
+   "persona": "R",
+   "style": "Q",
+   "q": "Can my drone carry hazardous materials?",
+   "expected": [
+    "14 CFR 107.36"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G245",
+   "persona": "R",
+   "style": "Q",
+   "q": "Do drones have to give way to airplanes?",
+   "expected": [
+    "14 CFR 107.37"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G247",
+   "persona": "R",
+   "style": "Q",
+   "q": "Do I need a medical certificate to fly a drone commercially?",
+   "expected": [
+    "14 CFR 107.17",
+    "14 CFR 107.61"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G248",
+   "persona": "R",
+   "style": "Q",
+   "q": "Can my drone have ADS-B Out?",
+   "expected": [
+    "14 CFR 107.53",
+    "14 CFR 89.125"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G250",
+   "persona": "R",
+   "style": "Q",
+   "q": "What drones qualify for Category 1 operations over people?",
+   "expected": [
+    "14 CFR 107.110"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G251",
+   "persona": "R",
+   "style": "Q",
+   "q": "What does a visual observer have to do?",
+   "expected": [
+    "14 CFR 107.33"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G75",
+   "persona": "S",
+   "style": "Q",
+   "q": "Do I need a medical to fly solo as a student pilot?",
+   "expected": [
+    "14 CFR 61.23"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G78",
+   "persona": "S",
+   "style": "Q",
+   "q": "Can a student pilot fly solo at night?",
+   "expected": [
+    "14 CFR 61.87"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G81",
+   "persona": "S",
+   "style": "Q",
+   "q": "If I fail my checkride how soon can I retake it?",
+   "expected": [
+    "14 CFR 61.49"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G84",
+   "persona": "S",
+   "style": "Q",
+   "q": "Am I allowed to fly through a restricted area?",
+   "expected": [
+    "14 CFR 91.133",
+    "AIM 3-4-3"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G87",
+   "persona": "S",
+   "style": "Q",
+   "q": "What do the hold short lines on the taxiway look like?",
+   "expected": [
+    "AIM 2-3-5"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G90",
+   "persona": "S",
+   "style": "Q",
+   "q": "What color is the rotating beacon at a civilian airport?",
+   "expected": [
+    "AIM 2-1-9"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G93",
+   "persona": "S",
+   "style": "Q",
+   "q": "Do my passengers have to wear seat belts during takeoff and landing?",
+   "expected": [
+    "14 CFR 91.107"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G96",
+   "persona": "S",
+   "style": "Q",
+   "q": "What is the normal traffic pattern altitude?",
+   "expected": [
+    "AIM 4-3-3"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G99",
+   "persona": "S",
+   "style": "Q",
+   "q": "What does \"line up and wait\" mean?",
+   "expected": [
+    "AIM 5-2-5",
+    "P/CG LINE UP AND WAIT (LUAW)"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G102",
+   "persona": "S",
+   "style": "Q",
+   "q": "What should I do if I get lost on a VFR cross-country?",
+   "expected": [
+    "AIM 6-2-1",
+    "AIM 6-3-2"
+   ],
+   "uncertain": true,
+   "split": "holdout"
+  },
+  {
+   "id": "G105",
+   "persona": "P",
+   "style": "Q",
+   "q": "Can my friends chip in for gas when I take them flying?",
+   "expected": [
+    "14 CFR 61.113"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G108",
+   "persona": "P",
+   "style": "Q",
+   "q": "When do I need a type rating?",
+   "expected": [
+    "14 CFR 61.31"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G111",
+   "persona": "P",
+   "style": "Q",
+   "q": "Do I have to carry my pilot certificate when I fly?",
+   "expected": [
+    "14 CFR 61.3"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G114",
+   "persona": "P",
+   "style": "Q",
+   "q": "Do I have to report a DUI to the FAA?",
+   "expected": [
+    "14 CFR 61.15"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G117",
+   "persona": "P",
+   "style": "Q",
+   "q": "Can I fly my plane to Mexico?",
+   "expected": [
+    "14 CFR 91.707"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G120",
+   "persona": "P",
+   "style": "Q",
+   "q": "How long can I fly above 12,500 feet without oxygen?",
+   "expected": [
+    "14 CFR 91.211"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G123",
+   "persona": "P",
+   "style": "Q",
+   "q": "Am I allowed to drop things out of my airplane?",
+   "expected": [
+    "14 CFR 91.15"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G126",
+   "persona": "P",
+   "style": "Q",
+   "q": "What causes spatial disorientation?",
+   "expected": [
+    "AIM 8-1-5"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G129",
+   "persona": "P",
+   "style": "Q",
+   "q": "How far should I stay away from a thunderstorm?",
+   "expected": [
+    "AIM 7-1-27"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G132",
+   "persona": "P",
+   "style": "Q",
+   "q": "Who is responsible for keeping my airplane airworthy?",
+   "expected": [
+    "14 CFR 91.403",
+    "14 CFR 91.7"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G135",
+   "persona": "P",
+   "style": "Q",
+   "q": "What maintenance records does the owner have to keep?",
+   "expected": [
+    "14 CFR 91.417"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G138",
+   "persona": "P",
+   "style": "Q",
+   "q": "How often do I have to renew my aircraft registration?",
+   "expected": [
+    "14 CFR 47.40"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G141",
+   "persona": "P",
+   "style": "Q",
+   "q": "Do I have to report a flight control failure if nobody got hurt?",
+   "expected": [
+    "49 CFR 830.5",
+    "AIM 7-7-2"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G144",
+   "persona": "P",
+   "style": "Q",
+   "q": "Can a sport pilot fly at night?",
+   "expected": [
+    "14 CFR 61.329"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G147",
+   "persona": "P",
+   "style": "Q",
+   "q": "How high do I have to fly over a national park or wildlife refuge?",
+   "expected": [
+    "AIM 7-5-6"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G150",
+   "persona": "P",
+   "style": "Q",
+   "q": "What should I squawk in an emergency?",
+   "expected": [
+    "AIM 6-2-2"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G153",
+   "persona": "I",
+   "style": "Q",
+   "q": "What do I need to log every six months to stay IFR current?",
+   "expected": [
+    "14 CFR 61.57"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G156",
+   "persona": "I",
+   "style": "Q",
+   "q": "How long is the long IFR cross-country for the instrument rating?",
+   "expected": [
+    "14 CFR 61.65"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G159",
+   "persona": "I",
+   "style": "Q",
+   "q": "What's the minimum IFR altitude over mountains if there's no published minimum?",
+   "expected": [
+    "14 CFR 91.177"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G162",
+   "persona": "I",
+   "style": "Q",
+   "q": "Are there takeoff minimums for Part 91 IFR departures?",
+   "expected": [
+    "14 CFR 91.175"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G165",
+   "persona": "I",
+   "style": "K",
+   "q": "maximum holding airspeeds",
+   "expected": [
+    "AIM 5-3-8"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G168",
+   "persona": "I",
+   "style": "Q",
+   "q": "How do I cancel IFR when landing at an uncontrolled field?",
+   "expected": [
+    "AIM 5-1-15"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G171",
+   "persona": "I",
+   "style": "Q",
+   "q": "When can I use GPS instead of an ADF or DME?",
+   "expected": [
+    "AIM 1-2-3"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G174",
+   "persona": "I",
+   "style": "Q",
+   "q": "What is RVR and how is it measured?",
+   "expected": [
+    "AIM 7-1-13",
+    "P/CG RUNWAY VISUAL RANGE (RVR)"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G177",
+   "persona": "I",
+   "style": "Q",
+   "q": "What has to be in an IFR flight plan?",
+   "expected": [
+    "14 CFR 91.169"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G180",
+   "persona": "I",
+   "style": "A",
+   "q": "What is RVSM?",
+   "expected": [
+    "14 CFR 91.180",
+    "AIM 4-6-1"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G183",
+   "persona": "I",
+   "style": "A",
+   "q": "What is a STAR?",
+   "expected": [
+    "AIM 5-4-1",
+    "P/CG STANDARD TERMINAL ARRIVAL (STAR)"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G186",
+   "persona": "I",
+   "style": "A",
+   "q": "What is a TAA on an approach chart?",
+   "expected": [
+    "AIM 5-4-5"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G189",
+   "persona": "I",
+   "style": "Q",
+   "q": "Lost comms in IMC, what altitude do I fly?",
+   "expected": [
+    "14 CFR 91.185",
+    "AIM 6-4-1"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G192",
+   "persona": "C",
+   "style": "Q",
+   "q": "How old must I be to get a commercial certificate?",
+   "expected": [
+    "14 CFR 61.123"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G195",
+   "persona": "C",
+   "style": "Q",
+   "q": "Do I need a Part 135 certificate to fly charters?",
+   "expected": [
+    "14 CFR 119.5"
+   ],
+   "uncertain": true,
+   "split": "holdout"
+  },
+  {
+   "id": "G198",
+   "persona": "C",
+   "style": "K",
+   "q": "Part 135 IFR PIC 1200 hours",
+   "expected": [
+    "14 CFR 135.243"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G201",
+   "persona": "C",
+   "style": "Q",
+   "q": "How much night flying do I need for the commercial?",
+   "expected": [
+    "14 CFR 61.129"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G204",
+   "persona": "C",
+   "style": "K",
+   "q": "flight duty period limits airline pilots",
+   "expected": [
+    "14 CFR 117.13",
+    "14 CFR 117.17"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G207",
+   "persona": "C",
+   "style": "Q",
+   "q": "What certificate do I need to do crop dusting?",
+   "expected": [
+    "14 CFR 137.11"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G210",
+   "persona": "C",
+   "style": "Q",
+   "q": "What do I need to act as second in command of a jet?",
+   "expected": [
+    "14 CFR 61.55"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G213",
+   "persona": "C",
+   "style": "Q",
+   "q": "Do I need a second class medical to fly for hire?",
+   "expected": [
+    "14 CFR 61.23"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G216",
+   "persona": "F",
+   "style": "Q",
+   "q": "What spin training does a CFI applicant need?",
+   "expected": [
+    "14 CFR 61.183"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G219",
+   "persona": "F",
+   "style": "Q",
+   "q": "What are the requirements to become a ground instructor?",
+   "expected": [
+    "14 CFR 61.213"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G222",
+   "persona": "R",
+   "style": "Q",
+   "q": "Do I need a license to fly my drone for my real estate business?",
+   "expected": [
+    "14 CFR 107.12"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G225",
+   "persona": "R",
+   "style": "Q",
+   "q": "Can I fly my drone near an airport?",
+   "expected": [
+    "14 CFR 107.41",
+    "14 CFR 107.43"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G228",
+   "persona": "R",
+   "style": "Q",
+   "q": "How fast can my drone go under Part 107?",
+   "expected": [
+    "14 CFR 107.51"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G231",
+   "persona": "R",
+   "style": "Q",
+   "q": "Can one pilot fly more than one drone at a time?",
+   "expected": [
+    "14 CFR 107.35"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G234",
+   "persona": "R",
+   "style": "Q",
+   "q": "What's the max weight for a drone under Part 107?",
+   "expected": [
+    "14 CFR 107.3",
+    "14 CFR 107.1"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G237",
+   "persona": "R",
+   "style": "Q",
+   "q": "Can I fly my drone above 400 feet next to a cell tower?",
+   "expected": [
+    "14 CFR 107.51"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G240",
+   "persona": "R",
+   "style": "Q",
+   "q": "What do I have to check before every drone flight?",
+   "expected": [
+    "14 CFR 107.49"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G243",
+   "persona": "R",
+   "style": "A",
+   "q": "What is a FRIA?",
+   "expected": [
+    "14 CFR 89.205",
+    "14 CFR 89.210",
+    "AIM 11-4-4"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G246",
+   "persona": "R",
+   "style": "Q",
+   "q": "Can I fly my drone in a TFR?",
+   "expected": [
+    "14 CFR 107.47",
+    "14 CFR 107.45"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G249",
+   "persona": "R",
+   "style": "Q",
+   "q": "Can I fly my drone over moving cars?",
+   "expected": [
+    "14 CFR 107.145"
+   ],
+   "uncertain": false,
+   "split": "holdout"
   }
  ],
  "negatives": [
   {
    "id": "N01",
    "q": "What is the Vne of a Cessna 172?",
-   "kind": "easy"
+   "kind": "easy",
+   "split": "dev"
   },
   {
    "id": "N02",
    "q": "Cessna 172S oil capacity",
-   "kind": "easy"
+   "kind": "easy",
+   "split": "dev"
   },
   {
    "id": "N03",
    "q": "What's the METAR at KAUS right now?",
-   "kind": "hard (the AIM 7-1-28 METAR key is near)"
+   "kind": "hard (the AIM 7-1-28 METAR key is near)",
+   "split": "dev"
   },
   {
    "id": "N04",
    "q": "ForeFlight subscription price",
-   "kind": "easy"
+   "kind": "easy",
+   "split": "dev"
   },
   {
    "id": "N05",
    "q": "best airport restaurant near Austin",
-   "kind": "easy"
+   "kind": "easy",
+   "split": "dev"
   },
   {
    "id": "N06",
    "q": "How do I load an approach in a Garmin G1000?",
-   "kind": "hard (AIM approach paragraphs)"
+   "kind": "hard (AIM approach paragraphs)",
+   "split": "dev"
   },
   {
    "id": "N07",
    "q": "Transport Canada medical renewal",
-   "kind": "hard (61.23 / Part 67 medical text)"
+   "kind": "hard (61.23 / Part 67 medical text)",
+   "split": "dev"
   },
   {
    "id": "N08",
    "q": "EASA Part-FCL night rating requirements",
-   "kind": "hard (night currency text)"
+   "kind": "hard (night currency text)",
+   "split": "dev"
   },
   {
    "id": "N09",
    "q": "Price of 100LL at KGTU",
-   "kind": "easy"
+   "kind": "easy",
+   "split": "dev"
   },
   {
    "id": "N10",
    "q": "how to bake sourdough bread",
-   "kind": "easy"
+   "kind": "easy",
+   "split": "dev"
+  },
+  {
+   "id": "N11",
+   "q": "How do I change a flat tire on my car?",
+   "kind": "easy",
+   "split": "dev"
+  },
+  {
+   "id": "N12",
+   "q": "best noise cancelling headset for student pilots",
+   "kind": "easy",
+   "split": "dev"
+  },
+  {
+   "id": "N13",
+   "q": "How much does it cost to get a private pilot license?",
+   "kind": "easy",
+   "split": "dev"
+  },
+  {
+   "id": "N15",
+   "q": "What will the weather be like in Denver tomorrow afternoon?",
+   "kind": "hard (AIM 7-1 weather products)",
+   "split": "dev"
+  },
+  {
+   "id": "N16",
+   "q": "TAF for KDEN",
+   "kind": "hard (AIM 7-1-28 TAF key)",
+   "split": "dev"
+  },
+  {
+   "id": "N17",
+   "q": "DJI Mini 4 Pro battery life",
+   "kind": "hard (Part 107 / AIM 11 drone text)",
+   "split": "dev"
+  },
+  {
+   "id": "N19",
+   "q": "What is the stall speed of a Piper Cherokee?",
+   "kind": "hard (stall wording in 61.x training items)",
+   "split": "dev"
+  },
+  {
+   "id": "N20",
+   "q": "At what altitude should I pull the CAPS parachute in a Cirrus SR22?",
+   "kind": "hard (91.307 parachutes)",
+   "split": "dev"
+  },
+  {
+   "id": "N21",
+   "q": "How much does an annual inspection usually cost?",
+   "kind": "hard (91.409 annual)",
+   "split": "dev"
+  },
+  {
+   "id": "N23",
+   "q": "How do I sync my ForeFlight logbook with Garmin Pilot?",
+   "kind": "hard (61.51 logbook text)",
+   "split": "dev"
+  },
+  {
+   "id": "N24",
+   "q": "UK CAA PPL medical requirements",
+   "kind": "hard (61.23 / Part 67)",
+   "split": "dev"
+  },
+  {
+   "id": "N25",
+   "q": "Transport Canada rules for flying a drone in basic operations",
+   "kind": "hard (Part 107)",
+   "split": "dev"
+  },
+  {
+   "id": "N27",
+   "q": "Australia CASA night VFR rating requirements",
+   "kind": "hard (61.57 / 61.110 night text)",
+   "split": "dev"
+  },
+  {
+   "id": "N28",
+   "q": "What is the average salary of an airline pilot?",
+   "kind": "easy",
+   "split": "dev"
+  },
+  {
+   "id": "N29",
+   "q": "Which airlines are hiring pilots right now?",
+   "kind": "easy",
+   "split": "dev"
+  },
+  {
+   "id": "N31",
+   "q": "What is the best technique for a crosswind landing?",
+   "kind": "hard (AIM wind / landing paragraphs)",
+   "split": "dev"
+  },
+  {
+   "id": "N32",
+   "q": "How do I recover from a spin in a Cessna 152?",
+   "kind": "hard (61.183(i), 91.307 spin text)",
+   "split": "dev"
+  },
+  {
+   "id": "N33",
+   "q": "What is the best way to study for the private pilot written test?",
+   "kind": "hard (61.35 / 61.105 knowledge test)",
+   "split": "dev"
+  },
+  {
+   "id": "N35",
+   "q": "What are Vx and Vy for a Diamond DA40?",
+   "kind": "hard",
+   "split": "dev"
+  },
+  {
+   "id": "N36",
+   "q": "How do I do a weight and balance for a Piper Archer?",
+   "kind": "hard",
+   "split": "dev"
+  },
+  {
+   "id": "N37",
+   "q": "What is the takeoff distance of a Cessna 172 at 5,000 feet density altitude?",
+   "kind": "hard (AIM 7-6-7 density altitude text)",
+   "split": "dev"
+  },
+  {
+   "id": "N39",
+   "q": "Who won the Reno Air Races last year?",
+   "kind": "easy",
+   "split": "dev"
+  },
+  {
+   "id": "N40",
+   "q": "Which airlines pay flight attendants the most?",
+   "kind": "hard (Part 121 flight attendant rules)",
+   "split": "dev"
+  },
+  {
+   "id": "N41",
+   "q": "How does the A320 hydraulic system work?",
+   "kind": "easy",
+   "split": "dev"
+  },
+  {
+   "id": "N43",
+   "q": "How do I apply for TSA PreCheck?",
+   "kind": "hard (49 CFR 1552 TSA text)",
+   "split": "dev"
+  },
+  {
+   "id": "N44",
+   "q": "What is the best drone for real estate photography?",
+   "kind": "hard (Part 107)",
+   "split": "dev"
+  },
+  {
+   "id": "N45",
+   "q": "Can I fly my drone in Japan?",
+   "kind": "hard (Part 107)",
+   "split": "dev"
+  },
+  {
+   "id": "N47",
+   "q": "Is it safe to fly through the Bermuda Triangle?",
+   "kind": "easy",
+   "split": "dev"
+  },
+  {
+   "id": "N48",
+   "q": "How many calories are in a banana?",
+   "kind": "easy",
+   "split": "dev"
+  },
+  {
+   "id": "N49",
+   "q": "python list comprehension syntax",
+   "kind": "easy",
+   "split": "dev"
+  },
+  {
+   "id": "N51",
+   "q": "When does Oshkosh AirVenture start this year?",
+   "kind": "easy",
+   "split": "dev"
+  },
+  {
+   "id": "N52",
+   "q": "How do I apply for an aviation scholarship?",
+   "kind": "easy",
+   "split": "dev"
+  },
+  {
+   "id": "N53",
+   "q": "Phoenix Sky Harbor airport parking rates",
+   "kind": "easy",
+   "split": "dev"
+  },
+  {
+   "id": "N55",
+   "q": "Who invented the airplane?",
+   "kind": "easy",
+   "split": "dev"
+  },
+  {
+   "id": "N56",
+   "q": "How much compensation do I get under EU261 for a delayed flight?",
+   "kind": "hard",
+   "split": "dev"
+  },
+  {
+   "id": "N57",
+   "q": "What is the difference between common carriage and private carriage?",
+   "kind": "hard (Part 119 / 135 text)",
+   "split": "dev"
+  },
+  {
+   "id": "N59",
+   "q": "What headset jack does a Cessna 172 use?",
+   "kind": "easy",
+   "split": "dev"
+  },
+  {
+   "id": "N14",
+   "q": "flight schools near me",
+   "kind": "easy",
+   "split": "holdout"
+  },
+  {
+   "id": "N18",
+   "q": "How do I update the firmware on my DJI drone?",
+   "kind": "hard (Part 107 / Part 89 equipment text)",
+   "split": "holdout"
+  },
+  {
+   "id": "N22",
+   "q": "How do I load a flight plan into a Garmin GTN 650?",
+   "kind": "hard (AIM 5-1 flight plans)",
+   "split": "holdout"
+  },
+  {
+   "id": "N26",
+   "q": "EASA open category A1 drone rules",
+   "kind": "hard (Part 107)",
+   "split": "holdout"
+  },
+  {
+   "id": "N30",
+   "q": "How can I get over my fear of flying as a passenger?",
+   "kind": "easy",
+   "split": "holdout"
+  },
+  {
+   "id": "N34",
+   "q": "What are the ACS tolerances for steep turns on the private checkride?",
+   "kind": "hard (61.107, Part 61 Appendix A)",
+   "split": "holdout"
+  },
+  {
+   "id": "N38",
+   "q": "What is the fuel burn of a Cessna 182 at 65 percent power?",
+   "kind": "hard (91.151 fuel)",
+   "split": "holdout"
+  },
+  {
+   "id": "N42",
+   "q": "What is MCAS on the Boeing 737 MAX?",
+   "kind": "hard",
+   "split": "holdout"
+  },
+  {
+   "id": "N46",
+   "q": "What is the pass rate for the private pilot checkride?",
+   "kind": "hard (61.43 practical tests)",
+   "split": "holdout"
+  },
+  {
+   "id": "N50",
+   "q": "What's the frequency for Austin approach?",
+   "kind": "hard (AIM approach control)",
+   "split": "holdout"
+  },
+  {
+   "id": "N54",
+   "q": "How does a jet engine work?",
+   "kind": "easy",
+   "split": "holdout"
+  },
+  {
+   "id": "N58",
+   "q": "How do I convert my FAA pilot certificate to an EASA licence?",
+   "kind": "hard (61.75 foreign licence text)",
+   "split": "holdout"
+  },
+  {
+   "id": "N60",
+   "q": "How do I get a refund on my airline ticket?",
+   "kind": "easy",
+   "split": "holdout"
   }
  ]
 }

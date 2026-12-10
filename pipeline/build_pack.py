@@ -227,7 +227,7 @@ CREATE TABLE chunk(id INTEGER PRIMARY KEY, node_id INTEGER NOT NULL, doc_id TEXT
   heading TEXT NOT NULL, context TEXT NOT NULL, text TEXT NOT NULL);
 CREATE INDEX chunk_node ON chunk(node_id);
 CREATE INDEX chunk_key ON chunk(key);
-CREATE TABLE synonym(phrase TEXT PRIMARY KEY, terms TEXT NOT NULL, cites TEXT NOT NULL);
+CREATE TABLE synonym(phrase TEXT PRIMARY KEY, terms TEXT NOT NULL, cites TEXT NOT NULL, parts TEXT NOT NULL DEFAULT '[]');
 CREATE TABLE study_list(cert TEXT NOT NULL, ord INTEGER NOT NULL, doc_id TEXT NOT NULL, node_label TEXT NOT NULL);
 """
 
@@ -710,8 +710,10 @@ def main() -> None:
                     [(c["id"], c["node_id"], c["doc"], c["key"], c["citation"], c["path"], c["kind"], c["block_first"],
                       c["block_last"], c["heading"], c["context"], c["text"]) for c in B.chunks])
     syn = json.loads((C.PIPE / "synonyms.json").read_text())
-    con.executemany("INSERT INTO synonym VALUES (?,?,?)",
-                    [(k, json.dumps(v.get("terms", [])), json.dumps(v.get("cites", []))) for k, v in syn.items() if not k.startswith("_")])
+    # synonyms.json spells the boost list "cite" (packs before v3 read "cites" and so shipped no boosts)
+    con.executemany("INSERT INTO synonym VALUES (?,?,?,?)",
+                    [(k, json.dumps(v.get("terms", [])), json.dumps(v.get("cite", v.get("cites", []))), json.dumps(v.get("parts", [])))
+                     for k, v in syn.items() if not k.startswith("_")])
     con.commit()
     size_no_fts = db.stat().st_size
     con.executescript(f"""

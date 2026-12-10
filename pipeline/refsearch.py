@@ -23,14 +23,15 @@ would you your should could may might must need needs get am im i'm ok much many
 
 # Ranking configuration shipped in the pack (meta 'ranking'); weak threshold filled in by calibrate.py.
 RANKING = {
-    "rrf_k": 60, "candidates": 100, "w_keyword": 0.5, "w_dense": 1.0, "w_cite": 1.0,
+    # w_keyword 0.75 and ga "related" 0.95: 2026-12-09 grid on the gold set's DEV split (DECISIONS)
+    "rrf_k": 60, "candidates": 100, "w_keyword": 0.75, "w_dense": 1.0, "w_cite": 1.0,
     "bm25_weights": [4.0, 1.5, 1.0],
     "coverage_weight": 0.15,
     "weak_threshold": None,
     "profiles": {
         "ga": {"core": ["1", "61", "68", "91", "830", "1552"],
                "related": ["43", "45", "47", "48", "65", "67", "71", "73", "93", "95", "97", "99", "101", "103", "105", "107", "141"],
-               "w": {"core": 1.0, "related": 0.85, "other": 0.6, "AIM": 1.0, "PCG": 0.9}},
+               "w": {"core": 1.0, "related": 0.95, "other": 0.6, "AIM": 1.0, "PCG": 0.9}},
         "remote": {"core": ["1", "107", "89", "48", "830"],
                    "related": ["91", "71", "73", "99", "101", "61"],
                    "w": {"core": 1.0, "related": 0.85, "other": 0.6, "AIM": 1.0, "PCG": 0.9}},
@@ -79,8 +80,12 @@ class Corpus:
         return out
 
     @cached_property
-    def synonyms(self) -> list[tuple[str, list, list]]:
-        return [(p, json.loads(t), json.loads(c)) for p, t, c in self.con.execute("SELECT phrase, terms, cites FROM synonym ORDER BY rowid")]
+    def synonyms(self) -> list[tuple[str, list, list, list]]:
+        try:
+            rows = self.con.execute("SELECT phrase, terms, cites, parts FROM synonym ORDER BY rowid").fetchall()
+        except sqlite3.OperationalError:   # packs before the parts column
+            rows = [(p, t, c, "[]") for p, t, c in self.con.execute("SELECT phrase, terms, cites FROM synonym ORDER BY rowid")]
+        return [(p, json.loads(t), json.loads(c), json.loads(ps)) for p, t, c, ps in rows]
 
     @cached_property
     def defined(self) -> dict:
@@ -153,10 +158,14 @@ def parse_citation(cp: Corpus, q: str) -> dict | None:
 
 
 # ------------------------------------------------------------------ query building
+def norm_query(q: str) -> str:
+    return " " + re.sub(r"[^\w/\- ]", " ", q.lower()) + " "
+
+
 def expand(cp: Corpus, q: str) -> tuple[str, list[str]]:
-    ql = " " + re.sub(r"[^\w/\- ]", " ", q.lower()) + " "
+    ql = norm_query(q)
     extra, cites = [], []
-    for k, terms, cs in cp.synonyms:
+    for k, terms, cs, _ in cp.synonyms:
         if f" {k} " in ql:
             extra += terms
             cites += cs
@@ -239,11 +248,25 @@ def rrf(lists, weights, k):
     return sorted(sc.items(), key=lambda x: -x[1])
 
 
-def profile_weight(cp: Corpus, cid: int, prof: dict) -> float:
+PART_MENTION = re.compile(r"\bpart\s*(\d{1,4})\b", re.I)
+
+
+def asked_parts(cp: Corpus, q: str) -> set[str]:
+    """Parts the question names ("a Part 135 pilot") or implies through a synonym's `parts` ("airline" -> 121, 117):
+    the certificate profile never down-weights what the user asked about."""
+    ql = norm_query(q)
+    out = set(PART_MENTION.findall(q))
+    for k, _, _, ps in cp.synonyms:
+        if ps and f" {k} " in ql:
+            out |= set(ps)
+    return out
+
+
+def profile_weight(cp: Corpus, cid: int, prof: dict, asked: set[str] = frozenset()) -> float:
     part = cp.chunk_part[cid]
     if part in ("AIM", "PCG"):
         return prof["w"][part]
-    if part in prof["core"]:
+    if part in prof["core"] or part in asked:
         return prof["w"]["core"]
     if part in prof["related"]:
         return prof["w"]["related"]
@@ -295,7 +318,8 @@ def search(cp: Corpus, q: str, embed, profile: str = "ga") -> dict:
             seen0.add(k)
             if len(keep) < RESULT_SET:
                 keep.add(k)
-    ranked = sorted(((c, s * profile_weight(cp, c, prof)) for c, s in base), key=lambda x: -x[1])
+    asked = asked_parts(cp, q)
+    ranked = sorted(((c, s * profile_weight(cp, c, prof, asked)) for c, s in base), key=lambda x: -x[1])
     ranked = [(c, s) for c, s in ranked if cp.keys[c] in keep]
     seen, sections = set(), []
     for cid, s in ranked:
