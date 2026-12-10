@@ -1,0 +1,248 @@
+{
+ "pack_version": 3,
+ "run_id": 48666920433,
+ "artifact": "pack-3",
+ "documents": [
+  {
+   "id": "14CFR1",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "c0880a3b2fa3cef8abec695743705ae1cabc1f1314ef1730c9a5d00c9db1dcd8"
+  },
+  {
+   "id": "14CFR13",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "c60e6c319c06d788915c32b713472e8fa28f38591db7a778f59cb4b9a0a944cc"
+  },
+  {
+   "id": "14CFR21",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "e9663ec7696a8a2e4349cbda8822499547460b3b4fdda21a8506dc49d1305e24"
+  },
+  {
+   "id": "14CFR43",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "d05a65ea583b43729ee9d7a697e79165cd3329c3aaf0decc0819cf8c3e82c0c6"
+  },
+  {
+   "id": "14CFR45",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "067e9544c9e52f98cc789d8f012f41f4b868bf1acb102ba387f4c4eded455624"
+  },
+  {
+   "id": "14CFR47",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "5743a7337bdc623cef2668e47e2c0bc078b4d82565e81145b56537096ba733d2"
+  },
+  {
+   "id": "14CFR48",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "d7e206744933b872f2a500e2d7f93ecda670295bbb3d45a03adc710842349f91"
+  },
+  {
+   "id": "14CFR61",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "7ebb4b94915712d16587d1e033266608b9fd61548cc6b40d8ddd7163ffebd18b"
+  },
+  {
+   "id": "14CFR65",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "37d775823a926da8c7d1f7dda1e59501288436d56a5f8767474eb9242f7dd3a8"
+  },
+  {
+   "id": "14CFR67",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "df5880f710e81c80c8f42840e81ef1a0424d7f32b7909a6f4ebcf70aa83ba752"
+  },
+  {
+   "id": "14CFR68",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "dd1169d47a22e384630d909bc8889ab047b24b4b21f880cdb629ee5df9e5527a"
+  },
+  {
+   "id": "14CFR71",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "7437e04a1c46923cec53f9d6f1b493416f575b2dd5b308fe585163ac84a0b266"
+  },
+  {
+   "id": "14CFR73",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "64710cda8420829b088745b3fe5c60609ad8d0425a834255a40f2efacf1985f4"
+  },
+  {
+   "id": "14CFR89",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "f1cf8efa31b183dc3a9c4325a9db60db05b9ae387c05afb8260357e80e299171"
+  },
+  {
+   "id": "14CFR91",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "485908ac0d60d12f032df58c92a37dd4b88aff50db60df806c2d11e6decece3c"
+  },
+  {
+   "id": "14CFR93",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "44d0fef4c7d4e3eb79869da0817c724c7cd0ccbe142a63e4115f003c17483dd2"
+  },
+  {
+   "id": "14CFR95",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "6ca32d09bb52b0710d3ef0bc7cc3bb494dcfc28c14b15cac3977e5e30b46f519"
+  },
+  {
+   "id": "14CFR97",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "bab768734aa5ca92c5b8fdace0d246ea8c9759fe548ec396e60cc3b02cd0ecfc"
+  },
+  {
+   "id": "14CFR99",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "54156e9c22f9beb1a3fde185d6c9b90928acf9c5299aafd561e16967a752932e"
+  },
+  {
+   "id": "14CFR101",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "a5118896c7db74cc72814c745739e138f9afcfae6e214fb3834381d781a3eae7"
+  },
+  {
+   "id": "14CFR103",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "89b4db865adb73a0832676c0f5adaed2cbcfaafc0e3fa618adb2b336700353e6"
+  },
+  {
+   "id": "14CFR105",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "9110560fe1b7386a0b338cb9fbf85501d6eb793f9643b6e824112e056b195af7"
+  },
+  {
+   "id": "14CFR107",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "8d448ab10578dfaf1f01e75f6d435ee1a42fde54067932c8594c3b1f2ce2951d"
+  },
+  {
+   "id": "14CFR117",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "7378254f0af918253d82c53b284b12f2cda644d1783b4fba38a3994e3660fea6"
+  },
+  {
+   "id": "14CFR119",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "c18880c113f78ee76e4ab770f4b2a476c965c1a36149ca40789e13907772adde"
+  },
+  {
+   "id": "14CFR121",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "14a2e4b31f2b59736ae93f7d0811b5ba15ec479528d635b9998c9f23bc9aaa68"
+  },
+  {
+   "id": "14CFR125",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "04d45cc675e723cc0fb291e78bf43e164784127455d69c598d42bac891ca7ae8"
+  },
+  {
+   "id": "14CFR133",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "daa87f0d5fc32f60c3c1708833a04c4dccf72caf4983e60c949f3ad3176047a7"
+  },
+  {
+   "id": "14CFR135",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "94d4808e23e304f240e2f5da39b6eceb536e7f19e9823c901d94dc46ba54cfe8"
+  },
+  {
+   "id": "14CFR136",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "1be423da399f2f3ebac9b228c4c5f7d8afdf00980e4a460d3da1f92d5c3bfd64"
+  },
+  {
+   "id": "14CFR137",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "ac84e7d37f638e4a148713f0a04bf00269bac53d44bad094f0d14ff802765534"
+  },
+  {
+   "id": "14CFR141",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "ee8cbbc4c8cb49f96d7c86b0f4b6d3d0799c294cc410e16b9cf43b027bd241f2"
+  },
+  {
+   "id": "14CFR142",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "1a91b2c6a9a10b58960b90d12df66f3b8dc0f452e10377935a2c09b73d18004a"
+  },
+  {
+   "id": "49CFR830",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "8316e1b498cccf4a9119c529379ae809ca6a32bb67ca8ff85b6849dc1ad8325c"
+  },
+  {
+   "id": "49CFR1552",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "6b81ab55c9cc62bbe0874b3ad75a8dedc839aef25d3824319e16bd14d1bf2590"
+  },
+  {
+   "id": "49CFR1562",
+   "edition_label": "eCFR \u00b7 up to date as of 12/8/2026",
+   "up_to_date_as_of": "2026-12-08",
+   "source_sha256": "7911911a764e00f8ff26b58bc2de1c91a606ec00b5231c78fb3955e4b6ba619a"
+  },
+  {
+   "id": "AIM",
+   "edition_label": "AIM Change 3 \u00b7 effective 7/9/2026",
+   "up_to_date_as_of": null,
+   "source_sha256": "c6d8ae06d236610a1b8b5dba8ec58145dd38f675e99ed4cf1125b74a81ebd9af"
+  },
+  {
+   "id": "PCG",
+   "edition_label": "P/CG Change 3 \u00b7 effective 7/9/2026",
+   "up_to_date_as_of": null,
+   "source_sha256": "8103cadf411e1d4d769352eb7c812afc0497f1a5bd7ab19b1c3035dd22a9398d"
+  }
+ ],
+ "qa": {
+  "G10_table_patches": true,
+  "G1_section_counts": true,
+  "G2_ids_resolve": true,
+  "G3_no_empty_units": true,
+  "G4_exact_text": true,
+  "G5_table_headers": true,
+  "G6_figures": true,
+  "G7_cross_refs": true,
+  "G8_vectors": true,
+  "G9_retrieval": true
+ },
+ "files": 294
+}

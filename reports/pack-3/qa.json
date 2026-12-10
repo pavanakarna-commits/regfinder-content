@@ -1,0 +1,101 @@
+{
+ "pass": true,
+ "corpus_sha256": "3973a4c6385a44a52ec984e1dbcaa2e25c80ef4f4c1fdeda7114739b76e93575",
+ "gates": {
+  "G1_section_counts": {
+   "pass": true,
+   "sections": 2122,
+   "appendices": 78,
+   "aim_paragraphs": 437,
+   "pcg_terms": 1562,
+   "units_db": 4217,
+   "structure_mismatch": []
+  },
+  "G2_ids_resolve": {
+   "pass": true,
+   "chunk_orphans": 0,
+   "term_orphans": 0,
+   "nav_orphans": 0,
+   "xref_bad": [],
+   "citation_cases": 2690,
+   "citation_failed": 0
+  },
+  "G3_no_empty_units": {
+   "pass": true,
+   "empty": [],
+   "status_counts": {
+    "active": 4107,
+    "removed": 18,
+    "reserved": 92
+   }
+  },
+  "G4_exact_text": {
+   "pass": true,
+   "cfr_checked": 2108,
+   "cfr_fail": [],
+   "aim_fail": [],
+   "pcg_fail": [],
+   "chunk_text_fail": [],
+   "table_cell_fail": 0
+  },
+  "G5_table_headers": {
+   "pass": true,
+   "tables": 196,
+   "declared_header_blank": 0,
+   "new_blank": [],
+   "source_headerless": 22,
+   "known_blank_awaiting_pdf_patch": []
+  },
+  "G10_table_patches": {
+   "pass": true,
+   "patched_tables": 6,
+   "expected": 6,
+   "strings_checked": 29,
+   "missing": [],
+   "tables": 6
+  },
+  "G6_figures": {
+   "pass": true,
+   "figures": 275,
+   "files_referenced": 291,
+   "source_images": 291,
+   "missing": [],
+   "unreferenced": []
+  },
+  "G7_cross_refs": {
+   "pass": true,
+   "in_corpus_rate": 0.9928,
+   "stats": {
+    "part_out_of_corpus": 348,
+    "part_in_corpus": 993,
+    "section_resolved": 2942,
+    "section_out_of_corpus": 376,
+    "para_resolved": 2166,
+    "para_para_missing": 13,
+    "section_para_missing": 14,
+    "section_section_missing": 10,
+    "aim_cfr_resolved": 249,
+    "aim_other_anchor": 134,
+    "aim_resolved": 570,
+    "aim_cfr_para_casefold": 1,
+    "pcg_see_resolved": 1003,
+    "pcg_see_unresolved": 53
+   }
+  },
+  "G8_vectors": {
+   "pass": true,
+   "count": 29678,
+   "chunks": 29678,
+   "dim": 384,
+   "int8_cos_min": 0.99939
+  },
+  "G9_retrieval": {
+   "pass": true,
+   "R1": 0.63,
+   "R5": 0.938,
+   "weak_threshold": 0.962807137625558,
+   "gold_negatives_weak": 0.957,
+   "positives_flagged_weak": 0.215
+  }
+ }
+}
