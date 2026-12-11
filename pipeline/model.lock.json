@@ -1,0 +1,6 @@
+{
+ "_doc": "pipeline/model.py writes this; scripts/embed_pack.sh refuses build/models if it differs (QA BUG-42: a stale fp16 model must never ship).",
+ "model": "thenlper/gte-small, int8 weights, fp32 compute, iOS 18 op set",
+ "mlmodelc_tree_sha256": "bae484a00a86fe25398417876cc7db3d10a274fe977f03d77837b6b3ebdf699b",
+ "vocab_sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+}

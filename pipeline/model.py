@@ -146,6 +146,16 @@ def main() -> None:
         shutil.rmtree(C.MODELS / "GTESmall.mlmodelc", ignore_errors=True)
         shutil.move(str(out / "GTESmall.mlmodelc"), str(C.MODELS / "GTESmall.mlmodelc"))
         shutil.rmtree(out)
+        # pin the artifact: the Xcode build refuses any other model (scripts/embed_pack.sh, QA BUG-42)
+        import hashlib
+        tree = subprocess.run([str(C.ROOT / "scripts/model_hash.sh"), str(C.MODELS / "GTESmall.mlmodelc")],
+                              check=True, capture_output=True, text=True).stdout.strip()
+        C.write_json(C.ROOT / "pipeline/model.lock.json", {
+            "_doc": "pipeline/model.py writes this; scripts/embed_pack.sh refuses build/models if it differs (QA BUG-42: "
+                    "a stale fp16 model must never ship).",
+            "model": f"{CFG['hf']}, int8 weights, fp32 compute, iOS 18 op set",
+            "mlmodelc_tree_sha256": tree,
+            "vocab_sha256": hashlib.sha256((C.MODELS / "vocab.txt").read_bytes()).hexdigest()})
     # query vectors (PyTorch reference) for the Swift parity test
     gold = C.read_json(C.FIXTURES / "goldset.json")
     qs = [g["q"] for g in gold["positives"] + gold["negatives"]]
