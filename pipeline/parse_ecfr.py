@@ -28,6 +28,8 @@ UPPER = [c.upper() for c in LOWER]
 DIGITS = [str(i) for i in range(1, 200)]
 # CFR paragraph levels: 1 (a), 2 (1), 3 (i), 4 (A), 5 (<I>1</I>), 6 (<I>i</I>)
 SEQ = {1: LOWER, 2: DIGITS, 3: ROMAN, 4: UPPER, 5: DIGITS, 6: ROMAN}
+APPX_SECTION_RE = re.compile(r"^(?:<i>)?(?:Section\s+)?(\d{1,2}[A-Za-z]?)\.(?:</i>)?\s+")  # appendix "4. " / "<i>Section 1.</i> "
+BLOCK_CHILDREN = ("hed", "p", "pspace", "fp")  # inside notes and extracts: separate lines in the source
 NOTE_TAGS = ("NOTE", "EDNOTE", "EFFDNOT", "SECAUTH", "FTNT", "APPRO", "XREF", "AUTH", "SOURCE", "CITA")
 
 
@@ -51,12 +53,22 @@ def inline_markup(el) -> str:
             parts.append(f"<sub>{inner}</sub>")
         else:
             parts.append(inner)
+            if tag in BLOCK_CHILDREN:
+                parts.append(" ")
         parts.append(escape(ch.tail or ""))
     return "".join(parts)
 
 
 def plain(el) -> str:
-    return C.norm_ws("".join(el.itertext()))
+    """Text of an element. Block-level children (a note's HED and P) end with a space: they are separate lines in the
+    source, and gluing them gave "Editorial Note:For the text…" (BUG-39)."""
+    out = [el.text or ""]
+    for ch in el:
+        out.append(plain(ch) if isinstance(ch.tag, str) else "")
+        if isinstance(ch.tag, str) and ch.tag.lower() in BLOCK_CHILDREN:
+            out.append(" ")
+        out.append(ch.tail or "")
+    return C.norm_ws("".join(out))
 
 
 # ---------------------------------------------------------------- paragraph hierarchy (spike, unchanged)
@@ -92,6 +104,8 @@ class Hierarchy:
         self.irregular = 0
         self.term = ""
         self.term_prefix: list[tuple[int, str]] = []
+        self.prefix = ""  # appendix "Section N" (BUG-38)
+        self.term_list = False  # the current definition owns an (a), (b)… list
 
     def place(self, tok: str, italic: bool) -> int | None:
         cands = candidate_levels(tok, italic)
@@ -124,15 +138,20 @@ class Hierarchy:
             self.term, self.stack = "", list(self.term_prefix)
             self.term_prefix = []
         elif self.term and not self.term_prefix and lvl == 1:
-            self.term = ""
+            # a definition ending in ":" followed by "(a)" owns that list ("RVSM Group Aircraft. … conditions:" (a) (b)
+            # (c), Part 91 Appendix G); otherwise a level-1 paragraph ends the definitions
+            if tok == SEQ[1][0] and self.prev_ends_colon:
+                self.term_list = True
+            elif not self.term_list:
+                self.term = ""
         self.stack = [(l, t) for l, t in self.stack if l < lvl] + [(lvl, tok)]
         return lvl
 
     def path(self) -> str:
         if self.term:
             pre = "".join(f"({t})" for _, t in self.term_prefix)
-            return pre + f"[{self.term}]" + "".join(f"({t})" for _, t in self.stack)
-        return "".join(f"({t})" for _, t in self.stack)
+            return self.prefix + pre + f"[{self.term}]" + "".join(f"({t})" for _, t in self.stack)
+        return self.prefix + "".join(f"({t})" for _, t in self.stack)
 
     def level(self) -> int:
         return len(self.stack) + (1 if self.term else 0)
@@ -148,7 +167,9 @@ def split_markers(markup: str):
         italic = "<i>" in m.group(0)
         marks.append((m.group(1), italic))
         rest = rest[m.end():]
-        h = re.match(r"^\s*<i>[^<]{1,200}</i>\s*(?=\()", rest)
+        # an inline italic heading, then the next marker: "(a) <i>Privileges</i>—(1) <i>General.</i>" (BUG-37: the em
+        # dash between them hid "(1)", so "(i)" below became "(a)(i)")
+        h = re.match(r"^\s*<i>[^<]{1,200}</i>\s*[\u2014\u2013-]?\s*(?=\()", rest)
         if h and MARK_RE.match(rest[h.end():]):
             rest = rest[h.end():]
             continue
@@ -242,12 +263,37 @@ def parse_section(div, title: int, part: str, ctx: dict) -> dict:
             src_bits.append("".join(el.itertext()))
         if is_body(tag):
             mk = C.norm_ws(inline_markup(el))
+            # BUG-38: an appendix paragraph that opens a numbered section ("4. <i>General.</i> (a) …", "<i>Section 1.</i>
+            # …") restarts the numbering under "Section 4"; a marker right after the title is that section's first
+            am = APPX_SECTION_RE.match(mk) if typ != "section" and tag == "P" else None
+            if am:
+                h = Hierarchy()
+                h.prefix = f"Section {am.group(1)}"
+                rest = mk[am.end():]
+                tt = re.match(r"^<i>[^<]{1,200}</i>\s*[\u2014\u2013-]?\s*", rest)
+                body = rest[tt.end():] if tt else rest
+                bm = MARK_RE.match(body)
+                if not bm or not candidate_levels(bm.group(1), "<i>" in bm.group(0)):
+                    # a title in several runs: "Systems (<i>INS</i>). (a) …"; the first marker follows its full stop
+                    fm = re.search(r"(?:\.|</i>|[\u2014\u2013])\s*(?=\((?:a|1)\)\s)", rest[:300])
+                    body = rest[fm.end():] if fm else body
+                for tok, italic in split_markers(body):
+                    if h.place(tok, italic) is None:
+                        unresolved += 1
+                txt = plain(el)
+                sec["blocks"].append({"path": h.path(), "label": h.path(), "level": h.level(), "kind": "para",
+                                      "text": txt, "markup": mk})
+                h.prev_ends_colon = txt.rstrip().endswith((":", "—", "-"))
+                for img in el.iter("img"):
+                    sec["images"].append({"src": img.get("src"), "after_block": len(sec["blocks"]) - 1})
+                continue
             dm = re.match(r"^<i>([^<]{1,120}?)[,:.]?</i>", mk)
             if tag == "P" and dm and not MARK_RE.match(mk) and ("means" in mk[:300] or plain(el).endswith(":")
                                                                or "includes" in mk[:300] or " is " in mk[:300]):
                 if not h.term:
                     h.term_prefix = [x for x in h.stack if x[0] == 1][:1]
                 h.stack = []
+                h.term_list = False
                 h.term = C.norm_ws(dm.group(1)).rstrip(",:.")
                 sec["defined_terms"].append({"term": h.term, "path": h.path()})
             txt = plain(el)
@@ -263,6 +309,11 @@ def parse_section(div, title: int, part: str, ctx: dict) -> dict:
             sec["blocks"].append({"path": h.path(), "label": h.path() if placed else "", "level": h.level(),
                                   "kind": "para" if placed else "cont", "text": txt, "markup": mk})
             h.prev_ends_colon = txt.rstrip().endswith((":", "—", "-"))
+            # a numbered lead-in at the very end of a paragraph: "(e) … rating. (1) For an airplane category—single
+            # engine class rating:" (§61.157(e)). This block keeps its path; the list below goes under (e)(1).
+            tm = re.search(r"[.;]\s+\((\d{1,3})\)\s[^()]{1,160}:$", txt) if placed else None
+            if tm and h.place(tm.group(1), False) is None:
+                unresolved += 1
         elif has_table:
             for tbl in el.iter("TABLE"):
                 t = parse_table(tbl)
@@ -272,6 +323,12 @@ def parse_section(div, title: int, part: str, ctx: dict) -> dict:
                 sec["blocks"].append({"path": h.path(), "label": "", "level": h.level(), "kind": "table",
                                       "text": "", "markup": "", "table_index": len(sec["tables"]) - 1})
         elif tag in ("HD1", "HD2", "HD3"):
+            sm = re.match(r"^Section\s+(\d+[A-Za-z]?)\b", plain(el), re.I) if typ != "section" else None
+            if sm:
+                # BUG-38: an appendix "Section 2. Aircraft Approval" restarts the paragraph numbering; its paragraphs
+                # are "Section 2(b)(1)" (how the FAA cites appendix paragraphs), so paths don't repeat
+                h = Hierarchy()
+                h.prefix = f"Section {sm.group(1)}"
             sec["blocks"].append({"path": h.path(), "label": "", "level": h.level(), "kind": "heading",
                                   "text": plain(el), "markup": C.norm_ws(inline_markup(el))})
         elif tag in NOTE_TAGS or tag in ("NOTE", "EXTRACT"):

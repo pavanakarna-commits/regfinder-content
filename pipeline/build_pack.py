@@ -549,8 +549,16 @@ def resolve_xrefs(B: Builder) -> dict:
             part = x["section"].split(".")[0]
             if key in B.key_to_node:
                 paths = B.paths_by_key.get(key, set())
-                ok = not x["para"] or x["para"] in paths or any(p.startswith(x["para"]) for p in paths)
-                rows.append((bid, x["start"], x["end"], "cfr", key, x["para"] if ok else "", 1))
+                para = x["para"]
+                ok = not para or para in paths or any(p.startswith(para) for p in paths)
+                if not ok and para:
+                    # inside an appendix numbered section, "paragraph (d)(1) of this section" means that section's
+                    # (d)(1), whose path is "Section 4(d)(1)" (BUG-38)
+                    src = B.con.execute("SELECT path FROM block WHERE id = ?", (bid,)).fetchone()
+                    sm = re.match(r"^Section \d+[A-Za-z]?", src[0] if src else "")
+                    if sm and any(p.startswith(sm.group(0) + para) for p in paths):
+                        para, ok = sm.group(0) + para, True
+                rows.append((bid, x["start"], x["end"], "cfr", key, para if ok else "", 1))
                 stats[f"{k}_resolved" if ok else f"{k}_para_missing"] += 1
             elif (x["title"], part) in in_corpus_parts:
                 stats[f"{k}_section_missing"] += 1

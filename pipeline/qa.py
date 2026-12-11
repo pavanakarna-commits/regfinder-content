@@ -12,6 +12,8 @@ Gates
  G7 cross-refs       in-corpus reference resolution >= baseline
  G8 vectors          vectors.bin count == chunks, dim 384, int8 cosine >= 0.999
  G9 retrieval        Python reference R@5 >= 0.90 on the gold set; citation list 100%
+ G11 paragraph paths every CFR block path is possible: (a) → (1) → (i) → (A) → (1) → (i) (QA BUG-37/38; an appendix
+                     path may start with "Section N"; defined-term brackets are not checked)
  G10 table patches   AIM heading patches (pipeline/table_patches.json) are verbatim on the cited page of the recorded
                      FAA PDF of the same edition; every patched table is stored with header_source=pdf + provenance
 """
@@ -26,7 +28,22 @@ import sys
 from lxml import etree
 
 import common as C
+import parse_ecfr as PE
 import patches
+
+
+LEVEL_OK = {1: lambda t: t in PE.LOWER, 2: str.isdigit, 3: lambda t: t in PE.ROMAN, 4: lambda t: t in PE.UPPER,
+            5: str.isdigit, 6: lambda t: t in PE.ROMAN}
+
+
+def impossible_path(path: str) -> bool:
+    p = re.sub(r"^Section \d+[A-Za-z]?", "", path)
+    if "[" in p:
+        return False
+    toks = re.findall(r"\(([^)]*)\)", p)
+    # an appendix section's list may start at the number level: "8. … in which— (1) … (2) …" (Part 121 App. C)
+    start = 2 if p != path and toks and toks[0].isdigit() else 1
+    return any(not LEVEL_OK.get(i + start, lambda t: False)(t) for i, t in enumerate(toks))
 
 
 def main() -> int:
@@ -214,6 +231,11 @@ def main() -> int:
     ev = C.read_json(C.REPORTS / "eval_python.json")
     gate("G9_retrieval", ev["R@5"] >= 0.90, R1=ev["R@1"], R5=ev["R@5"], weak_threshold=ev["weak_threshold"],
          gold_negatives_weak=ev["gold_negatives_weak_rate"], positives_flagged_weak=ev["positives_flagged_weak"])
+
+    bad_paths = [f"{k} {p}" for k, p in con.execute(
+        "SELECT n.key, b.path FROM block b JOIN node n ON n.id = b.node_id JOIN document d ON d.id = n.doc_id "
+        "WHERE d.family = 'CFR' AND b.path != ''") if impossible_path(p)]
+    gate("G11_paragraph_paths", not bad_paths, impossible=len(bad_paths), examples=bad_paths[:10])
 
     ok = all(g["pass"] for g in res.values())
     C.write_json(C.REPORTS / "qa.json", {"pass": ok, "corpus_sha256": C.sha256_file(C.PACK / "corpus.sqlite"), "gates": res})
