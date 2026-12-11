@@ -1,7 +1,7 @@
 """Step 5: the on-device query encoder (gte-small -> Core ML int8, CPU) + vocab + parity fixtures for Swift.
 
 Outputs:
-  build/models/GTESmall.mlpackage, build/models/GTESmall.mlmodelc (compiled with xcrun coremlcompiler)
+  build/models/GTESmall.mlpackage, build/models/GTESmall.mlmodelc (int8 weights, fp32 compute; xcrun coremlcompiler)
   build/models/vocab.txt (WordPiece vocab, line i = token id i)
   Tests/Fixtures/tokenizer_fixtures.json  strings -> token ids from the Python (HF fast) tokenizer
   Tests/Fixtures/query_vectors.json       gold queries -> PyTorch embedding (Swift Core ML must reach cosine >= 0.99)
@@ -128,7 +128,10 @@ def main() -> None:
         shape = ct.EnumeratedShapes(shapes=[[1, s] for s in CFG["shapes"]], default=[1, 64])
         ml = ct.convert(traced, inputs=[ct.TensorType(name="input_ids", shape=shape, dtype=np.int32),
                                         ct.TensorType(name="attention_mask", shape=shape, dtype=np.int32)],
-                        outputs=[ct.TensorType(name="embedding")], compute_precision=ct.precision.FLOAT16,
+                        outputs=[ct.TensorType(name="embedding")],
+                        # FLOAT32 compute: with FLOAT16 the model returns an all-zero vector on iOS 26.4 (every compute
+                        # unit; fine on 27.0). The weights stay int8, so the size is unchanged (~32 MB). Lead OK 2026-12-10.
+                        compute_precision=ct.precision.FLOAT32,
                         minimum_deployment_target=ct.target.iOS18, convert_to="mlprogram")
         from coremltools.optimize.coreml import OpLinearQuantizerConfig, OptimizationConfig, linear_quantize_weights
         ml8 = linear_quantize_weights(ml, OptimizationConfig(global_config=OpLinearQuantizerConfig(mode="linear_symmetric")))
