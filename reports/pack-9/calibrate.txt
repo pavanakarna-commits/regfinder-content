@@ -1,0 +1,180 @@
+{
+ "R@1": 0.63,
+ "R@5": 0.938,
+ "R@10": 0.964,
+ "split": "dev (gates); held-out reported separately",
+ "holdout_R@5": 0.847,
+ "holdout_negatives_weak_rate": 0.846,
+ "weak_threshold": 0.962807137625558,
+ "calibration_n": 67,
+ "positives_flagged_weak": 0.215,
+ "gold_negatives_weak_rate": 0.957,
+ "misses@5": [
+  {
+   "id": "G06",
+   "q": "Do I need an alternate?",
+   "rank": 10,
+   "top5": [
+    "14 CFR 121.617",
+    "AIM 5-4-21",
+    "14 CFR 121.621",
+    "14 CFR 121.619",
+    "14 CFR 121.623"
+   ],
+   "weak_score": 0.9999
+  },
+  {
+   "id": "G49",
+   "q": "Do I need an IFR clearance in Class E when it's IMC?",
+   "rank": 12,
+   "top5": [
+    "AIM 3-2-3",
+    "AIM 4-4-8",
+    "AIM 4-4-6",
+    "AIM 4-4-11",
+    "AIM 5-1-6"
+   ],
+   "weak_score": 1.0175
+  },
+  {
+   "id": "G62",
+   "q": "Is a prop strike an accident I have to report?",
+   "rank": 19,
+   "top5": [
+    "49 CFR 830.5",
+    "AIM 11-8-4",
+    "P/CG PROPELLER (PROP) WASH (PROP BLAST)",
+    "AIM 7-7-2",
+    "AIM 7-7-3"
+   ],
+   "weak_score": 0.9491
+  },
+  {
+   "id": "G66",
+   "q": "How long do I have to keep my students' training records?",
+   "rank": 13,
+   "top5": [
+    "14 CFR 141.101",
+    "14 CFR 61.423",
+    "14 CFR 65.131",
+    "14 CFR 141.26",
+    "14 CFR 91.1027"
+   ],
+   "weak_score": 1.0041
+  },
+  {
+   "id": "G100",
+   "q": "Do I have to read back a hold short instruction?",
+   "rank": 6,
+   "top5": [
+    "AIM 4-3-11",
+    "AIM 5-5-2",
+    "AIM 4-4-7",
+    "AIM 4-4-3",
+    "AIM 5-3-8"
+   ],
+   "weak_score": 0.9876
+  },
+  {
+   "id": "G101",
+   "q": "How much instrument training does the private pilot certificate require?",
+   "rank": 7,
+   "top5": [
+    "14 CFR Part 141, Appendix M to Part 141",
+    "14 CFR Part 141, Appendix I to Part 141",
+    "14 CFR 61.103",
+    "14 CFR 61.65",
+    "14 CFR Part 141, Appendix B to Part 141"
+   ],
+   "weak_score": 1.0145
+  },
+  {
+   "id": "G118",
+   "q": "What lights do I need on at night?",
+   "rank": 11,
+   "top5": [
+    "AIM 10-2-3",
+    "AIM 10-2-2",
+    "AIM 8-1-8",
+    "AIM 2-2-3",
+    "AIM 11-8-3"
+   ],
+   "weak_score": 1.0156
+  },
+  {
+   "id": "G137",
+   "q": "How do I register my airplane with the FAA?",
+   "rank": 7,
+   "top5": [
+    "AIM 11-2-2",
+    "14 CFR 47.15",
+    "14 CFR 47.5",
+    "14 CFR 48.25",
+    "14 CFR 47.33"
+   ],
+   "weak_score": 0.9646
+  },
+  {
+   "id": "G140",
+   "q": "What counts as a serious injury for NTSB reporting?",
+   "rank": 8,
+   "top5": [
+    "AIM 7-7-2",
+    "AIM 11-8-4",
+    "14 CFR 107.9",
+    "49 CFR 830.5",
+    "14 CFR 61.105"
+   ],
+   "weak_score": 1.0233
+  },
+  {
+   "id": "G194",
+   "q": "Can I fly sightseeing rides for hire without a Part 135 certificate?",
+   "rank": null,
+   "top5": [
+    "14 CFR 93.303",
+    "14 CFR 135.1",
+    "14 CFR 93.319",
+    "14 CFR 136.1",
+    "14 CFR 136.33"
+   ],
+   "weak_score": 0.9584
+  },
+  {
+   "id": "G202",
+   "q": "What is the age limit for airline pilots?",
+   "rank": 18,
+   "top5": [
+    "14 CFR 61.153",
+    "14 CFR 61.305",
+    "14 CFR 61.167",
+    "14 CFR 61.3",
+    "14 CFR 61.123"
+   ],
+   "weak_score": 1.0233
+  },
+  {
+   "id": "G247",
+   "q": "Do I need a medical certificate to fly a drone commercially?",
+   "rank": 14,
+   "top5": [
+    "14 CFR 107.12",
+    "14 CFR 48.100",
+    "14 CFR 68.3",
+    "14 CFR 48.105",
+    "14 CFR 107.74"
+   ],
+   "weak_score": 0.9704
+  }
+ ],
+ "persona_R@5": {
+  "C": 0.889,
+  "F": 0.917,
+  "I": 0.947,
+  "P": 0.933,
+  "R": 0.958,
+  "S": 0.95
+ }
+}
+negatives: [('N01', True, 0.8696), ('N02', True, 0.9474), ('N03', True, 0.8806), ('N04', True, 0.8378), ('N05', True, 0.8728), ('N06', True, 0.8938), ('N07', True, 0.935), ('N08', False, 0.9657), ('N09', True, 0.8042), ('N10', True, 0.7571), ('N11', True, 0.8715), ('N12', True, 0.8924), ('N13', True, 0.9451), ('N15', True, 0.8485), ('N16', True, 0.935), ('N17', True, 0.8661), ('N19', True, 0.9291), ('N20', True, 0.8929), ('N21', True, 0.9153), ('N23', True, 0.9033), ('N24', True, 0.9349), ('N25', True, 0.9628), ('N27', True, 0.9427), ('N28', True, 0.8708), ('N29', True, 0.8724), ('N31', True, 0.9255), ('N32', True, 0.9146), ('N33', True, 0.9375), ('N35', True, 0.8282), ('N36', True, 0.9109), ('N37', False, 0.9853), ('N39', True, 0.8451), ('N40', True, 0.9302), ('N41', True, 0.9018), ('N43', True, 0.9525), ('N44', True, 0.8956), ('N45', True, 0.8727), ('N47', True, 0.8694), ('N48', True, 0.8048), ('N49', True, 0.7941), ('N51', True, 0.8289), ('N52', True, 0.9123), ('N53', True, 0.8626), ('N55', True, 0.9071), ('N56', True, 0.8811), ('N57', True, 0.9211), ('N59', True, 0.8717), ('N14', False, 0.9645), ('N18', True, 0.8779), ('N22', True, 0.9077), ('N26', True, 0.9245), ('N30', True, 0.909), ('N34', True, 0.8926), ('N38', True, 0.9187), ('N42', True, 0.8697), ('N46', True, 0.9367), ('N50', True, 0.9459), ('N54', False, 0.9695), ('N58', True, 0.9573), ('N60', True, 0.8983)]
+citations: 2690 failed 0 []
