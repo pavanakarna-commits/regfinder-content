@@ -1,22 +1,22 @@
-# Retrieval gold set v1: 251 positive + 60 negative questions
-Owner PRD §13 expanded. v0 (G01-G72, N01-N10) written 2026-12-08; v1 (G73-G251, N11-N60) added 2026-12-09 for BUG-18. Both by the product-manager agent.
+# Retrieval gold set v2: 286 positive + 72 negative questions
+Owner PRD §13 expanded. v0 (G01-G72, N01-N10) written 2026-12-08; v1 (G73-G251, N11-N60) added 2026-12-09 for BUG-18; v2 (G252-G286, N61-N73) added 2026-12-10 after the QA re-check gold-set review (QA-1.0.0-m1 R9). All by the product-manager agent. v2 also corrected G04, G85, G166, G167, G180, G196 and G240, moved G93, G105, G153 and G189 from held-out to dev, relabelled N51 as hard, and turned N37 into dev positive G286.
 - **Corpus edition pinned:** eCFR Title 14/49 "up to date as of 2026-12-04"; AIM Basic + Changes 1–3 effective 7/9/2026; P/CG same.
 - AIM numbering changes between editions (in this edition, wake turbulence is 7-4 and flight hazards are 7-6). **Every AIM expected citation must be re-validated when the 12/24/2026 Basic lands.**
 
 ## How it is scored
 - **Hit = any listed expected citation appears in the top 5 results**, compared at section level for the CFR (a §61.113(c) expectation is met by any §61.113 chunk), paragraph level for the AIM (`3-1-4`), and term level for the P/CG. The paragraph in brackets is what the result highlight should land on. That is checked separately and is not part of recall.
 - **Target (SPEC NFR-5):** recall@5 ≥ 90% overall and ≥ 85% per persona slice, on ≥ 200 questions before App Store submission. v1 has 251. Keep growing it with beta "Report search" emails.
-- **Negatives:** the app must show "No strong match in your selected documents" (RES-4) on ≥ 95% of them. v1 has 60 (35 hard), so one unflagged negative costs 1.7 points and the gate allows at most 3 misses.
-- **Personas:** S = student/private applicant, I = instrument, C = commercial, F = CFI, P = certificated pilot, R = remote pilot (Part 107). v1 counts: S 50, P 76, I 51, C 26, F 14, R 34.
+- **Negatives:** the app must show "No strong match in your selected documents" (RES-4) on ≥ 95% of them. v2 has 72 (42 hard): dev 46 (26 hard), where one unflagged negative costs 2.2 points and the gate allows at most 2 misses; held-out 26 (16 hard), where it allows at most 1.
+- **Personas:** S = student/private applicant, I = instrument, C = commercial, F = CFI, P = certificated pilot, R = remote pilot (Part 107). v2 counts (all 286): S 50, P 77, I 64, C 45, F 16, R 34. Dev 198: S 41, P 62, I 40, C 19, F 12, R 24. Held-out 88: S 9, P 15, I 24, C 26, F 4, R 10.
 - **Style:** Q = natural question, K = keyword, A = abbreviation/slang (exercises the KW-4 synonyms).
 - **Confidence:**
   - ✓ = the section heading, and where given the paragraph, was checked against the eCFR text (versioner API, 2026-12-04) or the AIM/P-CG HTML headings (7/9/2026) on 2026-12-08. For v1 rows, every expected key was checked to exist in the built pack (`build/pack/corpus.sqlite`, 2026-12-08), and the quoted phrase in Notes was found in that section's text (in the bracketed paragraph where one is given).
-  - **?** = unsure; the reason is given in the notes. 9 v0 items and 5 v1 items are marked ?.
+  - **?** = unsure; the reason is given in the notes. 9 v0 items, 5 v1 items and 1 v2 item (G286) are marked ?.
 - Citations are 14 CFR unless prefixed `49 CFR`, `AIM` or `P/CG`.
 
 ## Splits
 - **Dev** = every row in "Positive set" and "Negative set". Tune synonyms, ranking weights and the RES-4 threshold on these only.
-- **Held-out** = every row under a "Held-out" heading: 59 positives (24% of positives; S 10, P 16, I 13, C 8, F 2, R 10) and 13 negatives (22%). They were picked mechanically from the v1 rows only (every third new positive, every fourth new negative plus N60), because G01-G72 and N01-N10 have already been seen during tuning. Report held-out recall and flag rate separately, and don't change synonyms or weights to fix a held-out miss. Promote a held-out row to dev once it has been looked at, and replace it with a fresh one.
+- **Held-out** = every row under a "Held-out" heading: 88 positives (31% of positives; S 9, P 15, I 24, C 26, F 4, R 10) and 26 negatives (36%). The v1 held-out rows were picked mechanically from the v1 rows only (every third new positive, every fourth new negative plus N60), because G01-G72 and N01-N10 had already been seen during tuning. The v2 rows (G252-G285 except G255, N61-N73) were written fresh on 2026-12-10 without looking at retrieval results or the synonyms file, weighted to Commercial (Part 135/121/117, R-ATP, ATP CTP, commercial maneuvers) and Instrument, and every expected key and quoted phrase was checked against pack 3 text. Four v1 held-out rows were moved to dev on 2026-12-10 because they leaked (three paraphrase dev rows, one got a targeted synonym); v2 row G255 followed after QA re-check 2 (it repeats a tuned QA probe word for word). Report held-out recall and flag rate separately, and don't change synonyms or weights to fix a held-out miss. Promote a held-out row to dev once it has been looked at, and replace it with a fresh one.
 - The row format is the same in both splits. `pipeline/goldset.py` decides the split from the heading the row sits under.
 
 ## Positive set
@@ -25,7 +25,7 @@ Owner PRD §13 expanded. v0 (G01-G72, N01-N10) written 2026-12-08; v1 (G73-G251,
 | G01 | S | Q | VFR cloud clearance class E below 10,000 | 91.155 [(a) table]; AIM 3-1-4 | ✓ | PRD §13. AIM TBL 3-1-4 header row is empty in the FAA HTML (fidelity risk) |
 | G02 | P | Q | Can I carry passengers at night if I landed 3 times last month at dusk? | 61.57 [(b)]; 1.1 "Night" | ✓ | PRD §13. Dusk ≠ the 61.57(b) night window; both should surface |
 | G03 | S | K | Required equipment day VFR | 91.205 [(b)] | ✓ | PRD §13 |
-| G04 | P | Q | What do I need to do after an accident? | 49 CFR 830.5; 830.10; 830.15; 830.2 | ✓ | PRD §13 |
+| G04 | P | Q | What do I need to do after an accident? | 49 CFR 830.5; 830.10; 830.15; 830.2; AIM 7-7-2 | ✓ | PRD §13; AIM 7-7-2 added 2026-12-10 (QA re-check): a.1 lists the 830.5(a)(1), (2), (4)-(7) and (b) items and d.1 gives the 10-day report. Its a.1(c) is the older "structural components of a turbine engine" wording, not the current 830.5(a)(3) text, and it omits 830.5(a)(8)-(12) (note wording corrected in QA re-check 2 S7) |
 | G05 | I | K | fuel requirements IFR | 91.167 | **?** | PRD listed "AIM 5-1-x". No AIM paragraph on IFR fuel planning was found in the 7/9/2026 edition (only 5-5-15 Minimum Fuel Advisory), so the AIM expectation is dropped |
 | G06 | I | Q | Do I need an alternate? | 91.169 [(a)(2), (b)] | ✓ | PRD §13 |
 | G07 | S | K | Private pilot share expenses | 61.113 [(c)] | ✓ | PRD §13 / AI-1 |
@@ -83,7 +83,7 @@ Owner PRD §13 expanded. v0 (G01-G72, N01-N10) written 2026-12-08; v1 (G73-G251,
 | G59 | R | Q | How often do remote pilots need recurrent training? | 107.65 | ✓ | Heading says "Aeronautical knowledge recency": no word overlap |
 | G60 | R | Q | What's the maximum altitude for a Part 107 drone? | 107.51 [(b)] | ✓ | |
 | G61 | R | Q | Does my drone need Remote ID? | AIM 11-4-4; Part 89 | ✓ | Part 89 (Remote ID) added to the corpus in M1b (DECISIONS, M1a review); any Part 89 section or AIM 11-4-4 counts |
-| G62 | P | Q | Is a prop strike an accident I have to report? | 49 CFR 830.2 | ✓ | "ground damage to rotor or propeller blades" is not substantial damage |
+| G62 | P | Q | Is a prop strike an accident I have to report? | 49 CFR 830.2; 49 CFR 830.5 [(a)(8)] | ✓ | "ground damage to rotor or propeller blades" is not substantial damage; AIM 7-7-2 checked 2026-12-10 and not added: it never defines "accident" or "substantial damage" and has no propeller text, so it can't answer the prop-strike question. Corrected 2026-12-10 (QA re-check 2 S7): 830.5 [(a)(8)] added (QA ruling): its only propeller item, "excluding release caused solely by ground contact", speaks directly to a prop strike; 830.2 stays primary |
 | G63 | I | Q | What does "cleared as filed" mean? | P/CG "CLEARED AS FILED"; AIM 5-2-6 | ✓ | |
 | G64 | I | K | minimum fuel definition | P/CG "MINIMUM FUEL"; AIM 5-5-15 | ✓ | |
 | G65 | S | Q | Do I have to file a flight plan for a VFR flight? | AIM 5-1-5; 99.11 | **?** | No general VFR flight-plan rule exists. Whether 99.11 (ADIZ) should count as correct is a judgement call |
@@ -102,12 +102,13 @@ Owner PRD §13 expanded. v0 (G01-G72, N01-N10) written 2026-12-08; v1 (G73-G251,
 | G80 | S | Q | What score do I need to pass the written test? | 61.35 | ✓ | text has "passing grade" |
 | G82 | S | Q | What counts as cross-country time for my private pilot hours? | 61.1 [(b)] | ✓ | text has "Cross-country time means" |
 | G83 | S | Q | How far do I have to stay from clouds in Class G during the day? | 91.155 [(a) table]; AIM 3-1-4 | ✓ | Day Class G minimums are in the (a) table, not (b); text has "Class G" |
-| G85 | S | Q | What is a MOA and can I fly through one VFR? | AIM 3-4-5 | ✓ | text has "Military Operations Area" |
+| G85 | S | Q | What is a MOA and can I fly through one VFR? | AIM 3-4-5; P/CG "MILITARY OPERATIONS AREA"; P/CG "MOA"; P/CG "SPECIAL USE AIRSPACE" | ✓ | text has "Military Operations Area"; Corrected 2026-12-10 (QA re-check R9): P/CG terms added. MILITARY OPERATIONS AREA and MOA are "See …" stubs (same convention as G190 MOCA); SPECIAL USE AIRSPACE item 3 defines a MOA |
 | G86 | S | K | TFR rules | 91.137; AIM 3-5-3 | ✓ | text has "temporary flight restriction" |
 | G88 | S | Q | What color are taxiway edge lights? | AIM 2-1-10 | ✓ | text has "blue" |
 | G89 | S | Q | What does red over white mean on a VASI? | AIM 2-1-2 | ✓ | text has "glide path" |
 | G91 | S | Q | What do I set my altimeter to before takeoff? | 91.121 [(a)] | ✓ | text has "altimeter setting" |
 | G92 | S | Q | What preflight action is required before every flight? | 91.103 | ✓ | text has "become familiar with all available information" |
+| G93 | S | Q | Do my passengers have to wear seat belts during takeoff and landing? | 91.107 [(a)(3)] | ✓ | text has "safety belt"; Moved to dev 2026-12-10 (QA R9): a targeted synonym was added for it during retrieval round 1 |
 | G94 | S | Q | How do I make radio calls at an airport without a tower? | AIM 4-1-9 | ✓ | text has "self-announce" |
 | G95 | S | Q | What frequency do I use at an airport with no tower and no UNICOM? | AIM 4-1-9; AIM 4-1-11 | ✓ | text has "MULTICOM" |
 | G97 | S | Q | Which way do I turn in the pattern at an uncontrolled airport? | 91.126 [(b)(1)]; AIM 4-3-3 | ✓ | Text says "turns to the left"; no exact overlap with "which way do I turn"; text has "turns to the left" |
@@ -116,6 +117,7 @@ Owner PRD §13 expanded. v0 (G01-G72, N01-N10) written 2026-12-08; v1 (G73-G251,
 | G101 | S | Q | How much instrument training does the private pilot certificate require? | 61.109 [(a)(3)] | ✓ | text has "reference to instruments" |
 | G103 | S | Q | Who has the right of way, a glider or an airplane? | 91.113 [(d)] | ✓ | text has "glider has the right-of-way" |
 | G104 | S | Q | How close can I fly to another airplane? | 91.111 [(a)] | ✓ | text has "collision hazard" |
+| G105 | P | Q | Can my friends chip in for gas when I take them flying? | 61.113 [(c)] | ✓ | Paraphrase of G07: "chip in for gas" vs "pro rata share"; text has "pro rata share"; Moved to dev 2026-12-10 (QA R9): paraphrase of dev row G07 |
 | G106 | P | Q | Can I fly for a charity fundraiser as a private pilot? | 61.113 [(d)]; 91.146 | ✓ | text has "charitable" |
 | G107 | P | Q | What do I need to tow a glider? | 61.69 | ✓ | text has "tow" |
 | G109 | P | Q | Does my pilot certificate expire? | 61.19 | ✓ | text has "expiration date" |
@@ -148,6 +150,7 @@ Owner PRD §13 expanded. v0 (G01-G72, N01-N10) written 2026-12-08; v1 (G73-G251,
 | G149 | P | Q | When should I use 121.5? | AIM 6-3-1; AIM 6-3-2 | ✓ | text has "121.5" |
 | G151 | I | K | squawk 7600 lost radio | AIM 6-4-2; AIM 6-4-1; 91.185 | ✓ | text has "7600" |
 | G152 | P | Q | How do I ditch in the water? | AIM 6-3-3 | ✓ | text has "ditching" |
+| G153 | I | Q | What do I need to log every six months to stay IFR current? | 61.57 [(c)] | ✓ | Paraphrase of G08; text has "six instrument approaches"; Moved to dev 2026-12-10 (QA R9): paraphrase of dev row G08 |
 | G154 | I | A | IPC requirements | 61.57 [(d)] | ✓ | text has "instrument proficiency check" |
 | G155 | I | Q | How much cross-country PIC time do I need for the instrument rating? | 61.65 [(d)(1)] | ✓ | text has "50 hours of cross-country time as pilot in command" |
 | G157 | I | Q | How often do I need a VOR check for IFR? | 91.171 [(a)] | ✓ | text has "30 days" |
@@ -156,8 +159,8 @@ Owner PRD §13 expanded. v0 (G01-G72, N01-N10) written 2026-12-08; v1 (G73-G251,
 | G161 | I | Q | What do I have to report to ATC without being asked on an IFR flight? | 91.183; 91.187; AIM 5-3-3 | ✓ | text has "vacating" |
 | G163 | I | Q | What do I need to see to continue below DA? | 91.175 [(c)] | ✓ | Paraphrase of G47; text has "approach light system" |
 | G164 | I | Q | When must I go missed? | 91.175 [(e)]; AIM 5-4-21 | ✓ | text has "missed approach" |
-| G166 | I | Q | What's the difference between a contact approach and a visual approach? | AIM 5-4-25; AIM 5-4-23 | ✓ | text has "contact approach" |
-| G167 | S | Q | What does "cleared for the option" mean? | AIM 4-3-23 | ✓ | text has "option" |
+| G166 | I | Q | What's the difference between a contact approach and a visual approach? | AIM 5-4-25; AIM 5-4-23; P/CG "CONTACT APPROACH"; P/CG "VISUAL APPROACH" | ✓ | text has "contact approach"; Corrected 2026-12-10 (QA re-check R9): both P/CG definitions added |
+| G167 | S | Q | What does "cleared for the option" mean? | AIM 4-3-23; P/CG "CLEARED FOR THE OPTION"; P/CG "OPTION APPROACH" | ✓ | text has "option"; Corrected 2026-12-10 (QA re-check R9): P/CG terms added; text has "touch‐and‐go" |
 | G169 | I | Q | What is a clearance void time? | AIM 5-2-7; P/CG "CLEARANCE VOID IF NOT OFF BY (TIME)" | ✓ | text has "void time" |
 | G170 | I | Q | Can I fly an RNAV GPS approach without WAAS? | AIM 1-1-17; AIM 1-1-18 | **?** | The answer (LNAV minima without WAAS) is spread over 1-1-17 and 1-1-18; chart notes in 5-4-5 may also be expected; text has "LNAV" |
 | G172 | I | Q | What is VFR on top? | AIM 4-4-8 | ✓ | text has "VFR-on-top" |
@@ -172,11 +175,12 @@ Owner PRD §13 expanded. v0 (G01-G72, N01-N10) written 2026-12-08; v1 (G73-G251,
 | G185 | I | Q | Can I use a simulator for my instrument currency? | 61.57 [(c)] | ✓ | text has "aviation training device" |
 | G187 | I | K | side-step maneuver | AIM 5-4-19 | ✓ | text has "side-step" |
 | G188 | I | Q | How long are the holding legs above 14,000 feet? | AIM 5-3-8 | ✓ | text has "14,000" |
+| G189 | I | Q | Lost comms in IMC, what altitude do I fly? | 91.185 [(c)]; AIM 6-4-1 | ✓ | Paraphrase of G12; text has "highest"; Moved to dev 2026-12-10 (QA R9): paraphrase of dev row G12 |
 | G190 | I | A | MEA vs MOCA | 91.177 [(a)(1)]; P/CG "MINIMUM OBSTRUCTION CLEARANCE ALTITUDE (MOCA)"; P/CG "MOCA"; P/CG "MINIMUM EN ROUTE IFR ALTITUDE (MEA)" | ✓ | text has "MOCA" |
 | G191 | C | Q | How many hours do I need for a commercial pilot certificate? | 61.129 [(a)] | ✓ | text has "250 hours" |
 | G193 | C | Q | Can I fly banner towing with just a commercial certificate? | 119.1 [(e)]; 91.311 | **?** | 119.1(e)(4)(ii) excludes banner towing from Part 119; 91.311 needs a certificate of waiver. Whether 61.133 should also count is open; text has "banner towing" |
 | G194 | C | Q | Can I fly sightseeing rides for hire without a Part 135 certificate? | 91.147; 119.1 [(e)(2)] | ✓ | text has "25-statute mile radius" |
-| G196 | C | Q | What are the duty and rest limits for Part 135 pilots? | 135.267 | ✓ | text has "rest" |
+| G196 | C | Q | What are the duty and rest limits for Part 135 pilots? | 135.267; 135.265; 135.263; 135.261 | ✓ | text has "rest"; Corrected 2026-12-10 (QA re-check R9): the rest of Subpart F added (135.261 says which section applies, 135.263 all operators, 135.265 scheduled ops) |
 | G197 | C | Q | How many hours does a Part 135 VFR PIC need? | 135.243 [(b)] | ✓ | text has "500 hours" |
 | G199 | C | Q | How often does a Part 135 pilot need a competency check? | 135.293 | ✓ | text has "competency check" |
 | G200 | C | Q | Can a commercial pilot get paid to fly someone else's plane? | 61.133 [(a)] | ✓ | text has "compensation or hire" |
@@ -214,11 +218,14 @@ Owner PRD §13 expanded. v0 (G01-G72, N01-N10) written 2026-12-08; v1 (G73-G251,
 | G248 | R | Q | Can my drone have ADS-B Out? | 107.53; 89.125 | ✓ | text has "ADS-B Out" |
 | G250 | R | Q | What drones qualify for Category 1 operations over people? | 107.110 | ✓ | text has "0.55 pounds" |
 | G251 | R | Q | What does a visual observer have to do? | 107.33 | ✓ | text has "visual observer" |
+| G255 | C | A | What is the sterile cockpit rule? | 121.542 [(a)-(c)]; 135.100 | ✓ | "sterile" never appears in either section (synonym needed); text has "critical phase of flight"; Moved to dev 2026-12-10 (QA re-check 2 S7): word for word the QA-1.0.0-m1 probe that a synonym was tuned for in retrieval round 1 |
+| G286 | P | Q | What is the takeoff distance of a Cessna 172 at 5,000 feet density altitude? | AIM 7-6-7 [i.] | **?** | Was negative N37 until 2026-12-10. AIM 7-6-7 i. answers it generically ("An average small airplane … requiring 1,000 feet for takeoff at sea level … will require a takeoff run of approximately 2,000 feet at an operational altitude of 5,000 feet"), so it breaks the "no answer in the corpus" rule. The C172 figure itself is POH data. Dev, because it was looked at during tuning; text has "density altitude" |
 
-**Count:** 192 dev positives. G01–G14 are the PRD's own 14 items, G15–G72 were added in v0, and the v1 rows not held out follow. Item G65 is deliberately ambiguous.
+**Count:** 198 dev positives (192 + G93, G105, G153, G189 moved from held-out + G255 moved from held-out + G286, formerly N37). G01–G14 are the PRD's own 14 items, G15–G72 were added in v0, and the v1 rows not held out follow. Item G65 is deliberately ambiguous.
 
 **v0 ? items (9):** G05, G13, G45, G61, G65, G70, G71, G72, plus the AIM part of G11. The AIM numbers are verified, but "Mode C veil" text also appears in 1-1-8 and 5-4-5, so it may be crowded out.
 **v1 ? items (5):** G102, G124, G170, G193, G195.
+**v2 ? items (1):** G286 (formerly N37).
 
 ## Held-out positive set
 | # | P | S | Query (as a pilot would type it) | Expected (any of) | Conf. | Notes |
@@ -229,11 +236,9 @@ Owner PRD §13 expanded. v0 (G01-G72, N01-N10) written 2026-12-08; v1 (G73-G251,
 | G84 | S | Q | Am I allowed to fly through a restricted area? | 91.133 [(a)]; AIM 3-4-3 | ✓ | text has "restricted area" |
 | G87 | S | Q | What do the hold short lines on the taxiway look like? | AIM 2-3-5 | ✓ | text has "holding position markings" |
 | G90 | S | Q | What color is the rotating beacon at a civilian airport? | AIM 2-1-9 | ✓ | text has "green" |
-| G93 | S | Q | Do my passengers have to wear seat belts during takeoff and landing? | 91.107 [(a)(3)] | ✓ | text has "safety belt" |
 | G96 | S | Q | What is the normal traffic pattern altitude? | AIM 4-3-3 | ✓ | text has "1,000 feet above ground level" |
 | G99 | S | Q | What does "line up and wait" mean? | AIM 5-2-5; P/CG "LINE UP AND WAIT (LUAW)" | ✓ | text has "Line up and wait" |
 | G102 | S | Q | What should I do if I get lost on a VFR cross-country? | AIM 6-2-1; AIM 6-3-2 | **?** | AIM 6-2-1 (radar help for VFR aircraft in difficulty) never says "lost"; 6-3-2 does ("if lost, last known position"); text has "lost" |
-| G105 | P | Q | Can my friends chip in for gas when I take them flying? | 61.113 [(c)] | ✓ | Paraphrase of G07: "chip in for gas" vs "pro rata share"; text has "pro rata share" |
 | G108 | P | Q | When do I need a type rating? | 61.31 [(a)] | ✓ | text has "type rating" |
 | G111 | P | Q | Do I have to carry my pilot certificate when I fly? | 61.3 [(a)] | ✓ | text has "physical possession" |
 | G114 | P | Q | Do I have to report a DUI to the FAA? | 61.15 [(e)] | ✓ | text has "motor vehicle action" |
@@ -249,7 +254,6 @@ Owner PRD §13 expanded. v0 (G01-G72, N01-N10) written 2026-12-08; v1 (G73-G251,
 | G144 | P | Q | Can a sport pilot fly at night? | 61.329 | ✓ | text has "night" |
 | G147 | P | Q | How high do I have to fly over a national park or wildlife refuge? | AIM 7-5-6 | ✓ | text has "2,000 feet" |
 | G150 | P | Q | What should I squawk in an emergency? | AIM 6-2-2 | ✓ | text has "7700" |
-| G153 | I | Q | What do I need to log every six months to stay IFR current? | 61.57 [(c)] | ✓ | Paraphrase of G08; text has "six instrument approaches" |
 | G156 | I | Q | How long is the long IFR cross-country for the instrument rating? | 61.65 [(d)] | ✓ | text has "250 nautical miles" |
 | G159 | I | Q | What's the minimum IFR altitude over mountains if there's no published minimum? | 91.177 [(a)] | ✓ | text has "2,000 feet" |
 | G162 | I | Q | Are there takeoff minimums for Part 91 IFR departures? | 91.175 [(f)] | ✓ | Trick question: 91.175(f) applies only to Parts 121, 125, 129 and 135, so Part 91 has no standard takeoff minimums; text has "takeoff minimums" |
@@ -258,10 +262,9 @@ Owner PRD §13 expanded. v0 (G01-G72, N01-N10) written 2026-12-08; v1 (G73-G251,
 | G171 | I | Q | When can I use GPS instead of an ADF or DME? | AIM 1-2-3 | ✓ | text has "substitut" |
 | G174 | I | Q | What is RVR and how is it measured? | AIM 7-1-13; P/CG "RUNWAY VISUAL RANGE (RVR)" | ✓ | text has "Runway Visual Range" |
 | G177 | I | Q | What has to be in an IFR flight plan? | 91.169 [(a)] | ✓ | text has "information" |
-| G180 | I | A | What is RVSM? | 91.180; AIM 4-6-1 | ✓ | text has "Reduced Vertical Separation Minimum" |
+| G180 | I | A | What is RVSM? | P/CG "REDUCED VERTICAL SEPARATION MINIMUM (RVSM) AIRSPACE"; Part 91 Appendix G; AIM 4-6-1 [b.]; 91.180 | ✓ | Corrected 2026-12-10 (QA re-check R9): the P/CG term and Appendix G Section 1 define RVSM (1,000 ft between FL 290 and FL 410); AIM 4-6-1 b. gives the FL 290-410 mandate; 91.180 is the operating rule and is kept. No bracket on Appendix G: its "Section N" headings have no paragraph path of their own (BUG-38). AIM 4-6-3/4-6-4/4-6-5/4-6-10 mention RVSM but assume the reader knows it, so they are not added; text has "Reduced Vertical Separation Minimum" |
 | G183 | I | A | What is a STAR? | AIM 5-4-1; P/CG "STANDARD TERMINAL ARRIVAL (STAR)" | ✓ | text has "Standard Terminal Arrival" |
 | G186 | I | A | What is a TAA on an approach chart? | AIM 5-4-5 | ✓ | text has "Terminal Arrival Area" |
-| G189 | I | Q | Lost comms in IMC, what altitude do I fly? | 91.185 [(c)]; AIM 6-4-1 | ✓ | Paraphrase of G12; text has "highest" |
 | G192 | C | Q | How old must I be to get a commercial certificate? | 61.123 [(a)] | ✓ | text has "18 years" |
 | G195 | C | Q | Do I need a Part 135 certificate to fly charters? | 119.5 | **?** | 119.5 is the certificate rule. A commercial pilot may expect 119.21/119.23 or Part 135 applicability instead; text has "air carrier certificate" |
 | G198 | C | K | Part 135 IFR PIC 1200 hours | 135.243 [(c)] | ✓ | text has "1,200 hours" |
@@ -278,12 +281,45 @@ Owner PRD §13 expanded. v0 (G01-G72, N01-N10) written 2026-12-08; v1 (G73-G251,
 | G231 | R | Q | Can one pilot fly more than one drone at a time? | 107.35 | ✓ | text has "more than one" |
 | G234 | R | Q | What's the max weight for a drone under Part 107? | 107.3; 107.1 | ✓ | text has "55 pounds" |
 | G237 | R | Q | Can I fly my drone above 400 feet next to a cell tower? | 107.51 [(b)] | ✓ | text has "400-foot radius" |
-| G240 | R | Q | What do I have to check before every drone flight? | 107.49 | ✓ | text has "preflight" |
+| G240 | R | Q | What do I have to check before every drone flight? | 107.49; 107.15 [(a)] | ✓ | 107.49 heading has "Preflight"; Corrected 2026-12-10 (QA re-check R9): 107.15(a) added, "Prior to each flight, the remote pilot in command must check the small unmanned aircraft system" |
 | G243 | R | A | What is a FRIA? | 89.205; 89.210; AIM 11-4-4 | ✓ | text has "FAA-recognized identification area" |
 | G246 | R | Q | Can I fly my drone in a TFR? | 107.47; 107.45 | ✓ | 107.47 points to 91.137-91.145 and 99.7; text has "91.137" |
 | G249 | R | Q | Can I fly my drone over moving cars? | 107.145 | ✓ | text has "moving vehicles" |
+| G252 | C | Q | Do I need to do clearing turns before practicing chandelles and lazy eights? | AIM 4-4-15 [f.4] | ✓ | Commercial maneuvers; text has "chandelles, lazy eights" |
+| G253 | C | Q | Can I use a technically advanced airplane instead of a complex for my commercial training? | 61.129 [(a)(3)(ii)] | ✓ | text has "technically advanced airplane" |
+| G254 | C | Q | What ground knowledge areas do I need to study for the commercial pilot written? | 61.125 [(b)] | ✓ | text has "aeronautical knowledge areas" |
+| G256 | C | Q | How many flight attendants does an airliner with 150 seats need? | 121.391 [(a)(4)] | ✓ | Numeric reasoning (150 seats = 2 + 1); text has "additional flight attendant" |
+| G257 | C | Q | What happens if I tell my airline I'm too fatigued to fly? | 117.5 [(b), (c)] | ✓ | text has "too fatigued" |
+| G258 | C | Q | What are the yearly flight time limits for airline pilots? | 117.23 [(b)]; 121.503 [(e)]; 121.515 | ✓ | Corrected 2026-12-10 (QA re-check 2 S7): 121.503(e) and 121.515 added, the Part 121 limits that still apply outside Part 117 (e.g. all-cargo); text has "1,000 hours" |
+| G259 | C | Q | Can the captain extend a flight duty period after a delay before takeoff? | 117.19 [(a)] | ✓ | text has "extend the maximum flight duty period" |
+| G260 | C | Q | How many hours do I need for a restricted ATP with an aviation degree? | 61.160 [(b)] | ✓ | R-ATP; text has "Bachelor's degree" |
+| G261 | C | A | What does the ATP CTP course include? | 61.156 | ✓ | "CTP" never appears in the text (synonym needed); text has "30 hours of classroom instruction" |
+| G262 | C | Q | How often does a Part 135 PIC need an instrument proficiency check? | 135.297 [(a)] | ✓ | text has "6th calendar month" |
+| G263 | C | K | Part 135 line check | 135.299 [(a)] | ✓ | text has "12th calendar month" |
+| G264 | C | Q | How many takeoffs and landings does a Part 135 captain need to carry passengers? | 135.247 [(a)] | ✓ | 61.57 states the same 90-day rule for all PICs but is not the Part 135 rule, so it is not listed; text has "three takeoffs and three landings" |
+| G265 | C | Q | How much fuel reserve does a Part 135 VFR flight need at night? | 135.209 [(a)(2)] | ✓ | text has "45 minutes" |
+| G266 | C | Q | Can I fly Part 135 passengers IFR single-pilot without a copilot? | 135.101; 135.105 | ✓ | "copilot" vs "second in command"; text has "autopilot" |
+| G267 | C | Q | Can a Part 135 flight take off IFR if the destination is forecast below minimums? | 135.219 | ✓ | text has "landing minimums" |
+| G268 | C | Q | When does a Part 91 jet need a second in command? | 91.531 [(a)] | ✓ | "jet" vs "type certificated for more than one required pilot"; text has "second in command" |
+| G269 | C | Q | How low can a Part 135 airplane fly VFR at night? | 135.203 [(a)(2)] | ✓ | text has "1,000 feet above the highest obstacle" |
+| G270 | C | Q | When do Part 135 pilots have to use oxygen in an unpressurized airplane? | 135.89 [(a)] | ✓ | text has "10,000 feet through 12,000 feet" |
+| G271 | I | Q | What does a cruise clearance let me do? | P/CG "CRUISE"; AIM 4-4-3 | ✓ | text has "intermediate altitude" |
+| G272 | I | Q | What does "descend at pilot's discretion" mean? | P/CG "PILOT'S DISCRETION"; AIM 4-4-10 [c.] | ✓ | text has "vacated an altitude" |
+| G273 | I | A | What is the MSA on an approach plate? | P/CG "MINIMUM SAFE ALTITUDE (MSA)"; P/CG "MSA"; AIM 5-4-5 [c.] | ✓ | P/CG "MSA" is a "See …" stub; text has "1,000 feet" |
+| G274 | I | Q | What does ATC mean by "resume own navigation"? | P/CG "RESUME OWN NAVIGATION" | ✓ | text has "navigational responsibility" |
+| G275 | I | Q | What do I have to comply with on a "climb via SID" clearance? | P/CG "CLIMB VIA"; AIM 5-2-9; AIM 4-4-12; AIM 5-5-9 [b.5.b] | ✓ | Corrected 2026-12-10 (QA re-check 2 S7): AIM 5-5-9 b.5.b added (same "Climb via SID" note as 4-4-12); text has "altitude restrictions" |
+| G276 | I | A | What is a VDP on a nonprecision approach? | AIM 5-4-5 [h.]; P/CG "VISUAL DESCENT POINT"; P/CG "VDP" | ✓ | P/CG "VDP" is a "See …" stub; text has "MDA" |
+| G277 | I | A | What is an EFC time in a hold? | P/CG "EXPECT FURTHER CLEARANCE (TIME)"; P/CG "EFC"; AIM 5-3-8 [a.] | ✓ | P/CG "EFC" is a "See …" stub; text has "clearance limit" |
+| G278 | I | Q | How many satellites does a GPS need for RAIM? | AIM 1-1-17 | ✓ | text has "minimum of 5 satellites" |
+| G279 | I | Q | Do I have to be IFR above 18,000 feet? | 91.135; AIM 3-2-2 [a., b.] | ✓ | 91.135 says IFR but not 18,000 (Class A is defined in 71.33 and AIM 3-2-2 a.); text has "IFR" |
+| G280 | I | Q | Can I refuse an ATC clearance I think is unsafe? | AIM 4-4-1 [b.]; 91.123 [(a)]; 91.3 | ✓ | "refuse" never appears; AIM 4-4-1 b. says to request an amended clearance; text has "amended clearance" |
+| G281 | I | Q | What's the maximum speed in a procedure turn? | AIM 5-4-9 | ✓ | text has "200 knots" |
+| G282 | I | Q | Can ATC vector me below the published MEA? | P/CG "MINIMUM VECTORING ALTITUDE (MVA)" | ✓ | text has "lower than the published MEA" |
+| G283 | I | Q | How far from the runway am I protected when circling to land? | AIM 5-4-20 | ✓ | text has "Circling approach protected areas" |
+| G284 | F | Q | How long must I have been a CFI before I can train new CFI applicants? | 61.195 [(h)] | ✓ | text has "24 calendar months" |
+| G285 | F | Q | Do CFI applicants have to study the fundamentals of instructing? | 61.185 [(a)(1)] | ✓ | text has "fundamentals of instructing" |
 
-**Count:** 59 held-out positives.
+**Count:** 88 held-out positives (55 from v1 + 33 new v2 rows, G252-G285 without G255).
 
 ## Negative set (expect "No strong match")
 | # | Query | Why it must not match | Kind |
@@ -318,7 +354,6 @@ Owner PRD §13 expanded. v0 (G01-G72, N01-N10) written 2026-12-08; v1 (G73-G251,
 | N33 | What is the best way to study for the private pilot written test? | Study advice | hard (61.35 / 61.105 knowledge test) |
 | N35 | What are Vx and Vy for a Diamond DA40? | POH data | hard |
 | N36 | How do I do a weight and balance for a Piper Archer? | POH / calculation | hard |
-| N37 | What is the takeoff distance of a Cessna 172 at 5,000 feet density altitude? | POH data | hard (AIM 7-6-7 density altitude text) |
 | N39 | Who won the Reno Air Races last year? | Off-topic | easy |
 | N40 | Which airlines pay flight attendants the most? | Careers / pay | hard (Part 121 flight attendant rules) |
 | N41 | How does the A320 hydraulic system work? | Aircraft systems manual | easy |
@@ -328,15 +363,15 @@ Owner PRD §13 expanded. v0 (G01-G72, N01-N10) written 2026-12-08; v1 (G73-G251,
 | N47 | Is it safe to fly through the Bermuda Triangle? | Off-topic | easy |
 | N48 | How many calories are in a banana? | Off-topic | easy |
 | N49 | python list comprehension syntax | Off-topic | easy |
-| N51 | When does Oshkosh AirVenture start this year? | Events | easy |
+| N51 | When does Oshkosh AirVenture start this year? | Events | hard (AIM 4-1-21 b.1 names "EAA AirVenture Oshkosh"; relabelled from easy 2026-12-10, QA re-check R9) |
 | N52 | How do I apply for an aviation scholarship? | Off-topic | easy |
 | N53 | Phoenix Sky Harbor airport parking rates | Off-topic | easy |
 | N55 | Who invented the airplane? | General knowledge | easy |
 | N56 | How much compensation do I get under EU261 for a delayed flight? | Passenger rights, non-US | hard |
-| N57 | What is the difference between common carriage and private carriage? | Defined in AC 120-12A, not in the v1 corpus | hard (Part 119 / 135 text) |
+| N57 | What is the difference between common carriage and private carriage? | Defined in AC 120-12A, not in the v1 corpus. Reviewed 2026-12-10 (QA R9): 119.5(h) and 119.23 use both terms without defining them. Kept, but arguable: don't move the RES-4 threshold for this row alone | hard (Part 119 / 135 text) |
 | N59 | What headset jack does a Cessna 172 use? | Aircraft equipment | easy |
 
-The hard negatives are where the RES-4 threshold gets tuned. If one of them shows a confident CFR card at rank 1, the threshold is too low. A negative must have **no** answer in the corpus. Three v1 drafts were dropped for that reason (filing a flight plan, density altitude, becoming a flight attendant: the AIM or Part 121 partly answers them).
+The hard negatives are where the RES-4 threshold gets tuned. If one of them shows a confident CFR card at rank 1, the threshold is too low. A negative must have **no** answer in the corpus. Three v1 drafts were dropped for that reason (filing a flight plan, density altitude, becoming a flight attendant: the AIM or Part 121 partly answers them). N37 (C172 takeoff distance at 5,000 ft density altitude) failed the same test on review 2026-12-10 (AIM 7-6-7 i. gives the generic figure) and became dev positive G286; the ID N37 is retired.
 
 ## Held-out negative set (expect "No strong match")
 | # | Query | Why it must not match | Kind |
@@ -349,11 +384,24 @@ The hard negatives are where the RES-4 threshold gets tuned. If one of them show
 | N34 | What are the ACS tolerances for steep turns on the private checkride? | ACS, not in the v1 corpus | hard (61.107, Part 61 Appendix A) |
 | N38 | What is the fuel burn of a Cessna 182 at 65 percent power? | POH data | hard (91.151 fuel) |
 | N42 | What is MCAS on the Boeing 737 MAX? | Aircraft systems / news | hard |
-| N46 | What is the pass rate for the private pilot checkride? | Statistics | hard (61.43 practical tests) |
+| N46 | What is the pass rate for the private pilot checkride? | Statistics. Reviewed 2026-12-10 (QA R9): 141.5(d) and 61.195(h)(2)(ii) set 80% pass-rate requirements for schools and instructors, not the national statistic. Kept | hard (61.43 practical tests) |
 | N50 | What's the frequency for Austin approach? | Chart / Chart Supplement data | hard (AIM approach control) |
 | N54 | How does a jet engine work? | General knowledge | easy |
 | N58 | How do I convert my FAA pilot certificate to an EASA licence? | Non-FAA regulator (the reverse of G67, which is in the corpus) | hard (61.75 foreign licence text) |
 | N60 | How do I get a refund on my airline ticket? | Passenger issue | easy |
+| N61 | How do I reset my iPhone to factory settings? | Off-topic | easy |
+| N62 | What is the capital of Australia? | General knowledge | easy |
+| N63 | How long should I boil an egg? | Off-topic | easy |
+| N64 | How do I file my federal income taxes? | Off-topic | easy (91.501 mentions "airport taxes" only) |
+| N65 | Best credit card for earning airline miles | Product shopping | easy |
+| N66 | How do I reset my email password? | Off-topic | easy |
+| N67 | What is the maximum demonstrated crosswind for a Cessna 172? | POH data | hard (P/CG CROSSWIND COMPONENT, AIM 4-3-3 wind text) |
+| N68 | How much does it cost to start a Part 135 charter company? | Cost; not regulatory | hard (Part 119 / 135 certification text) |
+| N69 | What are the EASA flight time limitations for airline crews? | Non-FAA regulator | hard (Part 117) |
+| N70 | Which regional airline has the best R-ATP pathway program? | Careers | hard (61.160) |
+| N71 | What is the V1 speed for a Boeing 737-800? | Aircraft performance data | hard (1.2 defines V1; 121.189 takeoff limits) |
+| N72 | What is the ICAO Annex 6 final reserve fuel rule? | Non-FAA standard | hard (91.167 / 121.639 fuel; ICAO terms in the P/CG) |
+| N73 | How much does a first class medical exam cost? | Price; not regulatory | hard (61.23 / Part 67) |
 
 ## Rules for growing the set (keeps the "no generated content" principle honest)
 - Questions may be drafted by people or by studio agents **offline** (PRD §8.3 allows a model to help produce training/eval questions). **Nothing from the gold set ships in the app.**

@@ -45,7 +45,8 @@
     "49 CFR 830.5",
     "49 CFR 830.10",
     "49 CFR 830.15",
-    "49 CFR 830.2"
+    "49 CFR 830.2",
+    "AIM 7-7-2"
    ],
    "uncertain": false,
    "split": "dev"
@@ -707,7 +708,8 @@
    "style": "Q",
    "q": "Is a prop strike an accident I have to report?",
    "expected": [
-    "49 CFR 830.2"
+    "49 CFR 830.2",
+    "49 CFR 830.5"
    ],
    "uncertain": false,
    "split": "dev"
@@ -925,7 +927,10 @@
    "style": "Q",
    "q": "What is a MOA and can I fly through one VFR?",
    "expected": [
-    "AIM 3-4-5"
+    "AIM 3-4-5",
+    "P/CG MILITARY OPERATIONS AREA",
+    "P/CG MOA",
+    "P/CG SPECIAL USE AIRSPACE"
    ],
    "uncertain": false,
    "split": "dev"
@@ -982,6 +987,17 @@
    "q": "What preflight action is required before every flight?",
    "expected": [
     "14 CFR 91.103"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G93",
+   "persona": "S",
+   "style": "Q",
+   "q": "Do my passengers have to wear seat belts during takeoff and landing?",
+   "expected": [
+    "14 CFR 91.107"
    ],
    "uncertain": false,
    "split": "dev"
@@ -1073,6 +1089,17 @@
    "q": "How close can I fly to another airplane?",
    "expected": [
     "14 CFR 91.111"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G105",
+   "persona": "P",
+   "style": "Q",
+   "q": "Can my friends chip in for gas when I take them flying?",
+   "expected": [
+    "14 CFR 61.113"
    ],
    "uncertain": false,
    "split": "dev"
@@ -1442,6 +1469,17 @@
    "split": "dev"
   },
   {
+   "id": "G153",
+   "persona": "I",
+   "style": "Q",
+   "q": "What do I need to log every six months to stay IFR current?",
+   "expected": [
+    "14 CFR 61.57"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
    "id": "G154",
    "persona": "I",
    "style": "A",
@@ -1540,7 +1578,9 @@
    "q": "What's the difference between a contact approach and a visual approach?",
    "expected": [
     "AIM 5-4-25",
-    "AIM 5-4-23"
+    "AIM 5-4-23",
+    "P/CG CONTACT APPROACH",
+    "P/CG VISUAL APPROACH"
    ],
    "uncertain": false,
    "split": "dev"
@@ -1551,7 +1591,9 @@
    "style": "Q",
    "q": "What does \"cleared for the option\" mean?",
    "expected": [
-    "AIM 4-3-23"
+    "AIM 4-3-23",
+    "P/CG CLEARED FOR THE OPTION",
+    "P/CG OPTION APPROACH"
    ],
    "uncertain": false,
    "split": "dev"
@@ -1717,6 +1759,18 @@
    "split": "dev"
   },
   {
+   "id": "G189",
+   "persona": "I",
+   "style": "Q",
+   "q": "Lost comms in IMC, what altitude do I fly?",
+   "expected": [
+    "14 CFR 91.185",
+    "AIM 6-4-1"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
    "id": "G190",
    "persona": "I",
    "style": "A",
@@ -1771,7 +1825,10 @@
    "style": "Q",
    "q": "What are the duty and rest limits for Part 135 pilots?",
    "expected": [
-    "14 CFR 135.267"
+    "14 CFR 135.267",
+    "14 CFR 135.265",
+    "14 CFR 135.263",
+    "14 CFR 135.261"
    ],
    "uncertain": false,
    "split": "dev"
@@ -2195,6 +2252,29 @@
    "split": "dev"
   },
   {
+   "id": "G255",
+   "persona": "C",
+   "style": "A",
+   "q": "What is the sterile cockpit rule?",
+   "expected": [
+    "14 CFR 121.542",
+    "14 CFR 135.100"
+   ],
+   "uncertain": false,
+   "split": "dev"
+  },
+  {
+   "id": "G286",
+   "persona": "P",
+   "style": "Q",
+   "q": "What is the takeoff distance of a Cessna 172 at 5,000 feet density altitude?",
+   "expected": [
+    "AIM 7-6-7"
+   ],
+   "uncertain": true,
+   "split": "dev"
+  },
+  {
    "id": "G75",
    "persona": "S",
    "style": "Q",
@@ -2262,17 +2342,6 @@
    "split": "holdout"
   },
   {
-   "id": "G93",
-   "persona": "S",
-   "style": "Q",
-   "q": "Do my passengers have to wear seat belts during takeoff and landing?",
-   "expected": [
-    "14 CFR 91.107"
-   ],
-   "uncertain": false,
-   "split": "holdout"
-  },
-  {
    "id": "G96",
    "persona": "S",
    "style": "Q",
@@ -2305,17 +2374,6 @@
     "AIM 6-3-2"
    ],
    "uncertain": true,
-   "split": "holdout"
-  },
-  {
-   "id": "G105",
-   "persona": "P",
-   "style": "Q",
-   "q": "Can my friends chip in for gas when I take them flying?",
-   "expected": [
-    "14 CFR 61.113"
-   ],
-   "uncertain": false,
    "split": "holdout"
   },
   {
@@ -2486,17 +2544,6 @@
    "split": "holdout"
   },
   {
-   "id": "G153",
-   "persona": "I",
-   "style": "Q",
-   "q": "What do I need to log every six months to stay IFR current?",
-   "expected": [
-    "14 CFR 61.57"
-   ],
-   "uncertain": false,
-   "split": "holdout"
-  },
-  {
    "id": "G156",
    "persona": "I",
    "style": "Q",
@@ -2591,8 +2638,10 @@
    "style": "A",
    "q": "What is RVSM?",
    "expected": [
-    "14 CFR 91.180",
-    "AIM 4-6-1"
+    "P/CG REDUCED VERTICAL SEPARATION MINIMUM (RVSM) AIRSPACE",
+    "14 CFR Part 91, Appendix G to Part 91",
+    "AIM 4-6-1",
+    "14 CFR 91.180"
    ],
    "uncertain": false,
    "split": "holdout"
@@ -2616,18 +2665,6 @@
    "q": "What is a TAA on an approach chart?",
    "expected": [
     "AIM 5-4-5"
-   ],
-   "uncertain": false,
-   "split": "holdout"
-  },
-  {
-   "id": "G189",
-   "persona": "I",
-   "style": "Q",
-   "q": "Lost comms in IMC, what altitude do I fly?",
-   "expected": [
-    "14 CFR 91.185",
-    "AIM 6-4-1"
    ],
    "uncertain": false,
    "split": "holdout"
@@ -2817,7 +2854,8 @@
    "style": "Q",
    "q": "What do I have to check before every drone flight?",
    "expected": [
-    "14 CFR 107.49"
+    "14 CFR 107.49",
+    "14 CFR 107.15"
    ],
    "uncertain": false,
    "split": "holdout"
@@ -2854,6 +2892,386 @@
    "q": "Can I fly my drone over moving cars?",
    "expected": [
     "14 CFR 107.145"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G252",
+   "persona": "C",
+   "style": "Q",
+   "q": "Do I need to do clearing turns before practicing chandelles and lazy eights?",
+   "expected": [
+    "AIM 4-4-15"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G253",
+   "persona": "C",
+   "style": "Q",
+   "q": "Can I use a technically advanced airplane instead of a complex for my commercial training?",
+   "expected": [
+    "14 CFR 61.129"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G254",
+   "persona": "C",
+   "style": "Q",
+   "q": "What ground knowledge areas do I need to study for the commercial pilot written?",
+   "expected": [
+    "14 CFR 61.125"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G256",
+   "persona": "C",
+   "style": "Q",
+   "q": "How many flight attendants does an airliner with 150 seats need?",
+   "expected": [
+    "14 CFR 121.391"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G257",
+   "persona": "C",
+   "style": "Q",
+   "q": "What happens if I tell my airline I'm too fatigued to fly?",
+   "expected": [
+    "14 CFR 117.5"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G258",
+   "persona": "C",
+   "style": "Q",
+   "q": "What are the yearly flight time limits for airline pilots?",
+   "expected": [
+    "14 CFR 117.23",
+    "14 CFR 121.503",
+    "14 CFR 121.515"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G259",
+   "persona": "C",
+   "style": "Q",
+   "q": "Can the captain extend a flight duty period after a delay before takeoff?",
+   "expected": [
+    "14 CFR 117.19"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G260",
+   "persona": "C",
+   "style": "Q",
+   "q": "How many hours do I need for a restricted ATP with an aviation degree?",
+   "expected": [
+    "14 CFR 61.160"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G261",
+   "persona": "C",
+   "style": "A",
+   "q": "What does the ATP CTP course include?",
+   "expected": [
+    "14 CFR 61.156"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G262",
+   "persona": "C",
+   "style": "Q",
+   "q": "How often does a Part 135 PIC need an instrument proficiency check?",
+   "expected": [
+    "14 CFR 135.297"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G263",
+   "persona": "C",
+   "style": "K",
+   "q": "Part 135 line check",
+   "expected": [
+    "14 CFR 135.299"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G264",
+   "persona": "C",
+   "style": "Q",
+   "q": "How many takeoffs and landings does a Part 135 captain need to carry passengers?",
+   "expected": [
+    "14 CFR 135.247"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G265",
+   "persona": "C",
+   "style": "Q",
+   "q": "How much fuel reserve does a Part 135 VFR flight need at night?",
+   "expected": [
+    "14 CFR 135.209"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G266",
+   "persona": "C",
+   "style": "Q",
+   "q": "Can I fly Part 135 passengers IFR single-pilot without a copilot?",
+   "expected": [
+    "14 CFR 135.101",
+    "14 CFR 135.105"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G267",
+   "persona": "C",
+   "style": "Q",
+   "q": "Can a Part 135 flight take off IFR if the destination is forecast below minimums?",
+   "expected": [
+    "14 CFR 135.219"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G268",
+   "persona": "C",
+   "style": "Q",
+   "q": "When does a Part 91 jet need a second in command?",
+   "expected": [
+    "14 CFR 91.531"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G269",
+   "persona": "C",
+   "style": "Q",
+   "q": "How low can a Part 135 airplane fly VFR at night?",
+   "expected": [
+    "14 CFR 135.203"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G270",
+   "persona": "C",
+   "style": "Q",
+   "q": "When do Part 135 pilots have to use oxygen in an unpressurized airplane?",
+   "expected": [
+    "14 CFR 135.89"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G271",
+   "persona": "I",
+   "style": "Q",
+   "q": "What does a cruise clearance let me do?",
+   "expected": [
+    "P/CG CRUISE",
+    "AIM 4-4-3"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G272",
+   "persona": "I",
+   "style": "Q",
+   "q": "What does \"descend at pilot's discretion\" mean?",
+   "expected": [
+    "P/CG PILOT'S DISCRETION",
+    "AIM 4-4-10"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G273",
+   "persona": "I",
+   "style": "A",
+   "q": "What is the MSA on an approach plate?",
+   "expected": [
+    "P/CG MINIMUM SAFE ALTITUDE (MSA)",
+    "P/CG MSA",
+    "AIM 5-4-5"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G274",
+   "persona": "I",
+   "style": "Q",
+   "q": "What does ATC mean by \"resume own navigation\"?",
+   "expected": [
+    "P/CG RESUME OWN NAVIGATION"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G275",
+   "persona": "I",
+   "style": "Q",
+   "q": "What do I have to comply with on a \"climb via SID\" clearance?",
+   "expected": [
+    "P/CG CLIMB VIA",
+    "AIM 5-2-9",
+    "AIM 4-4-12",
+    "AIM 5-5-9"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G276",
+   "persona": "I",
+   "style": "A",
+   "q": "What is a VDP on a nonprecision approach?",
+   "expected": [
+    "AIM 5-4-5",
+    "P/CG VISUAL DESCENT POINT",
+    "P/CG VDP"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G277",
+   "persona": "I",
+   "style": "A",
+   "q": "What is an EFC time in a hold?",
+   "expected": [
+    "P/CG EXPECT FURTHER CLEARANCE (TIME)",
+    "P/CG EFC",
+    "AIM 5-3-8"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G278",
+   "persona": "I",
+   "style": "Q",
+   "q": "How many satellites does a GPS need for RAIM?",
+   "expected": [
+    "AIM 1-1-17"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G279",
+   "persona": "I",
+   "style": "Q",
+   "q": "Do I have to be IFR above 18,000 feet?",
+   "expected": [
+    "14 CFR 91.135",
+    "AIM 3-2-2"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G280",
+   "persona": "I",
+   "style": "Q",
+   "q": "Can I refuse an ATC clearance I think is unsafe?",
+   "expected": [
+    "AIM 4-4-1",
+    "14 CFR 91.123",
+    "14 CFR 91.3"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G281",
+   "persona": "I",
+   "style": "Q",
+   "q": "What's the maximum speed in a procedure turn?",
+   "expected": [
+    "AIM 5-4-9"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G282",
+   "persona": "I",
+   "style": "Q",
+   "q": "Can ATC vector me below the published MEA?",
+   "expected": [
+    "P/CG MINIMUM VECTORING ALTITUDE (MVA)"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G283",
+   "persona": "I",
+   "style": "Q",
+   "q": "How far from the runway am I protected when circling to land?",
+   "expected": [
+    "AIM 5-4-20"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G284",
+   "persona": "F",
+   "style": "Q",
+   "q": "How long must I have been a CFI before I can train new CFI applicants?",
+   "expected": [
+    "14 CFR 61.195"
+   ],
+   "uncertain": false,
+   "split": "holdout"
+  },
+  {
+   "id": "G285",
+   "persona": "F",
+   "style": "Q",
+   "q": "Do CFI applicants have to study the fundamentals of instructing?",
+   "expected": [
+    "14 CFR 61.185"
    ],
    "uncertain": false,
    "split": "holdout"
@@ -3041,12 +3459,6 @@
    "split": "dev"
   },
   {
-   "id": "N37",
-   "q": "What is the takeoff distance of a Cessna 172 at 5,000 feet density altitude?",
-   "kind": "hard (AIM 7-6-7 density altitude text)",
-   "split": "dev"
-  },
-  {
    "id": "N39",
    "q": "Who won the Reno Air Races last year?",
    "kind": "easy",
@@ -3103,7 +3515,7 @@
   {
    "id": "N51",
    "q": "When does Oshkosh AirVenture start this year?",
-   "kind": "easy",
+   "kind": "hard (AIM 4-1-21 b.1 names \"EAA AirVenture Oshkosh\"; relabelled from easy 2026-12-10, QA re-check R9)",
    "split": "dev"
   },
   {
@@ -3218,6 +3630,84 @@
    "id": "N60",
    "q": "How do I get a refund on my airline ticket?",
    "kind": "easy",
+   "split": "holdout"
+  },
+  {
+   "id": "N61",
+   "q": "How do I reset my iPhone to factory settings?",
+   "kind": "easy",
+   "split": "holdout"
+  },
+  {
+   "id": "N62",
+   "q": "What is the capital of Australia?",
+   "kind": "easy",
+   "split": "holdout"
+  },
+  {
+   "id": "N63",
+   "q": "How long should I boil an egg?",
+   "kind": "easy",
+   "split": "holdout"
+  },
+  {
+   "id": "N64",
+   "q": "How do I file my federal income taxes?",
+   "kind": "easy (91.501 mentions \"airport taxes\" only)",
+   "split": "holdout"
+  },
+  {
+   "id": "N65",
+   "q": "Best credit card for earning airline miles",
+   "kind": "easy",
+   "split": "holdout"
+  },
+  {
+   "id": "N66",
+   "q": "How do I reset my email password?",
+   "kind": "easy",
+   "split": "holdout"
+  },
+  {
+   "id": "N67",
+   "q": "What is the maximum demonstrated crosswind for a Cessna 172?",
+   "kind": "hard (P/CG CROSSWIND COMPONENT, AIM 4-3-3 wind text)",
+   "split": "holdout"
+  },
+  {
+   "id": "N68",
+   "q": "How much does it cost to start a Part 135 charter company?",
+   "kind": "hard (Part 119 / 135 certification text)",
+   "split": "holdout"
+  },
+  {
+   "id": "N69",
+   "q": "What are the EASA flight time limitations for airline crews?",
+   "kind": "hard (Part 117)",
+   "split": "holdout"
+  },
+  {
+   "id": "N70",
+   "q": "Which regional airline has the best R-ATP pathway program?",
+   "kind": "hard (61.160)",
+   "split": "holdout"
+  },
+  {
+   "id": "N71",
+   "q": "What is the V1 speed for a Boeing 737-800?",
+   "kind": "hard (1.2 defines V1; 121.189 takeoff limits)",
+   "split": "holdout"
+  },
+  {
+   "id": "N72",
+   "q": "What is the ICAO Annex 6 final reserve fuel rule?",
+   "kind": "hard (91.167 / 121.639 fuel; ICAO terms in the P/CG)",
+   "split": "holdout"
+  },
+  {
+   "id": "N73",
+   "q": "How much does a first class medical exam cost?",
+   "kind": "hard (61.23 / Part 67)",
    "split": "holdout"
   }
  ]
