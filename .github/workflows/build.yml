@@ -51,6 +51,8 @@ jobs:
           path: build/cache/http
           key: http-${{ steps.day.outputs.day }}-${{ github.run_id }}
           restore-keys: http-${{ steps.day.outputs.day }}-
+      - name: Pipeline unit tests
+        run: python -m unittest discover -s pipeline/tests
       - name: Fetch sources (polite, 2 s between requests)
         run: python pipeline/fetch_sources.py --refresh-titles
       - name: Parse
@@ -63,14 +65,21 @@ jobs:
         run: python pipeline/calibrate.py | tee build/reports/calibrate.txt
       - name: QA gates + unsigned manifest
         run: python pipeline/sign.py --unsigned --pack-version ${{ steps.v.outputs.version }}
-      - name: Gold-set bar (R@5 >= 0.90)
+      - name: Gold-set bar (dev R@5 >= 0.90; held-out reported, never gated or calibrated on)
         run: |
           python - <<'PY'
-          import json, sys
+          import json, os, sys
           r = json.load(open("build/reports/eval_python.json"))
-          r5 = r.get("R@5")
-          print("gold-set R@5:", r5)
-          sys.exit(0 if r5 is not None and r5 >= 0.90 else 1)
+          lines = [f"gold set sha256 {r['gold_set_sha256']}; weak threshold {r['weak_threshold']:.4f} ({r['calibrated_on']})"]
+          for name in ("dev", "holdout"):
+              s = r[name]
+              lines.append(f"{name}: n={s['n']} R@1 {s['R@1']:.3f} R@5 {s['R@5']:.3f} R@10 {s['R@10']:.3f}, "
+                           f"negatives flagged {s['negatives_flagged']}/{s['negatives']}")
+          print("\n".join(lines))
+          open("build/reports/goldset_summary.txt", "w").write("\n".join(lines) + "\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("### Gold set\n" + "\n".join(f"- {l}" for l in lines) + "\n")
+          sys.exit(0 if r["dev"]["R@5"] >= 0.90 else 1)
           PY
       - name: Update the embedding cache asset
         env: { GH_TOKEN: "${{ github.token }}" }
@@ -89,7 +98,7 @@ jobs:
           v=${{ steps.v.outputs.version }}
           d=reports/pack-$v
           mkdir -p $d
-          cp build/reports/qa.json build/reports/eval_python.json build/reports/pack_metrics.json build/reports/calibrate.txt $d/ 2>/dev/null || true
+          cp build/reports/qa.json build/reports/eval_python.json build/reports/pack_metrics.json build/reports/calibrate.txt build/reports/goldset_summary.txt $d/ 2>/dev/null || true
           cp Tests/Fixtures/reference_eval.json Tests/Fixtures/citations_corpus.json $d/ 2>/dev/null || true
           python - "$v" "$GITHUB_RUN_ID" > $d/build.json <<'PY'
           import json, sys
@@ -104,5 +113,12 @@ jobs:
           git add reports state 2>/dev/null || git add reports
           git commit -m "Pack $v: QA report"
           git push -u origin content/pack-$v
-          gh pr create --title "Content pack $v" --body "Built by run $GITHUB_RUN_ID. QA gates and gold set passed (see reports/pack-$v). Tier 1: publishing needs the \`tier1-approved\` label from the studio QA agent; nothing is published automatically." --label "tier1-pending" || \
-          gh pr create --title "Content pack $v" --body "Built by run $GITHUB_RUN_ID. QA gates and gold set passed (see reports/pack-$v). Tier 1: publishing needs the \`tier1-approved\` label."
+          gold=$(sed 's/^/- /' build/reports/goldset_summary.txt)
+          body="Built by run $GITHUB_RUN_ID. QA gates and gold set passed (see reports/pack-$v).
+
+          Gold set:
+          $gold
+
+          Tier 1: publishing needs the \`tier1-approved\` label from the studio QA agent; nothing is published automatically."
+          gh pr create --title "Content pack $v" --body "$body" --label "tier1-pending" || \
+          gh pr create --title "Content pack $v" --body "$body"

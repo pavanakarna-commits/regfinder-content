@@ -235,7 +235,7 @@ def fetch_aim_pdf() -> dict:
 
 def posted_aim_editions(refresh: bool) -> list[str]:
     """Effective dates (M/D/YYYY) of AIM editions the FAA publications page currently links (HTML or PDF)."""
-    html = C.http_get(C.CONFIG["aim_pdf"]["publications"], refresh=refresh).decode("utf-8", "replace")
+    html = C.http_get(C.CONFIG["aim_pdf"]["publications"], refresh=refresh, expect="html").decode("utf-8", "replace")
     text = C.norm_ws(BeautifulSoup(html, "lxml").get_text(" "))
     dates = re.findall(r"Aeronautical Information Manual \(\s*AIM\s*\)[^()]{0,80}\(\s*(?:HTML|PDF)\s*\)\s*\(effective (\d{1,2}/\d{1,2}/\d{4})\)", text)
     return sorted(set(dates))

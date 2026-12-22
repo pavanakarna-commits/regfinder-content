@@ -103,7 +103,14 @@ def main() -> None:
         return round(sum(1 for x in xs if x["weak"]) / max(1, len(xs)), 3)
 
     dev_ranks, hold_ranks = ranks[:nd], ranks[nd:]
-    rep = {"R@1": recall(dev_ranks, 1), "R@5": recall(dev_ranks, 5), "R@10": recall(dev_ranks, 10),
+
+    def split_report(rs, split):
+        xs = [x for x in neg if x["split"] == split]
+        return {"n": len(rs), "R@1": recall(rs, 1), "R@5": recall(rs, 5), "R@10": recall(rs, 10),
+                "negatives": len(xs), "negatives_flagged": sum(1 for x in xs if x["weak"])}
+
+    rep = {"gold_set_sha256": C.sha256_file(C.FIXTURES / "goldset.json"), "calibrated_on": "dev negatives + spike out-of-corpus only",
+           "dev": split_report(dev_ranks, "dev"), "holdout": split_report(hold_ranks, "holdout"),"R@1": recall(dev_ranks, 1), "R@5": recall(dev_ranks, 5), "R@10": recall(dev_ranks, 10),
            "split": "dev (gates); held-out reported separately",
            "holdout_R@5": recall(hold_ranks, 5), "holdout_negatives_weak_rate": flag_rate("holdout"),
            "weak_threshold": thr, "calibration_n": len(o),

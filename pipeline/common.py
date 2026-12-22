@@ -46,15 +46,69 @@ def _sess():
     return _session
 
 
-def http_get(url: str, *, refresh: bool = False, timeout: int = 120) -> bytes:
-    """GET with an on-disk cache and >= 2 s between network requests."""
+EXPECT_BY_EXT = {"xml": "xml", "json": "json", "html": "html", "htm": "html", "png": "png", "gif": "gif",
+                 "jpg": "jpeg", "jpeg": "jpeg", "svg": "svg", "pdf": "pdf", "css": "css"}
+
+
+def expected_kind(url: str) -> str | None:
+    """What a URL should return, from its file extension (query ignored); None = unknown, not checked."""
+    last = url.split("?", 1)[0].split("#", 1)[0].rsplit("/", 1)[-1]
+    return EXPECT_BY_EXT.get(last.rsplit(".", 1)[-1].lower()) if "." in last else None
+
+
+def body_problem(body: bytes, content_type: str, expect: str | None) -> str | None:
+    """Why `body` isn't a `expect` response (e.g. an HTML error or bot page where XML was asked for), or None if it is.
+    Such a response is never cached: a cached error page would be served as the document on every later run."""
+    if expect is None:
+        return None
+    ct = (content_type or "").split(";", 1)[0].strip().lower()
+    head = body[:2048].lstrip(b"\xef\xbb\xbf \t\r\n").lower()
+    looks_html = head.startswith((b"<!doctype html", b"<html")) or b"<html" in head[:512]
+    if not body:
+        return "empty body"
+    if expect == "html":
+        return None if looks_html or "html" in ct else f"not HTML (content type {ct or 'none'})"
+    if expect != "css" and ("html" in ct or looks_html):
+        return f"HTML where {expect} was expected (content type {ct or 'none'})"
+    if expect == "xml":
+        from lxml import etree
+        try:
+            etree.fromstring(body)
+        except etree.XMLSyntaxError as e:
+            return f"not well-formed XML: {e}"
+        return None
+    if expect == "json":
+        try:
+            json.loads(body)
+        except ValueError as e:
+            return f"not JSON: {e}"
+        return None
+    magic = {"png": (b"\x89png\r\n\x1a\n",), "gif": (b"gif87a", b"gif89a"), "jpeg": (b"\xff\xd8\xff",), "pdf": (b"%pdf-",)}
+    if expect in magic:
+        return None if body[:8].lower().startswith(magic[expect]) else f"not a {expect} file"
+    if expect == "svg":
+        return None if b"<svg" in head else "not an SVG file"
+    return None
+
+
+def http_get(url: str, *, refresh: bool = False, timeout: int = 120, expect: str | None = "auto") -> bytes:
+    """GET with an on-disk cache and >= 2 s between network requests. The body must be what the URL promises
+    (`expect`, by default from the extension; see body_problem); a mismatch is retried like a 5xx, never cached, and
+    raises if it persists. A cached body that fails the same check is a cache miss."""
     global _last
     CACHE.mkdir(parents=True, exist_ok=True)
     key = hashlib.sha1(url.encode()).hexdigest()
     body_p, meta_p = CACHE / f"{key}.bin", CACHE / f"{key}.meta.json"
+    kind = expected_kind(url) if expect == "auto" else expect
     if body_p.exists() and not refresh:
-        stats["cache"] += 1
-        return body_p.read_bytes()
+        cached = body_p.read_bytes()
+        ct = (json.loads(meta_p.read_text()).get("headers", {}).get("Content-Type", "") if meta_p.exists() else "")
+        if body_problem(cached, ct, kind) is None:
+            stats["cache"] += 1
+            return cached
+        body_p.unlink()  # a bad body cached before this check existed
+        meta_p.unlink(missing_ok=True)
+    problem = ""
     for attempt in range(5):
         wait = MIN_INTERVAL - (time.time() - _last)
         if wait > 0:
@@ -66,6 +120,10 @@ def http_get(url: str, *, refresh: bool = False, timeout: int = 120) -> bytes:
             time.sleep(10 * (attempt + 1))
             continue
         r.raise_for_status()
+        problem = body_problem(r.content, r.headers.get("Content-Type", ""), kind) or ""
+        if problem:
+            time.sleep(10 * (attempt + 1))
+            continue
         body_p.write_bytes(r.content)
         meta_p.write_text(json.dumps({
             "url": url, "status": r.status_code, "fetched": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
@@ -74,7 +132,7 @@ def http_get(url: str, *, refresh: bool = False, timeout: int = 120) -> bytes:
         }, indent=1))
         stats["bytes"] += len(r.content)
         return r.content
-    raise RuntimeError(f"giving up on {url}")
+    raise RuntimeError(f"giving up on {url}" + (f": {problem}" if problem else ""))
 
 
 def http_meta(url: str) -> dict:
