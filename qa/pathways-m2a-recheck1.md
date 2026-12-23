@@ -128,3 +128,30 @@ Only P01 (E3, and E8 if taken) and P13 (N6) change. Re-check only those nodes an
 
 ## Scripts
 I ran my own scripts from the session scratchpad (not committed): an exact-substring span checker, a gold expected-graph and must-cite comparator, a per-basis-view graph and grounding checker, and a coverage calculator.
+
+## Addendum: P01 and P13 v4 (`43c1c8c`), re-checked 2026-12-23
+
+| Pathway | Verdict | Check block |
+|---|---|---|
+| P01 v4 | **PASS** | filled |
+| P13 v4 | **PASS** | filled |
+
+- **Fixes:** the diff from `a90a7f2` to `43c1c8c` is exactly R1-P01-1 (E3), the E8 recommendation and R1-P13-1 (N6), word for word. Nothing else in the two files changed apart from `version` and `authoring.review`. All three are correct in law:
+  - E3: 61.87(o)(3) is the endorsement by an instructor "who gave the training within the 90-day period preceding the date of the flight".
+  - E8: 61.39(a)(6)(iii) is "Has demonstrated satisfactory knowledge…".
+  - N6: 61.57(a)(1) covers aircraft "carrying persons or … certificated for more than one pilot flight crewmember".
+- **Full re-read:** I re-read every node again against the cited paragraphs and their neighbours: P01 E1–E10 and the E2 flag; P13 N1–N7 and the N3 flag. Nothing permissive, no unsupported claims, and every number is in a highlight on the node or an ancestor. No basis tags, so there's a single view.
+- **Mechanics:**
+  - `pathways.py check` (wip/m2a `befdaae`) against pack 14: **0 errors**, 14 pathways, 689 spans. Before signing, the only warnings were "check.at missing" on P01 and P13.
+  - My own span checker: 53/53 spans exact, unique and 3–60 words, 1–3 per cite, all keys active, no cite over the cap.
+  - My view checker: acyclic, connected, grounded.
+  - Corpus MD5 unchanged.
+- **Gold set (action for the gold-doc owner, not content):**
+  - `docs/PATHWAY-GOLD.md` @ `befdaae` still lists P01 and P13 as **v3**. The files are v4, and the doc says to regenerate whenever `version` changes.
+  - Everything else matches: node count, ids, order, kinds, cites and flags, and all 12 P01/P13 must-cite rows.
+  - Only the two version headers need bumping (and the header's v4 note). The snapshot tests (PG-001 P26, PG-002 P27) are unaffected.
+- **Non-gating, next content revision (P01 E3):** E3 cites 61.87(o)(1) and (o)(3) but not (o)(2), night navigation training "in the vicinity of the airport". The v4 summary ("night training at the airport where the solo will be flown") is my recheck-1 wording, and it fits (o)(1). It doesn't say "only", so it isn't permissive.
+  - **Suggested addition:** cite `14 CFR 61.87` `(o)(2)` with span `Navigation training at night in the vicinity of the airport`. It's script-checked: unique and 10 words, and the paragraph is 18 words, so it's exempt from the cap.
+  - **Suggested summary:** "…needs night flight training at the airport where the solo will be flown and night navigation training near it, and its own make-and-model endorsement…".
+
+With this, all 14 M2a pathways carry a QA check block for pack 14.
