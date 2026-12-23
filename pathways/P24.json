@@ -10,14 +10,22 @@
     "I'm instrument rated, what do I need for my commercial ASEL"
   ],
   "startAt": [
-    "M0"
+    {
+      "id": "M0",
+      "label": "Private + IR",
+      "holds": "instrument"
+    }
+  ],
+  "bases": [
+    "61",
+    "141"
   ],
   "nodes": [
     {
       "id": "M0",
       "kind": "milestone",
       "label": "Commercial pilot, airplane single-engine",
-      "summary": "Commercial needs age 18 and at least 250 hours of flight time.",
+      "summary": "Commercial needs age 18.",
       "cites": [
         {
           "key": "14 CFR 61.123",
@@ -25,15 +33,6 @@
           "spans": [
             {
               "text": "18 years of age"
-            }
-          ]
-        },
-        {
-          "key": "14 CFR 61.129",
-          "path": "(a)",
-          "spans": [
-            {
-              "text": "must log at least 250 hours of flight time as a pilot"
             }
           ]
         }
@@ -83,10 +82,10 @@
       ]
     },
     {
-      "id": "R3",
+      "id": "R3g",
       "kind": "requirement",
-      "label": "Ground training, endorsement, knowledge test",
-      "summary": "Log ground training or home study, get the endorsement and pass the knowledge test.",
+      "label": "Part 61: Ground training or home study",
+      "summary": "Log ground training from an instructor or complete a home-study course.",
       "cites": [
         {
           "key": "14 CFR 61.125",
@@ -96,7 +95,16 @@
               "text": "receive and log ground training from an authorized instructor, or complete a home-study course"
             }
           ]
-        },
+        }
+      ],
+      "basis": "61"
+    },
+    {
+      "id": "R3",
+      "kind": "requirement",
+      "label": "Knowledge test endorsement and test",
+      "summary": "Get the endorsement and pass the knowledge test.",
+      "cites": [
         {
           "key": "14 CFR 61.123",
           "path": "(c)",
@@ -120,9 +128,18 @@
     {
       "id": "R4",
       "kind": "requirement",
-      "label": "100 h powered, 100 h PIC, 50 h cross-country",
-      "summary": "Within the 250 hours: 100 in powered aircraft and 100 as pilot in command, including 50 cross-country.",
+      "label": "Part 61: 250 h total: 100 powered, 100 PIC",
+      "summary": "Log at least 250 hours, with 100 in powered aircraft and 100 as pilot in command.",
       "cites": [
+        {
+          "key": "14 CFR 61.129",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must log at least 250 hours of flight time as a pilot"
+            }
+          ]
+        },
         {
           "key": "14 CFR 61.129",
           "path": "(a)(1)",
@@ -140,7 +157,16 @@
               "text": "100 hours of pilot-in-command flight time"
             }
           ]
-        },
+        }
+      ],
+      "basis": "61"
+    },
+    {
+      "id": "R4b",
+      "kind": "requirement",
+      "label": "Part 61: 50 h cross-country as pilot in command",
+      "summary": "The pilot-in-command time includes 50 hours of cross-country.",
+      "cites": [
         {
           "key": "14 CFR 61.129",
           "path": "(a)(2)(ii)",
@@ -150,12 +176,13 @@
             }
           ]
         }
-      ]
+      ],
+      "basis": "61"
     },
     {
       "id": "R5",
       "kind": "requirement",
-      "label": "20 h training: 10 instrument, 10 complex/TAA",
+      "label": "Part 61: 20 h training: 10 instrument, 10 complex/TAA",
       "summary": "The 20 hours of training include 10 hours of instrument training and 10 hours in a complex, turbine or technically advanced airplane.",
       "cites": [
         {
@@ -185,12 +212,13 @@
             }
           ]
         }
-      ]
+      ],
+      "basis": "61"
     },
     {
       "id": "R6",
       "kind": "requirement",
-      "label": "Dual 2-hour cross-countries, day and night",
+      "label": "Part 61: Dual 2-hour cross-countries, day and night",
       "summary": "Fly one 2-hour dual cross-country by day and one by night.",
       "cites": [
         {
@@ -211,32 +239,34 @@
             }
           ]
         }
-      ]
+      ],
+      "basis": "61"
     },
     {
       "id": "R7",
       "kind": "requirement",
-      "label": "3 h checkride prep within 2 months",
-      "summary": "Fly 3 hours of test preparation with an instructor within the 2 calendar months before the test.",
+      "label": "Part 61: 3 h checkride prep within 2 months",
+      "summary": "Fly 3 hours in a single-engine airplane within the 2 calendar months before the test.",
       "cites": [
         {
           "key": "14 CFR 61.129",
           "path": "(a)(3)(v)",
           "spans": [
             {
-              "text": "Three hours in a single-engine airplane with an authorized instructor"
+              "text": "Three hours in a single-engine airplane"
             },
             {
               "text": "within the preceding 2 calendar months"
             }
           ]
         }
-      ]
+      ],
+      "basis": "61"
     },
     {
       "id": "R8",
       "kind": "requirement",
-      "label": "10 h solo or PIC: 300 nm cross-country, night",
+      "label": "Part 61: 10 h solo or PIC: 300 nm cross-country, night",
       "summary": "Fly 10 hours solo or as pilot in command with an instructor, including a 300 nautical mile cross-country and 5 hours at night with 10 takeoffs and 10 landings.",
       "cites": [
         {
@@ -266,7 +296,8 @@
             }
           ]
         }
-      ]
+      ],
+      "basis": "61"
     },
     {
       "id": "R9",
@@ -293,44 +324,130 @@
           ]
         }
       ]
+    },
+    {
+      "id": "D1",
+      "kind": "requirement",
+      "label": "Part 141 course: 120 h training, 55 h dual",
+      "summary": "A Part 141 course has at least 120 hours of training, with 55 hours from an instructor.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix D to Part 141",
+          "path": "Section 4(a)(1)",
+          "spans": [
+            {
+              "text": "120 hours of training if the course is for an airplane"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix D to Part 141",
+          "path": "Section 4(b)(1)",
+          "spans": [
+            {
+              "text": "55 hours of flight training from a certificated flight instructor"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "D2",
+      "kind": "requirement",
+      "label": "Part 141 course: 35 h ground training",
+      "summary": "The course includes at least 35 hours of ground training.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix D to Part 141",
+          "path": "Section 3(a)(1)",
+          "spans": [
+            {
+              "text": "35 hours of training if the course is for an airplane category rating"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "D3",
+      "kind": "requirement",
+      "label": "Course graduate: practical test within 60 days",
+      "summary": "A graduate is considered to meet the experience requirements if he passes the practical test within 60 days of graduating.",
+      "cites": [
+        {
+          "key": "14 CFR 61.71",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "is considered to have met the applicable aeronautical experience"
+            },
+            {
+              "text": "within the 60-day period after the date of graduation"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
     }
   ],
   "edges": [
     [
-      "M0",
-      "R1"
+      "R1",
+      "M0"
     ],
     [
-      "M0",
-      "R2"
+      "R2",
+      "M0"
     ],
     [
-      "M0",
-      "R3"
+      "R3g",
+      "M0"
     ],
     [
-      "M0",
-      "R4"
+      "R3",
+      "M0"
     ],
     [
-      "M0",
-      "R5"
+      "R4",
+      "M0"
     ],
     [
-      "M0",
-      "R6"
+      "R4b",
+      "M0"
     ],
     [
-      "M0",
-      "R7"
+      "R5",
+      "M0"
     ],
     [
-      "M0",
-      "R8"
+      "R6",
+      "M0"
     ],
     [
-      "M0",
-      "R9"
+      "R7",
+      "M0"
+    ],
+    [
+      "R8",
+      "M0"
+    ],
+    [
+      "R9",
+      "M0"
+    ],
+    [
+      "D1",
+      "M0"
+    ],
+    [
+      "D2",
+      "M0"
+    ],
+    [
+      "D3",
+      "M0"
     ]
   ],
   "flags": [],

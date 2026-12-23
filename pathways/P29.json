@@ -43,7 +43,7 @@
     {
       "id": "Q2",
       "kind": "limit",
-      "label": "Restricted ATP is limited",
+      "label": "First officer: a restricted ATP is limited",
       "summary": "A restricted ATP may not act as pilot in command in these operations or serve as second in command on three-pilot crews.",
       "cites": [
         {
@@ -104,7 +104,7 @@
     {
       "id": "Q4",
       "kind": "limit",
-      "label": "Military credit toward the 1,000 h",
+      "label": "Captain: military credit toward the 1,000 h",
       "summary": "Up to 500 hours of military time may count if flown as pilot in command in multiengine turbine fixed-wing or powered-lift aircraft with more than one pilot.",
       "cites": [
         {
@@ -277,19 +277,19 @@
   ],
   "edges": [
     [
-      "Q1",
+      "G",
       "Q2"
     ],
     [
-      "Q1",
+      "G",
       "Q6"
     ],
     [
-      "Q3",
+      "G",
       "Q4"
     ],
     [
-      "Q3",
+      "G",
       "Q7"
     ],
     [

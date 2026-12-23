@@ -10,7 +10,15 @@
     "I have my private, what do I need to get instrument rated"
   ],
   "startAt": [
-    "M0"
+    {
+      "id": "M0",
+      "label": "Private",
+      "holds": "private"
+    }
+  ],
+  "bases": [
+    "61",
+    "141"
   ],
   "nodes": [
     {
@@ -33,7 +41,7 @@
     {
       "id": "R1",
       "kind": "requirement",
-      "label": "Ground training or home study",
+      "label": "Part 61: Ground training or home study",
       "summary": "Log ground training from an instructor or complete a home-study course.",
       "cites": [
         {
@@ -45,7 +53,8 @@
             }
           ]
         }
-      ]
+      ],
+      "basis": "61"
     },
     {
       "id": "R2",
@@ -85,7 +94,7 @@
     {
       "id": "R3",
       "kind": "requirement",
-      "label": "50 h cross-country as pilot in command",
+      "label": "Part 61: 50 h cross-country as pilot in command",
       "summary": "Log 50 hours of cross-country time as pilot in command, 10 of them in an airplane.",
       "cites": [
         {
@@ -100,12 +109,13 @@
             }
           ]
         }
-      ]
+      ],
+      "basis": "61"
     },
     {
       "id": "R4",
       "kind": "requirement",
-      "label": "40 h instrument time, 15 h with a CFII",
+      "label": "Part 61: 40 h instrument time, 15 h with a CFII",
       "summary": "Log 40 hours of actual or simulated instrument time, 15 of them from an instrument-airplane instructor.",
       "cites": [
         {
@@ -120,12 +130,13 @@
             }
           ]
         }
-      ]
+      ],
+      "basis": "61"
     },
     {
       "id": "R5",
       "kind": "requirement",
-      "label": "3 h within 2 months, 250 nm IFR cross-country",
+      "label": "Part 61: 3 h within 2 months, 250 nm IFR cross-country",
       "summary": "Include 3 hours of instrument training within 2 calendar months of the test and a 250 nautical mile IFR cross-country.",
       "cites": [
         {
@@ -149,7 +160,8 @@
             }
           ]
         }
-      ]
+      ],
+      "basis": "61"
     },
     {
       "id": "R6",
@@ -180,7 +192,7 @@
     {
       "id": "R7",
       "kind": "limit",
-      "label": "Simulator and training-device credit cap",
+      "label": "Part 61: Simulator and training-device credit cap",
       "summary": "Generally no more than 20 hours of device instrument time count.",
       "cites": [
         {
@@ -192,37 +204,116 @@
             }
           ]
         }
-      ]
+      ],
+      "basis": "61"
+    },
+    {
+      "id": "C1",
+      "kind": "requirement",
+      "label": "Part 141 course: 30 h ground, 35 h instrument",
+      "summary": "A Part 141 course has at least 30 hours of ground training and 35 hours of instrument training.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 3(a)(1)",
+          "spans": [
+            {
+              "text": "30 hours of training if the course is for an initial instrument rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 4(a)(1)",
+          "spans": [
+            {
+              "text": "35 hours of instrument training if the course is for an initial instrument rating"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "C2",
+      "kind": "limit",
+      "label": "Part 141 course: simulator credit limit",
+      "summary": "Full flight simulator credit can't exceed 50 percent of the course's flight training hours.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 4(b)(2)",
+          "spans": [
+            {
+              "text": "cannot exceed 50 percent of the total flight training hour requirements"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "C3",
+      "kind": "requirement",
+      "label": "Course graduate: practical test within 60 days",
+      "summary": "A graduate is considered to meet the experience requirements if he passes the practical test within 60 days of graduating.",
+      "cites": [
+        {
+          "key": "14 CFR 61.71",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "is considered to have met the applicable aeronautical experience"
+            },
+            {
+              "text": "within the 60-day period after the date of graduation"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
     }
   ],
   "edges": [
     [
-      "M0",
-      "R1"
+      "R1",
+      "M0"
     ],
     [
-      "M0",
-      "R2"
+      "R2",
+      "M0"
     ],
     [
-      "M0",
-      "R3"
+      "R3",
+      "M0"
     ],
     [
-      "M0",
-      "R4"
+      "R4",
+      "M0"
     ],
     [
-      "M0",
-      "R5"
+      "R5",
+      "M0"
     ],
     [
-      "M0",
-      "R6"
+      "R6",
+      "M0"
+    ],
+    [
+      "C1",
+      "M0"
+    ],
+    [
+      "C3",
+      "M0"
     ],
     [
       "M0",
       "R7"
+    ],
+    [
+      "M0",
+      "C2"
     ]
   ],
   "flags": [],

@@ -10,10 +10,26 @@
     "can a military rotary wing pilot get a restricted ATP"
   ],
   "startAt": [
-    "M1",
-    "M2",
-    "M3",
-    "M4"
+    {
+      "id": "M1",
+      "label": "Military pilot",
+      "holds": "none"
+    },
+    {
+      "id": "M2",
+      "label": "FAA commercial helicopter + IR",
+      "holds": "commercial"
+    },
+    {
+      "id": "M3",
+      "label": "+ commercial airplane",
+      "holds": "commercial"
+    },
+    {
+      "id": "M4",
+      "label": "+ instrument-airplane",
+      "holds": "instrument"
+    }
   ],
   "nodes": [
     {
@@ -399,7 +415,7 @@
     {
       "id": "M5a2",
       "kind": "requirement",
-      "label": "Restricted ATP: 200 h XC, other minimums, age 21",
+      "label": "Restricted route: 200 h XC, other minimums, age 21",
       "cites": [
         {
           "key": "14 CFR 61.160",
@@ -416,15 +432,6 @@
           "spans": [
             {
               "text": "be at least 21 years of age"
-            }
-          ]
-        },
-        {
-          "key": "14 CFR 61.153",
-          "path": "(d)(1)",
-          "spans": [
-            {
-              "text": "commercial pilot certificate with an instrument rating"
             }
           ]
         }
@@ -467,7 +474,7 @@
     {
       "id": "M5a4",
       "kind": "requirement",
-      "label": "Documents, and the restriction on the certificate",
+      "label": "Restricted route: documents and the restriction",
       "cites": [
         {
           "key": "14 CFR 61.39",
@@ -533,9 +540,9 @@
       ]
     },
     {
-      "id": "M5c",
-      "kind": "requirement",
-      "label": "ATP practical test, usually with the type rating",
+      "id": "MA",
+      "kind": "milestone",
+      "label": "ATP, airplane multiengine: practical test",
       "cites": [
         {
           "key": "14 CFR 61.157",
@@ -552,6 +559,15 @@
           "spans": [
             {
               "text": "must hold a type rating for that aircraft"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.153",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "commercial pilot certificate with an instrument rating"
             }
           ]
         }
@@ -759,19 +775,7 @@
   "edges": [
     [
       "M1",
-      "M1b"
-    ],
-    [
-      "M1",
       "M2"
-    ],
-    [
-      "M2",
-      "M2b"
-    ],
-    [
-      "M2",
-      "M2c"
     ],
     [
       "M2",
@@ -779,46 +783,106 @@
     ],
     [
       "M3",
-      "M3r"
-    ],
-    [
-      "M3",
-      "M3b"
-    ],
-    [
-      "M3b",
-      "M3c"
-    ],
-    [
-      "M3b",
       "M4"
-    ],
-    [
-      "M4",
-      "M4r"
     ],
     [
       "M4",
       "G5"
     ],
     [
-      "M5a",
-      "M5a2"
+      "G5",
+      "MA"
     ],
     [
-      "M5a",
-      "M5a3"
+      "MA",
+      "M7"
     ],
     [
-      "M5a",
-      "M5a4"
+      "M7",
+      "M8b"
+    ],
+    [
+      "M1",
+      "M1b"
+    ],
+    [
+      "M1b",
+      "M2"
+    ],
+    [
+      "M1",
+      "M2b"
+    ],
+    [
+      "M2b",
+      "M2"
+    ],
+    [
+      "M1",
+      "M2c"
+    ],
+    [
+      "M2c",
+      "M2"
+    ],
+    [
+      "M2",
+      "M3r"
+    ],
+    [
+      "M3r",
+      "M3"
+    ],
+    [
+      "M3",
+      "M4r"
+    ],
+    [
+      "M4r",
+      "M4"
     ],
     [
       "G5",
-      "M5c"
+      "M3b"
     ],
     [
-      "M5c",
+      "M3b",
+      "MA"
+    ],
+    [
+      "G5",
+      "M3c"
+    ],
+    [
+      "M3c",
+      "MA"
+    ],
+    [
+      "G5",
+      "M5a2"
+    ],
+    [
+      "M5a2",
+      "MA"
+    ],
+    [
+      "G5",
+      "M5a3"
+    ],
+    [
+      "M5a3",
+      "MA"
+    ],
+    [
+      "G5",
+      "M5a4"
+    ],
+    [
+      "M5a4",
+      "MA"
+    ],
+    [
+      "MA",
       "M6"
     ],
     [
@@ -842,8 +906,12 @@
       "M8b"
     ],
     [
-      "M8b",
+      "M7",
       "M8m"
+    ],
+    [
+      "M8m",
+      "M8b"
     ],
     [
       "M8b",

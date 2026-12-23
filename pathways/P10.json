@@ -10,8 +10,20 @@
     "how many hours do I need for my private pilot license"
   ],
   "startAt": [
-    "M0",
-    "M1"
+    {
+      "id": "M0",
+      "label": "Nothing",
+      "holds": "none"
+    },
+    {
+      "id": "M1",
+      "label": "Student pilot",
+      "holds": "student"
+    }
+  ],
+  "bases": [
+    "61",
+    "141"
   ],
   "nodes": [
     {
@@ -151,7 +163,7 @@
       "id": "M1",
       "kind": "milestone",
       "label": "Private pilot, airplane single-engine",
-      "summary": "The private certificate needs age 17 and at least 40 hours, with 20 hours of instruction and 10 hours solo.",
+      "summary": "Then the private pilot certificate (age 17).",
       "cites": [
         {
           "key": "14 CFR 61.103",
@@ -161,7 +173,15 @@
               "text": "at least 17 years of age"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "R1h",
+      "kind": "requirement",
+      "label": "Part 61: 40 hours, 20 dual, 10 solo",
+      "summary": "Under Part 61, log at least 40 hours, with 20 hours of instruction and 10 hours solo.",
+      "cites": [
         {
           "key": "14 CFR 61.109",
           "path": "(a)",
@@ -171,12 +191,97 @@
             }
           ]
         }
-      ]
+      ],
+      "basis": "61"
+    },
+    {
+      "id": "B1",
+      "kind": "requirement",
+      "label": "Part 141 course: 35 h flight, 20 h dual",
+      "summary": "In a Part 141 course the minimum is 35 hours of flight training, with 20 hours from an instructor.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix B to Part 141",
+          "path": "Section 4(a)(1)",
+          "spans": [
+            {
+              "text": "35 hours of training if the course is for an airplane"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix B to Part 141",
+          "path": "Section 4(b)(1)",
+          "spans": [
+            {
+              "text": "20 hours of flight training from a certificated flight instructor"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "B2",
+      "kind": "requirement",
+      "label": "Part 141 course: 35 h ground training",
+      "summary": "The course includes at least 35 hours of ground training.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix B to Part 141",
+          "path": "Section 3(a)(1)",
+          "spans": [
+            {
+              "text": "35 hours of training if the course is for an airplane"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "B3",
+      "kind": "requirement",
+      "label": "Part 141 course: 3 h test prep within 60 days",
+      "summary": "The course includes 3 hours of test preparation within 60 days of the test.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix B to Part 141",
+          "path": "Section 4(b)(1)(iv)",
+          "spans": [
+            {
+              "text": "3 hours of flight training in a single-engine airplane in preparation for the practical test within 60 days preceding the date of the test"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "B4",
+      "kind": "requirement",
+      "label": "Course graduate: practical test within 60 days",
+      "summary": "A graduate is considered to meet the experience requirements if he passes the practical test within 60 days of graduating.",
+      "cites": [
+        {
+          "key": "14 CFR 61.71",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "is considered to have met the applicable aeronautical experience"
+            },
+            {
+              "text": "within the 60-day period after the date of graduation"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
     },
     {
       "id": "R1a",
       "kind": "requirement",
-      "label": "Ground training or home study",
+      "label": "Part 61: ground training or home study",
       "summary": "Log ground training from an instructor or complete a home-study course.",
       "cites": [
         {
@@ -188,7 +293,8 @@
             }
           ]
         }
-      ]
+      ],
+      "basis": "61"
     },
     {
       "id": "R1b",
@@ -228,7 +334,7 @@
     {
       "id": "R1c",
       "kind": "requirement",
-      "label": "Dual: 3 h cross-country, 3 h night, 3 h instruments",
+      "label": "Part 61: 3 h cross-country, 3 h night, 3 h instrument",
       "summary": "The training includes 3 hours each of cross-country, night and instrument training.",
       "cites": [
         {
@@ -258,12 +364,13 @@
             }
           ]
         }
-      ]
+      ],
+      "basis": "61"
     },
     {
       "id": "R1d",
       "kind": "requirement",
-      "label": "Night: 100 nm cross-country, 10 full-stop landings",
+      "label": "Part 61 night: 100 nm XC, 10 full-stop landings",
       "summary": "The night training includes a cross-country of over 100 nautical miles and 10 full-stop takeoffs and landings.",
       "cites": [
         {
@@ -284,12 +391,13 @@
             }
           ]
         }
-      ]
+      ],
+      "basis": "61"
     },
     {
       "id": "R1e",
       "kind": "requirement",
-      "label": "Solo: 10 h, 150 nm cross-country, towered landings",
+      "label": "Part 61 solo: 10 h, 150 nm XC, towered landings",
       "summary": "Solo time is 10 hours, with a 150 nautical mile cross-country and 3 full-stop landings at a towered airport.",
       "cites": [
         {
@@ -319,12 +427,13 @@
             }
           ]
         }
-      ]
+      ],
+      "basis": "61"
     },
     {
       "id": "R1f",
       "kind": "requirement",
-      "label": "3 h checkride prep within 2 months",
+      "label": "Part 61: 3 h checkride prep within 2 months",
       "summary": "Fly 3 hours of test preparation with an instructor within the 2 calendar months before the test.",
       "cites": [
         {
@@ -339,7 +448,8 @@
             }
           ]
         }
-      ]
+      ],
+      "basis": "61"
     },
     {
       "id": "R1g",
@@ -386,6 +496,54 @@
       "R0d"
     ],
     [
+      "M0",
+      "R1a"
+    ],
+    [
+      "M0",
+      "R1b"
+    ],
+    [
+      "M0",
+      "R1c"
+    ],
+    [
+      "M0",
+      "R1d"
+    ],
+    [
+      "M0",
+      "R1e"
+    ],
+    [
+      "M0",
+      "R1f"
+    ],
+    [
+      "M0",
+      "R1g"
+    ],
+    [
+      "M0",
+      "R1h"
+    ],
+    [
+      "M0",
+      "B1"
+    ],
+    [
+      "M0",
+      "B2"
+    ],
+    [
+      "M0",
+      "B3"
+    ],
+    [
+      "M0",
+      "B4"
+    ],
+    [
       "R0a",
       "M1"
     ],
@@ -402,32 +560,52 @@
       "M1"
     ],
     [
-      "M1",
-      "R1a"
+      "R1a",
+      "M1"
     ],
     [
-      "M1",
-      "R1b"
+      "R1b",
+      "M1"
     ],
     [
-      "M1",
-      "R1c"
+      "R1c",
+      "M1"
     ],
     [
-      "M1",
-      "R1d"
+      "R1d",
+      "M1"
     ],
     [
-      "M1",
-      "R1e"
+      "R1e",
+      "M1"
     ],
     [
-      "M1",
-      "R1f"
+      "R1f",
+      "M1"
     ],
     [
-      "M1",
-      "R1g"
+      "R1g",
+      "M1"
+    ],
+    [
+      "R1h",
+      "M1"
+    ],
+    [
+      "B1",
+      "M1"
+    ],
+    [
+      "B2",
+      "M1"
+    ],
+    [
+      "B3",
+      "M1"
+    ],
+    [
+      "B4",
+      "M1"
     ]
   ],
   "flags": [],
