@@ -1,6 +1,6 @@
 {
   "id": "P01",
-  "version": 5,
+  "version": 6,
   "kind": "topic",
   "title": "Endorsements a CFI gives a student",
   "questions": [
@@ -83,7 +83,7 @@
       "id": "E3",
       "kind": "requirement",
       "label": "Night solo endorsement",
-      "summary": "Night solo: night training at the airport and navigation near it, and a make-and-model endorsement from an instructor who gave that training within the 90 days before the flight.",
+      "summary": "Night solo: night training at, and navigation near, the solo airport, and a make-and-model endorsement from an instructor who gave that training within the 90 days before the flight.",
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -91,6 +91,9 @@
           "spans": [
             {
               "text": "Flight training at night on night flying procedures"
+            },
+            {
+              "text": "at the airport where the solo flight will be conducted"
             }
           ]
         },
@@ -477,7 +480,7 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4 applies QA recheck 1 (qa/pathways-m2a-recheck1.md); v5: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4 applies QA recheck 1 (qa/pathways-m2a-recheck1.md); v5: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v6: QA re-sign RS-A fix (E3 solo airport)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {

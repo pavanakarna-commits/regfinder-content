@@ -1,6 +1,6 @@
 {
   "id": "P19",
-  "version": 3,
+  "version": 4,
   "kind": "topic",
   "title": "Instrument currency and the IPC",
   "questions": [
@@ -183,7 +183,7 @@
       "id": "I4",
       "kind": "requirement",
       "label": "What the IPC covers",
-      "summary": "It covers the applicable ACS areas, in an aircraft or representative simulator or training device.",
+      "summary": "It covers the applicable ACS areas in a category-appropriate aircraft, full flight simulator or flight training device.",
       "cites": [
         {
           "key": "14 CFR 61.57",
@@ -329,7 +329,7 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v4: QA re-sign RS-B fix (I4 where an IPC can be given)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {

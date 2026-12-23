@@ -1,6 +1,6 @@
 {
   "id": "P24",
-  "version": 3,
+  "version": 4,
   "kind": "journey",
   "title": "Private and instrument to commercial, airplane single-engine",
   "questions": [
@@ -266,7 +266,7 @@
       "id": "R5c",
       "kind": "requirement",
       "label": "Part 61: 10 h complex, turbine or TAA",
-      "summary": "10 hours in a complex, turbine or technically advanced airplane.",
+      "summary": "10 hours of training in a complex, turbine or technically advanced airplane.",
       "cites": [
         {
           "key": "14 CFR 61.129",
@@ -335,7 +335,7 @@
       "id": "R8",
       "kind": "requirement",
       "label": "Part 61: 10 h solo or PIC; 300 nm cross-country",
-      "summary": "10 hours solo or performing PIC duties, including a 300 nm, three-point cross-country with one point at least 250 nm straight-line away.",
+      "summary": "10 hours solo, or performing PIC duties with an instructor, including a 300 nm, three-point cross-country with one point at least 250 nm straight-line away.",
       "cites": [
         {
           "key": "14 CFR 61.129",
@@ -343,6 +343,9 @@
           "spans": [
             {
               "text": "Ten hours of solo flight time in a single engine airplane or 10 hours of flight time performing the duties of pilot in command"
+            },
+            {
+              "text": "with an authorized instructor on board"
             }
           ]
         },
@@ -506,7 +509,7 @@
       "id": "D4",
       "kind": "requirement",
       "label": "Part 141: 10 h instrument, 10 h complex/TAA, prep",
-      "summary": "Dual training includes 10 hours instrument (5 in a single-engine airplane), 10 complex, turbine or TAA, and 3 hours prep within 60 days.",
+      "summary": "Dual training includes 10 hours instrument (5 in a single-engine airplane), 10 complex, turbine or TAA, and 3 hours prep within 60 days before the test.",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix D to Part 141",
@@ -575,7 +578,7 @@
       "id": "D6",
       "kind": "requirement",
       "label": "Part 141: 10 h solo or PIC; 250 nm leg",
-      "summary": "10 hours solo or performing PIC duties, with a three-point cross-country and one segment of at least 250 nm straight-line.",
+      "summary": "10 hours solo, or performing PIC duties with an instructor, including a three-point cross-country with one segment of at least 250 nm straight-line.",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix D to Part 141",
@@ -583,6 +586,9 @@
           "spans": [
             {
               "text": "Ten hours of solo flight time in a single engine airplane, or 10 hours of flight time while performing the duties of pilot in command"
+            },
+            {
+              "text": "with an authorized instructor on board"
             }
           ]
         },
@@ -760,7 +766,7 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v4: QA re-sign RS-B fixes (R5c training; R8/D6 instructor on board); D4 'before the test' (RS-A note 1, RS-B rec 3)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {

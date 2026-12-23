@@ -113,7 +113,7 @@ Lead brief: 15–20 routing questions per pathway, summaries ≤ 150 words, the 
 | P18 | v4 | Rewritten: M0, R2–R5, R5b, R7, C0–C4. Removed: R1, R6. No cite changes. |
 | P19 | v3 | Rewritten: I1, I6, I2–I5. I1 adds the (c)(1) span "as appropriate, for the instrument rating privileges to be maintained". I6 adds 91.109(c)(2) and (c)(3). |
 | P24 | v3 | Rewritten: R2t, R2, R4, R4b, R5, R5c, R6–R8, R8n, L1, D0, D1, D3–D7. Removed: R1, R3, R3g, R9, D2. D4 adds the App. D 4(b)(1)(i) span "Five hours of the 10 hours required on instrument training must be in a single engine airplane". |
-| P26 | v4 | Its own file changes only in questions. It embeds P04, P10, P18 and P24, so the compiled chart changes: S04/L3 span, S04/O1 optional, and the headline summaries of S10/M0, S10/M1, S18/M0, S24/M0, S04/M0 and S04/O1. |
+| P26 | v4 | Its own file changes only in questions. It embeds P04, P10, P18 and P24, so the compiled chart changes: S04/L3 span, S04/O1 optional, and the headline summaries of S10/M0, S18/M0, S04/M0 and S04/O1. *(Corrected after RS-A note 4: S10/M1 and S24/M0 were listed here by mistake; they didn't change.)* |
 | P28 | v4 | Rewritten: R1, R2, R3, F1–F3, RA, RA2–RA4, MA. Removed: M0. No cite changes. |
 | P29 | v3 | Rewritten: Q1–Q9. Q6 adds 61.23(a)(1)(iii) "if the pilot has reached his or her 60th birthday", and its summary says first class from the 60th birthday. |
 
@@ -157,3 +157,29 @@ P04 `O1` is `"optional": true`; the compiler supports it on any node (SPEC-2 §5
 - `pipeline/pathways.py check` (wip/m2a, against pack 14): **0 errors**, 14 pathways, 696 spans. The only warnings are 12 × "check.at missing", one for each re-sign pathway.
 - Independent span check (no pipeline code): **508/508 source spans OK**. Each one is an exact substring, unique, 3–60 words, 1–3 spans per cite, an active key, and within the 60% cap.
 - Gold doc: on wip/m2a, the expected-graph headers are regenerated and the three new cites and the optional node are added. Must-cites are unchanged, and `extract_pathway_gold.py` regenerates an identical fixture.
+
+## Re-sign fixes (qa/pathways-m2a-resign-RS-A.md, RS-B.md), 2026-12-23
+
+QA signed P02, P04, P10, P13, P18 and P29 in this round; I didn't touch them. I applied QA's fixes word for word on the failing pathways. The failing pathways get a new version with an empty `check` block, and so does P26.
+
+| Pathway | Version | Fix |
+|---|---|---|
+| P01 | v6 | **RS-A-P01-1:** the E3 summary is now "…night training at, and navigation near, the solo airport…", and the (o)(1) cite adds the span "at the airport where the solo flight will be conducted". |
+| P12 | v4 | **RS-B-P12-1:** D8 says "a valid U.S. driver's license". **Rec. 1:** D11 says "condition or treatment". |
+| P19 | v4 | **RS-B-P19-1:** I4 reads "in a category-appropriate aircraft, full flight simulator or flight training device". |
+| P24 | v4 | **RS-B-P24-1:** R5c reads "10 hours of training in…". **RS-B-P24-2:** R8 and D6 add the span "with an authorized instructor on board", and their summaries say "performing PIC duties with an instructor". **RS-A note 1 / RS-B rec. 3 (part):** D4 says "within 60 days before the test". |
+| P28 | v5 | **RS-B-P28-1:** RA2 reads "graduates of an authorized school", and the (c)(1) cite adds the span "issued a letter of authorization by the Administrator". **Rec. 4:** R3 says "after the program". |
+| P26 | v5 | No change to the file. It embeds P24, so the compiled S24/R5c, S24/R8, S24/D6 and S24/D4 change. It needs re-sign. |
+
+**Non-gating notes not applied:**
+- **RS-B rec. 3, P24 R7** ("in a single-engine airplane"): the Part 61 view is at 150 words after the gating fixes. Adding 4 words would mean trimming another sentence, and I won't do that at the cost of a qualifier. Deferred to the next revision.
+- **The other notes** (RS-A 1–3; RS-B 2, 5 and 6) concern signed pathways. Left as is, as directed.
+
+**Rule adopted:** when I shorten a summary, I never drop a qualifier. That covers who, where, "only", "authorized", "U.S.", "training", "with an instructor", and time limits.
+
+**Summaries:** P01 150, P12 150, P19 150, P24 150/141 (Part 61/Part 141), P28 123/149, P26 76.
+
+**Mechanics:**
+- `pipeline/pathways.py check` (app wip/m2a `2d9e9de`, pack 14): **0 errors**, 702 spans. The only warnings are "check.at missing" on P01, P12, P19, P24, P26 and P28.
+- Independent span check: **512/512 source spans OK**.
+- Gold: the cite lists are unchanged. Only spans were added inside existing cites. The P01, P12, P19, P24, P26 and P28 version headers and the PG-001 (P26) expected graph are regenerated on wip/m2a.

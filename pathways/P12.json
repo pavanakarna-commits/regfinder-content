@@ -1,6 +1,6 @@
 {
   "id": "P12",
-  "version": 3,
+  "version": 4,
   "kind": "topic",
   "title": "Which medical? Class, duration, BasicMed, deficiency",
   "questions": [
@@ -319,7 +319,7 @@
       "id": "D8",
       "kind": "requirement",
       "label": "BasicMed instead of third class",
-      "summary": "BasicMed: a driver's license instead, within aircraft, passenger, altitude, speed and country limits.",
+      "summary": "BasicMed: a valid U.S. driver's license instead, within aircraft, passenger, altitude, speed and country limits.",
       "cites": [
         {
           "key": "14 CFR 61.113",
@@ -497,7 +497,7 @@
       "id": "D11",
       "kind": "limit",
       "label": "Medical deficiency: don't fly",
-      "summary": "Don't act as PIC or crew with a known condition or medication that fails your medical or makes flying unsafe.",
+      "summary": "Don't act as PIC or crew with a known condition or treatment that fails your medical or makes flying unsafe.",
       "cites": [
         {
           "key": "14 CFR 61.53",
@@ -586,7 +586,7 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v4: QA re-sign RS-B fix (D8 U.S. driver's license); D11 treatment (RS-B rec 1)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {
