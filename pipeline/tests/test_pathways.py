@@ -71,6 +71,7 @@ BASE = {
     ],
     "edges": [["M0", "R1"], ["R1", "M1"]],
     "check": {"by": "qa", "at": "2026-12-23", "packVersion": 14},
+    "authoring": {"by": "test", "at": "2026-12-22", "packVersion": 14, "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"},
 }
 
 
@@ -206,6 +207,7 @@ class CompilerRules(unittest.TestCase):
         self.assertEqual(json.loads(res.compiled[0]["recheck_keys"]), ["14 CFR 61.109"])
         unchecked = run(mutate(lambda s: s.pop("check")))
         self.assertEqual(unchecked.compiled[0]["needs_recheck"], 1)
+        self.assertEqual(json.loads(unchecked.compiled[0]["recheck_keys"]), [])  # not checked yet != text changed
 
     def test_label_length_and_kinds(self):
         self.assertFails(run(mutate(lambda s: s["nodes"][2].update(label="x" * 61))), "max 60")
@@ -221,7 +223,7 @@ class CompilerRules(unittest.TestCase):
                   "nodes": [{"id": "S1", "kind": "subpathway", "label": "Private", "pathway": "P90"},
                             {"id": "L1", "kind": "limit", "label": "English",
                              "cites": [{"key": "14 CFR 61.103", "path": "(b)", "spans": [{"text": "read, speak, write"}]}]}],
-                  "edges": [["S1", "L1"]], "check": {"by": "qa", "at": "2026-12-23"}}
+                  "edges": [["S1", "L1"]], "check": {"by": "qa", "at": "2026-12-23"}, "authoring": BASE["authoring"]}
         res = run(child, parent)
         self.assertEqual(res.errors, [])
         g = next(c for c in res.compiled if c["id"] == "P91")["graph"]
@@ -232,6 +234,48 @@ class CompilerRules(unittest.TestCase):
         self.assertNotIn("P91", [c["id"] for c in bad.compiled])
         loop = dict(parent, id="P92", nodes=[{"id": "S1", "kind": "subpathway", "label": "Me", "pathway": "P92"}], edges=[])
         self.assertTrue(any("cycle" in e for e in run(loop).errors))
+
+
+    def assertErr(self, res: PW.Result, needle: str):
+        self.assertTrue(any(needle in e for e in res.errors), res.errors)
+        self.assertNotIn("P91", [c["id"] for c in res.compiled])
+
+    def parent(self, **sub) -> dict:
+        return {"id": "P91", "version": 1, "kind": "journey", "title": "Parent", "questions": ["parent question"],
+                "startAt": ["S1/M1"], "authoring": BASE["authoring"], "check": {"by": "qa", "at": "2026-12-23"},
+                "nodes": [dict({"id": "S1", "kind": "subpathway", "label": "Private", "pathway": "P90"}, **sub),
+                          {"id": "L1", "kind": "limit", "label": "English",
+                           "cites": [{"key": "14 CFR 61.103", "path": "(b)", "spans": [{"text": "read, speak, write"}]}]}],
+                "edges": [["S1", "L1"]]}
+
+    def test_subpathway_summary_replaces_and_is_grounded(self):
+        res = run(copy.deepcopy(BASE), self.parent(summary="Get the private certificate first (age 17, 40 hours)."))
+        self.assertEqual(res.errors, [])
+        g = next(c for c in res.compiled if c["id"] == "P91")["graph"]
+        self.assertEqual(g["groups"], [{"id": "S1", "label": "Private", "pathway": "P90",
+                                        "summary": "Get the private certificate first (age 17, 40 hours)."}])
+        self.assertTrue(all(n.get("groupPath") == ["S1"] for n in g["nodes"] if n["id"].startswith("S1/")))
+        self.assertErr(run(copy.deepcopy(BASE), self.parent(summary="Get the private certificate first (age 18).")),
+                         "sub-pathway S1: summary number(s) ['18']")
+        self.assertErr(run(copy.deepcopy(BASE), self.parent(summary="The FAA-approved way to get the private.")), "banned phrase")
+        self.assertErr(run(copy.deepcopy(BASE), self.parent(summary="  ")), "sub-pathway summary must be a non-empty string")
+
+    def test_optional_flag(self):
+        res = run(copy.deepcopy(BASE), self.parent(optional=True))
+        g = next(c for c in res.compiled if c["id"] == "P91")["graph"]
+        self.assertTrue(g["groups"][0]["optional"])
+        node_opt = run(mutate(lambda s: s["nodes"][1].update(optional=True)))
+        self.assertTrue(next(n for n in node_opt.compiled[0]["graph"]["nodes"] if n["id"] == "R1")["optional"])
+        self.assertFails(run(mutate(lambda s: s["nodes"][1].update(optional="yes"))), "optional must be true or false")
+
+    def test_authoring_metadata(self):
+        self.assertFails(run(mutate(lambda s: s.pop("authoring"))), "authoring needs by and at")
+        self.assertFails(run(mutate(lambda s: s["authoring"].update(packVersion="14"))), "authoring.packVersion")
+        self.assertFails(run(mutate(lambda s: s["authoring"].update(sourceEdition=""))), "authoring.sourceEdition")
+        warn = run(mutate(lambda s: s["authoring"].pop("sourceEdition")))
+        self.assertEqual(warn.errors, [])
+        self.assertTrue(any("sourceEdition missing" in w for w in warn.warnings))
+        self.assertEqual(run(copy.deepcopy(BASE)).compiled[0]["graph"]["authoring"]["packVersion"], 14)
 
 
 class TrainingBasis(unittest.TestCase):

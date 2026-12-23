@@ -58,6 +58,6 @@
                {"key": "14 CFR 61.63", "path": "(c)(2)", "spans": [{"text": "Must pass the practical test."}]}]}
   ],
   "edges": [["M0", "R0"], ["M0", "L0"], ["R0", "M1"], ["R1a", "M1"], ["R1b", "M1"], ["M1", "M2"], ["M2", "M3"], ["M3", "G3"]],
-  "authoring": {"by": "ios-engineer (test fixture, not a curated pathway)", "at": "2026-12-23"},
+  "authoring": {"by": "ios-engineer (test fixture, not a curated pathway)", "at": "2026-12-23", "packVersion": 14, "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"},
   "check": {"by": "ios-engineer (fixture)", "at": "2026-12-23", "packVersion": 14, "cfiReviewed": false}
 }

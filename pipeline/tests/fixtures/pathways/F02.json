@@ -16,6 +16,6 @@
   ],
   "edges": [["D1", "D2"], ["D2", "X1"]],
   "flags": [{"node": "D2", "kind": "interpretation", "note": "Ask an examiner or FSDO how BasicMed changes this for you."}],
-  "authoring": {"by": "ios-engineer (test fixture, not a curated pathway)", "at": "2026-12-23"},
+  "authoring": {"by": "ios-engineer (test fixture, not a curated pathway)", "at": "2026-12-23", "packVersion": 14, "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"},
   "check": {"by": "ios-engineer (fixture)", "at": "2026-12-23", "packVersion": 14, "cfiReviewed": false}
 }

@@ -246,8 +246,13 @@ def _paragraph_body(cor: Corpus, node_id: int, path: str) -> str:
     return " ".join(p for p in parts if p)
 
 
-def _expand(pid: str, sources: dict[str, dict], errs: list[str], stack: tuple = ()) -> tuple[list[dict], list[list[str]]] | None:
-    """Nodes and edges with every subpathway node replaced by the referenced pathway (ids prefixed "<node>/")."""
+def _expand(pid: str, sources: dict[str, dict], errs: list[str], stack: tuple = (),
+            groups: dict[str, dict] | None = None) -> tuple[list[dict], list[list[str]]] | None:
+    """Nodes and edges with every subpathway node replaced by the referenced pathway (ids prefixed "<node>/").
+    Each expanded node carries `groupPath`, the ids of the sub-pathway nodes it sits in (outermost first); `groups`
+    collects, per sub-pathway node id, its label, the referenced pathway, its own `summary` and `optional`."""
+    if groups is None:
+        groups = {}
     src = sources[pid]
     nodes_in = src.get("nodes") or []
     edges_in = [list(e) for e in (src.get("edges") or []) if isinstance(e, (list, tuple)) and len(e) == 2]
@@ -267,11 +272,17 @@ def _expand(pid: str, sources: dict[str, dict], errs: list[str], stack: tuple = 
         if ref in stack + (pid,):
             errs.append(f"{pid} node {n.get('id')}: sub-pathway cycle {' -> '.join(stack + (pid, ref))}")
             return None
-        sub = _expand(ref, sources, errs, stack + (pid,))
+        inner: dict[str, dict] = {}
+        sub = _expand(ref, sources, errs, stack + (pid,), inner)
         if sub is None:
             return None
         snodes, sedges = sub
         pre = f"{n['id']}/"
+        groups[n["id"]] = {"id": n["id"], "label": n.get("label") or sources[ref].get("title"), "pathway": ref,
+                           **({"summary": n["summary"]} if n.get("summary") else {}),
+                           **({"optional": True} if n.get("optional") is True else {})}
+        for gid, g in inner.items():
+            groups[pre + gid] = dict(g, id=pre + gid)
         members = {m for s in snodes for m in (s.get("anyOf") or [])}
         has_in = {b for _a, b in sedges}
         has_out = {a for a, _b in sedges}
@@ -280,7 +291,8 @@ def _expand(pid: str, sources: dict[str, dict], errs: list[str], stack: tuple = 
         leaves = [s["id"] for s in snodes if s["id"] not in has_out and s["id"] not in members]
         exits = [i for i in leaves if next(s for s in snodes if s["id"] == i).get("kind") not in ("limit", "outOfScope")] or leaves
         for s in snodes:
-            c = dict(s, id=pre + s["id"], group=s.get("group") or n.get("label") or sources[ref].get("title"))
+            c = dict(s, id=pre + s["id"], group=s.get("group") or n.get("label") or sources[ref].get("title"),
+                     groupPath=[n["id"]] + [pre + g for g in s.get("groupPath", [])])
             if n.get("basis") is not None:
                 outer = _basis_set(n.get("basis"))
                 inner = _basis_set(s.get("basis"))
@@ -426,7 +438,29 @@ def compile_one(pid: str, sources: dict[str, dict], cor: Corpus, amended: dict[s
     if errs:
         res.errors += errs
         return
-    exp = _expand(pid, sources, errs)
+    for n in raw_nodes:
+        if isinstance(n, dict) and "optional" in n and not isinstance(n["optional"], bool):
+            errs.append(f"{pid} node {n.get('id')}: optional must be true or false")
+        if isinstance(n, dict) and n.get("summary") is not None and n.get("kind") == "subpathway" \
+                and (not isinstance(n["summary"], str) or not n["summary"].strip()):
+            errs.append(f"{pid} node {n.get('id')}: a sub-pathway summary must be a non-empty string")
+    auth = src.get("authoring")
+    if not isinstance(auth, dict) or not isinstance(auth.get("by"), str) or not isinstance(auth.get("at"), str) \
+            or not re.match(r"^\d{4}-\d{2}-\d{2}$", auth.get("at") or ""):
+        errs.append(f"{pid}: authoring needs by and at (YYYY-MM-DD)")
+        auth = {}
+    else:
+        if "packVersion" in auth and not (isinstance(auth["packVersion"], int) and auth["packVersion"] >= 1):
+            errs.append(f"{pid}: authoring.packVersion must be the pack number the spans were copied from")
+        if "sourceEdition" in auth and not (isinstance(auth["sourceEdition"], str) and auth["sourceEdition"].strip()):
+            errs.append(f"{pid}: authoring.sourceEdition must be the edition label (e.g. 'eCFR Title 14, up to date as of 12/21/2026')")
+        if "packVersion" not in auth or "sourceEdition" not in auth:
+            res.warnings.append(f"{pid}: authoring.packVersion / sourceEdition missing (which text the spans were copied from)")
+    if errs:
+        res.errors += errs
+        return
+    groups: dict[str, dict] = {}
+    exp = _expand(pid, sources, errs, groups=groups)
     if exp is None:
         res.errors += errs
         return
@@ -464,6 +498,10 @@ def compile_one(pid: str, sources: dict[str, dict], cor: Corpus, amended: dict[s
             out["summary"] = summary
         if n.get("group"):
             out["group"] = n["group"]
+        if n.get("groupPath"):
+            out["groupPath"] = n["groupPath"]
+        if n.get("optional") is True:
+            out["optional"] = True
         if kind in CITED_KINDS:
             if not cites:
                 errs.append(f"{where}: a {kind} needs at least one citation")
@@ -599,7 +637,28 @@ def compile_one(pid: str, sources: dict[str, dict], cor: Corpus, amended: dict[s
             missing = sorted(numbers(CITE_LIKE_RX.sub(" ", n["summary"]), skip_one=True) - have, key=lambda x: (len(x), x))
             if missing:
                 verrs.append(f"{pid} node {n['id']}: summary number(s) {missing} aren't in a span of this node or its ancestors (rule 6)")
+        # a sub-pathway's own summary replaces its members' summaries: grounded in the members' spans and the
+        # ancestors of any member, in this view
+        for gid, g in groups.items():
+            if not g.get("summary"):
+                continue
+            members = [i for i in vnodes if gid in (nodes[i].get("groupPath") or [])]
+            if not members:
+                continue
+            own = [t for i in members for t in node_spans.get(i, [])]
+            for i in members:
+                for a in anc.get(i, set()):
+                    own += node_spans.get(a, [])
+            have = set().union(*(numbers(t) for t in own)) if own else set()
+            missing = sorted(numbers(CITE_LIKE_RX.sub(" ", g["summary"]), skip_one=True) - have, key=lambda x: (len(x), x))
+            if missing:
+                verrs.append(f"{pid} sub-pathway {gid}: summary number(s) {missing} aren't in a span of its nodes or their ancestors (rule 6)")
         errs += [e + tag for e in verrs]
+    for gid, g in groups.items():
+        if g.get("summary"):
+            gcites = [(c.get("key", ""), c.get("path", "")) for i, n in nodes.items() if gid in (n.get("groupPath") or [])
+                      for c in n.get("cites") or [] if isinstance(c, dict)]
+            _text_rules(f"{pid} sub-pathway {gid} summary", g["summary"], gcites, errs)
     # startAt (rule 5)
     start = []
     for s0 in raw_start:
@@ -633,15 +692,19 @@ def compile_one(pid: str, sources: dict[str, dict], cor: Corpus, amended: dict[s
     # rule 9: a cited section amended after the pathway was checked (or never checked) needs a re-check
     check = src.get("check") or {}
     checked_at = check.get("at") if isinstance(check.get("at"), str) and re.match(r"^\d{4}-\d{2}-\d{2}$", check.get("at", "")) else None
-    recheck = sorted(k for k in cited_keys if checked_at is None or (amended.get(k) or "") > checked_at)
+    # recheck_keys = sections whose text changed since the check (the app marks those nodes "Text changed…"); a pathway
+    # never checked ships amber too, but none of its text "changed"
+    recheck = [] if checked_at is None else sorted(k for k in cited_keys if (amended.get(k) or "") > checked_at)
     if checked_at is None:
         res.warnings.append(f"{pid}: not checked yet (check.at missing): ships as Needs re-check")
     elif recheck:
         res.warnings.append(f"{pid}: cited sections amended since the check on {checked_at}: {recheck} (rule 9)")
     graph = {"id": pid, "version": src["version"], "kind": src["kind"], "title": title, "questions": qs,
-             "bases": bases if len(bases) > 1 else [], "startAt": start, "nodes": compiled_nodes, "edges": edges, "flags": flags}
+             "bases": bases if len(bases) > 1 else [], "startAt": start, "nodes": compiled_nodes, "edges": edges, "flags": flags,
+             "groups": list(groups.values()),
+             "authoring": {k: auth[k] for k in ("by", "at", "packVersion", "sourceEdition") if k in auth}}
     res.compiled.append({"id": pid, "version": src["version"], "kind": src["kind"], "title": title, "sort": sort,
-                         "needs_recheck": 1 if recheck else 0, "recheck_keys": json.dumps(recheck),
+                         "needs_recheck": 1 if recheck or checked_at is None else 0, "recheck_keys": json.dumps(recheck),
                          "checked_by": check.get("by"), "checked_at": checked_at,
                          "checked_pack": check.get("packVersion") if isinstance(check.get("packVersion"), int) else None,
                          "cfi_reviewed": 1 if check.get("cfiReviewed") is True else 0, "graph": graph})
@@ -743,10 +806,17 @@ START_RULES = [  # (level, pattern) — first match wins; same list in Sources/S
     ("private", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:private|ppl)\b"),
     ("student", r"\b(?:i'?m an?|i am an?|as an?) student\b|\bstudent pilot certificate\b"),
 ]
-OUT_OF_SCOPE_RULES = [  # (fixed text, pattern) — employer/school questions; same list in Swift
-    ("airlineHiring", r"\b(?:delta|united|american airlines|southwest|jetblue|alaska airlines|spirit|frontier|fedex|ups|"
-                      r"skywest|envoy|republic|endeavor|piedmont|psa|allegiant|sun country|hawaiian)\b|\bhir(?:e|ed|es|ing)\b|"
-                      r"\bairline(?:'s|s)? (?:minimums|requirements|requires|want)\b|\bflight school\b|\batp flight school\b"),
+OUT_OF_SCOPE_RULES = [  # (fixed text, pattern), first match wins; same list in Swift (PathwayRouter.outOfScopeRules)
+    # employer / school questions (SPEC-2 J11): airline hiring isn't regulation
+    ("airlineHiring", r"\b(?:delta|united airlines|american airlines|southwest|jetblue|alaska airlines|spirit|frontier|fedex|ups|"
+                      r"skywest|envoy|republic|endeavor|piedmont|psa|allegiant|sun country|hawaiian|netjets)\b|"
+                      r"\b(?:at|does|do|for|join|to) (?:united|american)\b|\bhir(?:e|ed|es|ing)\b|\bnew hire\b|"
+                      r"\bairline(?:'s|s)? (?:minimums|requirements|requires?|want|have)\b|(?<!141 )\bflight school\b|\bcadet programs?\b|"
+                      r"\b(?:starting )?pay\b|\bsalary\b|\binterview\b|\b(?:four-year|college) degree\b"),
+    # guidance and testing material that isn't in the corpus (ACS/PTS, ACs, Order 8900.1, Chief Counsel letters, tests)
+    ("notInCorpus", r"\bacs\b|airman certification standards?|\bpts\b|practical test standards|\bac \d{2,3}-\d|advisory circular|"
+                    r"\border 8900|\b8900\.1\b|chief counsel|\binterpretation\b|\bfoi\b|fundamentals of instruct|"
+                    r"knowledge test|written (?:test|exam)|passing score|\btask list\b"),
 ]
 
 
@@ -778,6 +848,21 @@ def route(scores: dict[str, float], threshold: float, margin: float) -> tuple[st
     return None, [p for p, s in ranked[:2] if s >= threshold - 0.05]
 
 
+def route_question(question: str, scores: dict[str, float], routing: dict) -> tuple[str | None, list[str], str | None]:
+    """The whole routing decision (SPEC-2 §6.1, J11), mirrored by the app's PathwayRouter.route(question:):
+    - guidance/testing material that isn't in the corpus (ACS, ACs, 8900.1, interpretations): no chart, notInCorpus line;
+    - employer/school questions: the hiring line, and a chart only for a strong match (score >= employer_bar), so the
+      regulatory part of e.g. "military helicopter pilot to Delta" still gets its pathway;
+    - otherwise threshold + margin."""
+    oos = out_of_scope(question)
+    if oos == "notInCorpus":
+        return None, [], oos
+    m, near = route(scores, routing["threshold"], routing["margin"])
+    if oos == "airlineHiring" and m is not None and scores[m] < routing.get("employer_bar", 1.0):
+        return None, near, oos
+    return m, near, oos
+
+
 def best_scores(con: sqlite3.Connection, qv) -> dict[str, float]:
     import numpy as np
     out: dict[str, float] = {}
@@ -807,13 +892,14 @@ def embed_into(con: sqlite3.Connection, embed) -> int:
     return len(rows)
 
 
-DEFAULT_ROUTING = {"threshold": 0.92, "margin": 0.004}
+DEFAULT_ROUTING = {"employer_bar": 0.95, "threshold": 0.92, "margin": 0.004}
 
 
 def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None) -> dict:
-    """pathwayThreshold/pathwayMargin on the DEV split of the pathway gold set (SPEC-2 §6.1, §9); defaults without one.
-    The chosen pair routes every dev positive to its pathway if possible, then rejects as many dev negatives as it can.
-    Held-out rows are scored and reported, never used to choose."""
+    """pathwayThreshold/pathwayMargin (and the employer bar) on the DEV split of the pathway gold set (SPEC-2 §6.1, §9);
+    defaults without one. The chosen values route as many dev positives as possible to their pathway, then reject as
+    many dev negatives as they can, through `route_question` (keyword gates included). Held-out rows are scored and
+    reported, never used to choose."""
     cfg = dict(DEFAULT_ROUTING, calibrated_on="defaults (no pathway gold set)")
     ids = {r[0] for r in con.execute("SELECT id FROM pathways")}
     gold = json.loads(gold_path.read_text()) if gold_path and gold_path.exists() else None
@@ -826,28 +912,39 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None) -> dict:
         dev_p = [x for x in scored_p if x[0].get("split", "dev") == "dev"]
         dev_n = [x for x in scored_n if x[0].get("split", "dev") == "dev"]
         if dev_p:
+            # employer bar: just below the weakest dev positive that the employer rule fires on (else the default)
+            emp = [sc.get(g["pathway"], 0) for g, sc in dev_p if out_of_scope(g["q"]) == "airlineHiring"]
+            bar = round(min(emp) - 0.001, 4) if emp else DEFAULT_ROUTING["employer_bar"]
             best = None
             cands = sorted({round(s, 4) for _, sc in dev_p + dev_n for s in sc.values()})
             for thr in cands:
                 for mg in (0.0, 0.002, 0.004, 0.008, 0.012, 0.02):
-                    ok_p = sum(1 for g, sc in dev_p if route(sc, thr, mg)[0] == g["pathway"])
-                    ok_n = sum(1 for g, sc in dev_n if route(sc, thr, mg)[0] is None)
+                    r = {"threshold": thr, "margin": mg, "employer_bar": max(bar, thr)}
+                    ok_p = sum(1 for g, sc in dev_p if route_question(g["q"], sc, r)[0] == g["pathway"])
+                    ok_n = sum(1 for g, sc in dev_n if route_question(g["q"], sc, r)[0] is None)
                     key = (ok_p, ok_n, -thr)
                     if best is None or key > best[0]:
-                        best = (key, thr, mg)
-            cfg = {"threshold": best[1], "margin": best[2], "calibrated_on": "pathway gold set dev split"}
+                        best = (key, r)
+            cfg = dict(best[1], calibrated_on="pathway gold set dev split")
 
         def score(rows, positive):
-            ok = 0
+            ok, misses = 0, []
             for g, sc in rows:
-                m = route(sc, cfg["threshold"], cfg["margin"])[0]
-                ok += (m == g["pathway"]) if positive else (m is None)
-            return {"n": len(rows), "ok": ok, "rate": round(ok / len(rows), 3) if rows else None}
+                m, _near, oos = route_question(g["q"], sc, cfg)
+                if positive:
+                    good = m == g["pathway"]
+                else:  # no chart, and the right fixed line (employer -> hiring line; else "not in the regulations",
+                    # shown by the rule or, for off-topic questions, by the app's v1 weak-match banner)
+                    good = m is None and (oos == "airlineHiring") == (g.get("kind") == "employer")
+                ok += good
+                if not good:
+                    misses.append(f"{g.get('id', '')}: {g['q'][:70]} -> {m or 'no chart'}" + (f" ({oos})" if oos else ""))
+            return {"n": len(rows), "ok": ok, "rate": round(ok / len(rows), 3) if rows else None, "misses": misses}
         rep = {"dev_routing": score(dev_p, True), "holdout_routing": score([x for x in scored_p if x[0].get("split") == "holdout"], True),
                "dev_negatives": score(dev_n, False), "holdout_negatives": score([x for x in scored_n if x[0].get("split") == "holdout"], False),
                "gold_sha256": __import__("hashlib").sha256(gold_path.read_bytes()).hexdigest()}
     con.execute("INSERT OR REPLACE INTO meta VALUES ('pathway_routing', ?)",
-                (json.dumps({k: cfg[k] for k in ("threshold", "margin", "calibrated_on")}, sort_keys=True),))
+                (json.dumps({k: cfg[k] for k in ("threshold", "margin", "employer_bar", "calibrated_on")}, sort_keys=True),))
     con.commit()
     return {**cfg, **rep}
 

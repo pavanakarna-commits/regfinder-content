@@ -11,5 +11,5 @@
     {"id": "S1", "kind": "subpathway", "label": "Which medical", "pathway": "F02"}
   ],
   "edges": [["M0", "S1"]],
-  "authoring": {"by": "ios-engineer (test fixture, not a curated pathway)", "at": "2026-12-23"}
+  "authoring": {"by": "ios-engineer (test fixture, not a curated pathway)", "at": "2026-12-23", "packVersion": 14, "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"}
 }
