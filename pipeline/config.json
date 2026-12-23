@@ -23,7 +23,7 @@
   "shapes": [16, 32, 64, 128]
  },
  "figures": {"max_px": 1600, "format": "png"},
- "pack": {"schema": 1, "min_app_version": "1.0.0"},
+ "pack": {"schema": 1, "schema_minor": 1, "min_app_version": "1.0.0", "_schema_doc": "schema = breaking changes (1.0.0 (1) rejects > 1); schema_minor = additive tables older apps ignore (1: curated pathways)"},
  "federal_register": {"api": "https://www.federalregister.gov/api/v1"},
  "aim_pdf": {"publications": "https://www.faa.gov/air_traffic/publications/", "media": "https://www.faa.gov/air_traffic/publications/media/"}
 }

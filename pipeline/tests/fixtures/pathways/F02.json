@@ -1,0 +1,21 @@
+{
+  "id": "F02", "version": 1, "kind": "topic",
+  "title": "Which medical certificate (test fixture)",
+  "questions": ["fixture: which medical do I need and how long does it last", "how long is a third class medical good for"],
+  "startAt": [],
+  "nodes": [
+    {"id": "D1", "kind": "requirement", "label": "Medical for student or private privileges",
+     "summary": "A student or private pilot needs at least a third-class medical.",
+     "cites": [{"key": "14 CFR 61.23", "path": "(a)(3)(i)",
+                "spans": [{"text": "When exercising the privileges of a private pilot certificate, recreational pilot certificate, or student pilot certificate"}]}]},
+    {"id": "D2", "kind": "requirement", "label": "How long it lasts under age 40",
+     "summary": "Under age 40 it lasts 60 calendar months.",
+     "cites": [{"key": "14 CFR 61.23", "path": "(d)",
+                "spans": [{"text": "60th month after the month of the date of examination", "occurrence": 1}, {"text": "(iv) Under age 40"}]}]},
+    {"id": "X1", "kind": "outOfScope", "label": "Employer requirements", "fixedText": "airlineHiring"}
+  ],
+  "edges": [["D1", "D2"], ["D2", "X1"]],
+  "flags": [{"node": "D2", "kind": "interpretation", "note": "Ask an examiner or FSDO how BasicMed changes this for you."}],
+  "authoring": {"by": "ios-engineer (test fixture, not a curated pathway)", "at": "2026-12-23"},
+  "check": {"by": "ios-engineer (fixture)", "at": "2026-12-23", "packVersion": 14, "cfiReviewed": false}
+}

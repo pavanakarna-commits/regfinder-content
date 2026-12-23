@@ -1,0 +1,967 @@
+"""Curated pathways (SPEC-2 §5, engine C): validate pathways/P*.json against the pack and compile them into corpus.sqlite.
+
+Source format: SPEC-2 §5.2 (one JSON file per pathway, file name = id). The compiler enforces every rule in §5.3 and
+FAILS the pack build on any violation (build_pack.py calls `compile_into`). It writes, inside the signed corpus:
+
+  pathways(id, version, kind, title, sort, needs_recheck, recheck_keys, checked_by, checked_at, checked_pack,
+           cfi_reviewed, graph)                 graph = the compiled JSON the app renders (sub-pathways expanded)
+  pathway_span(id, pathway_id, node_id, cite, key, path, block_id, cell_row, cell_col, start, end,
+               start_utf16, end_utf16, start_utf8, end_utf8, text)
+                                                offsets into block.text (or the table cell's text): Unicode scalars
+                                                (like every other pack offset), UTF-16 and UTF-8. Never hand-written.
+  pathway_vectors(id, pathway_id, kind, text, scale, vec)   int8 gte-small vectors of each question and title
+                                                (calibrate.py `embed_into`; cosine = scale * dot(vec, query))
+  meta pathway_schema = "1", pathway_routing = {"threshold", "margin", ...}   (calibrate.py)
+
+Format clarifications (also in SPEC-2 §5.2):
+  - decision nodes hold their alternatives in `anyOf`; members are ordinary nodes that do NOT appear in `edges` and are
+    not sub-pathways (the decision node stands in the chain).
+  - subpathway nodes name the pathway in `pathway` ("ref" is accepted too). Expanded node ids are "<node>/<child>",
+    e.g. "S1/M1"; startAt and flags may use them.
+  - startAt entries are milestone ids, or {"id", "label", "holds"} to name the chip ("Private + IR") and the start
+    rule level it matches (none|student|private|instrument|commercial|cfi|atp).
+  - rule 4's 60 % cap applies to paragraphs whose body is longer than SHORT_PARAGRAPH_WORDS words: a one-line
+    requirement ("Be at least 18 years of age;") can only be highlighted whole.
+  - rule 6: spelled-out numbers are normalised on both sides, except the summary word "one" (a pronoun far more often
+    than a count); numbers inside citation-like text ("Part 61", "61.109", which rule 7 governs) aren't counted.
+  - training basis (owner, 2026-12-23): a node may carry "basis": "61" | "141" (or a list). Untagged nodes apply to
+    every basis. A pathway whose expanded graph has any tagged node gets a "Training under" chip; its bases are the
+    optional top-level "bases" plus every tag, and must include "61" (the default view). Every basis VIEW (the graph
+    with the other basis's nodes and their edges removed) is validated on its own: rule 5 (acyclic, connected,
+    anyOf >= 2) and rule 6 (grounding against the ancestors in that view); every startAt id must be in >= 1 view.
+    A basis tag on a subpathway node applies to all of its expanded nodes.
+
+Usage:
+  python pipeline/pathways.py check   [--pathways DIR] (--corpus FILE | --fetch prod|dev)   validate only
+  python pipeline/pathways.py compile [--pathways DIR] --pack DIR [--packversion N]          into an existing pack
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sqlite3
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+
+SCHEMA_VERSION = 1
+SHORT_PARAGRAPH_WORDS = 25
+SPAN_MIN_WORDS, SPAN_MAX_WORDS = 3, 60
+LABEL_MAX = 60
+NODE_KINDS = {"milestone", "requirement", "limit", "decision", "subpathway", "outOfScope"}
+CITED_KINDS = {"milestone", "requirement", "limit"}
+PATHWAY_KINDS = {"journey", "topic"}
+BASES = ("61", "141")
+HOLDS = ["none", "student", "private", "instrument", "commercial", "cfi", "atp"]
+ID_RX = re.compile(r"^[A-Z]\d{2}$")
+NODE_ID_RX = re.compile(r"^[A-Za-z][A-Za-z0-9_-]{0,15}$")
+
+# Fixed lines (the app has the same table: Sources/Models/Pathway.swift `FixedText`)
+FIXED_TEXTS = {
+    "airlineHiring": "Airline hiring requirements aren't regulations and aren't covered.",
+    "notInCorpus": "This isn't in the regulations RegFinder carries.",
+}
+
+# rule 8: LEG-2 + SPEC-2 additions (labels, summaries, fixed texts, flag notes)
+BANNED = [r"\bofficial\b", r"\bFAA[- ]approved\b", r"\bapproved by the FAA\b", r"\bcertified\b", r"\byou are legal\b",
+          r"\bguaranteed?\b", r"\bcertified by\b"]
+BANNED_RX = re.compile("|".join(BANNED), re.I)
+# rule 7: citation-like strings
+CITE_LIKE_RX = re.compile(r"§+\s*[\d.()a-zA-Z]*|\b\d+\.\d+[a-z]?\b|\bPart\s+\d+\b|\bAIM\s+\d[\d-]*", re.I)
+
+CREATE = """
+CREATE TABLE IF NOT EXISTS pathways(id TEXT PRIMARY KEY, version INTEGER NOT NULL, kind TEXT NOT NULL, title TEXT NOT NULL,
+  sort INTEGER NOT NULL, needs_recheck INTEGER NOT NULL, recheck_keys TEXT NOT NULL, checked_by TEXT, checked_at TEXT,
+  checked_pack INTEGER, cfi_reviewed INTEGER NOT NULL, graph TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS pathway_span(id INTEGER PRIMARY KEY, pathway_id TEXT NOT NULL, node_id TEXT NOT NULL,
+  cite INTEGER NOT NULL, key TEXT NOT NULL, path TEXT NOT NULL, block_id INTEGER NOT NULL, cell_row INTEGER, cell_col INTEGER,
+  start INTEGER NOT NULL, end INTEGER NOT NULL, start_utf16 INTEGER NOT NULL, end_utf16 INTEGER NOT NULL,
+  start_utf8 INTEGER NOT NULL, end_utf8 INTEGER NOT NULL, text TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS pathway_span_pw ON pathway_span(pathway_id, node_id);
+CREATE TABLE IF NOT EXISTS pathway_vectors(id INTEGER PRIMARY KEY, pathway_id TEXT NOT NULL, kind TEXT NOT NULL,
+  text TEXT NOT NULL, scale REAL NOT NULL, vec BLOB NOT NULL);
+"""
+
+
+# ---------------------------------------------------------------- numbers (rule 6)
+_UNITS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+          "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+_TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
+_WORD_RX = re.compile(r"\b(" + "|".join(list(_TENS) + _UNITS[::-1]) + r")(?:[- ](" + "|".join(_UNITS[1:10]) + r"))?"
+                      r"(?:\s+(hundred|thousand))?\b", re.I)
+_DIGITS_RX = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def numbers(text: str, skip_one: bool = False) -> set[str]:
+    """Every number in `text` as a canonical digit string: "1,500" -> "1500", "65th" -> "65", "Forty" -> "40",
+    "twenty-four" -> "24", "three hundred" -> "300". `skip_one`: ignore the word "one" (summary side)."""
+    out = set()
+    for m in _DIGITS_RX.finditer(text):
+        s = m.group(0).rstrip(",").replace(",", "")
+        if s.endswith(".0"):
+            s = s[:-2]
+        out.add(s)
+    for m in _WORD_RX.finditer(text):
+        w = m.group(1).lower()
+        if skip_one and w == "one" and not m.group(2) and not m.group(3):
+            continue
+        n = _TENS.get(w, _UNITS.index(w) if w in _UNITS else 0)
+        if m.group(2):
+            n += _UNITS.index(m.group(2).lower())
+        if m.group(3):
+            n *= 100 if m.group(3).lower() == "hundred" else 1000
+        out.add(str(n))
+    return out
+
+
+def utf16_len(s: str) -> int:
+    return len(s.encode("utf-16-le")) // 2
+
+
+# ---------------------------------------------------------------- corpus access
+class Corpus:
+    def __init__(self, con: sqlite3.Connection):
+        self.con = con
+        self.docs = {r[0] for r in con.execute("SELECT id FROM document")}
+
+    def node(self, key: str):
+        return self.con.execute("SELECT id, doc_id, status FROM node WHERE key=?", (key,)).fetchone()
+
+    def blocks(self, node_id: int, path: str) -> list[tuple]:
+        return self.con.execute("SELECT id, kind, text, table_id, label_len FROM block WHERE node_id=? AND path=? ORDER BY seq",
+                                (node_id, path)).fetchall()
+
+    def cells(self, table_id: int) -> list[list[dict]]:
+        r = self.con.execute("SELECT cells FROM tbl WHERE id=?", (table_id,)).fetchone()
+        return json.loads(r[0]) if r else []
+
+
+# ---------------------------------------------------------------- compile
+@dataclass
+class Result:
+    compiled: list[dict] = field(default_factory=list)
+    spans: list[tuple] = field(default_factory=list)
+    errors: list[str] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+
+
+def load_sources(directory: Path) -> tuple[dict[str, dict], list[str]]:
+    out, errs = {}, []
+    for p in sorted(directory.glob("*.json")):
+        try:
+            src = json.loads(p.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            errs.append(f"{p.name}: not valid JSON ({e})")
+            continue
+        pid = src.get("id") if isinstance(src, dict) else None
+        if pid != p.stem:
+            errs.append(f"{p.name}: id {pid!r} doesn't match the file name")
+            continue
+        out[pid] = src
+    return out, errs
+
+
+def _text_rules(where: str, text: str, own_cites: list[tuple[str, str]], errs: list[str]) -> None:
+    """Rules 7 and 8 for studio text (labels, summaries)."""
+    if m := BANNED_RX.search(text):
+        errs.append(f"{where}: banned phrase {m.group(0)!r} (rule 8)")
+    for m in CITE_LIKE_RX.finditer(text):
+        s = m.group(0).strip()
+        if not _cite_matches(s, own_cites):
+            errs.append(f"{where}: citation-like text {s!r} that isn't a citation on this node (rule 7)")
+
+
+def _cite_matches(s: str, cites: list[tuple[str, str]]) -> bool:
+    nums = re.findall(r"\d+(?:\.\d+[a-z]?)?(?:-\d+-\d+)?", s)
+    if not nums:
+        return False
+    for n in nums:
+        ok = False
+        for key, _path in cites:
+            sec = key.split(" ")[-1]
+            if "." in n and (sec == n or sec.startswith(n + "(")):
+                ok = True
+            elif "." not in n and "-" not in n and (m := re.match(r"^\d+ CFR (?:Part )?(\d+)\b", key)) and m.group(1) == n:
+                ok = True  # "Part 121" with a 121.x cite (or a Part 121 appendix) on the node
+            elif "-" in n and key == f"AIM {n}":
+                ok = True
+        if not ok:
+            return False
+    return True
+
+
+def _words(s: str) -> int:
+    return len(s.split())
+
+
+def _resolve_span(cor: Corpus, pid: str, nid: str, ci: int, key: str, path: str, span: dict, node_row) -> tuple:
+    """Rule 2 + 3: the span is a byte-exact substring of exactly one place (a block with that path, or a table cell in
+    it). Returns (block_id, row, col, start, end, container_text) or raises ValueError with the reason."""
+    text = span.get("text")
+    if not isinstance(text, str) or not text:
+        raise ValueError("span has no text")
+    occ = span.get("occurrence")
+    if occ is not None and (not isinstance(occ, int) or occ < 1):
+        raise ValueError(f"occurrence must be a positive integer, got {occ!r}")
+    hits = []
+    blocks = cor.blocks(node_row[0], path)
+    if not blocks:
+        raise ValueError(f"no paragraph {path or '(section text)'} in {key}")
+    for bid, kind, btext, table_id, _ll in blocks:
+        if kind in ("figure",):
+            continue
+        if table_id is not None:
+            for ri, row in enumerate(cor.cells(table_id)):
+                for cj, cell in enumerate(row):
+                    t = cell.get("t", "")
+                    i = t.find(text)
+                    while i >= 0:
+                        hits.append((bid, ri, cj, i, i + len(text), t))
+                        i = t.find(text, i + 1)
+            continue
+        i = btext.find(text)
+        while i >= 0:
+            hits.append((bid, None, None, i, i + len(text), btext))
+            i = btext.find(text, i + 1)
+    if not hits:
+        raise ValueError(f"not an exact substring of {key} {path} (rule 2; byte-exact, no normalisation)")
+    if occ is None and len(hits) > 1:
+        raise ValueError(f"occurs {len(hits)} times in {key} {path}; give occurrence: n (rule 3)")
+    if occ is not None and occ > len(hits):
+        raise ValueError(f"occurrence {occ} but it occurs {len(hits)} times in {key} {path} (rule 3)")
+    return hits[(occ or 1) - 1]
+
+
+def _paragraph_body(cor: Corpus, node_id: int, path: str) -> str:
+    parts = []
+    for _bid, kind, text, table_id, ll in cor.blocks(node_id, path):
+        if table_id is not None:
+            parts += [c.get("t", "") for row in cor.cells(table_id) for c in row]
+        elif kind not in ("figure", "note", "cita"):
+            parts.append(text[ll:].strip() if ll else text)
+    return " ".join(p for p in parts if p)
+
+
+def _expand(pid: str, sources: dict[str, dict], errs: list[str], stack: tuple = ()) -> tuple[list[dict], list[list[str]]] | None:
+    """Nodes and edges with every subpathway node replaced by the referenced pathway (ids prefixed "<node>/")."""
+    src = sources[pid]
+    nodes_in = src.get("nodes") or []
+    edges_in = [list(e) for e in (src.get("edges") or []) if isinstance(e, (list, tuple)) and len(e) == 2]
+    nodes: list[dict] = []
+    edges: list[list[str]] = []
+    repl: dict[str, tuple[list[str], list[str]]] = {}
+    for n in nodes_in:
+        if not isinstance(n, dict):
+            continue
+        if n.get("kind") != "subpathway":
+            nodes.append(dict(n))
+            continue
+        ref = n.get("pathway") or n.get("ref")
+        if ref not in sources:
+            errs.append(f"{pid} node {n.get('id')}: sub-pathway {ref!r} doesn't exist (unresolved sub-pathway)")
+            return None
+        if ref in stack + (pid,):
+            errs.append(f"{pid} node {n.get('id')}: sub-pathway cycle {' -> '.join(stack + (pid, ref))}")
+            return None
+        sub = _expand(ref, sources, errs, stack + (pid,))
+        if sub is None:
+            return None
+        snodes, sedges = sub
+        pre = f"{n['id']}/"
+        members = {m for s in snodes for m in (s.get("anyOf") or [])}
+        has_in = {b for _a, b in sedges}
+        has_out = {a for a, _b in sedges}
+        ids = [s["id"] for s in snodes]
+        roots = [i for i in ids if i not in has_in and i not in members]
+        leaves = [s["id"] for s in snodes if s["id"] not in has_out and s["id"] not in members]
+        exits = [i for i in leaves if next(s for s in snodes if s["id"] == i).get("kind") not in ("limit", "outOfScope")] or leaves
+        for s in snodes:
+            c = dict(s, id=pre + s["id"], group=s.get("group") or n.get("label") or sources[ref].get("title"))
+            if n.get("basis") is not None:
+                outer = _basis_set(n.get("basis"))
+                inner = _basis_set(s.get("basis"))
+                c["basis"] = sorted((outer & inner) if inner else outer)
+            if c.get("anyOf"):
+                c["anyOf"] = [pre + m for m in c["anyOf"]]
+            nodes.append(c)
+        edges += [[pre + a, pre + b] for a, b in sedges]
+        repl[n["id"]] = ([pre + r for r in roots], [pre + x for x in exits])
+    for a, b in edges_in:
+        srcs = repl[a][1] if a in repl else [a]
+        dsts = repl[b][0] if b in repl else [b]
+        edges += [[x, y] for x in srcs for y in dsts]
+    return nodes, edges
+
+
+def _basis_set(v) -> set[str]:
+    if v is None:
+        return set()
+    return {v} if isinstance(v, str) else set(v) if isinstance(v, list) else {"?"}
+
+
+def _view(nodes: dict[str, dict], edges: list[list[str]], basis: str | None) -> tuple[dict[str, dict], list[list[str]]]:
+    """The graph a user sees with the "Training under" chip on `basis` (None = no basis variants)."""
+    if basis is None:
+        return nodes, edges
+    keep = {i: dict(n) for i, n in nodes.items() if not _basis_set(n.get("basis")) or basis in _basis_set(n.get("basis"))}
+    for n in keep.values():
+        if n.get("anyOf"):
+            n["anyOf"] = [m for m in n["anyOf"] if m in keep]
+    return keep, [e for e in edges if e[0] in keep and e[1] in keep]
+
+
+def _graph_rules(pid: str, nodes: dict[str, dict], edges: list[list[str]], errs: list[str]) -> dict[str, set[str]]:
+    """Rule 5. Returns each node's ancestors (edges + decision membership)."""
+    preds: dict[str, set[str]] = {n: set() for n in nodes}
+    succ: dict[str, set[str]] = {n: set() for n in nodes}
+    for a, b in edges:
+        if a not in nodes or b not in nodes:
+            errs.append(f"{pid}: edge {a} -> {b} names a node that doesn't exist (rule 5)")
+            continue
+        if a == b:
+            errs.append(f"{pid}: edge {a} -> {a} is a self-loop (rule 5)")
+            continue
+        preds[b].add(a)
+        succ[a].add(b)
+    member_of: dict[str, str] = {}
+    for n in nodes.values():
+        if n.get("kind") == "decision":
+            for m in n.get("anyOf") or []:
+                if m in member_of:
+                    errs.append(f"{pid}: node {m} is an alternative in two decisions (rule 5)")
+                member_of[m] = n["id"]
+    for m, d in member_of.items():
+        if m in nodes and (preds[m] or succ[m]):
+            errs.append(f"{pid}: {m} is an alternative of {d} and must not appear in edges (the decision stands in the chain)")
+    # acyclic (Kahn) over edges + decision -> member
+    links = {n: set(succ[n]) for n in nodes}
+    for m, d in member_of.items():
+        if m in nodes:
+            links[d].add(m)
+    indeg = {n: 0 for n in nodes}
+    for a, bs in links.items():
+        for b in bs:
+            indeg[b] += 1
+    order, todo = [], [n for n, d in indeg.items() if d == 0]
+    while todo:
+        n = todo.pop()
+        order.append(n)
+        for b in links[n]:
+            indeg[b] -= 1
+            if indeg[b] == 0:
+                todo.append(b)
+    if len(order) != len(nodes):
+        errs.append(f"{pid}: the graph has a cycle through {sorted(n for n, d in indeg.items() if d > 0)} (rule 5)")
+        return {n: set() for n in nodes}
+    # connected (undirected)
+    und = {n: set() for n in nodes}
+    for a, bs in links.items():
+        for b in bs:
+            und[a].add(b)
+            und[b].add(a)
+    seen, stack = set(), [next(iter(nodes))] if nodes else []
+    while stack:
+        n = stack.pop()
+        if n in seen:
+            continue
+        seen.add(n)
+        stack += list(und[n] - seen)
+    if len(seen) != len(nodes):
+        errs.append(f"{pid}: the graph isn't connected; unreachable: {sorted(set(nodes) - seen)} (rule 5)")
+    anc: dict[str, set[str]] = {}
+    for n in order:
+        a = set()
+        for p in preds[n]:
+            a |= {p} | anc[p]
+        if n in member_of:
+            d = member_of[n]
+            a |= {d} | anc.get(d, set())
+        anc[n] = a
+    return anc
+
+
+def compile_one(pid: str, sources: dict[str, dict], cor: Corpus, amended: dict[str, str], res: Result, sort: int) -> None:
+    src = sources[pid]
+    errs: list[str] = []
+    if not ID_RX.match(pid):
+        errs.append(f"{pid}: id must be a letter and two digits (P01…P99)")
+    if not isinstance(src.get("version"), int) or src["version"] < 1:
+        errs.append(f"{pid}: version must be a positive integer")
+    if src.get("kind") not in PATHWAY_KINDS:
+        errs.append(f"{pid}: kind must be journey or topic")
+    title = src.get("title")
+    if not isinstance(title, str) or not title.strip():
+        errs.append(f"{pid}: title is missing")
+    qs = src.get("questions")
+    if not isinstance(qs, list) or not qs or not all(isinstance(q, str) and q.strip() for q in qs):
+        errs.append(f"{pid}: questions must be a non-empty list of strings (the router needs them)")
+        qs = []
+    elif len({q.strip().lower() for q in qs}) != len(qs):
+        errs.append(f"{pid}: duplicate questions")
+    raw_nodes = src.get("nodes")
+    if not isinstance(raw_nodes, list) or not raw_nodes:
+        errs.append(f"{pid}: nodes must be a non-empty list")
+        res.errors += errs
+        return
+    ids = [n.get("id") for n in raw_nodes if isinstance(n, dict)]
+    for n in raw_nodes:
+        if not isinstance(n, dict) or not isinstance(n.get("id"), str) or not NODE_ID_RX.match(n["id"]):
+            errs.append(f"{pid}: node id {n.get('id') if isinstance(n, dict) else n!r} must match {NODE_ID_RX.pattern}")
+    dupes = {i for i in ids if ids.count(i) > 1}
+    if dupes:
+        errs.append(f"{pid}: duplicate node ids {sorted(dupes)}")
+    for e in src.get("edges") or []:
+        if not (isinstance(e, (list, tuple)) and len(e) == 2 and all(isinstance(x, str) for x in e)):
+            errs.append(f"{pid}: edge {e!r} must be [from, to]")
+    for n in raw_nodes:
+        if isinstance(n, dict) and n.get("kind") == "decision":
+            for m in n.get("anyOf") or []:
+                mn = next((x for x in raw_nodes if isinstance(x, dict) and x.get("id") == m), None)
+                if mn is not None and mn.get("kind") == "subpathway":
+                    errs.append(f"{pid}: {m} is a sub-pathway and can't be an alternative of {n['id']}; wrap it in its own pathway chain")
+    if errs:
+        res.errors += errs
+        return
+    exp = _expand(pid, sources, errs)
+    if exp is None:
+        res.errors += errs
+        return
+    nodes_l, edges = exp
+    nodes = {n["id"]: n for n in nodes_l}
+    spans_out: list[tuple] = []
+    node_spans: dict[str, list[str]] = {}
+    cited_keys: set[str] = set()
+    compiled_nodes = []
+    for n in nodes_l:
+        nid, kind = n["id"], n.get("kind")
+        where = f"{pid} node {nid}"
+        if kind not in NODE_KINDS:
+            errs.append(f"{where}: kind {kind!r} isn't one of {sorted(NODE_KINDS)}")
+            continue
+        label = n.get("label")
+        if not isinstance(label, str) or not label.strip():
+            errs.append(f"{where}: label is missing")
+            label = ""
+        elif len(label) > LABEL_MAX:
+            errs.append(f"{where}: label is {len(label)} characters (max {LABEL_MAX})")
+        summary = n.get("summary")
+        if summary is not None and (not isinstance(summary, str) or not summary.strip()):
+            errs.append(f"{where}: summary must be a non-empty string when present")
+            summary = None
+        cites = n.get("cites") or []
+        own = [(c.get("key", ""), c.get("path", "")) for c in cites if isinstance(c, dict)]
+        if kind == "decision":
+            own = [(c.get("key", ""), c.get("path", "")) for m in n.get("anyOf") or [] for c in nodes.get(m, {}).get("cites") or []]
+        _text_rules(f"{where} label", label, own, errs)
+        if summary:
+            _text_rules(f"{where} summary", summary, own, errs)
+        out = {"id": nid, "kind": kind, "label": label}
+        if summary:
+            out["summary"] = summary
+        if n.get("group"):
+            out["group"] = n["group"]
+        if kind in CITED_KINDS:
+            if not cites:
+                errs.append(f"{where}: a {kind} needs at least one citation")
+        elif cites:
+            errs.append(f"{where}: a {kind} node has no citations")
+            cites = []
+        if kind == "decision":
+            members = n.get("anyOf")
+            if not isinstance(members, list) or len(members) < 2:
+                errs.append(f"{where}: anyOf needs at least 2 alternatives (rule 5)")
+            else:
+                for m in members:
+                    if m not in nodes:
+                        errs.append(f"{where}: anyOf member {m} doesn't exist (rule 5)")
+                out["anyOf"] = list(members)
+        if kind == "outOfScope":
+            ft = n.get("fixedText")
+            if ft not in FIXED_TEXTS:
+                errs.append(f"{where}: fixedText must be one of {sorted(FIXED_TEXTS)}")
+            else:
+                out["fixedText"] = ft
+                if m := BANNED_RX.search(FIXED_TEXTS[ft]):
+                    errs.append(f"{where}: fixed text has banned phrase {m.group(0)!r} (rule 8)")
+        out_cites = []
+        para_spans: dict[tuple, list[int]] = {}
+        for ci, c in enumerate(cites):
+            cw = f"{where} cite {ci + 1}"
+            if not isinstance(c, dict) or not isinstance(c.get("key"), str) or not isinstance(c.get("path", ""), str):
+                errs.append(f"{cw}: needs key and path")
+                continue
+            key, path = c["key"], c.get("path", "")
+            row = cor.node(key)
+            if row is None:
+                errs.append(f"{cw}: {key} isn't in the pack (rule 1)")
+                continue
+            if row[2] != "active":
+                errs.append(f"{cw}: {key} is {row[2]}, not active (rule 1)")
+                continue
+            if row[1] not in cor.docs:
+                errs.append(f"{cw}: {key} isn't in a document in the pack (rule 1)")
+                continue
+            spans = c.get("spans")
+            if not isinstance(spans, list) or not 1 <= len(spans) <= 3:
+                errs.append(f"{cw}: needs 1-3 spans")
+                continue
+            cited_keys.add(key)
+            ids_out = []
+            for si, sp in enumerate(spans):
+                sw = f"{cw} span {si + 1}"
+                if not isinstance(sp, dict):
+                    errs.append(f"{sw}: must be an object with text")
+                    continue
+                try:
+                    bid, r, col, s0, e0, container = _resolve_span(cor, pid, nid, ci, key, path, sp, row)
+                except ValueError as e:
+                    errs.append(f"{sw} {sp.get('text', '')[:60]!r}: {e}")
+                    continue
+                nw = _words(sp["text"])
+                if not SPAN_MIN_WORDS <= nw <= SPAN_MAX_WORDS:
+                    errs.append(f"{sw}: {nw} words; a span is {SPAN_MIN_WORDS}-{SPAN_MAX_WORDS} words (rule 4)")
+                pre = container[:s0]
+                sid = len(res.spans) + len(spans_out) + 1
+                spans_out.append((sid, pid, nid, ci, key, path, bid, r, col, s0, e0, utf16_len(pre),
+                                  utf16_len(pre) + utf16_len(sp["text"]), len(pre.encode()),
+                                  len(pre.encode()) + len(sp["text"].encode()), sp["text"]))
+                ids_out.append(sid)
+                para_spans.setdefault((key, path, row[0]), []).append(len(sp["text"]))
+                node_spans.setdefault(nid, []).append(sp["text"])
+            out_cites.append({"key": key, "path": path, "spans": ids_out})
+        for (key, path, node_id), lens in para_spans.items():
+            body = _paragraph_body(cor, node_id, path)
+            if _words(body) > SHORT_PARAGRAPH_WORDS and sum(lens) > 0.6 * len(body):
+                errs.append(f"{where}: spans cover {sum(lens) / max(1, len(body)):.0%} of {key} {path}; at most 60% "
+                            f"(rule 4; paragraphs of <= {SHORT_PARAGRAPH_WORDS} words are exempt)")
+        if out_cites:
+            out["cites"] = out_cites
+        compiled_nodes.append(out)
+    flags = []
+    for f in src.get("flags") or []:
+        if not isinstance(f, dict) or f.get("node") not in nodes:
+            errs.append(f"{pid}: flag {f!r} names a node that doesn't exist")
+            continue
+        if f.get("kind") != "interpretation" or not isinstance(f.get("note"), str) or not f["note"].strip():
+            errs.append(f"{pid}: flag on {f['node']} needs kind interpretation and a note")
+            continue
+        if m := BANNED_RX.search(f["note"]):
+            errs.append(f"{pid}: flag note on {f['node']} has banned phrase {m.group(0)!r} (rule 8)")
+        flags.append({"node": f["node"], "kind": "interpretation", "note": f["note"]})
+    # training basis
+    tagged = set()
+    for n in nodes.values():
+        b = _basis_set(n.get("basis"))
+        if b - set(BASES):
+            errs.append(f"{pid} node {n['id']}: basis must be one of {list(BASES)}")
+        tagged |= b & set(BASES)
+    declared = src.get("bases")
+    if declared is not None and (not isinstance(declared, list) or set(declared) - set(BASES)):
+        errs.append(f"{pid}: bases must be a list drawn from {list(BASES)}")
+        declared = []
+    bases = sorted(set(declared or []) | tagged, key=BASES.index)
+    if bases and "61" not in bases:
+        errs.append(f"{pid}: a pathway with basis variants must have a Part 61 view (the default)")
+    if len(bases) == 1:
+        errs.append(f"{pid}: basis variants need at least two bases (got only Part {bases[0]})")
+    views = bases if len(bases) > 1 else [None]
+    raw_start = src.get("startAt") or []
+    start_seen: set[str] = set()
+    for view in views:
+        vnodes, vedges = _view(nodes, edges, view)
+        tag = f" [Part {view} view]" if view else ""
+        verrs: list[str] = []
+        if not vnodes:
+            errs.append(f"{pid}{tag}: no nodes in this view")
+            continue
+        anc = _graph_rules(pid, vnodes, vedges, verrs)
+        for n in compiled_nodes:
+            if n["id"] in vnodes and n.get("kind") == "decision" and len(vnodes[n["id"]].get("anyOf") or []) < 2:
+                verrs.append(f"{pid}: decision {n['id']} has fewer than 2 alternatives (rule 5)")
+        for s0 in raw_start:
+            sid = s0.get("id") if isinstance(s0, dict) else s0
+            if sid in vnodes:
+                start_seen.add(sid)
+        # grounding (rule 6) in this view
+        for n in compiled_nodes:
+            if not n.get("summary") or n["id"] not in vnodes:
+                continue
+            own = list(node_spans.get(n["id"], []))
+            for m in vnodes[n["id"]].get("anyOf") or []:
+                own += node_spans.get(m, [])
+            for a in anc.get(n["id"], set()):
+                own += node_spans.get(a, [])
+            have = set().union(*(numbers(t) for t in own)) if own else set()
+            missing = sorted(numbers(CITE_LIKE_RX.sub(" ", n["summary"]), skip_one=True) - have, key=lambda x: (len(x), x))
+            if missing:
+                verrs.append(f"{pid} node {n['id']}: summary number(s) {missing} aren't in a span of this node or its ancestors (rule 6)")
+        errs += [e + tag for e in verrs]
+    # startAt (rule 5)
+    start = []
+    for s0 in raw_start:
+        sid = s0.get("id") if isinstance(s0, dict) else s0
+        if sid not in nodes:
+            errs.append(f"{pid}: startAt {sid!r} doesn't exist (rule 5)")
+            continue
+        if nodes[sid].get("kind") not in ("milestone", "decision"):
+            errs.append(f"{pid}: startAt {sid} is a {nodes[sid].get('kind')}, not a milestone or decision")
+            continue
+        if sid not in start_seen:
+            errs.append(f"{pid}: startAt {sid} isn't in any basis view")
+        entry = {"id": sid}
+        if isinstance(s0, dict):
+            if s0.get("label"):
+                entry["label"] = s0["label"]
+                _text_rules(f"{pid} startAt {sid} label", s0["label"], [], errs)
+            if s0.get("holds") is not None:
+                if s0["holds"] not in HOLDS:
+                    errs.append(f"{pid}: startAt {sid} holds must be one of {HOLDS}")
+                else:
+                    entry["holds"] = s0["holds"]
+        start.append(entry)
+    for n in compiled_nodes:
+        b = _basis_set(nodes[n["id"]].get("basis")) & set(BASES)
+        if b:
+            n["basis"] = sorted(b, key=BASES.index)
+    if errs:
+        res.errors += errs
+        return
+    # rule 9: a cited section amended after the pathway was checked (or never checked) needs a re-check
+    check = src.get("check") or {}
+    checked_at = check.get("at") if isinstance(check.get("at"), str) and re.match(r"^\d{4}-\d{2}-\d{2}$", check.get("at", "")) else None
+    recheck = sorted(k for k in cited_keys if checked_at is None or (amended.get(k) or "") > checked_at)
+    if checked_at is None:
+        res.warnings.append(f"{pid}: not checked yet (check.at missing): ships as Needs re-check")
+    elif recheck:
+        res.warnings.append(f"{pid}: cited sections amended since the check on {checked_at}: {recheck} (rule 9)")
+    graph = {"id": pid, "version": src["version"], "kind": src["kind"], "title": title, "questions": qs,
+             "bases": bases if len(bases) > 1 else [], "startAt": start, "nodes": compiled_nodes, "edges": edges, "flags": flags}
+    res.compiled.append({"id": pid, "version": src["version"], "kind": src["kind"], "title": title, "sort": sort,
+                         "needs_recheck": 1 if recheck else 0, "recheck_keys": json.dumps(recheck),
+                         "checked_by": check.get("by"), "checked_at": checked_at,
+                         "checked_pack": check.get("packVersion") if isinstance(check.get("packVersion"), int) else None,
+                         "cfi_reviewed": 1 if check.get("cfiReviewed") is True else 0, "graph": graph})
+    res.spans += spans_out
+
+
+def compile_all(con: sqlite3.Connection, sources: dict[str, dict], amended: dict[str, str] | None = None) -> Result:
+    res = Result()
+    cor = Corpus(con)
+    for i, pid in enumerate(sorted(sources)):
+        compile_one(pid, sources, cor, amended or {}, res, i)
+    # renumber spans densely in compile order (ids are only referenced from graph JSON of the same build)
+    return res
+
+
+def write(con: sqlite3.Connection, res: Result) -> None:
+    con.executescript(CREATE)
+    con.execute("DELETE FROM pathways")
+    con.execute("DELETE FROM pathway_span")
+    con.execute("DELETE FROM pathway_vectors")
+    con.executemany("INSERT INTO pathways VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                    [(c["id"], c["version"], c["kind"], c["title"], c["sort"], c["needs_recheck"], c["recheck_keys"],
+                      c["checked_by"], c["checked_at"], c["checked_pack"], c["cfi_reviewed"],
+                      json.dumps(c["graph"], ensure_ascii=False, sort_keys=True)) for c in res.compiled])
+    con.executemany("INSERT INTO pathway_span VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", res.spans)
+    con.execute("INSERT OR REPLACE INTO meta VALUES ('pathway_schema', ?)", (str(SCHEMA_VERSION),))
+    con.commit()
+
+
+def report(res: Result) -> dict:
+    return {"pathways": len(res.compiled), "spans": len(res.spans), "errors": res.errors, "warnings": res.warnings,
+            "needs_recheck": [c["id"] for c in res.compiled if c["needs_recheck"]],
+            "ids": [c["id"] for c in res.compiled]}
+
+
+def default_dir() -> Path:
+    for d in (ROOT / "pathways", ROOT / "content-repo" / "pathways"):
+        if d.is_dir():
+            return d
+    return ROOT / "pathways"
+
+
+def compile_into(con: sqlite3.Connection, directory: Path | None = None, amended: dict[str, str] | None = None) -> dict:
+    """build_pack.py: compile every pathway into the open pack, or raise SystemExit listing every violation."""
+    d = directory or default_dir()
+    sources, errs = load_sources(d) if d.is_dir() else ({}, [])
+    res = compile_all(con, sources, amended) if not errs else Result(errors=errs)
+    if res.errors:
+        raise SystemExit("pathway compiler: %d violation(s); the pack build fails:\n  " % len(res.errors)
+                         + "\n  ".join(res.errors))
+    write(con, res)
+    return report(res)
+
+
+def verify_pack(con: sqlite3.Connection) -> dict:
+    """The runtime check (SPEC-2 §5.4), in Python, on the final pack bytes: every stored span's offsets give exactly its
+    text (scalar, UTF-16 and UTF-8), every span id in a graph exists, and every pathway has its question vectors."""
+    if not con.execute("SELECT 1 FROM sqlite_master WHERE name='pathways'").fetchone():
+        return {"pathways": 0, "spans": 0, "bad": [], "missing_vectors": []}
+    bad = []
+    cells: dict[int, list] = {}
+    rows = con.execute("SELECT s.id, s.pathway_id, s.block_id, s.cell_row, s.cell_col, s.start, s.end, s.start_utf16, "
+                       "s.end_utf16, s.start_utf8, s.end_utf8, s.text, b.text, b.table_id FROM pathway_span s "
+                       "LEFT JOIN block b ON b.id = s.block_id").fetchall()
+    for sid, pid, bid, r, c, a, z, a16, z16, a8, z8, text, btext, tid in rows:
+        if btext is None:
+            bad.append(f"{pid} span {sid}: block {bid} missing")
+            continue
+        container = btext
+        if r is not None:
+            if tid not in cells:
+                cells[tid] = json.loads(con.execute("SELECT cells FROM tbl WHERE id=?", (tid,)).fetchone()[0])
+            try:
+                container = cells[tid][r][c]["t"]
+            except (IndexError, KeyError, TypeError):
+                bad.append(f"{pid} span {sid}: cell {r},{c} missing")
+                continue
+        u16, u8 = container.encode("utf-16-le"), container.encode()
+        if (container[a:z] != text or u16[2 * a16:2 * z16].decode("utf-16-le", "replace") != text
+                or u8[a8:z8].decode("utf-8", "replace") != text):
+            bad.append(f"{pid} span {sid}: offsets don't give the stored text")
+    ids = {r[0] for r in rows}
+    for pid, graph in con.execute("SELECT id, graph FROM pathways"):
+        for n in json.loads(graph)["nodes"]:
+            for cite in n.get("cites", []):
+                bad += [f"{pid} node {n['id']}: span {x} not stored" for x in cite["spans"] if x not in ids]
+    have_vec = {r[0] for r in con.execute("SELECT DISTINCT pathway_id FROM pathway_vectors")}
+    pids = [r[0] for r in con.execute("SELECT id FROM pathways")]
+    return {"pathways": len(pids), "spans": len(rows), "bad": bad, "missing_vectors": [p for p in pids if p not in have_vec]}
+
+
+# ---------------------------------------------------------------- reference router (SPEC-2 §6.1; Swift: PathwayRouter)
+START_RULES = [  # (level, pattern) — first match wins; same list in Sources/Services/PathwayRouter.swift
+    ("none", r"\bfrom (?:zero|scratch|nothing)\b|\bnew (?:student|pilot)\b|\bno (?:experience|certificate|ratings?)\b|\bnever flown\b"),
+    ("atp", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:atp|airline transport)\b"),
+    ("cfi", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:cfi|flight instructor)\b"),
+    ("commercial", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?commercial\b"),
+    ("instrument", r"\b(?:i (?:have|hold)|i'?m|i am|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:private (?:pilot )?(?:certificate )?(?:and|with|\+) (?:an? |my )?(?:instrument|ir)\b|instrument[- ]rated|ifr[- ]rated)"),
+    ("private", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:private|ppl)\b"),
+    ("student", r"\b(?:i'?m an?|i am an?|as an?) student\b|\bstudent pilot certificate\b"),
+]
+OUT_OF_SCOPE_RULES = [  # (fixed text, pattern) — employer/school questions; same list in Swift
+    ("airlineHiring", r"\b(?:delta|united|american airlines|southwest|jetblue|alaska airlines|spirit|frontier|fedex|ups|"
+                      r"skywest|envoy|republic|endeavor|piedmont|psa|allegiant|sun country|hawaiian)\b|\bhir(?:e|ed|es|ing)\b|"
+                      r"\bairline(?:'s|s)? (?:minimums|requirements|requires|want)\b|\bflight school\b|\batp flight school\b"),
+]
+
+
+def start_hint(question: str) -> str | None:
+    q = question.lower().replace("’", "'")
+    for level, pat in START_RULES:
+        if re.search(pat, q):
+            return level
+    return None
+
+
+def out_of_scope(question: str) -> str | None:
+    q = question.lower().replace("’", "'")
+    for ft, pat in OUT_OF_SCOPE_RULES:
+        if re.search(pat, q):
+            return ft
+    return None
+
+
+def route(scores: dict[str, float], threshold: float, margin: float) -> tuple[str | None, list[str]]:
+    """scores: pathway id -> best cosine over its questions and title. Returns (match or None, near matches <= 2)."""
+    ranked = sorted(scores.items(), key=lambda kv: (-kv[1], kv[0]))
+    if not ranked:
+        return None, []
+    top, s1 = ranked[0]
+    s2 = ranked[1][1] if len(ranked) > 1 else -1.0
+    if s1 >= threshold and s1 - s2 >= margin:
+        return top, []
+    return None, [p for p, s in ranked[:2] if s >= threshold - 0.05]
+
+
+def best_scores(con: sqlite3.Connection, qv) -> dict[str, float]:
+    import numpy as np
+    out: dict[str, float] = {}
+    for pid, scale, blob in con.execute("SELECT pathway_id, scale, vec FROM pathway_vectors"):
+        v = np.frombuffer(blob, dtype=np.int8).astype(np.float32)
+        s = float(scale * (v @ qv))
+        out[pid] = max(out.get(pid, -1.0), s)
+    return out
+
+
+def embed_into(con: sqlite3.Connection, embed) -> int:
+    """Embeds every pathway question and title (query-style, like the app's encoder) into pathway_vectors."""
+    import numpy as np
+    con.executescript(CREATE)
+    con.execute("DELETE FROM pathway_vectors")
+    rows = []
+    for pid, title, graph in con.execute("SELECT id, title, graph FROM pathways ORDER BY sort").fetchall():
+        g = json.loads(graph)
+        for kind, text in [("title", title)] + [("question", q) for q in g["questions"]]:
+            v = embed(text).astype(np.float32)
+            m = float(np.abs(v).max()) or 1.0
+            scale = m / 127.0
+            q = np.clip(np.rint(v / scale), -127, 127).astype(np.int8)
+            rows.append((pid, kind, text, scale, q.tobytes()))
+    con.executemany("INSERT INTO pathway_vectors(pathway_id, kind, text, scale, vec) VALUES (?,?,?,?,?)", rows)
+    con.commit()
+    return len(rows)
+
+
+DEFAULT_ROUTING = {"threshold": 0.92, "margin": 0.004}
+
+
+def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None) -> dict:
+    """pathwayThreshold/pathwayMargin on the DEV split of the pathway gold set (SPEC-2 §6.1, §9); defaults without one.
+    The chosen pair routes every dev positive to its pathway if possible, then rejects as many dev negatives as it can.
+    Held-out rows are scored and reported, never used to choose."""
+    cfg = dict(DEFAULT_ROUTING, calibrated_on="defaults (no pathway gold set)")
+    ids = {r[0] for r in con.execute("SELECT id FROM pathways")}
+    gold = json.loads(gold_path.read_text()) if gold_path and gold_path.exists() else None
+    rep: dict = {}
+    if gold and ids:
+        pos = [g for g in gold.get("positives", []) if g.get("pathway") in ids]
+        neg = gold.get("negatives", [])
+        scored_p = [(g, best_scores(con, embed(g["q"]))) for g in pos]
+        scored_n = [(g, best_scores(con, embed(g["q"]))) for g in neg]
+        dev_p = [x for x in scored_p if x[0].get("split", "dev") == "dev"]
+        dev_n = [x for x in scored_n if x[0].get("split", "dev") == "dev"]
+        if dev_p:
+            best = None
+            cands = sorted({round(s, 4) for _, sc in dev_p + dev_n for s in sc.values()})
+            for thr in cands:
+                for mg in (0.0, 0.002, 0.004, 0.008, 0.012, 0.02):
+                    ok_p = sum(1 for g, sc in dev_p if route(sc, thr, mg)[0] == g["pathway"])
+                    ok_n = sum(1 for g, sc in dev_n if route(sc, thr, mg)[0] is None)
+                    key = (ok_p, ok_n, -thr)
+                    if best is None or key > best[0]:
+                        best = (key, thr, mg)
+            cfg = {"threshold": best[1], "margin": best[2], "calibrated_on": "pathway gold set dev split"}
+
+        def score(rows, positive):
+            ok = 0
+            for g, sc in rows:
+                m = route(sc, cfg["threshold"], cfg["margin"])[0]
+                ok += (m == g["pathway"]) if positive else (m is None)
+            return {"n": len(rows), "ok": ok, "rate": round(ok / len(rows), 3) if rows else None}
+        rep = {"dev_routing": score(dev_p, True), "holdout_routing": score([x for x in scored_p if x[0].get("split") == "holdout"], True),
+               "dev_negatives": score(dev_n, False), "holdout_negatives": score([x for x in scored_n if x[0].get("split") == "holdout"], False),
+               "gold_sha256": __import__("hashlib").sha256(gold_path.read_bytes()).hexdigest()}
+    con.execute("INSERT OR REPLACE INTO meta VALUES ('pathway_routing', ?)",
+                (json.dumps({k: cfg[k] for k in ("threshold", "margin", "calibrated_on")}, sort_keys=True),))
+    con.commit()
+    return {**cfg, **rep}
+
+
+# ---------------------------------------------------------------- CLI
+def _fetch_corpus(channel: str, out: Path) -> Path:
+    """Downloads only corpus.sqlite of the published pack and checks it against the signed index and manifest."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import base64
+    import hashlib
+    import urllib.request
+    import zlib
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+    base = "https://pavanakarna-commits.github.io/regfinder-content"
+    sub = "v1" if channel == "prod" else "dev/v1"
+
+    def get(u):
+        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "regfinder-build"}), timeout=300) as r:
+            return r.read()
+    swift = (ROOT / "Sources/Support" / ("PackKeys.swift" if channel == "prod" else "PackKeysDev.swift")).read_text()
+    keys = dict(zip(re.findall(r'(?:productionKeyID|backupKeyID|keyID) = "([^"]+)"', swift),
+                    re.findall(r'(?:productionPublicKey|backupPublicKey|publicKey) = "([^"]+)"', swift)))
+    body, sig = get(f"{base}/{sub}/manifest.json"), get(f"{base}/{sub}/manifest.sig")
+    idx = json.loads(body)
+    key = Ed25519PublicKey.from_public_bytes(base64.b64decode(keys[idx["signing_key_id"]]))
+    key.verify(base64.b64decode(sig), body)
+    cur = idx["current"]
+    mb, sb = get(cur["manifest"]["url"]), get(cur["signature"]["url"])
+    key.verify(base64.b64decode(sb), mb)
+    want = next(f for f in json.loads(mb)["files"] if f["name"] == "corpus.sqlite")
+    r = next(f for f in cur["files"] if f["name"] == "corpus.sqlite")
+    raw = get(r["url"])
+    data = zlib.decompress(raw, -15) if r.get("encoding") == "deflate" else raw
+    if hashlib.sha256(data).hexdigest() != want["sha256"]:
+        raise SystemExit("corpus.sqlite doesn't match the signed manifest")
+    out.write_bytes(data)
+    return out
+
+
+def summary_lines(compiled: dict, routing: dict | None = None) -> list[str]:
+    lines = [f"pathways compiled: {compiled['pathways']} ({compiled['spans']} spans); errors: {len(compiled.get('errors', []))}; "
+             f"needs re-check: {', '.join(compiled['needs_recheck']) or 'none'}"]
+    if routing:
+        lines.append(f"routing threshold {routing.get('threshold')} margin {routing.get('margin')} ({routing.get('calibrated_on', 'n/a')})")
+        for k in ("dev_routing", "holdout_routing", "dev_negatives", "holdout_negatives"):
+            if k in routing:
+                lines.append(f"{k.replace('_', ' ')}: {routing[k]['ok']}/{routing[k]['n']}")
+    lines += [f"ERROR {e}" for e in compiled.get("errors", [])[:50]]
+    lines += [f"warning: {w}" for w in compiled.get("warnings", [])]
+    return lines
+
+
+def _write_summary(lines: list[str], path: str | None) -> None:
+    print("\n".join(lines))
+    if path:
+        with open(path, "a") as f:
+            f.write("### Pathways\n" + "".join(f"- {l}\n" for l in lines))
+
+
+def main(argv: list[str] | None = None) -> int:
+    import os
+    if argv is None:
+        argv = sys.argv[1:]
+    if argv[:1] == ["summary"]:  # CI: pathways.py summary build/reports
+        d = Path(argv[1] if len(argv) > 1 else "build/reports")
+        comp = json.loads((d / "pathways.json").read_text()) if (d / "pathways.json").exists() else \
+            {"pathways": 0, "spans": 0, "needs_recheck": []}
+        rout = json.loads((d / "pathway_routing.json").read_text()) if (d / "pathway_routing.json").exists() else None
+        _write_summary(summary_lines(comp, rout), os.environ.get("GITHUB_STEP_SUMMARY"))
+        return 0
+    ap = argparse.ArgumentParser(description="Validate / compile curated pathways (SPEC-2 §5)")
+    ap.add_argument("cmd", choices=("check", "compile"))
+    ap.add_argument("--pathways", type=Path, default=None)
+    ap.add_argument("--corpus", type=Path)
+    ap.add_argument("--fetch", choices=("prod", "dev"))
+    ap.add_argument("--pack", type=Path)
+    ap.add_argument("--report", type=Path)
+    ap.add_argument("--summary", help="append a markdown summary to this file (GitHub step summary)")
+    a = ap.parse_args(argv)
+    d = a.pathways or default_dir()
+    sources, errs = load_sources(d) if d.is_dir() else ({}, [f"no pathway folder at {d}"])
+    if a.cmd == "check":
+        corpus = a.corpus
+        if a.fetch:
+            corpus = _fetch_corpus(a.fetch, Path(__import__("tempfile").mkdtemp()) / "corpus.sqlite")
+        if corpus is None:
+            ap.error("check needs --corpus FILE or --fetch prod|dev")
+        con = sqlite3.connect(f"file:{corpus}?mode=ro", uri=True)
+        res = compile_all(con, sources) if not errs else Result(errors=errs)
+        con.close()
+        if a.fetch:
+            import shutil
+            shutil.rmtree(corpus.parent, ignore_errors=True)
+    else:
+        if a.pack is None:
+            ap.error("compile needs --pack DIR")
+        con = sqlite3.connect(a.pack / "corpus.sqlite")
+        manifest = a.pack / "manifest.json"
+        amended = {c["key"]: c["amended"] for c in json.loads(manifest.read_text()).get("changes", [])} if manifest.exists() else {}
+        res = compile_all(con, sources, amended) if not errs else Result(errors=errs)
+        if not res.errors:
+            write(con, res)
+    rep = report(res)
+    if a.report:
+        a.report.write_text(json.dumps(rep, indent=1))
+    for e in rep["errors"]:
+        print("ERROR", e)
+    for w in rep["warnings"]:
+        print("WARN ", w)
+    print(json.dumps({k: rep[k] for k in ("pathways", "spans", "needs_recheck")}))
+    if a.summary:
+        _write_summary(summary_lines(rep), a.summary)
+    return 1 if rep["errors"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

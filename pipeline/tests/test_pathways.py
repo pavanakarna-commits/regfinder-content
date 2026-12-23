@@ -1,0 +1,311 @@
+"""Pathway compiler (SPEC-2 §5.3): every rule fails the build. A tiny synthetic corpus stands in for the pack, so these
+run in CI before anything is fetched. Run: python -m unittest discover -s pipeline/tests"""
+from __future__ import annotations
+
+import copy
+import json
+import sqlite3
+import sys
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import pathways as PW  # noqa: E402
+
+PACK = HERE.parents[1] / "build" / "pack" / "corpus.sqlite"
+FIXTURES = HERE / "fixtures" / "pathways"
+
+
+def corpus() -> sqlite3.Connection:
+    con = sqlite3.connect(":memory:")
+    con.executescript("""
+    CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+    CREATE TABLE document(id TEXT PRIMARY KEY);
+    CREATE TABLE node(id INTEGER PRIMARY KEY, doc_id TEXT, key TEXT, status TEXT);
+    CREATE TABLE block(id INTEGER PRIMARY KEY, node_id INTEGER, seq INTEGER, path TEXT, kind TEXT, text TEXT,
+                       table_id INTEGER, label_len INTEGER);
+    CREATE TABLE tbl(id INTEGER PRIMARY KEY, cells TEXT);
+    INSERT INTO document VALUES ('14CFR61'), ('14CFR141');
+    INSERT INTO node VALUES (1, '14CFR61', '14 CFR 61.103', 'active'), (2, '14CFR61', '14 CFR 61.109', 'active'),
+                            (3, '14CFR61', '14 CFR 61.99', 'reserved'), (4, '14CFR61', '14 CFR 61.23', 'active'),
+                            (5, '14CFR141', '14 CFR Part 141, Appendix B to Part 141', 'active'),
+                            (6, '14CFR61', '14 CFR 61.65', 'active');
+    """)
+    rows = [
+        (1, 1, 1, "(a)", "para", "(a) Be at least 17 years of age for a rating in other than a glider or balloon.", None, 3),
+        (2, 1, 2, "(b)", "para", "(b) Be able to read, speak, write, and understand the English language. If the applicant is unable "
+                                 "to meet one of these requirements due to medical reasons, then the Administrator may place limitations.", None, 3),
+        (3, 2, 1, "(a)", "para", "(a) For an airplane single-engine rating. A person who applies for a private pilot certificate must log "
+                                 "at least 40 hours of flight time that includes at least 20 hours of flight training from an authorized "
+                                 "instructor and 10 hours of solo flight training, and the training must include at least 3 hours of night "
+                                 "flight training and 3 hours of cross-country flight training in a single-engine airplane.", None, 3),
+        (4, 4, 1, "(d)", "para", "(d) Duration of a medical certificate. Use the following table.", None, 3),
+        (5, 4, 2, "(d)", "table", "", 1, 0),
+        (6, 5, 1, "Section 4(a)(1)", "para", "(1) 35 hours of training if the course is for an airplane, rotorcraft, powered-lift, or airship rating.", None, 3),
+        (7, 6, 1, "(a)(1)", "para", "(1) Hold at least a current private pilot certificate, or be concurrently applying for a private pilot "
+                                    "certificate, with an airplane, helicopter, or powered-lift rating appropriate to the instrument rating sought;", None, 3),
+    ]
+    con.executemany("INSERT INTO block VALUES (?,?,?,?,?,?,?,?)", rows)
+    cells = [[{"t": "If you hold"}, {"t": "Then it expires at the end of the"}],
+             [{"t": "(1) A third-class medical certificate"}, {"t": "60th month after the month of the date ofexamination"}],
+             [{"t": "(2) A second-class medical certificate"}, {"t": "12th month after the month of the date ofexamination"}]]
+    con.execute("INSERT INTO tbl VALUES (1, ?)", (json.dumps(cells),))
+    return con
+
+
+BASE = {
+    "id": "P90", "version": 1, "kind": "journey", "title": "Test journey",
+    "questions": ["how do I get a private pilot certificate"],
+    "startAt": ["M0", "M1"],
+    "nodes": [
+        {"id": "M0", "kind": "milestone", "label": "Student", "summary": "Start as a student.",
+         "cites": [{"key": "14 CFR 61.103", "path": "(b)",
+                    "spans": [{"text": "understand the English language"}]}]},
+        {"id": "R1", "kind": "requirement", "label": "Flight time",
+         "cites": [{"key": "14 CFR 61.109", "path": "(a)",
+                    "spans": [{"text": "must log at least 40 hours of flight time"}]}]},
+        {"id": "M1", "kind": "milestone", "label": "Private pilot", "summary": "Then the private certificate (age 17, 40 hours).",
+         "cites": [{"key": "14 CFR 61.103", "path": "(a)",
+                    "spans": [{"text": "Be at least 17 years of age for a rating in other than a glider or balloon."}]}]},
+    ],
+    "edges": [["M0", "R1"], ["R1", "M1"]],
+    "check": {"by": "qa", "at": "2026-12-23", "packVersion": 14},
+}
+
+
+def run(*srcs, amended=None) -> PW.Result:
+    sources = {s["id"]: s for s in srcs}
+    return PW.compile_all(corpus(), sources, amended)
+
+
+def mutate(fn) -> dict:
+    s = copy.deepcopy(BASE)
+    fn(s)
+    return s
+
+
+class CompilerRules(unittest.TestCase):
+    def assertFails(self, res: PW.Result, needle: str):
+        self.assertTrue(any(needle in e for e in res.errors), f"expected an error containing {needle!r}, got {res.errors}")
+        self.assertEqual(res.compiled, [])
+
+    def test_base_compiles_with_exact_offsets(self):
+        res = run(BASE)
+        self.assertEqual(res.errors, [])
+        c = res.compiled[0]
+        self.assertEqual(c["needs_recheck"], 0)
+        con = corpus()
+        for sid, pid, nid, ci, key, path, bid, r, col, s, e, s16, e16, s8, e8, text in res.spans:
+            block = con.execute("SELECT text FROM block WHERE id=?", (bid,)).fetchone()[0]
+            self.assertEqual(block[s:e], text)
+            self.assertEqual(block.encode("utf-16-le")[2 * s16:2 * e16].decode("utf-16-le"), text)
+            self.assertEqual(block.encode()[s8:e8].decode(), text)
+
+    def test_rule1_missing_section(self):
+        self.assertFails(run(mutate(lambda s: s["nodes"][0]["cites"][0].update(key="14 CFR 61.555"))), "isn't in the pack (rule 1)")
+
+    def test_rule1_reserved_section(self):
+        self.assertFails(run(mutate(lambda s: s["nodes"][0]["cites"][0].update(key="14 CFR 61.99"))), "not active (rule 1)")
+
+    def test_rule2_missing_paragraph(self):
+        self.assertFails(run(mutate(lambda s: s["nodes"][0]["cites"][0].update(path="(z)"))), "no paragraph (z)")
+
+    def test_rule2_not_exact_substring(self):
+        # one changed character, and whitespace folding is not allowed
+        self.assertFails(run(mutate(lambda s: s["nodes"][0]["cites"][0]["spans"][0].update(text="understand the english language"))),
+                         "not an exact substring")
+        self.assertFails(run(mutate(lambda s: s["nodes"][0]["cites"][0]["spans"][0].update(text="understand  the English language"))),
+                         "not an exact substring")
+
+    def test_rule2_span_in_wrong_paragraph(self):
+        self.assertFails(run(mutate(lambda s: s["nodes"][0]["cites"][0].update(path="(a)"))), "not an exact substring")
+
+    def test_rule2_table_cell_keeps_pack_quirks(self):
+        def f(s):
+            s["nodes"][0]["cites"] = [{"key": "14 CFR 61.23", "path": "(d)",
+                                       "spans": [{"text": "60th month after the month of the date ofexamination"}]}]
+            s["nodes"][0]["summary"] = "Start as a student; a medical lasts 60 months."
+        res = run(mutate(f))
+        self.assertEqual(res.errors, [])
+        span = next(x for x in res.spans if x[2] == "M0")
+        self.assertEqual((span[7], span[8]), (1, 1))  # cell row/col
+        self.assertFails(run(mutate(lambda s: (f(s), s["nodes"][0]["cites"][0]["spans"][0].update(
+            text="60th month after the month of the date of examination")))), "not an exact substring")
+
+    def test_rule3_ambiguous_span_needs_occurrence(self):
+        def f(s):
+            s["nodes"][0]["cites"] = [{"key": "14 CFR 61.23", "path": "(d)", "spans": [{"text": "month after the month of"}]}]
+        self.assertFails(run(mutate(f)), "occurs 2 times")
+        ok = mutate(lambda s: (f(s), s["nodes"][0]["cites"][0]["spans"][0].update(occurrence=2)))
+        res = run(ok)
+        self.assertEqual(res.errors, [])
+        self.assertEqual(next(x for x in res.spans if x[2] == "M0")[7], 2)
+        self.assertFails(run(mutate(lambda s: (f(s), s["nodes"][0]["cites"][0]["spans"][0].update(occurrence=3)))), "occurrence 3")
+
+    def test_rule4_span_length(self):
+        self.assertFails(run(mutate(lambda s: s["nodes"][0]["cites"][0]["spans"][0].update(text="English language"))), "(rule 4)")
+
+    def test_rule4_sixty_percent_cap_and_short_paragraph_exemption(self):
+        long_span = ("A person who applies for a private pilot certificate must log at least 40 hours of flight time that "
+                     "includes at least 20 hours of flight training from an authorized instructor and 10 hours of solo flight "
+                     "training, and the training must include at least 3 hours of night flight training")
+        self.assertFails(run(mutate(lambda s: s["nodes"][1]["cites"][0]["spans"][0].update(text=long_span))), "at most 60%")
+        # M1's span is the whole of a 16-word paragraph: exempt
+        self.assertEqual(run(BASE).errors, [])
+
+    def test_rule5_cycle(self):
+        self.assertFails(run(mutate(lambda s: s["edges"].append(["M1", "M0"]))), "cycle")
+
+    def test_rule5_not_connected(self):
+        self.assertFails(run(mutate(lambda s: s["edges"].remove(["R1", "M1"]))), "isn't connected")
+
+    def test_rule5_edge_to_missing_node(self):
+        self.assertFails(run(mutate(lambda s: s["edges"].append(["M1", "M9"]))), "doesn't exist (rule 5)")
+
+    def test_rule5_anyof_needs_two(self):
+        def f(s):
+            s["nodes"].append({"id": "G1", "kind": "decision", "label": "Pick one", "anyOf": ["M1"]})
+            s["edges"] = [["M0", "R1"], ["R1", "G1"]]
+        self.assertFails(run(mutate(f)), "at least 2 alternatives")
+
+    def test_rule5_anyof_member_in_edges(self):
+        def f(s):
+            s["nodes"].append({"id": "M2", "kind": "milestone", "label": "Other",
+                               "cites": [{"key": "14 CFR 61.103", "path": "(b)", "spans": [{"text": "read, speak, write"}]}]})
+            s["nodes"].append({"id": "G1", "kind": "decision", "label": "Pick one", "anyOf": ["M1", "M2"]})
+            s["edges"] = [["M0", "R1"], ["R1", "G1"], ["R1", "M1"]]
+        self.assertFails(run(mutate(f)), "must not appear in edges")
+
+    def test_rule5_startat_exists(self):
+        self.assertFails(run(mutate(lambda s: s["startAt"].append("M7"))), "startAt 'M7' doesn't exist")
+
+    def test_rule6_grounding(self):
+        self.assertFails(run(mutate(lambda s: s["nodes"][2].update(summary="Then the private certificate (age 18)."))), "(rule 6)")
+        # spelled-out numbers are normalised; ancestors count
+        self.assertEqual(run(mutate(lambda s: s["nodes"][2].update(summary="Forty hours and age seventeen."))).errors, [])
+        # a descendant's span doesn't ground an ancestor's summary
+        self.assertFails(run(mutate(lambda s: s["nodes"][0].update(summary="You will need 40 hours."))), "(rule 6)")
+        self.assertEqual(PW.numbers("1,500 hours, the 65th birthday, twenty-four months, three hundred"),
+                         {"1500", "65", "24", "300"})
+
+    def test_rule7_citation_like_text(self):
+        self.assertFails(run(mutate(lambda s: s["nodes"][2].update(label="Private pilot (61.113)"))), "(rule 7)")
+        self.assertFails(run(mutate(lambda s: s["nodes"][2].update(label="See § 91.103"))), "(rule 7)")
+        self.assertEqual(run(mutate(lambda s: s["nodes"][2].update(label="Private pilot (61.103)"))).errors, [])
+        self.assertEqual(run(mutate(lambda s: s["nodes"][1].update(label="Part 61 flight time"))).errors, [])
+
+    def test_rule8_banned_phrases(self):
+        for phrase in ("FAA-approved course", "You are legal to fly", "guaranteed pass", "Certified by a CFI", "official steps"):
+            self.assertFails(run(mutate(lambda s, p=phrase: s["nodes"][2].update(label=p))), "(rule 8)")
+
+    def test_rule9_amended_after_check(self):
+        res = run(BASE, amended={"14 CFR 61.109": "2026-12-30"})
+        self.assertEqual(res.errors, [])
+        self.assertEqual(res.compiled[0]["needs_recheck"], 1)
+        self.assertEqual(json.loads(res.compiled[0]["recheck_keys"]), ["14 CFR 61.109"])
+        unchecked = run(mutate(lambda s: s.pop("check")))
+        self.assertEqual(unchecked.compiled[0]["needs_recheck"], 1)
+
+    def test_label_length_and_kinds(self):
+        self.assertFails(run(mutate(lambda s: s["nodes"][2].update(label="x" * 61))), "max 60")
+        self.assertFails(run(mutate(lambda s: s["nodes"][1].update(kind="step"))), "kind 'step'")
+        self.assertFails(run(mutate(lambda s: s["nodes"][1].pop("cites"))), "needs at least one citation")
+        self.assertFails(run(mutate(lambda s: s["nodes"].append({"id": "X1", "kind": "outOfScope", "label": "Employer",
+                                                                  "fixedText": "somethingElse"}))), "fixedText")
+
+    def test_subpathway_expansion_and_errors(self):
+        child = copy.deepcopy(BASE)
+        parent = {"id": "P91", "version": 1, "kind": "journey", "title": "Parent", "questions": ["parent question"],
+                  "startAt": ["S1/M1"],
+                  "nodes": [{"id": "S1", "kind": "subpathway", "label": "Private", "pathway": "P90"},
+                            {"id": "L1", "kind": "limit", "label": "English",
+                             "cites": [{"key": "14 CFR 61.103", "path": "(b)", "spans": [{"text": "read, speak, write"}]}]}],
+                  "edges": [["S1", "L1"]], "check": {"by": "qa", "at": "2026-12-23"}}
+        res = run(child, parent)
+        self.assertEqual(res.errors, [])
+        g = next(c for c in res.compiled if c["id"] == "P91")["graph"]
+        self.assertIn(["S1/M1", "L1"], g["edges"])
+        self.assertIn("S1/M0", {n["id"] for n in g["nodes"]})
+        bad = run(copy.deepcopy(BASE), dict(parent, nodes=[dict(parent["nodes"][0], pathway="P77"), parent["nodes"][1]]))
+        self.assertTrue(any("unresolved sub-pathway" in e for e in bad.errors), bad.errors)
+        self.assertNotIn("P91", [c["id"] for c in bad.compiled])
+        loop = dict(parent, id="P92", nodes=[{"id": "S1", "kind": "subpathway", "label": "Me", "pathway": "P92"}], edges=[])
+        self.assertTrue(any("cycle" in e for e in run(loop).errors))
+
+
+class TrainingBasis(unittest.TestCase):
+    def variant(self) -> dict:
+        s = copy.deepcopy(BASE)
+        s["nodes"][1]["basis"] = "61"
+        s["nodes"].append({"id": "R1b", "kind": "requirement", "label": "Part 141 course: 35 hours", "basis": "141",
+                           "summary": "In a Part 141 course, 35 hours of training.",
+                           "cites": [{"key": "14 CFR Part 141, Appendix B to Part 141", "path": "Section 4(a)(1)",
+                                      "spans": [{"text": "35 hours of training if the course is for an airplane"}]}]})
+        s["edges"].append(["M0", "R1b"])
+        s["edges"].append(["R1b", "M1"])
+        s["nodes"][2]["summary"] = "Then the private certificate (age 17)."
+        return s
+
+    def test_variants_compile_and_are_tagged(self):
+        res = run(self.variant())
+        self.assertEqual(res.errors, [])
+        g = res.compiled[0]["graph"]
+        self.assertEqual(g["bases"], ["61", "141"])
+        self.assertEqual({n["id"]: n.get("basis") for n in g["nodes"]}["R1b"], ["141"])
+
+    def test_each_view_is_grounded_on_its_own(self):
+        s = self.variant()
+        s["nodes"][2]["summary"] = "Then the private certificate (age 17, 40 hours)."  # 40 only exists in the Part 61 view
+        res = run(s)
+        self.assertTrue(any("(rule 6) [Part 141 view]" in e for e in res.errors), res.errors)
+        self.assertFalse(any("[Part 61 view]" in e for e in res.errors), res.errors)
+
+    def test_each_view_must_be_connected(self):
+        s = self.variant()
+        s["edges"] = [["M0", "R1"], ["R1", "M1"], ["M0", "R1b"]]  # Part 141 view: M1 cut off from M0
+        res = run(s)
+        self.assertTrue(any("isn't connected" in e and "[Part 141 view]" in e for e in res.errors), res.errors)
+
+    def test_needs_part_61_and_two_bases(self):
+        s = self.variant()
+        for n in s["nodes"]:
+            n.pop("basis", None)
+        s["nodes"][1]["basis"] = "141"
+        self.assertTrue(any("only Part 141" in e or "Part 61 view" in e for e in run(s).errors))
+        s2 = self.variant()
+        s2["nodes"][1]["basis"] = "142"
+        self.assertTrue(any("basis must be one of" in e for e in run(s2).errors))
+
+
+class RouterReference(unittest.TestCase):
+    def test_start_hints(self):
+        self.assertEqual(PW.start_hint("How do I get a new pilot from zero all the way to commercial MEL and SEL and CFI?"), "none")
+        self.assertEqual(PW.start_hint("I already have my private, what's next for commercial"), "private")
+        self.assertEqual(PW.start_hint("I'm a commercial pilot, how do I become a CFI"), "commercial")
+        self.assertIsNone(PW.start_hint("what are the requirements for a commercial certificate"))
+
+    def test_out_of_scope(self):
+        self.assertEqual(PW.out_of_scope("what does Delta require?"), "airlineHiring")
+        self.assertEqual(PW.out_of_scope("how do I get hired at an airline"), "airlineHiring")
+        self.assertIsNone(PW.out_of_scope("how many hours for a private pilot certificate"))
+
+    def test_route_threshold_and_margin(self):
+        self.assertEqual(PW.route({"P10": 0.95, "P18": 0.90}, 0.92, 0.01), ("P10", []))
+        self.assertEqual(PW.route({"P10": 0.95, "P18": 0.945}, 0.92, 0.01)[0], None)
+        self.assertEqual(PW.route({"P10": 0.90, "P18": 0.80}, 0.92, 0.01), (None, ["P10"]))
+
+
+@unittest.skipUnless(PACK.exists(), "needs a built pack (build/pack/corpus.sqlite)")
+class FixturesAgainstThePack(unittest.TestCase):
+    def test_fixtures_compile(self):
+        sources, errs = PW.load_sources(FIXTURES)
+        self.assertEqual(errs, [])
+        con = sqlite3.connect(f"file:{PACK}?mode=ro", uri=True)
+        res = PW.compile_all(con, sources)
+        self.assertEqual(res.errors, [])
+        self.assertEqual(sorted(c["id"] for c in res.compiled), ["F01", "F02", "F03"])
+
+
+if __name__ == "__main__":
+    unittest.main()
