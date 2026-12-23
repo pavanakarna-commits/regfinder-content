@@ -1,6 +1,6 @@
 {
   "id": "P28",
-  "version": 5,
+  "version": 6,
   "kind": "journey",
   "title": "Commercial and instrument to ATP or restricted ATP, airplane",
   "questions": [
@@ -260,7 +260,7 @@
       "id": "RA",
       "kind": "milestone",
       "label": "Restricted ATP: age 21, reduced hours",
-      "summary": "Restricted ATP: age 21; military pilots at 750 hours, anyone at 1,500 with 200 cross-country.",
+      "summary": "Restricted ATP: age 21; U.S. military pilots at 750 hours, anyone at 1,500 with 200 cross-country.",
       "cites": [
         {
           "key": "14 CFR 61.153",
@@ -560,7 +560,7 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v5: QA re-sign RS-B fix (RA2 authorized school); R3 'after the program' (RS-B rec 4)",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v5: QA re-sign RS-B fix (RA2 authorized school); R3 'after the program' (RS-B rec 4); v6: QA re-sign 2 fix (RA U.S. military pilots)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {

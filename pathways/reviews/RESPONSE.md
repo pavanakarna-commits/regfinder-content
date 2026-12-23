@@ -182,4 +182,34 @@ QA signed P02, P04, P10, P13, P18 and P29 in this round; I didn't touch them. I 
 **Mechanics:**
 - `pipeline/pathways.py check` (app wip/m2a `2d9e9de`, pack 14): **0 errors**, 702 spans. The only warnings are "check.at missing" on P01, P12, P19, P24, P26 and P28.
 - Independent span check: **512/512 source spans OK**.
-- Gold: the cite lists are unchanged. Only spans were added inside existing cites. The P01, P12, P19, P24, P26 and P28 version headers and the PG-001 (P26) expected graph are regenerated on wip/m2a.
+- Gold: the cite lists are unchanged. Only spans were added inside existing cites. On wip/m2a, only the P01, P12, P19, P24, P26 and P28 version headers changed, including the PG-001 (P26) header; the expected-graph cite lists were already correct. *(Corrected after re-sign 2 note N8: an earlier version of this line said the PG-001 expected graph was "regenerated".)*
+
+## Re-sign 2 fixes (qa/pathways-m2a-resign2.md), 2026-12-23
+
+**Lead decision:** the summary cap is now **200 words per pathway view** (it was 150). The app collapses the summary to 2 lines, and the 150 cap was what caused the dropped qualifiers. The P26 PDF must stay at 4 pages or fewer, which the engineer checks (A10.1). The cap is recorded in SPEC-2 §5.1 on wip/m2a.
+
+I edited only the nodes the Lead listed. QA's room-making edits (P12 D1, P19 I1b, P24 R4b, R5c, R6 and D5) are **not** applied, because the 200 cap makes them unnecessary.
+
+**Nodes edited (summaries only; no span, cite, label or edge changes). QA should re-check exactly these:**
+
+| Pathway | Version | Node | New summary |
+|---|---|---|---|
+| P12 | v5 | D9 | "Course every 24 calendar months, a State-licensed physician exam every 48 calendar months; a medical held after July 14, 2006." (RS2-P12-1; the words are from the existing (c)(3)(i)(D) span) |
+| P19 | v5 | I6 | "…catch up in a training device, or in simulated instrument flight with dual controls and a safety pilot…" (RS2-P19-1) |
+| P19 | v5 | I5 | "Given by an examiner, an authorized instructor, certain company check pilots, military check pilots for service members, or others the FAA approves." (N3) |
+| P24 | v5 | R7 | "3 hours of dual test prep in a single-engine airplane within 2 calendar months." (RS2-P24-1) |
+| P24 | v5 | D4 | "…and 3 hours prep in a single-engine airplane within 60 days before the test." (RS2-P24-1) |
+| P24 | v5 | R8 | "10 hours solo, or performing PIC duties with an authorized instructor on board, including…" (N1) |
+| P24 | v5 | D6 | "10 hours solo, or performing PIC duties with an authorized instructor on board, including…" (N1) |
+| P28 | v6 | RA | "Restricted ATP: age 21; U.S. military pilots at 750 hours, anyone at 1,500 with 200 cross-country." (RS2-P28-1) |
+| P26 | v6 | (none) | Inherits S24/R7, S24/D4, S24/R8 and S24/D6. The headline summary is unchanged. |
+
+All five pathways have a new version and an empty `check` block. Nothing else changed in any file.
+
+**Summary words per view (cap 200):** P12 155, P19 155, P24 157/148 (Part 61/Part 141), P28 124/150, P26 76.
+
+**Mechanics:**
+- `pipeline/pathways.py check` (app wip/m2a `21131c8`, pack 14): **0 errors**, 702 spans. The only warnings are 5 × "check.at missing", one each for P12, P19, P24, P26 and P28.
+- Independent span check: **512/512 OK**.
+
+**Gold:** on wip/m2a, only the five version headers changed. The PATHWAY-GOLD.md sentence about the PG-001/PG-002 snapshot is reworded (N8). No span-text snapshot exists in the repo: the check is the expected graph (node ids, kinds, cites, flags) against the compiled files.

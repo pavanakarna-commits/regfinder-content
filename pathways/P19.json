@@ -1,6 +1,6 @@
 {
   "id": "P19",
-  "version": 4,
+  "version": 5,
   "kind": "topic",
   "title": "Instrument currency and the IPC",
   "questions": [
@@ -76,7 +76,7 @@
       "id": "I6",
       "kind": "limit",
       "label": "Lapsed: no IFR as PIC until you catch up",
-      "summary": "Once lapsed, you may not act as PIC under IFR or below VFR minimums; catch up in a training device, or in an aircraft with dual controls and a safety pilot holding at least a private certificate for that category and class, with adequate vision.",
+      "summary": "Once lapsed, you may not act as PIC under IFR or below VFR minimums; catch up in a training device, or in simulated instrument flight with dual controls and a safety pilot holding at least a private certificate for that category and class, with adequate vision.",
       "cites": [
         {
           "key": "14 CFR 61.57",
@@ -218,7 +218,7 @@
       "id": "I5",
       "kind": "requirement",
       "label": "Who can give an IPC",
-      "summary": "Given by an examiner, an authorized instructor, certain company or military check pilots, or others the FAA approves.",
+      "summary": "Given by an examiner, an authorized instructor, certain company check pilots, military check pilots for service members, or others the FAA approves.",
       "cites": [
         {
           "key": "14 CFR 61.57",
@@ -329,7 +329,7 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v4: QA re-sign RS-B fix (I4 where an IPC can be given)",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v4: QA re-sign RS-B fix (I4 where an IPC can be given); v5: QA re-sign 2 fix (I6 simulated instrument flight); I5 military check pilots for service members (N3)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {
