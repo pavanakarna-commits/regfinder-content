@@ -303,7 +303,7 @@
       "id": "M3b",
       "kind": "requirement",
       "label": "Build airplane time: 250 h PIC, 50 h multiengine",
-      "summary": "Build 250 hours in an airplane as pilot in command (or as second in command performing those duties) and 50 in the class of airplane.",
+      "summary": "Build 250 airplane hours as pilot in command (or as second in command performing those duties) and 50 in the class.",
       "cites": [
         {
           "key": "14 CFR 61.159",
@@ -444,7 +444,7 @@
       "id": "M5a",
       "kind": "milestone",
       "label": "Restricted ATP for military pilots: 750 h",
-      "summary": "A military pilot training graduate who wasn't removed from flying status for lack of proficiency or for discipline may apply for a restricted ATP at 750 hours total time; confirm with an examiner.",
+      "summary": "A military pilot training graduate not removed from flying status for proficiency or discipline may apply for a restricted ATP at 750 hours; confirm with an examiner.",
       "cites": [
         {
           "key": "14 CFR 61.160",
@@ -581,7 +581,7 @@
       "id": "M5b",
       "kind": "milestone",
       "label": "Or: 1,500 h restricted ATP, or full ATP at 23",
-      "summary": "The full ATP needs 1,500 hours, 500 hours of cross-country time and age 23.",
+      "summary": "The full ATP needs 1,500 hours, 500 of them cross-country, and age 23.",
       "cites": [
         {
           "key": "14 CFR 61.160",
