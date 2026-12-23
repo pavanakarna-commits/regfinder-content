@@ -213,3 +213,12 @@ All five pathways have a new version and an empty `check` block. Nothing else ch
 - Independent span check: **512/512 OK**.
 
 **Gold:** on wip/m2a, only the five version headers changed. The PATHWAY-GOLD.md sentence about the PG-001/PG-002 snapshot is reworded (N8). No span-text snapshot exists in the repo: the check is the expected graph (node ids, kinds, cites, flags) against the compiled files.
+
+## Re-sign 3 fix (RS3-P19-1), 2026-12-23
+
+The only edit is the **P19 `I5`** summary, which now reads exactly as the Lead gave it: "Given by an examiner, an authorized instructor, certain company check pilots, U.S. military check pilots for U.S. service members, or others the FAA approves."
+- P19 is now **v6** with an empty `check` block. QA re-checks I5 only.
+- Nothing else changed in any file. No spans or cites changed.
+- P19's summary is 157 words (cap 200).
+- `pipeline/pathways.py check`: 0 errors, 702 spans. The only warning is "check.at missing" on P19.
+- Independent span check: 512/512 OK.
