@@ -1,0 +1,386 @@
+{
+  "id": "P12",
+  "version": 1,
+  "kind": "topic",
+  "title": "Which medical? Class, duration, BasicMed, deficiency",
+  "questions": [
+    "which medical certificate do I need",
+    "how long is my medical good for",
+    "can I fly with BasicMed instead of a medical",
+    "do I need a medical to be a CFI"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "G",
+      "kind": "decision",
+      "label": "Which medical class applies",
+      "anyOf": [
+        "D1",
+        "D2",
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "id": "D1",
+      "kind": "requirement",
+      "label": "First class: ATP pilot in command",
+      "summary": "Airline transport pilot-in-command privileges need a first-class medical certificate.",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "first-class medical certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(1)(i)",
+          "spans": [
+            {
+              "text": "privileges of an airline transport pilot certificate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "requirement",
+      "label": "Second class: commercial and airline SIC",
+      "summary": "Commercial privileges, and airline second-in-command privileges, need at least a second-class medical certificate.",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "second class medical certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(2)(ii)",
+          "spans": [
+            {
+              "text": "Privileges of a commercial pilot certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(2)(i)",
+          "spans": [
+            {
+              "text": "Second-in-command privileges of an airline transport pilot certificate in part 121"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "kind": "requirement",
+      "label": "Third class: student, private, CFI as PIC",
+      "summary": "Student, recreational and private privileges, and instructing as pilot in command, need at least a third-class medical certificate.",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "third-class medical certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(3)(i)",
+          "spans": [
+            {
+              "text": "private pilot certificate, recreational pilot certificate, or student pilot certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(3)(ii)",
+          "spans": [
+            {
+              "text": "acting as the pilot in command or as a required flightcrew member"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "kind": "requirement",
+      "label": "No medical: CFI not acting as PIC, ground instructor",
+      "summary": "No medical is needed to instruct when not acting as pilot in command or crew, or to use a ground instructor certificate.",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(b)(7)",
+          "spans": [
+            {
+              "text": "not acting as pilot in command or serving as a required pilot flight crewmember"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(b)(8)",
+          "spans": [
+            {
+              "text": "ground instructor certificate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "kind": "requirement",
+      "label": "How long first class lasts",
+      "summary": "For airline pilot-in-command privileges, first class lasts to the end of the 12th month if under 40 at the exam, or the 6th month if 40 or older.",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "(i) Under age 40",
+              "occurrence": 1
+            },
+            {
+              "text": "12th month after the month of the date of examination",
+              "occurrence": 1
+            },
+            {
+              "text": "6th month after the month of the date of examination",
+              "occurrence": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "kind": "requirement",
+      "label": "How long second class lasts for commercial",
+      "summary": "For commercial privileges, second class lasts to the end of the 12th month.",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "(2) A second-class medical certificate"
+            },
+            {
+              "text": "12th month after the month of the date of examination",
+              "occurrence": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "kind": "requirement",
+      "label": "How long third class lasts",
+      "summary": "Third class lasts to the end of the 60th month if under 40 at the exam, or the 24th month if 40 or older.",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "(i) Under age 40",
+              "occurrence": 2
+            },
+            {
+              "text": "60th month after the month of the date of examination",
+              "occurrence": 3
+            },
+            {
+              "text": "24th month after the month of the date of examination",
+              "occurrence": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "kind": "requirement",
+      "label": "BasicMed instead of third class",
+      "summary": "A private pilot may fly without a medical certificate using a U.S. driver's license, with no more than 6 passengers and a maximum takeoff weight of 12,500 pounds.",
+      "cites": [
+        {
+          "key": "14 CFR 61.113",
+          "path": "(i)",
+          "spans": [
+            {
+              "text": "without holding a medical certificate issued under part 67 of this chapter provided the pilot holds a valid U.S. driver's license"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.113",
+          "path": "(i)(1)",
+          "spans": [
+            {
+              "text": "maximum takeoff weight of not more than 12,500 pounds, is operated with no more than 6 passengers on board"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D9",
+      "kind": "requirement",
+      "label": "BasicMed: course 24 months, exam 48 months",
+      "summary": "Take the medical education course every 24 calendar months and a physician exam every 48, and have held a medical certificate after July 14, 2006.",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(c)(3)(i)(B)",
+          "spans": [
+            {
+              "text": "At any point after July 14, 2006, have held a medical certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(c)(3)(i)(C)",
+          "spans": [
+            {
+              "text": "Complete the medical education course set forth in § 68.3 of this chapter during the 24 calendar months"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(c)(3)(i)(D)",
+          "spans": [
+            {
+              "text": "comprehensive medical examination from a State-licensed physician during the 48 calendar months"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "kind": "requirement",
+      "label": "BasicMed: exam checklist and course record",
+      "summary": "The physician follows the checklist, and the course completion record stays in the logbook.",
+      "cites": [
+        {
+          "key": "14 CFR 68.5",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "Conduct the medical examination in accordance with the checklist"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 68.3",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "which shall be retained in the individual's logbook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "kind": "limit",
+      "label": "Medical deficiency: don't fly",
+      "summary": "Don't act as pilot in command or crew with a known condition or treatment that means you no longer meet your medical, or that makes flying unsafe.",
+      "cites": [
+        {
+          "key": "14 CFR 61.53",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "unable to meet the requirements for the medical certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.53",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "Is taking medication or receiving other treatment for a medical condition"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.53",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "knows or has reason to know of any medical condition that would make the person unable to operate the aircraft in a safe manner"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "D1",
+      "D5"
+    ],
+    [
+      "D2",
+      "D6"
+    ],
+    [
+      "D3",
+      "D7"
+    ],
+    [
+      "D3",
+      "D8"
+    ],
+    [
+      "D8",
+      "D9"
+    ],
+    [
+      "D9",
+      "D10"
+    ],
+    [
+      "G",
+      "D11"
+    ]
+  ],
+  "flags": [],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"
+  },
+  "check": {
+    "by": null,
+    "at": null,
+    "packVersion": null,
+    "cfiReviewed": false
+  }
+}

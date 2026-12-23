@@ -1,0 +1,241 @@
+{
+  "id": "P18",
+  "version": 1,
+  "kind": "journey",
+  "title": "Private to instrument rating, airplane",
+  "questions": [
+    "what do I need for my instrument rating",
+    "instrument rating airplane requirements",
+    "how many hours of instrument time for the IFR rating",
+    "I have my private, what do I need to get instrument rated"
+  ],
+  "startAt": [
+    "M0"
+  ],
+  "nodes": [
+    {
+      "id": "M0",
+      "kind": "milestone",
+      "label": "Instrument rating, airplane",
+      "summary": "Hold a private pilot certificate, or apply for both at the same time.",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "Hold at least a current private pilot certificate, or be concurrently applying for a private pilot certificate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "kind": "requirement",
+      "label": "Ground training or home study",
+      "summary": "Log ground training from an instructor or complete a home-study course.",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "Receive and log ground training from an authorized instructor or accomplish a home-study course"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "requirement",
+      "label": "Knowledge test: endorsement, test, 24 months",
+      "summary": "Get the endorsement, pass the knowledge test, and use it within the 24-calendar-month period.",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(a)(4)",
+          "spans": [
+            {
+              "text": "prepared to take the required knowledge test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.65",
+          "path": "(a)(7)",
+          "spans": [
+            {
+              "text": "Pass the required knowledge test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(1)(i)",
+          "spans": [
+            {
+              "text": "Within the 24-calendar-month period"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "kind": "requirement",
+      "label": "50 h cross-country as pilot in command",
+      "summary": "Log 50 hours of cross-country time as pilot in command, 10 of them in an airplane.",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "50 hours of cross-country time as pilot in command"
+            },
+            {
+              "text": "10 hours must have been in an airplane"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "kind": "requirement",
+      "label": "40 h instrument time, 15 h with a CFII",
+      "summary": "Log 40 hours of actual or simulated instrument time, 15 of them from an instrument-airplane instructor.",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "Forty hours of actual or simulated instrument time"
+            },
+            {
+              "text": "15 hours must have been received from an authorized instructor who holds an instrument-airplane rating"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "kind": "requirement",
+      "label": "3 h within 2 months, 250 nm IFR cross-country",
+      "summary": "Include 3 hours of instrument training within 2 calendar months of the test and a 250 nautical mile IFR cross-country.",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(d)(2)(i)",
+          "spans": [
+            {
+              "text": "Three hours of instrument flight training"
+            },
+            {
+              "text": "within 2 calendar months before the date of the practical test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.65",
+          "path": "(d)(2)(ii)(A)",
+          "spans": [
+            {
+              "text": "A flight of 250 nautical miles along airways"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "kind": "requirement",
+      "label": "Practical test endorsement and test",
+      "summary": "Get the practical test endorsement and pass the practical test.",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(a)(6)",
+          "spans": [
+            {
+              "text": "prepared to take the required practical test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.65",
+          "path": "(a)(8)",
+          "spans": [
+            {
+              "text": "Pass the required practical test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "kind": "limit",
+      "label": "Simulator and training-device credit cap",
+      "summary": "Generally no more than 20 hours of device instrument time count.",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(j)",
+          "spans": [
+            {
+              "text": "may not credit more than 20 total hours of instrument time"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "M0",
+      "R1"
+    ],
+    [
+      "M0",
+      "R2"
+    ],
+    [
+      "M0",
+      "R3"
+    ],
+    [
+      "M0",
+      "R4"
+    ],
+    [
+      "M0",
+      "R5"
+    ],
+    [
+      "M0",
+      "R6"
+    ],
+    [
+      "M0",
+      "R7"
+    ]
+  ],
+  "flags": [],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"
+  },
+  "check": {
+    "by": null,
+    "at": null,
+    "packVersion": null,
+    "cfiReviewed": false
+  }
+}

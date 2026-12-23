@@ -1,0 +1,349 @@
+{
+  "id": "P24",
+  "version": 1,
+  "kind": "journey",
+  "title": "Private and instrument to commercial, airplane single-engine",
+  "questions": [
+    "what are the requirements for a commercial pilot certificate single engine",
+    "how many hours do I need for my commercial",
+    "commercial pilot airplane aeronautical experience requirements",
+    "I'm instrument rated, what do I need for my commercial ASEL"
+  ],
+  "startAt": [
+    "M0"
+  ],
+  "nodes": [
+    {
+      "id": "M0",
+      "kind": "milestone",
+      "label": "Commercial pilot, airplane single-engine",
+      "summary": "Commercial needs age 18 and at least 250 hours of flight time.",
+      "cites": [
+        {
+          "key": "14 CFR 61.123",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "18 years of age"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.129",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must log at least 250 hours of flight time as a pilot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "kind": "requirement",
+      "label": "Hold a private pilot certificate",
+      "summary": "Hold at least a private pilot certificate.",
+      "cites": [
+        {
+          "key": "14 CFR 61.123",
+          "path": "(h)",
+          "spans": [
+            {
+              "text": "Hold at least a private pilot certificate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "requirement",
+      "label": "Second-class medical to use it",
+      "summary": "Using commercial privileges needs at least a second-class medical certificate.",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "second class medical certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(2)(ii)",
+          "spans": [
+            {
+              "text": "Privileges of a commercial pilot certificate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "kind": "requirement",
+      "label": "Ground training, endorsement, knowledge test",
+      "summary": "Log ground training or home study, get the endorsement and pass the knowledge test.",
+      "cites": [
+        {
+          "key": "14 CFR 61.125",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "receive and log ground training from an authorized instructor, or complete a home-study course"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.123",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "Receive a logbook endorsement"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.123",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "Pass the required knowledge test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "kind": "requirement",
+      "label": "100 h powered, 100 h PIC, 50 h cross-country",
+      "summary": "Within the 250 hours: 100 in powered aircraft and 100 as pilot in command, including 50 cross-country.",
+      "cites": [
+        {
+          "key": "14 CFR 61.129",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "100 hours in powered aircraft"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.129",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "100 hours of pilot-in-command flight time"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.129",
+          "path": "(a)(2)(ii)",
+          "spans": [
+            {
+              "text": "50 hours in cross-country flight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "kind": "requirement",
+      "label": "20 h training: 10 instrument, 10 complex/TAA",
+      "summary": "The 20 hours of training include 10 hours of instrument training and 10 hours in a complex, turbine or technically advanced airplane.",
+      "cites": [
+        {
+          "key": "14 CFR 61.129",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "20 hours of training on the areas of operation"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.129",
+          "path": "(a)(3)(i)",
+          "spans": [
+            {
+              "text": "Ten hours of instrument training using a view-limiting device"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.129",
+          "path": "(a)(3)(ii)",
+          "spans": [
+            {
+              "text": "10 hours of training in a complex airplane, a turbine-powered airplane, or a technically advanced airplane (TAA)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "kind": "requirement",
+      "label": "Dual 2-hour cross-countries, day and night",
+      "summary": "Fly one 2-hour dual cross-country by day and one by night.",
+      "cites": [
+        {
+          "key": "14 CFR 61.129",
+          "path": "(a)(3)(iii)",
+          "spans": [
+            {
+              "text": "One 2-hour cross country flight in a single engine airplane in daytime conditions"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.129",
+          "path": "(a)(3)(iv)",
+          "spans": [
+            {
+              "text": "One 2-hour cross country flight in a single engine airplane in nighttime conditions"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "kind": "requirement",
+      "label": "3 h checkride prep within 2 months",
+      "summary": "Fly 3 hours of test preparation with an instructor within the 2 calendar months before the test.",
+      "cites": [
+        {
+          "key": "14 CFR 61.129",
+          "path": "(a)(3)(v)",
+          "spans": [
+            {
+              "text": "Three hours in a single-engine airplane with an authorized instructor"
+            },
+            {
+              "text": "within the preceding 2 calendar months"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R8",
+      "kind": "requirement",
+      "label": "10 h solo or PIC: 300 nm cross-country, night",
+      "summary": "Fly 10 hours solo or as pilot in command with an instructor, including a 300 nautical mile cross-country and 5 hours at night with 10 takeoffs and 10 landings.",
+      "cites": [
+        {
+          "key": "14 CFR 61.129",
+          "path": "(a)(4)",
+          "spans": [
+            {
+              "text": "Ten hours of solo flight time in a single engine airplane or 10 hours of flight time performing the duties of pilot in command"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.129",
+          "path": "(a)(4)(i)",
+          "spans": [
+            {
+              "text": "One cross-country flight of not less than 300 nautical miles total distance"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.129",
+          "path": "(a)(4)(ii)",
+          "spans": [
+            {
+              "text": "5 hours in night VFR conditions with 10 takeoffs and 10 landings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R9",
+      "kind": "requirement",
+      "label": "Practical test endorsement and test",
+      "summary": "Get the practical test endorsement and pass the practical test.",
+      "cites": [
+        {
+          "key": "14 CFR 61.123",
+          "path": "(e)(2)",
+          "spans": [
+            {
+              "text": "prepared for the required practical test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.123",
+          "path": "(g)",
+          "spans": [
+            {
+              "text": "Pass the required practical test"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "M0",
+      "R1"
+    ],
+    [
+      "M0",
+      "R2"
+    ],
+    [
+      "M0",
+      "R3"
+    ],
+    [
+      "M0",
+      "R4"
+    ],
+    [
+      "M0",
+      "R5"
+    ],
+    [
+      "M0",
+      "R6"
+    ],
+    [
+      "M0",
+      "R7"
+    ],
+    [
+      "M0",
+      "R8"
+    ],
+    [
+      "M0",
+      "R9"
+    ]
+  ],
+  "flags": [],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"
+  },
+  "check": {
+    "by": null,
+    "at": null,
+    "packVersion": null,
+    "cfiReviewed": false
+  }
+}

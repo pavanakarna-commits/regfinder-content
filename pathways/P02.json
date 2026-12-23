@@ -1,0 +1,284 @@
+{
+  "id": "P02",
+  "version": 1,
+  "kind": "topic",
+  "title": "CFI limitations",
+  "questions": [
+    "what are the limitations on a flight instructor",
+    "how many hours can a CFI instruct in a day",
+    "can a CFI give instrument training without a CFII",
+    "flight instructor limitations and qualifications"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "L0",
+      "kind": "limit",
+      "label": "Limits on every flight instructor",
+      "summary": "These limits apply to every flight instructor.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "",
+          "spans": [
+            {
+              "text": "subject to the following limitations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L1",
+      "kind": "limit",
+      "label": "8 h of flight training per 24 h",
+      "summary": "No more than 8 hours of flight training in any 24 consecutive hours.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "In any 24-consecutive-hour period"
+            },
+            {
+              "text": "more than 8 hours of flight training"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "kind": "limit",
+      "label": "Category and class on both certificates",
+      "summary": "Teach only in aircraft whose category and class are on both the instructor and pilot certificates.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "with the applicable category and class rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "Holds a pilot certificate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "kind": "limit",
+      "label": "Instrument training needs an instrument instructor rating",
+      "summary": "Instrument training needs an instrument rating on the instructor certificate; extra rules apply in a multiengine airplane.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "must hold an instrument rating appropriate to the aircraft used for the instrument training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "If the flight instructor is conducting the instrument training in a multiengine airplane"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "kind": "limit",
+      "label": "Endorsement limits: solo, flight review, IPC",
+      "summary": "Sign flight review or instrument proficiency check endorsements only after giving them as required.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(5)",
+          "spans": [
+            {
+              "text": "unless that instructor has conducted a review of that pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(6)",
+          "spans": [
+            {
+              "text": "unless that instructor has tested that pilot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "kind": "limit",
+      "label": "Type-rated aircraft need a type rating",
+      "summary": "Teaching in an aircraft that needs a type rating requires that type rating.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "in an aircraft that requires the pilot in command to hold a type rating unless the flight instructor holds a type rating"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "kind": "limit",
+      "label": "Multi, helicopter, powered-lift: 5 h in make/model",
+      "summary": "Training in a multiengine airplane, helicopter or powered-lift needs 5 hours as pilot in command in that make and model.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(f)",
+          "spans": [
+            {
+              "text": "at least 5 flight hours of pilot-in-command time in the specific make and model"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "kind": "limit",
+      "label": "Aircraft needs two pilot stations",
+      "summary": "Flight training aircraft must have at least two pilot stations.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(g)(2)(i)",
+          "spans": [
+            {
+              "text": "The aircraft must have at least two pilot stations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "kind": "limit",
+      "label": "Training initial CFI applicants",
+      "summary": "Training an initial instructor applicant needs 24 calendar months as an instructor plus 200 hours, or another listed route.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(h)(2)(i)",
+          "spans": [
+            {
+              "text": "for at least 24 calendar months"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(h)(2)(i)(A)",
+          "spans": [
+            {
+              "text": "have given at least 200 hours of flight training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(h)(2)(ii)",
+          "spans": [
+            {
+              "text": "at least five applicants for a practical test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L9",
+      "kind": "limit",
+      "label": "No self-endorsements",
+      "summary": "An instructor may not endorse himself for anything this part requires.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(i)",
+          "spans": [
+            {
+              "text": "shall not make any self-endorsement"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "L0",
+      "L1"
+    ],
+    [
+      "L0",
+      "L2"
+    ],
+    [
+      "L0",
+      "L3"
+    ],
+    [
+      "L0",
+      "L4"
+    ],
+    [
+      "L0",
+      "L5"
+    ],
+    [
+      "L0",
+      "L6"
+    ],
+    [
+      "L0",
+      "L7"
+    ],
+    [
+      "L0",
+      "L8"
+    ],
+    [
+      "L0",
+      "L9"
+    ]
+  ],
+  "flags": [],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"
+  },
+  "check": {
+    "by": null,
+    "at": null,
+    "packVersion": null,
+    "cfiReviewed": false
+  }
+}

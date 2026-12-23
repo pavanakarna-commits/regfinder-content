@@ -1,0 +1,206 @@
+{
+  "id": "P13",
+  "version": 1,
+  "kind": "topic",
+  "title": "PIC currency: flight review, passengers, night",
+  "questions": [
+    "when is my flight review due",
+    "what do I need to carry passengers",
+    "night currency requirements to carry passengers",
+    "am I current to act as pilot in command"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "N1",
+      "kind": "requirement",
+      "label": "Flight review every 24 calendar months",
+      "summary": "To act as pilot in command, complete a flight review since the start of the 24th calendar month before, with an endorsement.",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "since the beginning of the 24th calendar month before the month in which that pilot acts as pilot in command"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.56",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "A logbook endorsed from an authorized instructor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N2",
+      "kind": "requirement",
+      "label": "What a flight review is: 1 h ground, 1 h flight",
+      "summary": "A flight review is at least 1 hour of flight training and 1 hour of ground training.",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "a minimum of 1 hour of flight training and 1 hour of ground training"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N3",
+      "kind": "requirement",
+      "label": "A checkride or proficiency check counts",
+      "summary": "Passing a practical test or pilot proficiency check in that period replaces the flight review.",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "need not accomplish the flight review"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.56",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "A pilot proficiency check or practical test conducted by an examiner"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N4",
+      "kind": "requirement",
+      "label": "A pilot proficiency program phase counts",
+      "summary": "A completed phase of an FAA-sponsored pilot proficiency program also replaces it.",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "one or more phases of an FAA-sponsored pilot proficiency program"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N5",
+      "kind": "requirement",
+      "label": "Student pilots with a solo endorsement",
+      "summary": "A student pilot in training with a current solo endorsement needs no flight review.",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(g)",
+          "spans": [
+            {
+              "text": "A student pilot need not accomplish the flight review"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N6",
+      "kind": "requirement",
+      "label": "Passengers: 3 takeoffs and landings in 90 days",
+      "summary": "To carry passengers, make 3 takeoffs and 3 landings in the preceding 90 days in the same category, class and type; full stop if tailwheel.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "at least three takeoffs and three landings within the preceding 90 days"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(a)(1)(ii)",
+          "spans": [
+            {
+              "text": "same category, class, and type (if a class or type rating is required)"
+            },
+            {
+              "text": "made to a full stop in an airplane with a tailwheel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N7",
+      "kind": "requirement",
+      "label": "Night passengers: 3 full-stop landings at night",
+      "summary": "At night, the 3 takeoffs and 3 landings must be to a full stop, between 1 hour after sunset and 1 hour before sunrise.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "at least three takeoffs and three landings to a full stop"
+            },
+            {
+              "text": "during the period beginning 1 hour after sunset and ending 1 hour before sunrise, unless"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "N1",
+      "N2"
+    ],
+    [
+      "N1",
+      "N3"
+    ],
+    [
+      "N1",
+      "N4"
+    ],
+    [
+      "N1",
+      "N5"
+    ],
+    [
+      "N1",
+      "N6"
+    ],
+    [
+      "N6",
+      "N7"
+    ]
+  ],
+  "flags": [],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"
+  },
+  "check": {
+    "by": null,
+    "at": null,
+    "packVersion": null,
+    "cfiReviewed": false
+  }
+}

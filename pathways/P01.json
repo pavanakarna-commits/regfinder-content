@@ -1,0 +1,338 @@
+{
+  "id": "P01",
+  "version": 1,
+  "kind": "topic",
+  "title": "Endorsements a CFI gives a student",
+  "questions": [
+    "what endorsements does a student pilot need",
+    "which endorsements do I sign for a student before solo",
+    "student pilot solo and cross country endorsements",
+    "CFI endorsements for a student pilot checkride"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "E1",
+      "kind": "requirement",
+      "label": "Pre-solo knowledge test",
+      "summary": "The instructor gives a pre-solo knowledge test and reviews every wrong answer.",
+      "cites": [
+        {
+          "key": "14 CFR 61.87",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "demonstrate satisfactory aeronautical knowledge on a knowledge test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.87",
+          "path": "(b)(2)(ii)",
+          "spans": [
+            {
+              "text": "review all incorrect answers with the student"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "kind": "requirement",
+      "label": "Solo endorsement: make and model, 90 days",
+      "summary": "The solo endorsement is for the make and model, given within 90 days, and renewed every 90 days.",
+      "cites": [
+        {
+          "key": "14 CFR 61.87",
+          "path": "(n)",
+          "spans": [
+            {
+              "text": "received an endorsement in the student's logbook for the specific make and model aircraft to be flown"
+            },
+            {
+              "text": "within the 90 days preceding the date of the flight"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.87",
+          "path": "(p)(4)",
+          "spans": [
+            {
+              "text": "updates the student's logbook every 90 days thereafter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E3",
+      "kind": "requirement",
+      "label": "Night solo endorsement",
+      "summary": "Night solo needs night training and its own make-and-model endorsement.",
+      "cites": [
+        {
+          "key": "14 CFR 61.87",
+          "path": "(o)(3)",
+          "spans": [
+            {
+              "text": "An endorsement in the student's logbook for the specific make and model aircraft to be flown for night solo flight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E4",
+      "kind": "requirement",
+      "label": "Solo cross-country endorsements",
+      "summary": "Each solo cross-country needs a category endorsement, a make-and-model endorsement and a flight endorsement after the planning review.",
+      "cites": [
+        {
+          "key": "14 CFR 61.93",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "solo cross-country endorsement from the authorized instructor who conducted the training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "for the specific make and model of aircraft to be flown"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(c)(3)",
+          "spans": [
+            {
+              "text": "after reviewing that person's cross-country planning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E5",
+      "kind": "requirement",
+      "label": "Solo to nearby airports (25 and 50 nm)",
+      "summary": "Separate endorsements cover solo flights to an airport within 25 nautical miles, and repeated flights within 50.",
+      "cites": [
+        {
+          "key": "14 CFR 61.93",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "within 25 nautical miles from the airport where the student pilot normally receives training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "within 50 nautical miles of the airport from which the flight originated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E6",
+      "kind": "requirement",
+      "label": "Class B solo endorsement, 90 days",
+      "summary": "Solo in Class B needs training in that airspace and an endorsement dated within 90 days.",
+      "cites": [
+        {
+          "key": "14 CFR 61.95",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "the flight training was received in the specific Class B airspace area"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.95",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "endorsement is dated within the 90-day period preceding the date of the flight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E7",
+      "kind": "requirement",
+      "label": "Knowledge test endorsement",
+      "summary": "Endorse the student as prepared for the knowledge test.",
+      "cites": [
+        {
+          "key": "14 CFR 61.103",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "Receive a logbook endorsement"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.103",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "prepared for the required knowledge test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E8",
+      "kind": "requirement",
+      "label": "Practical test endorsement: training in last 2 months",
+      "summary": "Endorse the student as prepared for the practical test, with training within 2 calendar months.",
+      "cites": [
+        {
+          "key": "14 CFR 61.103",
+          "path": "(f)(2)",
+          "spans": [
+            {
+              "text": "prepared for the required practical test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(i)",
+          "spans": [
+            {
+              "text": "within 2 calendar months preceding the month of application"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E9",
+      "kind": "limit",
+      "label": "Before signing: what the CFI must have done",
+      "summary": "Before signing, the instructor must have given the training and judged the student ready.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(1)(i)",
+          "spans": [
+            {
+              "text": "the flight training required for solo flight privileges"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "determined the student's flight preparation, planning, equipment, and proposed procedures are adequate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(3)(i)",
+          "spans": [
+            {
+              "text": "ground and flight training in that Class B airspace"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "kind": "limit",
+      "label": "Record solo and test endorsements",
+      "summary": "Keep a record of solo endorsements and test endorsements with dates and results.",
+      "cites": [
+        {
+          "key": "14 CFR 61.189",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "endorsed for solo flight privileges, and the date of the endorsement"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.189",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "the kind of test, the date, and the results"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "E1",
+      "E2"
+    ],
+    [
+      "E2",
+      "E3"
+    ],
+    [
+      "E2",
+      "E4"
+    ],
+    [
+      "E2",
+      "E5"
+    ],
+    [
+      "E2",
+      "E6"
+    ],
+    [
+      "E1",
+      "E7"
+    ],
+    [
+      "E7",
+      "E8"
+    ],
+    [
+      "E2",
+      "E9"
+    ],
+    [
+      "E2",
+      "E10"
+    ]
+  ],
+  "flags": [],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"
+  },
+  "check": {
+    "by": null,
+    "at": null,
+    "packVersion": null,
+    "cfiReviewed": false
+  }
+}

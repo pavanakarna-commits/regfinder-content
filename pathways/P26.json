@@ -1,0 +1,383 @@
+{
+  "id": "P26",
+  "version": 1,
+  "kind": "journey",
+  "title": "Zero to commercial SEL + MEL and CFI",
+  "questions": [
+    "how do I get a new pilot from zero to commercial MEL and SEL and CFI",
+    "zero to hero private instrument commercial multi and CFI",
+    "full path from student pilot to flight instructor with commercial single and multi engine",
+    "what certificates and ratings in order to become a CFI with commercial multi"
+  ],
+  "startAt": [
+    "S10",
+    "S18",
+    "G3",
+    "S04"
+  ],
+  "nodes": [
+    {
+      "id": "S10",
+      "kind": "subpathway",
+      "label": "Student to private pilot, airplane single-engine",
+      "summary": "Start as a student pilot, then earn the private certificate (age 17, 40 hours).",
+      "cites": [
+        {
+          "key": "14 CFR 61.103",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "at least 17 years of age"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.109",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must log at least 40 hours of flight time"
+            }
+          ]
+        }
+      ],
+      "pathway": "P10"
+    },
+    {
+      "id": "S18",
+      "kind": "subpathway",
+      "label": "Instrument rating, airplane",
+      "summary": "Add the instrument rating: 40 hours of instrument time, 50 hours cross-country as pilot in command.",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "Forty hours of actual or simulated instrument time"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.65",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "50 hours of cross-country time as pilot in command"
+            }
+          ]
+        }
+      ],
+      "pathway": "P18"
+    },
+    {
+      "id": "G3",
+      "kind": "decision",
+      "label": "Commercial: single-engine first or multi first",
+      "anyOf": [
+        "A0",
+        "B0"
+      ]
+    },
+    {
+      "id": "A0",
+      "kind": "subpathway",
+      "label": "Branch A: commercial single-engine first",
+      "summary": "Commercial needs age 18 and 250 hours; get it single-engine first,",
+      "cites": [
+        {
+          "key": "14 CFR 61.123",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "18 years of age"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.129",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must log at least 250 hours of flight time as a pilot"
+            }
+          ]
+        }
+      ],
+      "pathway": "P24"
+    },
+    {
+      "id": "A1",
+      "kind": "requirement",
+      "label": "Then add multiengine: endorsement + practical test",
+      "summary": "then add multiengine with an endorsement and a practical test.",
+      "cites": [
+        {
+          "key": "14 CFR 61.63",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "endorsement from an authorized instructor attesting that the person was found competent"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.63",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "Must pass the practical test."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "kind": "requirement",
+      "label": "Adding multiengine: no minimum hours, no new test",
+      "cites": [
+        {
+          "key": "14 CFR 61.63",
+          "path": "(c)(3)",
+          "spans": [
+            {
+              "text": "Need not meet the specified training time requirements"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.63",
+          "path": "(c)(4)",
+          "spans": [
+            {
+              "text": "Need not take an additional knowledge test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B0",
+      "kind": "milestone",
+      "label": "Branch B: commercial multiengine first",
+      "summary": "Or go multiengine first and add single-engine the same way.",
+      "cites": [
+        {
+          "key": "14 CFR 61.123",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "18 years of age"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.129",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "must log at least 250 hours of flight time as a pilot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "kind": "requirement",
+      "label": "Branch B: multiengine training and cross-country",
+      "cites": [
+        {
+          "key": "14 CFR 61.129",
+          "path": "(b)(3)(ii)",
+          "spans": [
+            {
+              "text": "10 hours of training in a multiengine complex or turbine-powered airplane"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.129",
+          "path": "(b)(4)(i)",
+          "spans": [
+            {
+              "text": "One cross-country flight of not less than 300 nautical miles total distance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "kind": "requirement",
+      "label": "Branch B: private, medical, knowledge test",
+      "cites": [
+        {
+          "key": "14 CFR 61.123",
+          "path": "(h)",
+          "spans": [
+            {
+              "text": "Hold at least a private pilot certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "second class medical certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.123",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "Pass the required knowledge test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "kind": "requirement",
+      "label": "Then add single-engine: endorsement + practical test",
+      "cites": [
+        {
+          "key": "14 CFR 61.63",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "endorsement from an authorized instructor attesting that the person was found competent"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.63",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "Must pass the practical test."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "kind": "requirement",
+      "label": "Adding single-engine: no minimum hours, no new test",
+      "cites": [
+        {
+          "key": "14 CFR 61.63",
+          "path": "(c)(3)",
+          "spans": [
+            {
+              "text": "Need not meet the specified training time requirements"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.63",
+          "path": "(c)(4)",
+          "spans": [
+            {
+              "text": "Need not take an additional knowledge test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "kind": "subpathway",
+      "label": "Flight instructor, airplane single-engine",
+      "summary": "The instructor certificate needs an instrument rating, spin training and 15 hours as pilot in command.",
+      "cites": [
+        {
+          "key": "14 CFR 61.183",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "An instrument rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.183",
+          "path": "(i)(1)",
+          "spans": [
+            {
+              "text": "stall awareness, spin entry, spins, and spin recovery procedures"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.183",
+          "path": "(j)",
+          "spans": [
+            {
+              "text": "Log at least 15 hours as pilot in command in the category and class of aircraft"
+            }
+          ]
+        }
+      ],
+      "pathway": "P04"
+    }
+  ],
+  "edges": [
+    [
+      "S10",
+      "S18"
+    ],
+    [
+      "S18",
+      "G3"
+    ],
+    [
+      "G3",
+      "S04"
+    ],
+    [
+      "A0",
+      "A1"
+    ],
+    [
+      "A0",
+      "A2"
+    ],
+    [
+      "B0",
+      "B3"
+    ],
+    [
+      "B0",
+      "B4"
+    ],
+    [
+      "B0",
+      "B1"
+    ],
+    [
+      "B0",
+      "B2"
+    ]
+  ],
+  "flags": [],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"
+  },
+  "check": {
+    "by": null,
+    "at": null,
+    "packVersion": null,
+    "cfiReviewed": false
+  }
+}

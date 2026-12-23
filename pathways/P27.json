@@ -1,0 +1,882 @@
+{
+  "id": "P27",
+  "version": 1,
+  "kind": "journey",
+  "title": "Military helicopter pilot to Part 121 airline",
+  "questions": [
+    "A commercial pilot from the military who flew helicopters wants to become a pilot at Delta. How does he get there?",
+    "military helicopter pilot transition to the airlines",
+    "army helicopter pilot to airline first officer requirements",
+    "can a military rotary wing pilot get a restricted ATP"
+  ],
+  "startAt": [
+    "M1",
+    "M2",
+    "M3",
+    "M4"
+  ],
+  "nodes": [
+    {
+      "id": "M1",
+      "kind": "milestone",
+      "label": "FAA commercial + instrument via military rules",
+      "cites": [
+        {
+          "key": "14 CFR 61.73",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "A commercial pilot certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.73",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "Has passed the military competency aeronautical knowledge test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.73",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "instrument proficiency check in the U.S. Armed Forces"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M1b",
+      "kind": "requirement",
+      "label": "Military rules can't add airplane without airplane time",
+      "cites": [
+        {
+          "key": "14 CFR 61.73",
+          "path": "(b)(3)(ii)",
+          "spans": [
+            {
+              "text": "logging 10 hours of pilot time as a military pilot in a U.S. military aircraft in the kind of aircraft category"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.73",
+          "path": "(h)(2)",
+          "spans": [
+            {
+              "text": "undergraduate pilot training school"
+            },
+            {
+              "text": "received a rating qualification as a military pilot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "kind": "milestone",
+      "label": "Add airplane category to the commercial",
+      "summary": "Add the airplane category: training, airplane experience and a practical test, no new knowledge test.",
+      "cites": [
+        {
+          "key": "14 CFR 61.63",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "have the applicable aeronautical experience"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.63",
+          "path": "(b)(3)",
+          "spans": [
+            {
+              "text": "Must pass the practical test."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.63",
+          "path": "(b)(4)",
+          "spans": [
+            {
+              "text": "Need not take an additional knowledge test, provided the applicant holds an airplane, rotorcraft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2b",
+      "kind": "requirement",
+      "label": "Airplane experience: 50 h in airplanes",
+      "cites": [
+        {
+          "key": "14 CFR 61.129",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "of which 50 hours must be in airplanes"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.129",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "100 hours of pilot-in-command flight time"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.63",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "Must have a logbook or training record endorsement from an authorized instructor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2c",
+      "kind": "requirement",
+      "label": "Why the rating comes first: logging airplane PIC",
+      "cites": [
+        {
+          "key": "14 CFR 61.31",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "Hold the appropriate category, class, and type rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.51",
+          "path": "(e)(1)(i)",
+          "spans": [
+            {
+              "text": "when the pilot is the sole manipulator of the controls of an aircraft for which the pilot is rated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "kind": "milestone",
+      "label": "Instrument-airplane rating",
+      "summary": "Then instrument-airplane, with no new knowledge test.",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(a)(7)",
+          "spans": [
+            {
+              "text": "an applicant is not required to take another knowledge test when that person already holds an instrument rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.65",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "50 hours of cross-country time as pilot in command"
+            },
+            {
+              "text": "10 hours must have been in an airplane"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M3r",
+      "kind": "requirement",
+      "label": "Instrument-airplane: 15 h with a CFII, 3 h in airplane",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "of which 15 hours must have been received from an authorized instructor who holds an instrument-airplane rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.65",
+          "path": "(d)(2)(i)",
+          "spans": [
+            {
+              "text": "Three hours of instrument flight training from an authorized instructor in an airplane"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M3b",
+      "kind": "requirement",
+      "label": "Build airplane time: 250 h PIC, 50 h multiengine",
+      "summary": "Build 250 hours in an airplane as pilot in command and 50 in the class of airplane.",
+      "cites": [
+        {
+          "key": "14 CFR 61.159",
+          "path": "(a)(5)",
+          "spans": [
+            {
+              "text": "250 hours of flight time in an airplane as a pilot in command"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.159",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "50 hours of flight time in the class of airplane for the rating sought."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.159",
+          "path": "(a)(5)(ii)",
+          "spans": [
+            {
+              "text": "may credit flight time in a powered-lift aircraft operated in horizontal flight toward the flight time requirement."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M3c",
+      "kind": "requirement",
+      "label": "Inside the 250 airplane hours: 100 XC, 25 night",
+      "cites": [
+        {
+          "key": "14 CFR 61.159",
+          "path": "(a)(5)(i)(A)",
+          "spans": [
+            {
+              "text": "100 hours of cross-country time"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.159",
+          "path": "(a)(5)(i)(B)",
+          "spans": [
+            {
+              "text": "25 hours of night flight time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "kind": "milestone",
+      "label": "ATP CTP, then the ATP knowledge test",
+      "summary": "Complete the ATP training program before the knowledge test.",
+      "cites": [
+        {
+          "key": "14 CFR 61.153",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "receive a graduation certificate from an authorized training provider certifying completion of the airline transport pilot certification training program specified in § 61.156 before applying for the knowledge test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.35",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "a graduation certificate for the airline transport pilot certification training program specified in § 61.156"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(1)(ii)",
+          "spans": [
+            {
+              "text": "Within the 60-calendar month period"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M4r",
+      "kind": "requirement",
+      "label": "CTP: 30 h classroom, 10 h simulator; age 18",
+      "cites": [
+        {
+          "key": "14 CFR 61.156",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must receive at least 30 hours of classroom instruction"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.156",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "must receive at least 10 hours of training in a flight simulation training device"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.35",
+          "path": "(a)(3)(iii)(B)",
+          "spans": [
+            {
+              "text": "the applicant is at least 18 years of age at the time of the knowledge test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G5",
+      "kind": "decision",
+      "label": "Restricted ATP at 750 h, or the 1,500 h route",
+      "anyOf": [
+        "M5a",
+        "M5b"
+      ]
+    },
+    {
+      "id": "M5a",
+      "kind": "milestone",
+      "label": "Restricted ATP for military pilots: 750 h",
+      "summary": "A military pilot training graduate may apply for a restricted ATP at 750 hours total time; confirm with an examiner.",
+      "cites": [
+        {
+          "key": "14 CFR 61.160",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "a U.S. military pilot or former U.S. military pilot may apply for an airline transport pilot certificate with an airplane category multiengine class rating"
+            },
+            {
+              "text": "with a minimum of 750 hours of total time as a pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "undergraduate pilot training school"
+            },
+            {
+              "text": "received a rating qualification as a military pilot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M5a2",
+      "kind": "requirement",
+      "label": "Restricted ATP: 200 h XC, other minimums, age 21",
+      "cites": [
+        {
+          "key": "14 CFR 61.160",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "must otherwise meet the aeronautical experience requirements of § 61.159, except that the person may apply for an airline transport pilot certificate with 200 hours of cross-country time"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.153",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "be at least 21 years of age"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.153",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "commercial pilot certificate with an instrument rating"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M5a3",
+      "kind": "requirement",
+      "label": "Helicopter time that can count: instrument, XC",
+      "cites": [
+        {
+          "key": "14 CFR 61.159",
+          "path": "(a)(4)",
+          "spans": [
+            {
+              "text": "75 hours of instrument flight time"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.159",
+          "path": "(a)(4)(iii)",
+          "spans": [
+            {
+              "text": "representing an airplane"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.1",
+          "path": "(b)[Cross-country time](vi)(B)",
+          "spans": [
+            {
+              "text": "straight-line distance of more than 50 nautical miles"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M5a4",
+      "kind": "requirement",
+      "label": "Documents, and the restriction on the certificate",
+      "cites": [
+        {
+          "key": "14 CFR 61.39",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "the applicant must present the documents required by that section to substantiate eligibility"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "honorably discharged from the U.S. Armed Forces"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(g)",
+          "spans": [
+            {
+              "text": "Restricted in accordance with 14 CFR 61.167."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M5b",
+      "kind": "milestone",
+      "label": "Or: 1,500 h restricted ATP, or full ATP at 23",
+      "cites": [
+        {
+          "key": "14 CFR 61.160",
+          "path": "(f)",
+          "spans": [
+            {
+              "text": "1,500 hours total time as a pilot, 200 hours of cross-country time"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.159",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must have at least 1,500 hours of total time as a pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.153",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "be at least 23 years of age"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M5c",
+      "kind": "requirement",
+      "label": "ATP practical test, usually with the type rating",
+      "cites": [
+        {
+          "key": "14 CFR 61.157",
+          "path": "(b)(3)",
+          "spans": [
+            {
+              "text": "in actual or simulated instrument conditions"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must hold a type rating for that aircraft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M6",
+      "kind": "requirement",
+      "label": "Medical: second class as FO; first class in some cases",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(2)(i)",
+          "spans": [
+            {
+              "text": "Second-in-command privileges of an airline transport pilot certificate in part 121"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(1)(ii)",
+          "spans": [
+            {
+              "text": "in a flag or supplemental operation in part 121 of this chapter that requires three or more pilots"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(1)(iii)",
+          "spans": [
+            {
+              "text": "if the pilot has reached his or her 60th birthday"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M7",
+      "kind": "milestone",
+      "label": "Airline first officer: ATP + type rating",
+      "summary": "A first officer needs an ATP and a type rating.",
+      "cites": [
+        {
+          "key": "14 CFR 121.436",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "holds an airline transport pilot certificate and an appropriate aircraft type rating"
+            },
+            {
+              "text": "A second-in-command type rating obtained under § 61.55 does not satisfy"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 121.383",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "has reached his or her 65th birthday"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M7r",
+      "kind": "limit",
+      "label": "Restricted ATP: no SIC on three-pilot crews",
+      "cites": [
+        {
+          "key": "14 CFR 61.167",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "Serve as second in command"
+            },
+            {
+              "text": "requiring three or more pilots"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X1",
+      "kind": "outOfScope",
+      "label": "Employer requirements (Delta's hiring minimums)",
+      "fixedText": "airlineHiring"
+    },
+    {
+      "id": "M8a",
+      "kind": "requirement",
+      "label": "Remove the restriction",
+      "cites": [
+        {
+          "key": "14 CFR 61.160",
+          "path": "(g)",
+          "spans": [
+            {
+              "text": "without the limitation specified in this paragraph when the applicant presents satisfactory evidence of having met the aeronautical experience requirements of § 61.159 and the age requirement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M8b",
+      "kind": "milestone",
+      "label": "Later: airline captain, 1,000 h",
+      "cites": [
+        {
+          "key": "14 CFR 121.436",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "not subject to the limitations in § 61.167"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 121.436",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "has 1,000 hours as:"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 121.436",
+          "path": "(a)(3)(i)",
+          "spans": [
+            {
+              "text": "Second in command in operations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M8m",
+      "kind": "requirement",
+      "label": "Captain: first-class medical",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "first-class medical certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(1)(i)",
+          "spans": [
+            {
+              "text": "privileges of an airline transport pilot certificate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M8c",
+      "kind": "limit",
+      "label": "Military credit: fixed-wing or powered-lift only",
+      "summary": "A captain needs 1,000 hours; helicopter time earns no military credit.",
+      "cites": [
+        {
+          "key": "14 CFR 121.436",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "may credit 500 hours of military flight time"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 121.436",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "multiengine, turbine-powered, fixed-wing airplane or powered-lift aircraft"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 121.436",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "requiring more than one pilot"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "M1",
+      "M1b"
+    ],
+    [
+      "M1",
+      "M2"
+    ],
+    [
+      "M2",
+      "M2b"
+    ],
+    [
+      "M2",
+      "M2c"
+    ],
+    [
+      "M2",
+      "M3"
+    ],
+    [
+      "M3",
+      "M3r"
+    ],
+    [
+      "M3",
+      "M3b"
+    ],
+    [
+      "M3b",
+      "M3c"
+    ],
+    [
+      "M3b",
+      "M4"
+    ],
+    [
+      "M4",
+      "M4r"
+    ],
+    [
+      "M4",
+      "G5"
+    ],
+    [
+      "M5a",
+      "M5a2"
+    ],
+    [
+      "M5a",
+      "M5a3"
+    ],
+    [
+      "M5a",
+      "M5a4"
+    ],
+    [
+      "G5",
+      "M5c"
+    ],
+    [
+      "M5c",
+      "M6"
+    ],
+    [
+      "M6",
+      "M7"
+    ],
+    [
+      "M7",
+      "M7r"
+    ],
+    [
+      "M7",
+      "X1"
+    ],
+    [
+      "M7",
+      "M8a"
+    ],
+    [
+      "M8a",
+      "M8b"
+    ],
+    [
+      "M8b",
+      "M8m"
+    ],
+    [
+      "M8b",
+      "M8c"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "M5a",
+      "kind": "interpretation",
+      "note": "The rule doesn't limit this to airplane-trained military pilots, and the FAA's 2013 explanation expected Army aviators to benefit. No FAA interpretation addresses helicopter graduates, so confirm with your examiner or FSDO. Fallback: the 1,500-hour route."
+    },
+    {
+      "node": "M5a3",
+      "kind": "interpretation",
+      "note": "Helicopter cross-country time counts only for flights of more than 50 nautical miles straight-line, and military records often don't show distances. The examiner or FSDO validates military records."
+    },
+    {
+      "node": "M3r",
+      "kind": "interpretation",
+      "note": "Whether helicopter instrument time counts toward the general part of the 40 instrument hours is not settled by the text; the 15 instructor hours and the 3 airplane hours are airplane-specific. Ask an examiner or FSDO."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"
+  },
+  "check": {
+    "by": null,
+    "at": null,
+    "packVersion": null,
+    "cfiReviewed": false
+  }
+}

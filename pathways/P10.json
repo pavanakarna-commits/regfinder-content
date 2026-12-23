@@ -1,0 +1,446 @@
+{
+  "id": "P10",
+  "version": 1,
+  "kind": "journey",
+  "title": "Zero to private pilot, airplane single-engine",
+  "questions": [
+    "how do I get a private pilot license from scratch",
+    "what are the requirements for a private pilot certificate airplane single engine",
+    "student pilot to private pilot requirements",
+    "how many hours do I need for my private pilot license"
+  ],
+  "startAt": [
+    "M0",
+    "M1"
+  ],
+  "nodes": [
+    {
+      "id": "M0",
+      "kind": "milestone",
+      "label": "Student pilot",
+      "summary": "A student pilot must be at least 16 years old and able to read, speak, write and understand English.",
+      "cites": [
+        {
+          "key": "14 CFR 61.83",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "Be at least 16 years of age"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.83",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "Be able to read, speak, write, and understand the English language"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R0a",
+      "kind": "requirement",
+      "label": "Medical for student and private flying",
+      "summary": "Student and private privileges need at least a third-class medical certificate.",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "third-class medical certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(3)(i)",
+          "spans": [
+            {
+              "text": "private pilot certificate, recreational pilot certificate, or student pilot certificate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R0b",
+      "kind": "requirement",
+      "label": "Pre-solo knowledge test and training",
+      "summary": "Before solo, the student passes a knowledge test given by the instructor and logs the pre-solo training.",
+      "cites": [
+        {
+          "key": "14 CFR 61.87",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "demonstrate satisfactory aeronautical knowledge on a knowledge test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.87",
+          "path": "(b)(2)(i)",
+          "spans": [
+            {
+              "text": "Administer the test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.87",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "Received and logged flight training for the maneuvers and procedures of this section"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R0c",
+      "kind": "requirement",
+      "label": "Solo endorsement for the make and model",
+      "summary": "Solo needs an instructor's endorsement for the make and model, given within the 90 days before the flight.",
+      "cites": [
+        {
+          "key": "14 CFR 61.87",
+          "path": "(n)",
+          "spans": [
+            {
+              "text": "received an endorsement in the student's logbook for the specific make and model aircraft to be flown"
+            },
+            {
+              "text": "within the 90 days preceding the date of the flight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R0d",
+      "kind": "requirement",
+      "label": "Solo cross-country endorsements",
+      "summary": "Each solo cross-country needs instructor endorsements, including an endorsement after the instructor reviews the planning.",
+      "cites": [
+        {
+          "key": "14 CFR 61.93",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "solo cross-country endorsement from the authorized instructor who conducted the training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(c)(3)",
+          "spans": [
+            {
+              "text": "make an endorsement in the person's logbook after reviewing that person's cross-country planning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "kind": "milestone",
+      "label": "Private pilot, airplane single-engine",
+      "summary": "The private certificate needs age 17 and at least 40 hours, with 20 hours of instruction and 10 hours solo.",
+      "cites": [
+        {
+          "key": "14 CFR 61.103",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "at least 17 years of age"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.109",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must log at least 40 hours of flight time that includes at least 20 hours of flight training from an authorized instructor and 10 hours of solo flight training"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R1a",
+      "kind": "requirement",
+      "label": "Ground training or home study",
+      "summary": "Log ground training from an instructor or complete a home-study course.",
+      "cites": [
+        {
+          "key": "14 CFR 61.105",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "receive and log ground training from an authorized instructor or complete a home-study course"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R1b",
+      "kind": "requirement",
+      "label": "Knowledge test: endorsement, test, 24 months",
+      "summary": "Get an instructor's endorsement, pass the knowledge test, and use it within the 24-calendar-month period.",
+      "cites": [
+        {
+          "key": "14 CFR 61.103",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "Receive a logbook endorsement"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.103",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "Pass the required knowledge test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(1)(i)",
+          "spans": [
+            {
+              "text": "Within the 24-calendar-month period"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R1c",
+      "kind": "requirement",
+      "label": "Dual: 3 h cross-country, 3 h night, 3 h instruments",
+      "summary": "The training includes 3 hours each of cross-country, night and instrument training.",
+      "cites": [
+        {
+          "key": "14 CFR 61.109",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "3 hours of cross-country flight training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.109",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "3 hours of night flight training in a single-engine airplane"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.109",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "3 hours of flight training in a single-engine airplane on the control and maneuvering of an airplane solely by reference to instruments"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R1d",
+      "kind": "requirement",
+      "label": "Night: 100 nm cross-country, 10 full-stop landings",
+      "summary": "The night training includes a cross-country of over 100 nautical miles and 10 full-stop takeoffs and landings.",
+      "cites": [
+        {
+          "key": "14 CFR 61.109",
+          "path": "(a)(2)(i)",
+          "spans": [
+            {
+              "text": "over 100 nautical miles total distance"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.109",
+          "path": "(a)(2)(ii)",
+          "spans": [
+            {
+              "text": "10 takeoffs and 10 landings to a full stop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R1e",
+      "kind": "requirement",
+      "label": "Solo: 10 h, 150 nm cross-country, towered landings",
+      "summary": "Solo time is 10 hours, with a 150 nautical mile cross-country and 3 full-stop landings at a towered airport.",
+      "cites": [
+        {
+          "key": "14 CFR 61.109",
+          "path": "(a)(5)",
+          "spans": [
+            {
+              "text": "10 hours of solo flight time"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.109",
+          "path": "(a)(5)(ii)",
+          "spans": [
+            {
+              "text": "One solo cross country flight of 150 nautical miles total distance, with full-stop landings at three points"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.109",
+          "path": "(a)(5)(iii)",
+          "spans": [
+            {
+              "text": "Three takeoffs and three landings to a full stop"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R1f",
+      "kind": "requirement",
+      "label": "3 h checkride prep within 2 months",
+      "summary": "Fly 3 hours of test preparation with an instructor within the 2 calendar months before the test.",
+      "cites": [
+        {
+          "key": "14 CFR 61.109",
+          "path": "(a)(4)",
+          "spans": [
+            {
+              "text": "3 hours of flight training with an authorized instructor"
+            },
+            {
+              "text": "within the preceding 2 calendar months"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R1g",
+      "kind": "requirement",
+      "label": "Practical test endorsement and test",
+      "summary": "Get the practical test endorsement and pass the practical test.",
+      "cites": [
+        {
+          "key": "14 CFR 61.103",
+          "path": "(f)(2)",
+          "spans": [
+            {
+              "text": "prepared for the required practical test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.103",
+          "path": "(h)",
+          "spans": [
+            {
+              "text": "Pass a practical test on the areas of operation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "M0",
+      "R0a"
+    ],
+    [
+      "M0",
+      "R0b"
+    ],
+    [
+      "M0",
+      "R0c"
+    ],
+    [
+      "M0",
+      "R0d"
+    ],
+    [
+      "R0a",
+      "M1"
+    ],
+    [
+      "R0b",
+      "M1"
+    ],
+    [
+      "R0c",
+      "M1"
+    ],
+    [
+      "R0d",
+      "M1"
+    ],
+    [
+      "M1",
+      "R1a"
+    ],
+    [
+      "M1",
+      "R1b"
+    ],
+    [
+      "M1",
+      "R1c"
+    ],
+    [
+      "M1",
+      "R1d"
+    ],
+    [
+      "M1",
+      "R1e"
+    ],
+    [
+      "M1",
+      "R1f"
+    ],
+    [
+      "M1",
+      "R1g"
+    ]
+  ],
+  "flags": [],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"
+  },
+  "check": {
+    "by": null,
+    "at": null,
+    "packVersion": null,
+    "cfiReviewed": false
+  }
+}

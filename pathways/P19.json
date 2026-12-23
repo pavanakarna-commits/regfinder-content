@@ -1,0 +1,182 @@
+{
+  "id": "P19",
+  "version": 1,
+  "kind": "topic",
+  "title": "Instrument currency and the IPC",
+  "questions": [
+    "how do I stay instrument current",
+    "what do I need to stay IFR current",
+    "my instrument currency lapsed, what now",
+    "who can give an instrument proficiency check"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "I1",
+      "kind": "requirement",
+      "label": "6 months: 6 approaches, holding, tracking",
+      "summary": "To fly IFR as pilot in command, log 6 approaches, holding, and intercepting and tracking within the 6 calendar months before the month of the flight.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "Within the 6 calendar months preceding the month of the flight"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(c)(1)(i)",
+          "spans": [
+            {
+              "text": "Six instrument approaches."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(c)(1)(ii)",
+          "spans": [
+            {
+              "text": "Holding procedures and tasks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I1b",
+      "kind": "requirement",
+      "label": "Also: intercepting and tracking courses",
+      "summary": "The tasks also include intercepting and tracking courses.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(c)(1)(iii)",
+          "spans": [
+            {
+              "text": "Intercepting and tracking courses"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I2",
+      "kind": "requirement",
+      "label": "Simulators and training devices count",
+      "summary": "The tasks may be done in a simulator, training device or aviation training device that represents the category.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "in a full flight simulator, flight training device, or aviation training device provided the device represents the category of aircraft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "kind": "requirement",
+      "label": "More than 6 months out: IPC only",
+      "summary": "After more than six calendar months out of currency, only an instrument proficiency check restores it.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "for more than six calendar months"
+            },
+            {
+              "text": "only by completing an instrument proficiency check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I4",
+      "kind": "requirement",
+      "label": "What the IPC covers",
+      "summary": "The proficiency check covers the areas of operation in the applicable Airman Certification Standards.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "must include the areas of operation contained in the applicable Airman Certification Standards"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I5",
+      "kind": "requirement",
+      "label": "Who can give an IPC",
+      "summary": "An authorized instructor may give it, as may certain company check pilots and others listed.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(3)(iii)",
+          "spans": [
+            {
+              "text": "A company check pilot who is authorized to conduct instrument flight tests"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(6)",
+          "spans": [
+            {
+              "text": "unless that instructor has tested that pilot"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "I1",
+      "I1b"
+    ],
+    [
+      "I1",
+      "I2"
+    ],
+    [
+      "I1",
+      "I3"
+    ],
+    [
+      "I3",
+      "I4"
+    ],
+    [
+      "I3",
+      "I5"
+    ]
+  ],
+  "flags": [],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"
+  },
+  "check": {
+    "by": null,
+    "at": null,
+    "packVersion": null,
+    "cfiReviewed": false
+  }
+}
