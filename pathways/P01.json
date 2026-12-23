@@ -1,6 +1,6 @@
 {
   "id": "P01",
-  "version": 3,
+  "version": 4,
   "kind": "topic",
   "title": "Endorsements a CFI gives a student",
   "questions": [
@@ -70,7 +70,7 @@
       "id": "E3",
       "kind": "requirement",
       "label": "Night solo endorsement",
-      "summary": "Night solo needs night training and its own make-and-model endorsement.",
+      "summary": "Night solo needs night training at the airport where the solo will be flown, and its own make-and-model endorsement from an instructor who gave the training within the 90 days before the flight.",
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -86,7 +86,10 @@
           "path": "(o)(3)",
           "spans": [
             {
-              "text": "An endorsement in the student's logbook for the specific make and model aircraft to be flown for night solo flight"
+              "text": "specific make and model aircraft to be flown for night solo flight"
+            },
+            {
+              "text": "within the 90-day period preceding the date of the flight"
             }
           ]
         }
@@ -300,7 +303,7 @@
       "id": "E8",
       "kind": "requirement",
       "label": "Practical test endorsement: training in last 2 months",
-      "summary": "Endorse the student as prepared for the practical test, with training within 2 calendar months, and certify review of the areas missed on the knowledge test.",
+      "summary": "Endorse the student as prepared for the practical test, with training within 2 calendar months, and certify that the student has shown satisfactory knowledge of the areas missed on the knowledge test.",
       "cites": [
         {
           "key": "14 CFR 61.103",
@@ -455,7 +458,7 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md)",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4 applies QA recheck 1 (qa/pathways-m2a-recheck1.md)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {

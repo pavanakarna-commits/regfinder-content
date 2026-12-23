@@ -1,6 +1,6 @@
 {
   "id": "P13",
-  "version": 3,
+  "version": 4,
   "kind": "topic",
   "title": "PIC currency: flight review, passengers, night",
   "questions": [
@@ -138,8 +138,8 @@
     {
       "id": "N6",
       "kind": "requirement",
-      "label": "Passengers: 3 takeoffs and landings in 90 days",
-      "summary": "To carry passengers, make 3 takeoffs and 3 landings within the preceding 90 days as the sole manipulator of the controls, in the same category and class (and type, if a type rating is required); to a full stop in a tailwheel airplane if flying one.",
+      "label": "Passengers or multi-pilot aircraft: 3 landings, 90 days",
+      "summary": "To carry passengers, or to act as pilot in command of an aircraft certificated for more than one pilot, make 3 takeoffs and 3 landings within the preceding 90 days as the sole manipulator of the controls, in the same category and class (and type, if a type rating is required); to a full stop in a tailwheel airplane if flying one.",
       "cites": [
         {
           "key": "14 CFR 61.57",
@@ -147,6 +147,9 @@
           "spans": [
             {
               "text": "at least three takeoffs and three landings within the preceding 90 days"
+            },
+            {
+              "text": "or of an aircraft certificated for more than one pilot flight crewmember"
             }
           ]
         },
@@ -250,7 +253,7 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md)",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4 applies QA recheck 1 (qa/pathways-m2a-recheck1.md)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {

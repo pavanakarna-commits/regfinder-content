@@ -86,3 +86,12 @@ QA failed eight pathways. All of QA's fixes were applied exactly as written, and
 
   I agree with all four, and none is permissive given the rest of the chart. They should be bundled into the next revision, which QA re-signs.
 - **Not applied:** the P13 N6 note (61.57(a)(1) also covers aircraft certificated for more than one pilot). The summary can only claim what its spans show, so this needs a new span. Deferred along with the items above.
+
+## Version 4: QA recheck 1 (qa/pathways-m2a-recheck1.md), 2026-12-23
+
+QA's recheck 1 fixes were applied exactly as written. P01 and P13 are now version 4 with an empty `check` block. The other 12 pathways were not touched.
+
+- **R1-P01-1:** P01 E3's 61.87(o)(3) spans are now "specific make and model aircraft to be flown for night solo flight" and "within the 90-day period preceding the date of the flight", and the summary has the 90-day limit.
+- **P01 E8 (minor):** the summary now says the student "has shown satisfactory knowledge of the areas missed on the knowledge test".
+- **R1-P13-1:** P13 N6 adds the span "or of an aircraft certificated for more than one pilot flight crewmember" and takes QA's new label and summary. This also covers the N6 note deferred in Version 3.
+- **Not applied:** the non-gating P02/P04 L3 "type rating not limited to VFR" note. Both pathways are signed, so it is deferred to the next revision.
