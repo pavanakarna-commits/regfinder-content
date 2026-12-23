@@ -837,12 +837,14 @@ def verify_pack(con: sqlite3.Connection) -> dict:
 # ---------------------------------------------------------------- reference router (SPEC-2 §6.1; Swift: PathwayRouter)
 START_RULES = [  # (level, pattern) — first match wins; same list in Sources/Services/PathwayRouter.swift
     ("none", r"\bfrom (?:zero|scratch|nothing)\b|\bnew (?:student|pilot)\b|\bno (?:experience|certificate|ratings?)\b|\bnever flown\b"),
+    # a military helicopter pilot: P27's "FAA commercial helicopter + IR" start (61.73; PATHWAY-GOLD PG-002, PG-008-011)
+    ("commercial", r"\b(?:military|army|navy|air force|marines?|coast guard|ex-navy|ex-army)\b.*\b(?:helicopters?|helos?|heli|rotary[- ]wing|rotorcraft|black hawk|apache|chinook|seahawk)\b|\b(?:helicopters?|helos?|heli|rotary[- ]wing|black hawk|apache)\b.*\bmilitary\b"),
     ("atp", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:atp|airline transport)\b"),
     ("cfi", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:cfi|flight instructor)\b"),
     ("commercial", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?commercial\b"),
     ("instrument", r"\b(?:i (?:have|hold)|i'?m|i am|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:private (?:pilot )?(?:certificate )?(?:and|with|\+) (?:an? |my )?(?:instrument|ir)\b|instrument[- ]rated|ifr[- ]rated)"),
     ("private", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:private|ppl)\b"),
-    ("student", r"\b(?:i'?m an?|i am an?|as an?) student\b|\bstudent pilot certificate\b"),
+    ("student", r"\b(?:i'?m an?|i am an?|as an?) student\b|\bstudent pilot certificate\b|\bjust soloed\b|\bstudent (?:pilot )?(?:who )?(?:just )?soloed\b"),
 ]
 OUT_OF_SCOPE_RULES = [  # (fixed text, pattern), first match wins; same list in Swift (PathwayRouter.outOfScopeRules)
     # employer / school questions (SPEC-2 J11): airline hiring isn't regulation
