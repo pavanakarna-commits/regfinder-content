@@ -288,8 +288,7 @@ def _expand(pid: str, sources: dict[str, dict], errs: list[str], stack: tuple = 
         has_out = {a for a, _b in sedges}
         ids = [s["id"] for s in snodes]
         roots = [i for i in ids if i not in has_in and i not in members]
-        leaves = [s["id"] for s in snodes if s["id"] not in has_out and s["id"] not in members]
-        exits = [i for i in leaves if next(s for s in snodes if s["id"] == i).get("kind") not in ("limit", "outOfScope")] or leaves
+        exits = _exits(snodes, sedges, members)
         for s in snodes:
             c = dict(s, id=pre + s["id"], group=s.get("group") or n.get("label") or sources[ref].get("title"),
                      groupPath=[n["id"]] + [pre + g for g in s.get("groupPath", [])])
@@ -306,7 +305,41 @@ def _expand(pid: str, sources: dict[str, dict], errs: list[str], stack: tuple = 
         srcs = repl[a][1] if a in repl else [a]
         dsts = repl[b][0] if b in repl else [b]
         edges += [[x, y] for x in srcs for y in dsts]
+    # an explicit edge from an expanded id (e.g. ["S24/M0", "A"]) may repeat one the expansion made: keep one
+    seen: set[tuple[str, str]] = set()
+    edges = [e for e in edges if (e[0], e[1]) not in seen and not seen.add((e[0], e[1]))]
     return nodes, edges
+
+
+def _exits(snodes: list[dict], sedges: list[list[str]], members: set[str]) -> list[str]:
+    """Where the parent's next node attaches when it follows a sub-pathway: the child's final milestone(s), i.e. the
+    milestones/decisions with no milestone or decision after them. Never a limit or requirement hanging off the last
+    milestone (QA 2026-12-23: P26's A hung off P24's limits R2 and L1). A child without milestones exits from its
+    leaves that aren't limits."""
+    kind = {s["id"]: s.get("kind") for s in snodes}
+    succ: dict[str, list[str]] = {}
+    for a, b in sedges:
+        succ.setdefault(a, []).append(b)
+    chain = [i for i in kind if kind[i] in ("milestone", "decision") and i not in members]
+
+    def reaches_chain(start: str) -> bool:
+        seen, todo = set(), list(succ.get(start, []))
+        while todo:
+            x = todo.pop()
+            if x in seen:
+                continue
+            seen.add(x)
+            if x in chain:
+                return True
+            todo += succ.get(x, [])
+        return False
+
+    final = [i for i in chain if not reaches_chain(i)]
+    if final:
+        return final
+    has_out = {a for a, _b in sedges}
+    leaves = [i for i in kind if i not in has_out and i not in members]
+    return [i for i in leaves if kind[i] not in ("limit", "outOfScope")] or leaves
 
 
 def _basis_set(v) -> set[str]:
@@ -337,6 +370,11 @@ def _graph_rules(pid: str, nodes: dict[str, dict], edges: list[list[str]], errs:
         if a == b:
             errs.append(f"{pid}: edge {a} -> {a} is a self-loop (rule 5)")
             continue
+        if nodes[a].get("kind") == "limit" and nodes[b].get("kind") in ("milestone", "decision"):
+            # a limit annotates the milestone before it; the next step follows that milestone, not its limit (QA
+            # 2026-12-23: P26's A hung off P24's limits). A limit may lead to a requirement (P19: lapsed -> IPC only).
+            errs.append(f"{pid}: edge {a} -> {b} leaves a limit; the next {nodes[b].get('kind')} must follow the milestone "
+                        f"the limit belongs to (rule 5)")
         preds[b].add(a)
         succ[a].add(b)
     member_of: dict[str, str] = {}

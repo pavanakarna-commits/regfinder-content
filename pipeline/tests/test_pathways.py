@@ -260,6 +260,29 @@ class CompilerRules(unittest.TestCase):
         self.assertErr(run(copy.deepcopy(BASE), self.parent(summary="The FAA-approved way to get the private.")), "banned phrase")
         self.assertErr(run(copy.deepcopy(BASE), self.parent(summary="  ")), "sub-pathway summary must be a non-empty string")
 
+    def test_subpathway_exits_from_its_final_milestone_not_its_limits(self):
+        # QA 2026-12-23: P24's last milestone has only limits after it, and P26's next node hung off those limits
+        child = mutate(lambda s: (s["nodes"].append(
+            {"id": "L9", "kind": "limit", "label": "English",
+             "cites": [{"key": "14 CFR 61.103", "path": "(b)", "spans": [{"text": "read, speak, write"}]}]}),
+            s["edges"].append(["M1", "L9"])))
+        nxt = {"id": "M2", "kind": "milestone", "label": "Next",
+               "cites": [{"key": "14 CFR 61.109", "path": "(a)", "spans": [{"text": "must log at least 40 hours of flight time"}]}]}
+        for extra in ([], [["S1/M1", "M2"]]):  # with and without the PM's stopgap edge
+            par = self.parent()
+            par["nodes"] = [par["nodes"][0], nxt]
+            par["edges"] = [["S1", "M2"]] + extra
+            res = run(copy.deepcopy(child), par)
+            self.assertEqual(res.errors, [])
+            edges = next(c for c in res.compiled if c["id"] == "P91")["graph"]["edges"]
+            self.assertIn(["S1/M1", "M2"], edges)
+            self.assertNotIn(["S1/L9", "M2"], edges)
+            self.assertEqual(edges.count(["S1/M1", "M2"]), 1)
+        # and the rule that catches it: a milestone or decision never follows a limit
+        bad = mutate(lambda s: (s["nodes"].append(dict(nxt, id="L2", kind="limit")), s["nodes"].append(nxt),
+                                s["edges"].extend([["M1", "L2"], ["L2", "M2"]])))
+        self.assertFails(run(bad), "edge L2 -> M2 leaves a limit")
+
     def test_optional_flag(self):
         res = run(copy.deepcopy(BASE), self.parent(optional=True))
         g = next(c for c in res.compiled if c["id"] == "P91")["graph"]
