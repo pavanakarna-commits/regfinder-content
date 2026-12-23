@@ -13,7 +13,8 @@ Gates
  G8 vectors          vectors.bin count == chunks, dim 384, int8 cosine >= 0.999
  G9 retrieval        Python reference R@5 >= 0.90 on the gold set; citation list 100%
  G11 paragraph paths every CFR block path is possible: (a) → (1) → (i) → (A) → (1) → (i) (QA BUG-37/38; an appendix
-                     path may start with "Section N"; defined-term brackets are not checked)
+                     path may start with "Section N"; defined-term brackets are not checked); no section block
+                     starts with a marker it wasn't given (BUG-46/47); every [Term] block starts with its term (BUG-48)
  G10 table patches   AIM heading patches (pipeline/table_patches.json) are verbatim on the cited page of the recorded
                      FAA PDF of the same edition; every patched table is stored with header_source=pdf + provenance
 """
@@ -34,6 +35,19 @@ import patches
 
 LEVEL_OK = {1: lambda t: t in PE.LOWER, 2: str.isdigit, 3: lambda t: t in PE.ROMAN, 4: lambda t: t in PE.UPPER,
             5: str.isdigit, 6: lambda t: t in PE.ROMAN}
+
+
+SECTION_KEY = re.compile(r"^\d+ CFR \d+\.\d+")
+MARKER_START = re.compile(r"^\((?:[a-z]{1,2}|\d{1,3}|[ivxlc]{1,7}|[A-Z]{1,2})\)\s")
+REF_START = re.compile(r"^\([^)]+\)\s+(?:through|and|or|of)\s")
+
+
+def term_leads(term: str, text: str) -> bool:
+    """The block of a defined term starts with that term (after an optional marker), as path_scan.py checks."""
+    def norm(s: str) -> str:
+        return re.sub(r"[^a-z0-9]", "", s.lower())
+    lead = re.sub(r"^\([^)]*\)\s*", "", text)
+    return norm(lead).startswith(norm(term)[:max(6, len(norm(term)) // 2)])
 
 
 def impossible_path(path: str) -> bool:
@@ -235,7 +249,21 @@ def main() -> int:
     bad_paths = [f"{k} {p}" for k, p in con.execute(
         "SELECT n.key, b.path FROM block b JOIN node n ON n.id = b.node_id JOIN document d ON d.id = n.doc_id "
         "WHERE d.family = 'CFR' AND b.path != ''") if impossible_path(p)]
-    gate("G11_paragraph_paths", not bad_paths, impossible=len(bad_paths), examples=bad_paths[:10])
+    # QA path_scan heuristics (re-check 3): a section block with no label that starts with a marker was missed as a
+    # paragraph (BUG-46/47); a "[Term]" block whose text isn't that term inherited the previous term (BUG-48).
+    # Appendices are exempt from the first until BUG-51 (Part 65 App. A numbering) is fixed.
+    missed, inherited = [], []
+    for k, p, lab, t in con.execute(
+            "SELECT n.key, b.path, b.label, b.text FROM block b JOIN node n ON n.id = b.node_id JOIN document d "
+            "ON d.id = n.doc_id WHERE d.family = 'CFR' AND b.kind NOT IN ('table', 'figure', 'cita')"):
+        t = t.strip()
+        if not lab and SECTION_KEY.match(k) and MARKER_START.match(t) and not REF_START.match(t):
+            missed.append(f"{k} {p}: {t[:60]}")
+        tm = re.search(r"\[([^\]]+)\]$", p)
+        if tm and lab == p and not term_leads(tm.group(1), t):
+            inherited.append(f"{k} {p}: {t[:60]}")
+    gate("G11_paragraph_paths", not bad_paths and not missed and not inherited, impossible=len(bad_paths),
+         missed_markers=len(missed), inherited_terms=len(inherited), examples=(bad_paths + missed + inherited)[:10])
 
     ok = all(g["pass"] for g in res.values())
     C.write_json(C.REPORTS / "qa.json", {"pass": ok, "corpus_sha256": C.sha256_file(C.PACK / "corpus.sqlite"), "gates": res})

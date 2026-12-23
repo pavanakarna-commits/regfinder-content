@@ -259,7 +259,10 @@ def build_cfr(B: Builder, sources: dict, figs: dict) -> None:
         doc_id = f"{title}CFR{part}"
         src = doc["source"]
         name = re.sub(r"^PART\s+\d+\s*[—-]\s*", "", doc["heading"]).strip()
-        last_amended = max((s["last_amended"] or "" for s in doc["sections"]), default="") or src.get("latest_amendment_date")
+        # a removal is an amendment too: Part 93's last change was removing §93.101 and §93.103 (BUG-49)
+        last_amended = max([s["last_amended"] or "" for s in doc["sections"]]
+                           + [r["date"] or "" for r in doc.get("removed_sections", [])], default="") \
+            or src.get("latest_amendment_date")
         B.con.execute("INSERT INTO document VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                       (doc_id, "CFR", title, part, name, f"{title} CFR Part {part}",
                        f"eCFR · up to date as of {fmt_date(src['date'])}", src["date"], None, src["date"],

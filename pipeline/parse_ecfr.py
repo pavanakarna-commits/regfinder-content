@@ -72,7 +72,7 @@ def plain(el) -> str:
 
 
 # ---------------------------------------------------------------- paragraph hierarchy (spike, unchanged)
-MARK_RE = re.compile(r"^\s*\((?:<i>)?([a-zA-Z]{1,5}|\d{1,3})(?:</i>)?\)")
+MARK_RE = re.compile(r"^\s*\((?:<i>)?([a-zA-Z]{1,7}|\d{1,3})(?:</i>)?\)")  # 7: roman "(xxviii)" (BUG-46)
 
 
 def candidate_levels(tok: str, italic: bool) -> list[int]:
@@ -106,6 +106,7 @@ class Hierarchy:
         self.term_prefix: list[tuple[int, str]] = []
         self.prefix = ""  # appendix "Section N" (BUG-38)
         self.term_list = False  # the current definition owns an (a), (b)… list
+        self.next_tok = ""  # the next paragraph's first marker, to tell letter (i) from roman (i) (BUG-46)
 
     def place(self, tok: str, italic: bool) -> int | None:
         cands = candidate_levels(tok, italic)
@@ -120,6 +121,12 @@ class Hierarchy:
                 options.append(("next", lvl))
             elif cur is None and lvl > depth and tok == seq[0]:
                 options.append(("new", lvl))
+        if len(options) > 1 and self.next_tok:
+            # "(i)" after "(h)(6)": letter (i) or roman (i)? The next marker decides: "(ii)" means roman, "(j)" letter
+            follows = [o for o in options if tok in SEQ[o[1]] and SEQ[o[1]].index(tok) + 1 < len(SEQ[o[1]])
+                       and SEQ[o[1]][SEQ[o[1]].index(tok) + 1] == self.next_tok]
+            if len(follows) == 1:
+                options = follows
         if not options:
             restarts = [("restart", l) for l in cands if tok == SEQ[l][0]]
             gaps = [("gap", l) for l in cands if l <= depth + 1]
@@ -254,7 +261,13 @@ def parse_section(div, title: int, part: str, ctx: dict) -> dict:
         else:
             children.append(el)
     src_bits = []  # independent source text for the exact-text gate (everything except HEAD and tables)
+    first_marks = []
     for el in children:
+        m = MARK_RE.match(C.norm_ws(inline_markup(el))) if isinstance(el.tag, str) and is_body(el.tag) and (
+            el.tag.startswith("P") or typ == "section") else None
+        first_marks.append(m.group(1) if m else "")
+    for ci, el in enumerate(children):
+        upcoming = next((t for t in first_marks[ci + 1:] if t), "")
         tag = el.tag if isinstance(el.tag, str) else ""
         if tag == "HEAD" or not tag:
             continue
@@ -277,6 +290,7 @@ def parse_section(div, title: int, part: str, ctx: dict) -> dict:
                     # a title in several runs: "Systems (<i>INS</i>). (a) …"; the first marker follows its full stop
                     fm = re.search(r"(?:\.|</i>|[\u2014\u2013])\s*(?=\((?:a|1)\)\s)", rest[:300])
                     body = rest[fm.end():] if fm else body
+                h.next_tok = upcoming
                 for tok, italic in split_markers(body):
                     if h.place(tok, italic) is None:
                         unresolved += 1
@@ -288,7 +302,10 @@ def parse_section(div, title: int, part: str, ctx: dict) -> dict:
                     sec["images"].append({"src": img.get("src"), "after_block": len(sec["blocks"]) - 1})
                 continue
             dm = re.match(r"^<i>([^<]{1,120}?)[,:.]?</i>", mk)
-            if tag == "P" and dm and not MARK_RE.match(mk) and ("means" in mk[:300] or plain(el).endswith(":")
+            # a definition: a leading italic term and no marker. The verb pattern starts a definitions list; once in
+            # one, every leading italic term is a new term, whatever the verb ("NACp specifies…", "… has the same
+            # meaning…", BUG-48), so a term never inherits the previous term's path
+            if tag == "P" and dm and not MARK_RE.match(mk) and (h.term or "means" in mk[:300] or plain(el).endswith(":")
                                                                or "includes" in mk[:300] or " is " in mk[:300]):
                 if not h.term:
                     h.term_prefix = [x for x in h.stack if x[0] == 1][:1]
@@ -297,7 +314,10 @@ def parse_section(div, title: int, part: str, ctx: dict) -> dict:
                 h.term = C.norm_ws(dm.group(1)).rstrip(",:.")
                 sec["defined_terms"].append({"term": h.term, "path": h.path()})
             txt = plain(el)
-            marks = split_markers(mk) if tag.startswith("P") else []
+            # in a section, FP ("flush paragraph") can carry a marker too: §121.432 "<FP>(c) Except for pilot line
+            # checks…" (BUG-47). Not in appendices: Part 65 App. A's FP lists number "(1)…(a)…(i)" (BUG-51, open)
+            marks = split_markers(mk) if tag.startswith("P") or (tag.startswith("FP") and typ == "section") else []
+            h.next_tok = upcoming
             placed = False
             for tok, italic in marks:
                 if h.place(tok, italic) is None:
