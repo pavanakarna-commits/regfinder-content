@@ -219,3 +219,97 @@ I ran my own scripts from a private scratchpad folder (not committed):
 - a fix-apply script for the scratch copy.
 
 Each checker was mutation-tested.
+
+---
+
+# Re-sign 3: the re-sign 2 fixes (P12 v5, P19 v5, P24 v5, P26 v6, P28 v6)
+
+- **QA:** studio QA (qa-engineer agent). I didn't write, review or revise these pathways.
+- **Date:** 2026-12-23. **Pack:** 14, read-only (MD5 `55528d80…` before and after).
+- **Inputs:**
+  - `content/pathways-m2a` @ `7d742ae`, pulled, in my own detached worktree (now removed).
+  - App `origin/wip/m2a` @ `e0b85e6`, in a temporary detached worktree (now removed).
+  - The "Re-sign 2 fixes" section of RESPONSE.md. The Lead raised the summary cap to **200 words per view**.
+- **Diff check:** `16d2bcb..7d742ae` changes exactly the nine summaries listed in RESPONSE.md, plus versions, review strings and RESPONSE.md. No span, cite, label, edge, flag or `startAt` changed. My room-making edits weren't applied, which is fine under the 200-word cap.
+
+## Verdicts
+
+| Pathway | Verdict | Check block |
+|---|---|---|
+| P12 v5 | **PASS** | filled |
+| P19 v5 | **FAIL** (RS3-P19-1) | left empty |
+| P24 v5 | **PASS** | filled |
+| P26 v6 | **PASS** | filled |
+| P28 v6 | **PASS** | filled |
+
+- The filled blocks read `{"by": "studio QA", "at": "2026-12-23", "packVersion": 14, "cfiReviewed": false}`, 3 lines per file. Nothing else changed.
+- **13 of the 14 pathways now carry a check block. P19 is the only one without.**
+
+## The nine nodes
+
+| Node | New text (key part) | Result |
+|---|---|---|
+| P12 D9 | "a State-licensed physician exam every 48 calendar months" | Correct. 61.23(c)(3)(i)(D). The course still says "24 calendar months" ((C)) and the medical "after July 14, 2006" ((B)). No qualifier dropped. |
+| P19 I6 | "or in simulated instrument flight with dual controls and a safety pilot…" | Correct. 91.109(c) intro, (c)(1)(i), (2) and (3). It now reads cleanly against I1's "actual or simulated". |
+| P19 I5 | "…certain company check pilots, military check pilots for service members, or others the FAA approves" | **FAIL.** "U.S." is missing on both sides; see RS3-P19-1. |
+| P24 R7 | "3 hours of dual test prep in a single-engine airplane within 2 calendar months" | Correct. 61.129(a)(3)(v). |
+| P24 D4 | "…and 3 hours prep in a single-engine airplane within 60 days before the test" | Correct. App. D 4(b)(1)(v). |
+| P24 R8 | "10 hours solo, or performing PIC duties with an authorized instructor on board, including…" | Correct. 61.129(a)(4). This applies note N1. |
+| P24 D6 | Same wording, Part 141 | Correct. App. D 5(a). This applies note N1. |
+| P28 RA | "U.S. military pilots at 750 hours" | Correct. 61.160(a). |
+| P26 | No change to its own text; it embeds P24 v5 | All 24 S24 nodes are identical to compiled P24 v5, including span texts. |
+
+### RS3-P19-1 (MAJOR; introduced by the N3 edit): I5 "military check pilots for service members" leaves out "U.S."
+- **The rule:** 61.57(d)(3)(ii): "A person authorized by the **U.S.** Armed Forces to conduct instrument flight tests, provided the person being tested is a member of the **U.S.** Armed Forces".
+- **What changed:** v4 said "certain company or military check pilots", and "certain" hedged both groups. The N3 edit pulled the military group out of the hedge and made it an unqualified statement. The company group is still hedged ("certain company check pilots"), so that part stays fine.
+- **The misreading:** a foreign service member with an FAA instrument rating reads I5 as allowing an IPC from their own air force's check pilot. The rule prohibits that.
+- **Why it gates:** RS2-P28-1 failed for the same omission.
+
+**Fix (summary only; P19 goes from 155 to 157 words):**
+```json
+"summary": "Given by an examiner, an authorized instructor, certain company check pilots, U.S. military check pilots for U.S. service members, or others the FAA approves."
+```
+- Verified on a scratch copy: `pathways.py check` 0 errors / 702 spans; my span checker 25/25 for P19; the view is valid and grounded; the P19 gold graph and its 6 must-cite rows match.
+- The (d)(3)(ii) highlight `provided the person being tested is a member of the U.S. Armed Forces` already shows the condition. No span or cite change is needed.
+- **Re-check after the fix:** only P19 I5 and the mechanics.
+
+## Composed summaries, read whole
+
+**P12, 155 words: no interaction problems.**
+- D9 now names the physician.
+- D8, D9b and D9 read in order as BasicMed's eligibility, exclusions and periodic requirements.
+
+**P19, 155 words: no interaction problems apart from I5.**
+- I1 "actual or simulated" and I6 "simulated instrument flight … safety pilot" no longer combine into an actual-IMC catch-up.
+- I2 (devices count for currency) and I4 (FFS/FTD only for the IPC) stay distinct.
+
+**P24, 157 words (Part 61) and 148 (Part 141): no gating interactions.**
+- R5, R7 and D4 now name the single-engine airplane where the rule does.
+- **Note N2, still non-gating:** R6, R8, D5 and D6 still don't say "in a single engine airplane" (61.129(a)(3)(iii), (iv) and (a)(4); App. D 4(b)(1)(iii), (iv) and 5(a)).
+  - Next to R5 and R7, which now name the airplane, the omission stands out more.
+  - It isn't a device reading (these are flights), and the pathway's title sets the class.
+  - Now that the cap is 200, add "in a single-engine airplane" to these four in the next revision.
+
+**P28, 124 words (Part 61) and 150 (Part 141): correct.**
+- RA ("U.S. military pilots") and RA2 ("authorized school") together make both restricted-ATP routes state their eligibility conditions.
+
+**P26, 76 words in each view: the headline summary is unchanged and correct.**
+
+**Notes still open** (from re-sign 2, all non-gating):
+- N2 (above).
+- N4, P01 E2 "who".
+- N5, P12 D11 "has reason to know".
+- N6, P28 RA2 "aviation credits", which now fits under the 200 cap.
+- N7, P24 D0 / L1 category.
+- **N8 is resolved:** the RESPONSE.md and PATHWAY-GOLD.md wording is corrected.
+
+## Mechanics (2026-12-23)
+
+| Check | Result |
+|---|---|
+| `pipeline/pathways.py check` (app `origin/wip/m2a` @ `e0b85e6`) against pack 14 | **0 errors**, 14 pathways, 702 spans, exit 0. After signing, the only warning is "check.at missing" on P19. |
+| My exact-substring checker (no pipeline code) | **512/512 spans pass** in all 14 files: exact, unique or valid `occurrence`, 3–60 words, 1–3 spans per cite, `active` keys, no cite over the 60% cap. Mutation test (a one-letter change to the R8 span) caught. |
+| Part 61 and Part 141 views (own `AnswerLayout` port, graph and grounding checks) | All valid and grounded; every `startAt` id is present. Nodes/edges: P12 15/10; P19 7/6; P24 16/15 and 14/13; P26 61/98 and 61/99; P28 12/15 and 13/17. Mutation test (an ungrounded "36" in D9) caught. |
+| Composed words (cap 200) | P12 155, P19 155, P24 157/148, P28 124/150, P26 76/76. These match RESPONSE.md. |
+| P26 graph | Edges into `A`: only `S24/M0 → A`, and `A`'s only predecessor is S24/M0 in both views. Out of `A`: the 10 S04 roots. `S04/O1` is `optional: true`, with edges `S04/M0 → S04/O1 → S04/L4`. The 24 embedded S24 nodes match P24 v5 exactly. |
+| Gold set (`PATHWAY-GOLD.md` @ `e0b85e6`) | The expected graphs for P01, P12, P19, P24, P26 and P28 match: version headers (v6, v5, v5, v5, v6, v6), node counts, ids and order, kinds, basis tags, `optional`, cites, `anyOf` and flags. All 36 positive rows have their must-cites shown, with chip and basis applied. The must-not-cites of PG-004, PG-006 and PG-072 are trimmed. `extract_pathway_gold.py` regenerates an identical fixture. |
