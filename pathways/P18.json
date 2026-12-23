@@ -1,6 +1,6 @@
 {
   "id": "P18",
-  "version": 2,
+  "version": 3,
   "kind": "journey",
   "title": "Private to instrument rating, airplane",
   "questions": [
@@ -334,14 +334,26 @@
       "id": "C4",
       "kind": "requirement",
       "label": "Part 141 course: 250 nm IFR cross-country",
-      "summary": "The course includes an instrument cross-country of at least 250 nautical miles along airways or ATC-directed routing, with an instrument approach at each airport and 3 different kinds of approaches.",
+      "summary": "The course includes a cross-country flown under IFR of at least 250 nautical miles along airways or ATC-directed routing, with one leg of at least 100 nautical miles in a straight line between airports, an instrument approach at each airport and 3 different kinds of approaches.",
       "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 4(c)(1)(i)",
+          "spans": [
+            {
+              "text": "is performed under IFR"
+            }
+          ]
+        },
         {
           "key": "14 CFR Part 141, Appendix C to Part 141",
           "path": "Section 4(c)(1)(ii)",
           "spans": [
             {
               "text": "at least 250 nautical miles along airways or ATC-directed routing"
+            },
+            {
+              "text": "straight-line distance of 100 nautical miles"
             }
           ]
         },
@@ -464,7 +476,7 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {

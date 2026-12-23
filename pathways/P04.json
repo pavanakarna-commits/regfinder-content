@@ -1,6 +1,6 @@
 {
   "id": "P04",
-  "version": 2,
+  "version": 3,
   "kind": "journey",
   "title": "Commercial to flight instructor, airplane single-engine",
   "questions": [
@@ -342,8 +342,8 @@
     {
       "id": "L3",
       "kind": "limit",
-      "label": "Limit: instrument-rating training needs a CFII",
-      "summary": "Instrument training toward an instrument rating, and the other instrument training listed, needs an instrument rating on the instructor certificate.",
+      "label": "Limit: IR and commercial/ATP instrument training: CFII",
+      "summary": "Instrument training toward an instrument rating, and the instrument training required for commercial and airline transport pilot certificates, needs an instrument rating on the instructor certificate.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -351,6 +351,9 @@
           "spans": [
             {
               "text": "instrument training for the issuance of an instrument rating"
+            },
+            {
+              "text": "the instrument training required for commercial pilot and airline transport pilot certificates"
             }
           ]
         },
@@ -368,8 +371,8 @@
     {
       "id": "L9x",
       "kind": "limit",
-      "label": "Attitude instrument training: CFI is enough",
-      "summary": "Training in airplane control solely by reference to the instruments needs only the category and class rating on the instructor certificate.",
+      "label": "Other attitude instrument training: CFI is enough",
+      "summary": "Other training on controlling an airplane solely by reference to the instruments needs only the category and class rating on the instructor certificate.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -441,7 +444,7 @@
       "id": "L6",
       "kind": "limit",
       "label": "Limit: flight-training initial CFI applicants",
-      "summary": "Flight training an initial instructor applicant needs 24 calendar months as an instructor and 200 hours of flight training given, or at least 5 practical-test applicants endorsed in the last 24 calendar months with 80% passing first time, or an approved enhanced course.",
+      "summary": "Flight training an initial instructor applicant needs 24 calendar months as an instructor and 200 hours of flight training given, or at least 5 practical-test applicants for a pilot certificate or rating endorsed in the last 24 calendar months with 80% passing first time, or the 200 hours plus graduation from an approved enhanced qualification program.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -467,6 +470,18 @@
           "spans": [
             {
               "text": "at least five applicants for a practical test for a pilot certificate or rating, and at least 80 percent"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(h)(2)(iii)",
+          "spans": [
+            {
+              "text": "After completing the flight training requirements"
+            },
+            {
+              "text": "have graduated from an FAA-approved flight instructor enhanced qualification training program"
             }
           ]
         }
@@ -705,7 +720,7 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {

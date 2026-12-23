@@ -1,6 +1,6 @@
 {
   "id": "P26",
-  "version": 2,
+  "version": 3,
   "kind": "journey",
   "title": "Zero to commercial SEL + MEL and CFI",
   "questions": [
@@ -112,7 +112,7 @@
       "S24"
     ],
     [
-      "S24",
+      "S24/M0",
       "A"
     ],
     [
@@ -132,7 +132,7 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {

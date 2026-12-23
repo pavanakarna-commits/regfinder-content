@@ -1,6 +1,6 @@
 {
   "id": "P01",
-  "version": 2,
+  "version": 3,
   "kind": "topic",
   "title": "Endorsements a CFI gives a student",
   "questions": [
@@ -166,7 +166,7 @@
       "id": "E5b",
       "kind": "requirement",
       "label": "Repeated solo XC within 50 nm",
-      "summary": "Repeated solo cross-countries to one airport within 50 nautical miles still need the solo cross-country endorsements, but not a new endorsement for each flight.",
+      "summary": "Repeated solo cross-countries to one airport within 50 nautical miles need training over that route in both directions, an endorsement that the student is proficient for such flights, and the solo cross-country endorsements, but not a new endorsement for each flight.",
       "cites": [
         {
           "key": "14 CFR 61.93",
@@ -174,6 +174,24 @@
           "spans": [
             {
               "text": "within 50 nautical miles of the airport from which the flight originated"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(b)(2)(i)",
+          "spans": [
+            {
+              "text": "flight training in both directions over the route"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(b)(2)(ii)",
+          "spans": [
+            {
+              "text": "certifying that the student is proficient to make such flights"
             }
           ]
         },
@@ -437,7 +455,7 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {

@@ -1,6 +1,6 @@
 {
   "id": "P10",
-  "version": 2,
+  "version": 3,
   "kind": "journey",
   "title": "Zero to private pilot, airplane single-engine",
   "questions": [
@@ -348,7 +348,7 @@
       "id": "B7",
       "kind": "requirement",
       "label": "Part 141 solo: 5 h, 100 nm cross-country",
-      "summary": "The course includes 5 hours of solo flight, with a solo cross-country of 100 nautical miles landing at three points.",
+      "summary": "The course includes 5 hours of solo flight, with a solo cross-country of 100 nautical miles landing at three points and one leg of more than 50 nautical miles in a straight line.",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix B to Part 141",
@@ -364,7 +364,10 @@
           "path": "Section 5(a)(1)",
           "spans": [
             {
-              "text": "One solo 100 nautical miles cross country flight with landings at a minimum of three points"
+              "text": "100 nautical miles cross country flight with landings at a minimum of three points"
+            },
+            {
+              "text": "straight-line distance of more than 50 nautical miles"
             }
           ]
         }
@@ -794,9 +797,14 @@
   ],
   "flags": [
     {
+      "node": "R0a",
+      "kind": "interpretation",
+      "note": "BasicMed needs an FAA medical certificate held at some point after July 14, 2006, so a new student usually needs a medical certificate."
+    },
+    {
       "node": "R1d",
       "kind": "interpretation",
-      "note": "Alaska exception: a person who trains and lives in Alaska may get a certificate marked 'Night flying prohibited' and must finish the night training within 12 calendar months to remove it."
+      "note": "Alaska exception: a person who trains and lives in Alaska may get a certificate marked 'Night flying prohibited' and must finish the night training within 12 calendar months; otherwise the certificate becomes invalid for use."
     },
     {
       "node": "R1b",
@@ -814,7 +822,7 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {

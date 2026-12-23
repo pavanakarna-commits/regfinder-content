@@ -60,3 +60,29 @@
 - **Unverified sources the reviewers flagged themselves:**
   - R4 P12-2: the Williams 2018 interpretation was quoted from an index summary (faa.gov returned 403). The D4 flag sends the user to an examiner or FSDO, so the app states no conclusion from it.
   - R3 open question 7.3: whether the recommending instructor must meet 61.195(h) is "likely but unverified". Nothing in the pathways states it.
+
+## Version 3: QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md), 2026-12-23
+
+QA failed eight pathways. All of QA's fixes were applied exactly as written, and those eight are now version 3 with an empty `check` block, so QA must re-sign them. The pathways QA signed at v2 (P03, P12, P19, P24, P27, P29) were not touched.
+
+- **QA-P04-1 / QA-P02-1:** P04 L3/L9x and P02 L3/L3x. The 61.195(c) span now includes "the instrument training required for commercial pilot and airline transport pilot certificates", and the labels and summaries now limit L9x/L3x to "other" attitude-instrument training.
+- **QA-P04-2 / QA-P02-2:** P04 L6 and P02 L8 add 61.195(h)(2)(iii), and the summary now says "the 200 hours plus graduation from an approved enhanced qualification program".
+- **QA-P01-1:** P01 E5b adds 61.93(b)(2)(i) (route training in both directions) and (b)(2)(ii) (proficiency endorsement).
+- **QA-P10-1:** P10 B7 adds the App. B 5(a)(1) segment of more than 50 nm straight-line.
+- **QA-P18-1:** P18 C4 adds App. C 4(c)(1)(i) "is performed under IFR" and the 100 nm straight-line segment from 4(c)(1)(ii).
+- **QA-P26-1:** QA's stopgap edge `["S24/M0","A"]` is in. The compiled P26 now has A's only predecessor as S24/M0, and the engineer is fixing `_expand` itself.
+- **QA-B P13-1:** the P13 N7 summary keeps "(and type, if a type rating is required)".
+- **QA-B P28-1:** the P28 RA2 summary has the 30-credit floor of 61.160(d).
+- **QA-B P28-2:** the P28 RA4 span now covers the full 61.167(b)(1) list, and the summary covers the other operations it lists.
+- **QA minors applied (unsigned pathways only):**
+  - P10 R0a gets a new flag: BasicMed needs a medical certificate held after July 14, 2006.
+  - The P10 R1d Alaska flag now says the certificate becomes invalid for use if the night training isn't finished in time.
+  - P04 L6 and P02 L8 summaries now say "applicants for a pilot certificate or rating".
+- **QA minors deferred to v3+ content work, because each would un-sign a passed pathway:**
+  - P29 Q6, first class from age 60;
+  - P12 D1, the span that says "pilot-in-command";
+  - P19 I1/I6 wording;
+  - P24 D4, the 5 h single-engine instrument requirement.
+
+  I agree with all four, and none is permissive given the rest of the chart. They should be bundled into the next revision, which QA re-signs.
+- **Not applied:** the P13 N6 note (61.57(a)(1) also covers aircraft certificated for more than one pilot). The summary can only claim what its spans show, so this needs a new span. Deferred along with the items above.

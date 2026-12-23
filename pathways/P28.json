@@ -1,6 +1,6 @@
 {
   "id": "P28",
-  "version": 2,
+  "version": 3,
   "kind": "journey",
   "title": "Commercial and instrument to ATP or restricted ATP, airplane",
   "questions": [
@@ -287,7 +287,7 @@
       "id": "RA2",
       "kind": "requirement",
       "label": "Degree route (school's approved course): 1,000 or 1,250 h",
-      "summary": "Graduates of an authorized aviation degree program whose commercial and instrument training was part of the school's approved curriculum may apply at 1,000 hours (bachelor's with 60 credits) or 1,250 hours (associate's with 30 credits, or a bachelor's with fewer than 60).",
+      "summary": "Graduates of an authorized aviation degree program whose commercial and instrument training was part of the school's approved curriculum may apply at 1,000 hours (bachelor's with 60 credits) or 1,250 hours (associate's with at least 30 credits, or a bachelor's with at least 30 but fewer than 60).",
       "cites": [
         {
           "key": "14 CFR 61.160",
@@ -388,14 +388,14 @@
       "id": "RA4",
       "kind": "limit",
       "label": "Restricted ATP: limits until lifted",
-      "summary": "A restricted ATP may not act as airline pilot in command or second in command on three-pilot crews.",
+      "summary": "A restricted ATP may not act as pilot in command in airline operations or in the other operations listed (certain fractional ownership and charter flights that require an ATP), or serve as second in command on three-pilot crews.",
       "cites": [
         {
           "key": "14 CFR 61.167",
           "path": "(b)(1)",
           "spans": [
             {
-              "text": "Act as pilot in command in operations conducted under part 121"
+              "text": "Act as pilot in command in operations conducted under part 121, § 91.1053(a)(2)(i), or § 135.243(a)(1) of this chapter, or"
             }
           ]
         },
@@ -546,7 +546,7 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {
