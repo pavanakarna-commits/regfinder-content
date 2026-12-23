@@ -1,6 +1,6 @@
 {
   "id": "P24",
-  "version": 1,
+  "version": 2,
   "kind": "journey",
   "title": "Private and instrument to commercial, airplane single-engine",
   "questions": [
@@ -56,9 +56,35 @@
       ]
     },
     {
-      "id": "R2",
+      "id": "R2t",
       "kind": "requirement",
-      "label": "Second-class medical to use it",
+      "label": "Medical for the checkride in an aircraft",
+      "summary": "The practical test in an aircraft needs at least a third-class medical certificate.",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "Must hold at least a third-class medical certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(3)(iii)",
+          "spans": [
+            {
+              "text": "When taking a practical test in an aircraft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "limit",
+      "label": "Limit: second-class medical to use it",
       "summary": "Using commercial privileges needs at least a second-class medical certificate.",
       "cites": [
         {
@@ -102,8 +128,8 @@
     {
       "id": "R3",
       "kind": "requirement",
-      "label": "Knowledge test endorsement and test",
-      "summary": "Get the endorsement and pass the knowledge test.",
+      "label": "Knowledge test: endorsement, test, 24 months",
+      "summary": "Get the endorsement, pass the knowledge test, and use it within the 24-calendar-month period.",
       "cites": [
         {
           "key": "14 CFR 61.123",
@@ -122,6 +148,15 @@
               "text": "Pass the required knowledge test"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(1)(i)",
+          "spans": [
+            {
+              "text": "Within the 24-calendar-month period"
+            }
+          ]
         }
       ]
     },
@@ -129,7 +164,7 @@
       "id": "R4",
       "kind": "requirement",
       "label": "Part 61: 250 h total: 100 powered, 100 PIC",
-      "summary": "Log at least 250 hours, with 100 in powered aircraft and 100 as pilot in command.",
+      "summary": "Log at least 250 hours, with 100 in powered aircraft (50 of them in airplanes) and 100 as pilot in command.",
       "cites": [
         {
           "key": "14 CFR 61.129",
@@ -145,7 +180,7 @@
           "path": "(a)(1)",
           "spans": [
             {
-              "text": "100 hours in powered aircraft"
+              "text": "100 hours in powered aircraft, of which 50 hours must be in airplanes"
             }
           ]
         },
@@ -164,15 +199,24 @@
     {
       "id": "R4b",
       "kind": "requirement",
-      "label": "Part 61: 50 h cross-country as pilot in command",
-      "summary": "The pilot-in-command time includes 50 hours of cross-country.",
+      "label": "Part 61: PIC: 50 h airplanes, 50 h cross-country",
+      "summary": "The pilot-in-command time includes 50 hours in airplanes and 50 hours of cross-country, 10 of them in airplanes.",
       "cites": [
+        {
+          "key": "14 CFR 61.129",
+          "path": "(a)(2)(i)",
+          "spans": [
+            {
+              "text": "50 hours in airplanes"
+            }
+          ]
+        },
         {
           "key": "14 CFR 61.129",
           "path": "(a)(2)(ii)",
           "spans": [
             {
-              "text": "50 hours in cross-country flight"
+              "text": "50 hours in cross-country flight of which at least 10 hours must be in airplanes"
             }
           ]
         }
@@ -182,8 +226,8 @@
     {
       "id": "R5",
       "kind": "requirement",
-      "label": "Part 61: 20 h training: 10 instrument, 10 complex/TAA",
-      "summary": "The 20 hours of training include 10 hours of instrument training and 10 hours in a complex, turbine or technically advanced airplane.",
+      "label": "Part 61: 20 h training incl. 10 h instrument",
+      "summary": "The 20 hours of training include 10 hours of instrument training, 5 of them in a single-engine airplane.",
       "cites": [
         {
           "key": "14 CFR 61.129",
@@ -200,9 +244,21 @@
           "spans": [
             {
               "text": "Ten hours of instrument training using a view-limiting device"
+            },
+            {
+              "text": "Five hours of the 10 hours required on instrument training must be in a single engine airplane"
             }
           ]
-        },
+        }
+      ],
+      "basis": "61"
+    },
+    {
+      "id": "R5c",
+      "kind": "requirement",
+      "label": "Part 61: 10 h complex, turbine or TAA",
+      "summary": "The training includes 10 hours in a complex, turbine-powered or technically advanced airplane.",
+      "cites": [
         {
           "key": "14 CFR 61.129",
           "path": "(a)(3)(ii)",
@@ -219,14 +275,17 @@
       "id": "R6",
       "kind": "requirement",
       "label": "Part 61: Dual 2-hour cross-countries, day and night",
-      "summary": "Fly one 2-hour dual cross-country by day and one by night.",
+      "summary": "Fly one 2-hour dual cross-country by day and one by night, each to a point more than 100 nautical miles in a straight line from the departure point.",
       "cites": [
         {
           "key": "14 CFR 61.129",
           "path": "(a)(3)(iii)",
           "spans": [
             {
-              "text": "One 2-hour cross country flight in a single engine airplane in daytime conditions"
+              "text": "One 2-hour cross country flight"
+            },
+            {
+              "text": "more than 100 nautical miles from the original point of departure"
             }
           ]
         },
@@ -246,17 +305,17 @@
       "id": "R7",
       "kind": "requirement",
       "label": "Part 61: 3 h checkride prep within 2 months",
-      "summary": "Fly 3 hours in a single-engine airplane within the 2 calendar months before the test.",
+      "summary": "Fly 3 hours in a single-engine airplane with an instructor within the 2 calendar months before the test.",
       "cites": [
         {
           "key": "14 CFR 61.129",
           "path": "(a)(3)(v)",
           "spans": [
             {
-              "text": "Three hours in a single-engine airplane"
+              "text": "Three hours in a single-engine airplane with an authorized instructor"
             },
             {
-              "text": "within the preceding 2 calendar months"
+              "text": "preceding 2 calendar months"
             }
           ]
         }
@@ -266,8 +325,8 @@
     {
       "id": "R8",
       "kind": "requirement",
-      "label": "Part 61: 10 h solo or PIC: 300 nm cross-country, night",
-      "summary": "Fly 10 hours solo or as pilot in command with an instructor, including a 300 nautical mile cross-country and 5 hours at night with 10 takeoffs and 10 landings.",
+      "label": "Part 61: 10 h solo or PIC; 300 nm cross-country",
+      "summary": "Fly 10 hours solo or performing the duties of pilot in command, including a 300 nautical mile cross-country landing at three points, one at least 250 nautical miles in a straight line from the start.",
       "cites": [
         {
           "key": "14 CFR 61.129",
@@ -283,16 +342,31 @@
           "path": "(a)(4)(i)",
           "spans": [
             {
-              "text": "One cross-country flight of not less than 300 nautical miles total distance"
+              "text": "not less than 300 nautical miles total distance, with landings at a minimum of three points"
+            },
+            {
+              "text": "straight-line distance of at least 250 nautical miles"
             }
           ]
-        },
+        }
+      ],
+      "basis": "61"
+    },
+    {
+      "id": "R8n",
+      "kind": "requirement",
+      "label": "Part 61: 5 h night VFR, towered landings",
+      "summary": "That time includes 5 hours of night VFR with 10 takeoffs and 10 landings at an airport with an operating control tower.",
+      "cites": [
         {
           "key": "14 CFR 61.129",
           "path": "(a)(4)(ii)",
           "spans": [
             {
               "text": "5 hours in night VFR conditions with 10 takeoffs and 10 landings"
+            },
+            {
+              "text": "operating control tower"
             }
           ]
         }
@@ -324,6 +398,57 @@
           ]
         }
       ]
+    },
+    {
+      "id": "L1",
+      "kind": "limit",
+      "label": "Limit without an instrument rating",
+      "summary": "Without an instrument rating, the certificate prohibits carrying passengers for hire on cross-countries of more than 50 nautical miles or at night.",
+      "cites": [
+        {
+          "key": "14 CFR 61.133",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "does not hold an instrument rating in the same category and class will be issued a commercial pilot certificate that contains the limitation"
+            },
+            {
+              "text": "on cross-country flights in excess of 50 nautical miles or at night is prohibited"
+            }
+          ]
+        }
+      ],
+      "basis": "61"
+    },
+    {
+      "id": "D0",
+      "kind": "requirement",
+      "label": "Part 141 course: instrument rating first",
+      "summary": "An airplane course needs an instrument rating, or concurrent enrolment in an instrument course with its practical test passed before the commercial course is completed.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix D to Part 141",
+          "path": "Section 2(b)(1)",
+          "spans": [
+            {
+              "text": "Hold an instrument rating in the aircraft"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix D to Part 141",
+          "path": "Section 2(b)(2)",
+          "spans": [
+            {
+              "text": "Be concurrently enrolled in an instrument rating course"
+            },
+            {
+              "text": "pass the required instrument rating practical test prior to completing"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
     },
     {
       "id": "D1",
@@ -371,15 +496,132 @@
       "basis": "141"
     },
     {
+      "id": "D4",
+      "kind": "requirement",
+      "label": "Part 141: 10 h instrument, 10 h complex/TAA, prep",
+      "summary": "The dual training includes 10 hours of instrument training, 10 hours in a complex, turbine or technically advanced airplane, and 3 hours of test preparation within 60 days of the test.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix D to Part 141",
+          "path": "Section 4(b)(1)(i)",
+          "spans": [
+            {
+              "text": "Ten hours of instrument training using a view-limiting device"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix D to Part 141",
+          "path": "Section 4(b)(1)(ii)",
+          "spans": [
+            {
+              "text": "Ten hours of training in a complex airplane, a turbine-powered airplane, or a technically advanced airplane"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix D to Part 141",
+          "path": "Section 4(b)(1)(v)",
+          "spans": [
+            {
+              "text": "3 hours in a single-engine airplane in preparation for the practical test within 60 days preceding the date of the test"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "D5",
+      "kind": "requirement",
+      "label": "Part 141: 2 h dual cross-countries, day and night",
+      "summary": "Fly one 2-hour dual cross-country by day and one by night, each to a point more than 100 nautical miles in a straight line from the departure point.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix D to Part 141",
+          "path": "Section 4(b)(1)(iii)",
+          "spans": [
+            {
+              "text": "One 2-hour cross country flight in daytime conditions"
+            },
+            {
+              "text": "more than 100 nautical miles from the original point of departure"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix D to Part 141",
+          "path": "Section 4(b)(1)(iv)",
+          "spans": [
+            {
+              "text": "One 2-hour cross country flight in nighttime conditions"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "D6",
+      "kind": "requirement",
+      "label": "Part 141: 10 h solo or PIC; 250 nm leg",
+      "summary": "The course includes 10 hours solo or performing the duties of pilot in command, with a cross-country landing at three points and one leg of at least 250 nautical miles.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix D to Part 141",
+          "path": "Section 5(a)",
+          "spans": [
+            {
+              "text": "Ten hours of solo flight time in a single engine airplane, or 10 hours of flight time while performing the duties of pilot in command"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix D to Part 141",
+          "path": "Section 5(a)(2)",
+          "spans": [
+            {
+              "text": "with landings at a minimum of three points, and one segment of the flight consisting of a straight-line distance of at least 250 nautical miles"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "D7",
+      "kind": "requirement",
+      "label": "Part 141: 5 h night VFR, towered landings",
+      "summary": "That time includes 5 hours of night VFR with 10 takeoffs and 10 landings at an airport with an operating control tower.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix D to Part 141",
+          "path": "Section 5(a)(3)",
+          "spans": [
+            {
+              "text": "5 hours in night VFR conditions with 10 takeoffs and 10 landings"
+            },
+            {
+              "text": "operating control tower"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
       "id": "D3",
       "kind": "requirement",
       "label": "Course graduate: practical test within 60 days",
-      "summary": "A graduate is considered to meet the experience requirements if he passes the practical test within 60 days of graduating.",
+      "summary": "A graduate who presents the graduation certificate and passes the practical test within 60 days of graduating is considered to meet the experience requirements.",
       "cites": [
         {
           "key": "14 CFR 61.71",
           "path": "(a)",
           "spans": [
+            {
+              "text": "presents the graduation certificate"
+            },
             {
               "text": "is considered to have met the applicable aeronautical experience"
             },
@@ -398,7 +640,7 @@
       "M0"
     ],
     [
-      "R2",
+      "R2t",
       "M0"
     ],
     [
@@ -422,6 +664,10 @@
       "M0"
     ],
     [
+      "R5c",
+      "M0"
+    ],
+    [
       "R6",
       "M0"
     ],
@@ -434,7 +680,15 @@
       "M0"
     ],
     [
+      "R8n",
+      "M0"
+    ],
+    [
       "R9",
+      "M0"
+    ],
+    [
+      "D0",
       "M0"
     ],
     [
@@ -446,16 +700,58 @@
       "M0"
     ],
     [
+      "D4",
+      "M0"
+    ],
+    [
+      "D5",
+      "M0"
+    ],
+    [
+      "D6",
+      "M0"
+    ],
+    [
+      "D7",
+      "M0"
+    ],
+    [
       "D3",
       "M0"
+    ],
+    [
+      "M0",
+      "R2"
+    ],
+    [
+      "M0",
+      "L1"
     ]
   ],
-  "flags": [],
+  "flags": [
+    {
+      "node": "R2t",
+      "kind": "interpretation",
+      "note": "BasicMed holders may use the BasicMed exception for the practical test."
+    },
+    {
+      "node": "R3",
+      "kind": "interpretation",
+      "note": "In a Part 141 course, the school's graduation certificate or a statement of accomplishment for the ground school is accepted as authorization for the knowledge test (FAA AC 61-65J, 10.2). The knowledge test itself is still required."
+    },
+    {
+      "node": "D3",
+      "kind": "interpretation",
+      "note": "The rule doesn't say what happens after the 60 days. Read plainly, the graduate must then show the Part 61 experience. Ask an examiner for a specific case."
+    }
+  ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
     "at": "2026-12-23",
     "packVersion": 14,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23",
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {
     "by": null,

@@ -1,6 +1,6 @@
 {
   "id": "P03",
-  "version": 1,
+  "version": 2,
   "kind": "topic",
   "title": "CFI records and logbook signing",
   "questions": [
@@ -23,6 +23,9 @@
           "spans": [
             {
               "text": "must sign the logbook of each person"
+            },
+            {
+              "text": "has given flight training or ground training"
             }
           ]
         }
@@ -78,7 +81,7 @@
       "id": "R4",
       "kind": "requirement",
       "label": "What a training entry must contain",
-      "summary": "Each training entry is endorsed legibly and shows the instructor's signature, certificate number and expiration or recent experience end date.",
+      "summary": "Each training entry is endorsed legibly and includes a description of the training, the lesson length, and the instructor's signature and certificate number.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -94,7 +97,10 @@
           "path": "(h)(2)(ii)",
           "spans": [
             {
-              "text": "the authorized instructor's signature, certificate number, and certificate expiration date or recent experience end date"
+              "text": "a description of the training given, the length of the training lesson"
+            },
+            {
+              "text": "the authorized instructor's signature, certificate number"
             }
           ]
         }
@@ -128,7 +134,10 @@
           "path": "(e)(3)",
           "spans": [
             {
-              "text": "may log pilot in command flight time for all flight time while serving as the authorized instructor"
+              "text": "may log pilot in command flight time"
+            },
+            {
+              "text": "rated to act as pilot in command of that aircraft"
             }
           ]
         }
@@ -186,7 +195,9 @@
     "by": "studio (Claude, product-manager agent)",
     "at": "2026-12-23",
     "packVersion": 14,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23",
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {
     "by": null,

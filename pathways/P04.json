@@ -1,6 +1,6 @@
 {
   "id": "P04",
-  "version": 1,
+  "version": 2,
   "kind": "journey",
   "title": "Commercial to flight instructor, airplane single-engine",
   "questions": [
@@ -25,7 +25,7 @@
       "id": "M0",
       "kind": "milestone",
       "label": "Flight instructor, airplane single-engine",
-      "summary": "The flight instructor applicant must be 18 and hold a commercial (or airline transport) pilot certificate.",
+      "summary": "The applicant must be 18 and hold a commercial or airline transport pilot certificate with an airplane single-engine rating.",
       "cites": [
         {
           "key": "14 CFR 61.183",
@@ -41,7 +41,16 @@
           "path": "(c)",
           "spans": [
             {
-              "text": "Hold either a commercial pilot certificate"
+              "text": "Hold either a commercial pilot certificate or airline transport pilot certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.183",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "An aircraft category and class rating that is appropriate to the flight instructor rating sought"
             }
           ]
         }
@@ -74,20 +83,40 @@
       ]
     },
     {
-      "id": "R2",
+      "id": "R2b",
       "kind": "requirement",
-      "label": "Medical only when acting as PIC or crew",
-      "summary": "A third-class medical is needed when the instructor acts as pilot in command or required crewmember, not otherwise.",
+      "label": "Medical for the checkride in an aircraft",
+      "summary": "The flight instructor practical test in an aircraft needs at least a third-class medical.",
       "cites": [
         {
           "key": "14 CFR 61.23",
           "path": "(a)(3)",
           "spans": [
             {
-              "text": "third-class medical certificate"
+              "text": "Must hold at least a third-class medical certificate"
             }
           ]
         },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(3)(iii)",
+          "spans": [
+            {
+              "text": "When taking a practical test in an aircraft"
+            },
+            {
+              "text": "or for a flight instructor certificate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "limit",
+      "label": "Medical when instructing: only as PIC or crew",
+      "summary": "After certification, a third-class medical is needed only when the instructor acts as pilot in command or as a required crewmember.",
+      "cites": [
         {
           "key": "14 CFR 61.23",
           "path": "(a)(3)(ii)",
@@ -129,6 +158,9 @@
           "spans": [
             {
               "text": "Pass a knowledge test"
+            },
+            {
+              "text": "unless the applicant"
             }
           ]
         }
@@ -138,7 +170,7 @@
       "id": "R4",
       "kind": "requirement",
       "label": "Aeronautical knowledge test",
-      "summary": "Pass the instructor aeronautical knowledge test within the 24-calendar-month period.",
+      "summary": "Pass the instructor aeronautical knowledge test within the 24 calendar months before the month of the practical test.",
       "cites": [
         {
           "key": "14 CFR 61.183",
@@ -181,6 +213,26 @@
       ]
     },
     {
+      "id": "R5s",
+      "kind": "requirement",
+      "label": "Spins on the checkride",
+      "summary": "The examiner may accept the spin endorsement instead of a spin demonstration, except on a retest for spin deficiencies.",
+      "cites": [
+        {
+          "key": "14 CFR 61.183",
+          "path": "(i)(2)",
+          "spans": [
+            {
+              "text": "an examiner may accept that endorsement as satisfactory evidence"
+            },
+            {
+              "text": "provided that the practical test is not a retest"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "R6",
       "kind": "requirement",
       "label": "15 h PIC in the category and class",
@@ -201,7 +253,7 @@
       "id": "R7",
       "kind": "requirement",
       "label": "Training, practical test endorsement, test",
-      "summary": "Train on the areas of operation, get the endorsement and pass the practical test.",
+      "summary": "Train on the areas of operation, get the endorsement (with training within 2 calendar months) and pass the practical test.",
       "cites": [
         {
           "key": "14 CFR 61.187",
@@ -218,6 +270,15 @@
           "spans": [
             {
               "text": "Pass the required practical test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(i)",
+          "spans": [
+            {
+              "text": "within 2 calendar months preceding the month of application"
             }
           ]
         }
@@ -247,7 +308,7 @@
       "id": "L2",
       "kind": "limit",
       "label": "Limit: teach only in category/class on the CFI",
-      "summary": "Teach only in aircraft whose category and class are on the instructor certificate.",
+      "summary": "Teach only in aircraft whose category and class are on both the instructor and pilot certificates.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -266,15 +327,33 @@
               "text": "with the applicable category and class rating"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "Holds a pilot certificate with the applicable category and class rating"
+            }
+          ]
         }
       ]
     },
     {
       "id": "L3",
       "kind": "limit",
-      "label": "Limit: instrument training needs a CFII",
-      "summary": "Instrument training needs an instrument rating on the instructor certificate.",
+      "label": "Limit: instrument-rating training needs a CFII",
+      "summary": "Instrument training toward an instrument rating, and the other instrument training listed, needs an instrument rating on the instructor certificate.",
       "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "instrument training for the issuance of an instrument rating"
+            }
+          ]
+        },
         {
           "key": "14 CFR 61.195",
           "path": "(c)(1)",
@@ -287,15 +366,44 @@
       ]
     },
     {
+      "id": "L9x",
+      "kind": "limit",
+      "label": "Attitude instrument training: CFI is enough",
+      "summary": "Training in airplane control solely by reference to the instruments needs only the category and class rating on the instructor certificate.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(l)",
+          "spans": [
+            {
+              "text": "may conduct flight training on control and maneuvering an airplane solely by reference to the flight instruments"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(l)(1)",
+          "spans": [
+            {
+              "text": "Holds a flight instructor certificate with the applicable category and class rating"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "L4",
       "kind": "limit",
       "label": "Limit: multiengine training needs 5 h in make/model",
-      "summary": "Training in a multiengine airplane needs 5 hours as pilot in command in that make and model.",
+      "summary": "Training toward a certificate or rating in a multiengine airplane needs 5 hours as pilot in command in that make and model.",
       "cites": [
         {
           "key": "14 CFR 61.195",
           "path": "(f)",
           "spans": [
+            {
+              "text": "may not give training required for the issuance of a certificate or rating"
+            },
             {
               "text": "at least 5 flight hours of pilot-in-command time in the specific make and model of multiengine airplane"
             }
@@ -332,18 +440,9 @@
     {
       "id": "L6",
       "kind": "limit",
-      "label": "Limit: training initial CFI applicants",
-      "summary": "Giving flight training to an initial instructor applicant needs, for example, 24 calendar months as an instructor, or the other listed experience.",
+      "label": "Limit: flight-training initial CFI applicants",
+      "summary": "Flight training an initial instructor applicant needs 24 calendar months as an instructor and 200 hours of flight training given, or at least 5 practical-test applicants endorsed in the last 24 calendar months with 80% passing first time, or an approved enhanced course.",
       "cites": [
-        {
-          "key": "14 CFR 61.195",
-          "path": "(h)(2)",
-          "spans": [
-            {
-              "text": "A flight instructor who provides flight training to an initial applicant for a flight instructor certificate"
-            }
-          ]
-        },
         {
           "key": "14 CFR 61.195",
           "path": "(h)(2)(i)",
@@ -355,10 +454,19 @@
         },
         {
           "key": "14 CFR 61.195",
+          "path": "(h)(2)(i)(A)",
+          "spans": [
+            {
+              "text": "have given at least 200 hours of flight training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
           "path": "(h)(2)(ii)",
           "spans": [
             {
-              "text": "at least five applicants for a practical test"
+              "text": "at least five applicants for a practical test for a pilot certificate or rating, and at least 80 percent"
             }
           ]
         }
@@ -397,7 +505,7 @@
       "id": "L8",
       "kind": "limit",
       "label": "Limit: no self-endorsements",
-      "summary": "An instructor may not endorse himself.",
+      "summary": "An instructor may not endorse themselves.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -412,8 +520,8 @@
     },
     {
       "id": "O1",
-      "kind": "requirement",
-      "label": "Later option: add multiengine instructor",
+      "kind": "milestone",
+      "label": "Optional later: multiengine instructor rating",
       "summary": "A multiengine instructor rating uses the same eligibility rules, without the fundamentals test again.",
       "cites": [
         {
@@ -476,17 +584,17 @@
       "id": "F2",
       "kind": "requirement",
       "label": "Course graduate: practical test within 60 days",
-      "summary": "A graduate is considered to meet the knowledge and areas-of-operation requirements if he passes the practical test within 60 days.",
+      "summary": "A course graduate is treated as meeting the experience, knowledge-training and areas-of-operation requirements if they pass the practical test within 60 days of graduation; the knowledge tests are still required.",
       "cites": [
         {
           "key": "14 CFR 61.71",
           "path": "(a)",
           "spans": [
             {
-              "text": "aeronautical knowledge, and areas of operation requirements"
+              "text": "applicable aeronautical experience, aeronautical knowledge, and areas of operation requirements"
             },
             {
-              "text": "within the 60-day period after the date of graduation"
+              "text": "presents the graduation certificate and passes the required practical test within the 60-day period after the date of graduation"
             }
           ]
         }
@@ -500,7 +608,7 @@
       "M0"
     ],
     [
-      "R2",
+      "R2b",
       "M0"
     ],
     [
@@ -513,6 +621,10 @@
     ],
     [
       "R5",
+      "M0"
+    ],
+    [
+      "R5s",
       "M0"
     ],
     [
@@ -533,6 +645,10 @@
     ],
     [
       "M0",
+      "R2"
+    ],
+    [
+      "M0",
       "L1"
     ],
     [
@@ -545,7 +661,7 @@
     ],
     [
       "M0",
-      "L4"
+      "L9x"
     ],
     [
       "M0",
@@ -566,14 +682,31 @@
     [
       "M0",
       "O1"
+    ],
+    [
+      "O1",
+      "L4"
     ]
   ],
-  "flags": [],
+  "flags": [
+    {
+      "node": "R2b",
+      "kind": "interpretation",
+      "note": "BasicMed holders may use the BasicMed exception for the practical test."
+    },
+    {
+      "node": "R2",
+      "kind": "interpretation",
+      "note": "BasicMed holders may use the BasicMed exception when acting as pilot in command."
+    }
+  ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
     "at": "2026-12-23",
     "packVersion": 14,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23",
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {
     "by": null,

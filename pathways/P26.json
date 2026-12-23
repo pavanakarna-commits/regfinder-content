@@ -1,6 +1,6 @@
 {
   "id": "P26",
-  "version": 1,
+  "version": 2,
   "kind": "journey",
   "title": "Zero to commercial SEL + MEL and CFI",
   "questions": [
@@ -31,7 +31,7 @@
       "holds": "instrument"
     },
     {
-      "id": "G3",
+      "id": "A",
       "label": "Commercial single-engine",
       "holds": "commercial"
     },
@@ -57,22 +57,13 @@
     {
       "id": "S24",
       "kind": "subpathway",
-      "label": "Commercial pilot (single-engine shown)",
+      "label": "Commercial pilot, airplane single-engine",
       "pathway": "P24"
-    },
-    {
-      "id": "G3",
-      "kind": "decision",
-      "label": "Commercial: single-engine first or multi first",
-      "anyOf": [
-        "A",
-        "B"
-      ]
     },
     {
       "id": "A",
       "kind": "milestone",
-      "label": "Single-engine first, then add multiengine",
+      "label": "Add multiengine as a class rating",
       "summary": "Then add multiengine as a class rating: an endorsement and a practical test, with no minimum training time.",
       "cites": [
         {
@@ -105,41 +96,6 @@
       ]
     },
     {
-      "id": "B",
-      "kind": "milestone",
-      "label": "Or: multiengine first, then add single-engine",
-      "summary": "Or do the commercial multiengine first, with 10 hours of multiengine complex or turbine training, and add single-engine without a new knowledge test.",
-      "cites": [
-        {
-          "key": "14 CFR 61.129",
-          "path": "(b)(3)(ii)",
-          "spans": [
-            {
-              "text": "10 hours of training in a multiengine complex or turbine-powered airplane"
-            }
-          ]
-        },
-        {
-          "key": "14 CFR Part 141, Appendix D to Part 141",
-          "path": "Section 4(b)(2)(ii)",
-          "spans": [
-            {
-              "text": "10 hours of training in a multiengine complex or turbine-powered airplane"
-            }
-          ]
-        },
-        {
-          "key": "14 CFR 61.63",
-          "path": "(c)(4)",
-          "spans": [
-            {
-              "text": "Need not take an additional knowledge test"
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "S04",
       "kind": "subpathway",
       "label": "Flight instructor, airplane single-engine",
@@ -157,19 +113,27 @@
     ],
     [
       "S24",
-      "G3"
+      "A"
     ],
     [
-      "G3",
+      "A",
       "S04"
     ]
   ],
-  "flags": [],
+  "flags": [
+    {
+      "node": "A",
+      "kind": "interpretation",
+      "note": "Alternative order: commercial multiengine first (aeronautical experience of the multiengine paragraph, incl. 10 h in a multiengine complex or turbine airplane), then add single-engine as a class rating (endorsement + practical test, no knowledge test). Needs sub-pathway alternatives to chart."
+    }
+  ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
     "at": "2026-12-23",
     "packVersion": 14,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23",
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {
     "by": null,

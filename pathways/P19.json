@@ -1,6 +1,6 @@
 {
   "id": "P19",
-  "version": 1,
+  "version": 2,
   "kind": "topic",
   "title": "Instrument currency and the IPC",
   "questions": [
@@ -15,14 +15,26 @@
       "id": "I1",
       "kind": "requirement",
       "label": "6 months: 6 approaches, holding, tracking",
-      "summary": "To fly IFR as pilot in command, log 6 approaches, holding, and intercepting and tracking within the 6 calendar months before the month of the flight.",
+      "summary": "To act as pilot in command under IFR or in weather below VFR minimums, log 6 approaches and holding (plus the course tasks below) within the 6 calendar months before the month of the flight, in actual or simulated instrument conditions.",
       "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "may act as pilot in command under IFR or weather conditions less than the minimums prescribed for VFR only if"
+            }
+          ]
+        },
         {
           "key": "14 CFR 61.57",
           "path": "(c)(1)",
           "spans": [
             {
               "text": "Within the 6 calendar months preceding the month of the flight"
+            },
+            {
+              "text": "in actual weather conditions, or under simulated conditions using a view-limiting device"
             }
           ]
         },
@@ -41,6 +53,41 @@
           "spans": [
             {
               "text": "Holding procedures and tasks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I6",
+      "kind": "limit",
+      "label": "Lapsed: no IFR as PIC until you catch up",
+      "summary": "Once the window lapses, you may not act as pilot in command under IFR or in weather below VFR minimums; to catch up, fly the tasks in a training device, or in an aircraft in simulated instrument conditions with a safety pilot holding at least a private pilot certificate for that category and class.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "may act as pilot in command under IFR or weather conditions less than the minimums prescribed for VFR only if"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.109",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "occupied by a safety pilot who possesses at least"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.109",
+          "path": "(c)(1)(i)",
+          "spans": [
+            {
+              "text": "A private pilot certificate with category and class ratings appropriate to the aircraft being flown"
             }
           ]
         }
@@ -83,15 +130,15 @@
     {
       "id": "I3",
       "kind": "requirement",
-      "label": "More than 6 months out: IPC only",
-      "summary": "After more than six calendar months out of currency, only an instrument proficiency check restores it.",
+      "label": "Lapsed 6 more months: IPC only",
+      "summary": "Once you have gone more than six calendar months without meeting the experience requirement, only an instrument proficiency check restores currency.",
       "cites": [
         {
           "key": "14 CFR 61.57",
           "path": "(d)(1)",
           "spans": [
             {
-              "text": "for more than six calendar months"
+              "text": "failed to meet the instrument experience requirements of paragraph (c) of this section for more than six calendar months"
             },
             {
               "text": "only by completing an instrument proficiency check"
@@ -104,7 +151,7 @@
       "id": "I4",
       "kind": "requirement",
       "label": "What the IPC covers",
-      "summary": "The proficiency check covers the areas of operation in the applicable Airman Certification Standards.",
+      "summary": "The proficiency check covers the areas of operation in the applicable Airman Certification Standards, in an aircraft of that category or a representative simulator or flight training device.",
       "cites": [
         {
           "key": "14 CFR 61.57",
@@ -114,6 +161,24 @@
               "text": "must include the areas of operation contained in the applicable Airman Certification Standards"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(2)(i)",
+          "spans": [
+            {
+              "text": "In an aircraft that is appropriate to the aircraft category"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(2)(ii)",
+          "spans": [
+            {
+              "text": "in a full flight simulator or flight training device that is representative of the aircraft category"
+            }
+          ]
         }
       ]
     },
@@ -121,8 +186,35 @@
       "id": "I5",
       "kind": "requirement",
       "label": "Who can give an IPC",
-      "summary": "An authorized instructor may give it, as may certain company check pilots and others listed.",
+      "summary": "An examiner or an authorized instructor may give it, as may certain company check pilots, military check pilots for service members, and others the FAA approves.",
       "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(3)",
+          "spans": [
+            {
+              "text": "The instrument proficiency check must be given by"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(3)(i)",
+          "spans": [
+            {
+              "text": "(i) An examiner;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(3)(iv)",
+          "spans": [
+            {
+              "text": "An authorized instructor; or"
+            }
+          ]
+        },
         {
           "key": "14 CFR 61.57",
           "path": "(d)(3)(iii)",
@@ -133,11 +225,29 @@
           ]
         },
         {
+          "key": "14 CFR 61.57",
+          "path": "(d)(3)(ii)",
+          "spans": [
+            {
+              "text": "provided the person being tested is a member of the U.S. Armed Forces"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(3)(v)",
+          "spans": [
+            {
+              "text": "A person approved by the Administrator to conduct instrument practical tests"
+            }
+          ]
+        },
+        {
           "key": "14 CFR 61.195",
           "path": "(d)(6)",
           "spans": [
             {
-              "text": "unless that instructor has tested that pilot"
+              "text": "Logbook of a pilot for an instrument proficiency check"
             }
           ]
         }
@@ -155,6 +265,10 @@
     ],
     [
       "I1",
+      "I6"
+    ],
+    [
+      "I6",
       "I3"
     ],
     [
@@ -166,12 +280,25 @@
       "I5"
     ]
   ],
-  "flags": [],
+  "flags": [
+    {
+      "node": "I6",
+      "kind": "interpretation",
+      "note": "The operating rules require the safety pilot, so the safety pilot serves as a required pilot crewmember and needs a medical certificate or BasicMed. Flying with an instructor or another pilot who is current and acts as pilot in command is another way to log the tasks."
+    },
+    {
+      "node": "I5",
+      "kind": "interpretation",
+      "note": "FAA guidance (AC 61-98E, 5.1.1) says an instructor giving an IPC must hold an instrument rating on both the pilot and flight instructor certificates for the category and class used."
+    }
+  ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
     "at": "2026-12-23",
     "packVersion": 14,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23",
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {
     "by": null,

@@ -1,6 +1,6 @@
 {
   "id": "P29",
-  "version": 1,
+  "version": 2,
   "kind": "topic",
   "title": "Airline pilot qualification: first officer, captain, age, medical",
   "questions": [
@@ -70,7 +70,7 @@
       "id": "Q3",
       "kind": "requirement",
       "label": "Captain: unrestricted ATP, type, 1,000 h",
-      "summary": "A captain needs an ATP without the restriction, a type rating and 1,000 hours, such as second in command time.",
+      "summary": "A captain needs an ATP without the restriction, a type rating and 1,000 hours, such as second in command time in Part 121 operations.",
       "cites": [
         {
           "key": "14 CFR 121.436",
@@ -78,6 +78,15 @@
           "spans": [
             {
               "text": "not subject to the limitations in § 61.167"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 121.436",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "Holds an appropriate aircraft type rating for the aircraft being flown; and"
             }
           ]
         },
@@ -95,7 +104,7 @@
           "path": "(a)(3)(i)",
           "spans": [
             {
-              "text": "Second in command in operations"
+              "text": "Second in command in operations under this part;"
             }
           ]
         }
@@ -105,7 +114,7 @@
       "id": "Q4",
       "kind": "limit",
       "label": "Captain: military credit toward the 1,000 h",
-      "summary": "Up to 500 hours of military time may count if flown as pilot in command in multiengine turbine fixed-wing or powered-lift aircraft with more than one pilot.",
+      "summary": "Up to 500 hours of military time may count if flown as pilot in command in multiengine turbine fixed-wing or powered-lift aircraft in an operation requiring more than one pilot.",
       "cites": [
         {
           "key": "14 CFR 121.436",
@@ -130,7 +139,7 @@
           "path": "(c)(2)",
           "spans": [
             {
-              "text": "requiring more than one pilot"
+              "text": "In an operation requiring more than one pilot."
             }
           ]
         }
@@ -140,7 +149,7 @@
       "id": "Q5",
       "kind": "limit",
       "label": "Age 65 limit",
-      "summary": "Nobody may serve as a pilot in these operations after the 65th birthday.",
+      "summary": "Nobody may serve as a pilot in these operations once they have reached their 65th birthday.",
       "cites": [
         {
           "key": "14 CFR 121.383",
@@ -208,7 +217,7 @@
           "path": "(a)(1)(i)",
           "spans": [
             {
-              "text": "privileges of an airline transport pilot certificate"
+              "text": "When exercising the pilot-in-command privileges of an airline transport pilot certificate;"
             }
           ]
         },
@@ -226,9 +235,23 @@
     {
       "id": "Q8",
       "kind": "requirement",
-      "label": "First class at 40+: lasts 6 months for PIC",
-      "summary": "For pilot-in-command privileges, first class lasts to the end of the 6th month if 40 or older at the exam.",
+      "label": "First class for PIC: 12 months, or 6 at 40+",
+      "summary": "For pilot-in-command privileges, first class lasts to the end of the 12th month if under 40 at the exam, or the 6th month if 40 or older.",
       "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "(i) Under age 40",
+              "occurrence": 1
+            },
+            {
+              "text": "12th month after the month of the date of examination",
+              "occurrence": 1
+            }
+          ]
+        },
         {
           "key": "14 CFR 61.23",
           "path": "(d)",
@@ -249,7 +272,7 @@
       "id": "Q9",
       "kind": "requirement",
       "label": "Operating experience and 100 h consolidation",
-      "summary": "New crew complete operating experience and 100 hours of line flying within 120 days.",
+      "summary": "New pilots complete operating experience and 100 hours of line flying within 120 days of the type rating test or proficiency check.",
       "cites": [
         {
           "key": "14 CFR 121.434",
@@ -269,6 +292,15 @@
             },
             {
               "text": "within 120 days"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 121.434",
+          "path": "(g)(1)",
+          "spans": [
+            {
+              "text": "an airline transport pilot certificate with type rating practical test"
             }
           ]
         }
@@ -310,7 +342,9 @@
     "by": "studio (Claude, product-manager agent)",
     "at": "2026-12-23",
     "packVersion": 14,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23",
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {
     "by": null,

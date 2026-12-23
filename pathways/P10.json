@@ -1,6 +1,6 @@
 {
   "id": "P10",
-  "version": 1,
+  "version": 2,
   "kind": "journey",
   "title": "Zero to private pilot, airplane single-engine",
   "questions": [
@@ -56,7 +56,7 @@
       "id": "R0a",
       "kind": "requirement",
       "label": "Medical for student and private flying",
-      "summary": "Student and private privileges need at least a third-class medical certificate.",
+      "summary": "Student and private privileges need at least a third-class medical certificate, unless the pilot operates under BasicMed.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -72,7 +72,7 @@
           "path": "(a)(3)(i)",
           "spans": [
             {
-              "text": "private pilot certificate, recreational pilot certificate, or student pilot certificate"
+              "text": "or student pilot certificate, except when operating under the conditions and limitations set forth in § 61.113(i)"
             }
           ]
         }
@@ -261,17 +261,131 @@
       "id": "B4",
       "kind": "requirement",
       "label": "Course graduate: practical test within 60 days",
-      "summary": "A graduate is considered to meet the experience requirements if he passes the practical test within 60 days of graduating.",
+      "summary": "A graduate who presents the graduation certificate and passes the practical test within 60 days of graduating is considered to meet the experience requirements.",
       "cites": [
         {
           "key": "14 CFR 61.71",
           "path": "(a)",
           "spans": [
             {
+              "text": "presents the graduation certificate"
+            },
+            {
               "text": "is considered to have met the applicable aeronautical experience"
             },
             {
               "text": "within the 60-day period after the date of graduation"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "B5",
+      "kind": "requirement",
+      "label": "Part 141 course: 3 h XC, 3 h night, 3 h instrument",
+      "summary": "The dual training includes 3 hours each of cross-country, night and instrument training.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix B to Part 141",
+          "path": "Section 4(b)(1)(i)",
+          "spans": [
+            {
+              "text": "3 hours of cross-country flight training in a single-engine airplane"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix B to Part 141",
+          "path": "Section 4(b)(1)(ii)",
+          "spans": [
+            {
+              "text": "3 hours of night flight training in a single-engine airplane"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix B to Part 141",
+          "path": "Section 4(b)(1)(iii)",
+          "spans": [
+            {
+              "text": "Three hours of flight training in a single engine airplane on the control and maneuvering"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "B6",
+      "kind": "requirement",
+      "label": "Part 141 night: 100 nm XC, 10 full-stop landings",
+      "summary": "The night training includes a cross-country of more than 100 nautical miles and 10 full-stop takeoffs and landings.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix B to Part 141",
+          "path": "Section 4(b)(1)(ii)(A)",
+          "spans": [
+            {
+              "text": "One cross-country flight of more than 100-nautical-miles total distance"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix B to Part 141",
+          "path": "Section 4(b)(1)(ii)(B)",
+          "spans": [
+            {
+              "text": "10 takeoffs and 10 landings to a full stop"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "B7",
+      "kind": "requirement",
+      "label": "Part 141 solo: 5 h, 100 nm cross-country",
+      "summary": "The course includes 5 hours of solo flight, with a solo cross-country of 100 nautical miles landing at three points.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix B to Part 141",
+          "path": "Section 5(a)",
+          "spans": [
+            {
+              "text": "5 hours of solo flight training in a single-engine airplane"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix B to Part 141",
+          "path": "Section 5(a)(1)",
+          "spans": [
+            {
+              "text": "One solo 100 nautical miles cross country flight with landings at a minimum of three points"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "B8",
+      "kind": "requirement",
+      "label": "Part 141 solo: 3 full-stop landings, towered",
+      "summary": "The solo training includes 3 takeoffs and full-stop landings at an airport with an operating control tower.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix B to Part 141",
+          "path": "Section 5(a)(2)",
+          "spans": [
+            {
+              "text": "Three takeoffs and three landings to a full stop"
+            },
+            {
+              "text": "at an airport with an operating control tower"
             }
           ]
         }
@@ -370,7 +484,7 @@
     {
       "id": "R1d",
       "kind": "requirement",
-      "label": "Part 61 night: 100 nm XC, 10 full-stop landings",
+      "label": "Part 61 night: over 100 nm XC, 10 full-stop landings",
       "summary": "The night training includes a cross-country of over 100 nautical miles and 10 full-stop takeoffs and landings.",
       "cites": [
         {
@@ -397,8 +511,8 @@
     {
       "id": "R1e",
       "kind": "requirement",
-      "label": "Part 61 solo: 10 h, 150 nm XC, towered landings",
-      "summary": "Solo time is 10 hours, with a 150 nautical mile cross-country and 3 full-stop landings at a towered airport.",
+      "label": "Part 61 solo: 10 h, 5 h XC, 150 nm XC",
+      "summary": "Solo time is 10 hours, including 5 hours of solo cross-country and one solo cross-country of 150 nautical miles total with full-stop landings at three points.",
       "cites": [
         {
           "key": "14 CFR 61.109",
@@ -411,10 +525,37 @@
         },
         {
           "key": "14 CFR 61.109",
+          "path": "(a)(5)(i)",
+          "spans": [
+            {
+              "text": "5 hours of solo cross-country time"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.109",
           "path": "(a)(5)(ii)",
           "spans": [
             {
-              "text": "One solo cross country flight of 150 nautical miles total distance, with full-stop landings at three points"
+              "text": "150 nautical miles total distance, with full-stop landings at three points"
+            }
+          ]
+        }
+      ],
+      "basis": "61"
+    },
+    {
+      "id": "R1i",
+      "kind": "requirement",
+      "label": "Part 61 solo: 50 nm leg, towered landings",
+      "summary": "One leg of that solo cross-country must be a straight-line distance of more than 50 nautical miles, and 3 solo takeoffs and full-stop landings are at an airport with an operating control tower.",
+      "cites": [
+        {
+          "key": "14 CFR 61.109",
+          "path": "(a)(5)(ii)",
+          "spans": [
+            {
+              "text": "straight-line distance of more than 50 nautical miles"
             }
           ]
         },
@@ -424,6 +565,9 @@
           "spans": [
             {
               "text": "Three takeoffs and three landings to a full stop"
+            },
+            {
+              "text": "at an airport with an operating control tower"
             }
           ]
         }
@@ -529,6 +673,10 @@
     ],
     [
       "M0",
+      "R1i"
+    ],
+    [
+      "M0",
       "B1"
     ],
     [
@@ -542,6 +690,22 @@
     [
       "M0",
       "B4"
+    ],
+    [
+      "M0",
+      "B5"
+    ],
+    [
+      "M0",
+      "B6"
+    ],
+    [
+      "M0",
+      "B7"
+    ],
+    [
+      "M0",
+      "B8"
     ],
     [
       "R0a",
@@ -592,6 +756,10 @@
       "M1"
     ],
     [
+      "R1i",
+      "M1"
+    ],
+    [
       "B1",
       "M1"
     ],
@@ -606,14 +774,48 @@
     [
       "B4",
       "M1"
+    ],
+    [
+      "B5",
+      "M1"
+    ],
+    [
+      "B6",
+      "M1"
+    ],
+    [
+      "B7",
+      "M1"
+    ],
+    [
+      "B8",
+      "M1"
     ]
   ],
-  "flags": [],
+  "flags": [
+    {
+      "node": "R1d",
+      "kind": "interpretation",
+      "note": "Alaska exception: a person who trains and lives in Alaska may get a certificate marked 'Night flying prohibited' and must finish the night training within 12 calendar months to remove it."
+    },
+    {
+      "node": "R1b",
+      "kind": "interpretation",
+      "note": "In a Part 141 course, the school's graduation certificate or a statement of accomplishment for the ground school is accepted as authorization for the knowledge test (FAA AC 61-65J, 10.2). The knowledge test itself is still required."
+    },
+    {
+      "node": "B4",
+      "kind": "interpretation",
+      "note": "The rule doesn't say what happens after the 60 days. Read plainly, the graduate must then show the Part 61 experience. Ask an examiner for a specific case."
+    }
+  ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
     "at": "2026-12-23",
     "packVersion": 14,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23",
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {
     "by": null,

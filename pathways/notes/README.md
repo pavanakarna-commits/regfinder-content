@@ -11,3 +11,7 @@ Conventions: these follow the compiler on RegFinder `wip/m2a` (`pipeline/pathway
 - **Table spans** (61.23(d)) use `occurrence`, counted row by row (compiler rule).
 - **≤ 3 spans per node** (Lead's rule). Rule 4 (≤ 60%) per the compiler: paragraphs of ≤ 25 words are exempt, and every long-span case here is such a paragraph.
 - Pack: 14 (eCFR Title 14 up to date as of 12/21/2026). Every span was checked by script: exact, unique (or `occurrence` given), 3–60 words. Summary numbers are grounded in spans of the node or its ancestors.
+
+
+## Version 2
+All 14 pathways are version 2 after the independent review (`pathways/reviews/R1.md`–`R4.md`). Each notes file ends with a "Version 2" section; where it contradicts earlier text (for example the rule-4 reasoning about short paragraphs, which are exempt), the Version 2 section wins. `authoring.review` records the review. The `check` block is still empty: QA hasn't checked these.
