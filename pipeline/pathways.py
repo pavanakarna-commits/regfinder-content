@@ -935,11 +935,18 @@ def embed_into(con: sqlite3.Connection, embed) -> int:
 DEFAULT_ROUTING = {"employer_bar": 0.95, "threshold": 0.92, "margin": 0.004}
 
 
-def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None) -> dict:
+V1_OFFTOPIC_MAX = 0.10  # share of v1 search gold (dev) questions allowed to get an off-topic "Checked pathway" card
+
+
+def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_path: Path | None = None) -> dict:
     """pathwayThreshold/pathwayMargin (and the employer bar) on the DEV split of the pathway gold set (SPEC-2 §6.1, §9);
     defaults without one. The chosen values route as many dev positives as possible to their pathway, then reject as
     many dev negatives as they can, through `route_question` (keyword gates included). Held-out rows are scored and
-    reported, never used to choose."""
+    reported, never used to choose.
+
+    With the v1 search gold set (`v1_gold_path`, Tests/Fixtures/goldset.json) the choice is constrained: at most
+    V1_OFFTOPIC_MAX of its dev questions may match a pathway that cites none of the question's expected sections
+    (2026-12-23: ordinary single-section questions score as high as pathway questions with gte-small)."""
     cfg = dict(DEFAULT_ROUTING, calibrated_on="defaults (no pathway gold set)")
     ids = {r[0] for r in con.execute("SELECT id FROM pathways")}
     gold = json.loads(gold_path.read_text()) if gold_path and gold_path.exists() else None
@@ -951,6 +958,19 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None) -> dict:
         scored_n = [(g, best_scores(con, embed(g["q"]))) for g in neg]
         dev_p = [x for x in scored_p if x[0].get("split", "dev") == "dev"]
         dev_n = [x for x in scored_n if x[0].get("split", "dev") == "dev"]
+        v1 = json.loads(v1_gold_path.read_text())["positives"] if v1_gold_path and v1_gold_path.exists() else []
+        cites: dict[str, set[str]] = {}
+        for pid, graph in con.execute("SELECT id, graph FROM pathways"):
+            cites[pid] = {c["key"] for n in json.loads(graph)["nodes"] for c in (n.get("cites") or [])}
+        scored_v = [(g, best_scores(con, embed(g["q"]))) for g in v1]
+        dev_v = [x for x in scored_v if x[0].get("split", "dev") == "dev"]
+
+        def offtopic(rows, r) -> int:
+            n = 0
+            for g, sc in rows:
+                m = route_question(g["q"], sc, r)[0]
+                n += m is not None and not (cites.get(m, set()) & set(g.get("expected", [])))
+            return n
         if dev_p:
             # employer bar: just below the weakest dev positive that the employer rule fires on (else the default)
             emp = [sc.get(g["pathway"], 0) for g, sc in dev_p if out_of_scope(g["q"]) == "airlineHiring"]
@@ -960,12 +980,17 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None) -> dict:
             for thr in cands:
                 for mg in (0.0, 0.002, 0.004, 0.008, 0.012, 0.02):
                     r = {"threshold": thr, "margin": mg, "employer_bar": max(bar, thr)}
+                    if dev_v and offtopic(dev_v, r) > V1_OFFTOPIC_MAX * len(dev_v):
+                        continue
                     ok_p = sum(1 for g, sc in dev_p if route_question(g["q"], sc, r)[0] == g["pathway"])
                     ok_n = sum(1 for g, sc in dev_n if route_question(g["q"], sc, r)[0] is None)
                     key = (ok_p, ok_n, -thr)
                     if best is None or key > best[0]:
                         best = (key, r)
-            cfg = dict(best[1], calibrated_on="pathway gold set dev split")
+            if best is None:  # nothing meets the v1 cap: the strictest threshold
+                best = (None, {"threshold": cands[-1] if cands else DEFAULT_ROUTING["threshold"], "margin": 0.02,
+                               "employer_bar": max(bar, cands[-1] if cands else 0)})
+            cfg = dict(best[1], calibrated_on="pathway gold set dev split" + (", v1 search gold cap" if dev_v else ""))
 
         def score(rows, positive):
             ok, misses = 0, []
@@ -983,6 +1008,10 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None) -> dict:
         rep = {"dev_routing": score(dev_p, True), "holdout_routing": score([x for x in scored_p if x[0].get("split") == "holdout"], True),
                "dev_negatives": score(dev_n, False), "holdout_negatives": score([x for x in scored_n if x[0].get("split") == "holdout"], False),
                "gold_sha256": __import__("hashlib").sha256(gold_path.read_bytes()).hexdigest()}
+        if scored_v:
+            hold_v = [x for x in scored_v if x[0].get("split") == "holdout"]
+            rep["v1_offtopic"] = {"dev": f"{offtopic(dev_v, cfg)}/{len(dev_v)}", "holdout": f"{offtopic(hold_v, cfg)}/{len(hold_v)}",
+                                  "max": V1_OFFTOPIC_MAX}
     con.execute("INSERT OR REPLACE INTO meta VALUES ('pathway_routing', ?)",
                 (json.dumps({k: cfg[k] for k in ("threshold", "margin", "employer_bar", "calibrated_on")}, sort_keys=True),))
     con.commit()

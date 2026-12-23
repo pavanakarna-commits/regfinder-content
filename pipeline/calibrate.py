@@ -151,7 +151,7 @@ def main() -> None:
     import pathways as PW
     if w.execute("SELECT 1 FROM sqlite_master WHERE name='pathways'").fetchone():
         n_vec = PW.embed_into(w, embed)
-        prep = PW.calibrate(w, embed, C.FIXTURES / "pathway_gold.json")
+        prep = PW.calibrate(w, embed, C.FIXTURES / "pathway_gold.json", C.FIXTURES / "goldset.json")
         prep["vectors"] = n_vec
         C.write_json(C.REPORTS / "pathway_routing.json", prep)
         print("pathway routing:", json.dumps(prep))
