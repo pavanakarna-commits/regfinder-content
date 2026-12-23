@@ -1,13 +1,26 @@
 {
   "id": "P10",
-  "version": 3,
+  "version": 4,
   "kind": "journey",
   "title": "Zero to private pilot, airplane single-engine",
   "questions": [
     "how do I get a private pilot license from scratch",
     "what are the requirements for a private pilot certificate airplane single engine",
     "student pilot to private pilot requirements",
-    "how many hours do I need for my private pilot license"
+    "how many hours do I need for my private pilot license",
+    "steps to get my PPL",
+    "I want to learn to fly, where do I start",
+    "PPL aeronautical experience requirements, 40 hours breakdown",
+    "private pilot part 61 vs part 141 hours",
+    "what do I need before my first solo and then my private checkride",
+    "private pilot solo cross country requirements 150 nm",
+    "private pilot knowledge test and checkride requirements",
+    "how long does it take to get a private pilot license, minimum hours",
+    "zero to private pilot, what are the requirements",
+    "PPL requirements at a part 141 flight school",
+    "what do I need to get my private pilot certificate as a student pilot",
+    "getting a private pilot certificate for airplanes: training, written and checkride",
+    "becoming a private pilot ASEL"
   ],
   "startAt": [
     {
@@ -30,7 +43,7 @@
       "id": "M0",
       "kind": "milestone",
       "label": "Student pilot",
-      "summary": "A student pilot must be at least 16 years old and able to read, speak, write and understand English.",
+      "summary": "Student pilot: at least 16 and able to read, speak, write and understand English.",
       "cites": [
         {
           "key": "14 CFR 61.83",
@@ -56,7 +69,7 @@
       "id": "R0a",
       "kind": "requirement",
       "label": "Medical for student and private flying",
-      "summary": "Student and private privileges need at least a third-class medical certificate, unless the pilot operates under BasicMed.",
+      "summary": "Student and private flying need at least third class, unless using BasicMed.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -82,7 +95,7 @@
       "id": "R0b",
       "kind": "requirement",
       "label": "Pre-solo knowledge test and training",
-      "summary": "Before solo, the student passes a knowledge test given by the instructor and logs the pre-solo training.",
+      "summary": "Before solo: pass the instructor's knowledge test and log the pre-solo training.",
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -117,7 +130,7 @@
       "id": "R0c",
       "kind": "requirement",
       "label": "Solo endorsement for the make and model",
-      "summary": "Solo needs an instructor's endorsement for the make and model, given within the 90 days before the flight.",
+      "summary": "Solo needs a make-and-model endorsement within the 90 days before the flight.",
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -137,7 +150,7 @@
       "id": "R0d",
       "kind": "requirement",
       "label": "Solo cross-country endorsements",
-      "summary": "Each solo cross-country needs instructor endorsements, including an endorsement after the instructor reviews the planning.",
+      "summary": "Each solo cross-country needs endorsements, including one after a planning review.",
       "cites": [
         {
           "key": "14 CFR 61.93",
@@ -180,7 +193,7 @@
       "id": "R1h",
       "kind": "requirement",
       "label": "Part 61: 40 hours, 20 dual, 10 solo",
-      "summary": "Under Part 61, log at least 40 hours, with 20 hours of instruction and 10 hours solo.",
+      "summary": "At least 40 hours: 20 with an instructor, 10 solo.",
       "cites": [
         {
           "key": "14 CFR 61.109",
@@ -198,7 +211,7 @@
       "id": "B1",
       "kind": "requirement",
       "label": "Part 141 course: 35 h flight, 20 h dual",
-      "summary": "In a Part 141 course the minimum is 35 hours of flight training, with 20 hours from an instructor.",
+      "summary": "35 hours of flight training, 20 with an instructor.",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix B to Part 141",
@@ -225,7 +238,6 @@
       "id": "B2",
       "kind": "requirement",
       "label": "Part 141 course: 35 h ground training",
-      "summary": "The course includes at least 35 hours of ground training.",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix B to Part 141",
@@ -243,7 +255,7 @@
       "id": "B3",
       "kind": "requirement",
       "label": "Part 141 course: 3 h test prep within 60 days",
-      "summary": "The course includes 3 hours of test preparation within 60 days of the test.",
+      "summary": "3 hours of test prep within 60 days.",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix B to Part 141",
@@ -261,7 +273,7 @@
       "id": "B4",
       "kind": "requirement",
       "label": "Course graduate: practical test within 60 days",
-      "summary": "A graduate who presents the graduation certificate and passes the practical test within 60 days of graduating is considered to meet the experience requirements.",
+      "summary": "Graduates presenting the certificate and passing the practical test within 60 days of graduating meet the experience minimums.",
       "cites": [
         {
           "key": "14 CFR 61.71",
@@ -285,7 +297,7 @@
       "id": "B5",
       "kind": "requirement",
       "label": "Part 141 course: 3 h XC, 3 h night, 3 h instrument",
-      "summary": "The dual training includes 3 hours each of cross-country, night and instrument training.",
+      "summary": "Including 3 hours each of cross-country, night and instrument.",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix B to Part 141",
@@ -321,7 +333,7 @@
       "id": "B6",
       "kind": "requirement",
       "label": "Part 141 night: 100 nm XC, 10 full-stop landings",
-      "summary": "The night training includes a cross-country of more than 100 nautical miles and 10 full-stop takeoffs and landings.",
+      "summary": "Night: over-100 nm cross-country, 10 full-stop takeoffs and landings.",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix B to Part 141",
@@ -348,7 +360,7 @@
       "id": "B7",
       "kind": "requirement",
       "label": "Part 141 solo: 5 h, 100 nm cross-country",
-      "summary": "The course includes 5 hours of solo flight, with a solo cross-country of 100 nautical miles landing at three points and one leg of more than 50 nautical miles in a straight line.",
+      "summary": "Solo: 5 hours, including a 100 nm three-point cross-country with one straight-line leg over 50 nm.",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix B to Part 141",
@@ -378,7 +390,6 @@
       "id": "B8",
       "kind": "requirement",
       "label": "Part 141 solo: 3 full-stop landings, towered",
-      "summary": "The solo training includes 3 takeoffs and full-stop landings at an airport with an operating control tower.",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix B to Part 141",
@@ -399,7 +410,6 @@
       "id": "R1a",
       "kind": "requirement",
       "label": "Part 61: ground training or home study",
-      "summary": "Log ground training from an instructor or complete a home-study course.",
       "cites": [
         {
           "key": "14 CFR 61.105",
@@ -417,7 +427,7 @@
       "id": "R1b",
       "kind": "requirement",
       "label": "Knowledge test: endorsement, test, 24 months",
-      "summary": "Get an instructor's endorsement, pass the knowledge test, and use it within the 24-calendar-month period.",
+      "summary": "Knowledge test: endorsement first; the pass counts for 24 calendar months.",
       "cites": [
         {
           "key": "14 CFR 61.103",
@@ -452,7 +462,7 @@
       "id": "R1c",
       "kind": "requirement",
       "label": "Part 61: 3 h cross-country, 3 h night, 3 h instrument",
-      "summary": "The training includes 3 hours each of cross-country, night and instrument training.",
+      "summary": "Including 3 hours each of cross-country, night and instrument.",
       "cites": [
         {
           "key": "14 CFR 61.109",
@@ -488,7 +498,7 @@
       "id": "R1d",
       "kind": "requirement",
       "label": "Part 61 night: over 100 nm XC, 10 full-stop landings",
-      "summary": "The night training includes a cross-country of over 100 nautical miles and 10 full-stop takeoffs and landings.",
+      "summary": "Night: over-100 nm cross-country, 10 full-stop takeoffs and landings.",
       "cites": [
         {
           "key": "14 CFR 61.109",
@@ -515,7 +525,7 @@
       "id": "R1e",
       "kind": "requirement",
       "label": "Part 61 solo: 10 h, 5 h XC, 150 nm XC",
-      "summary": "Solo time is 10 hours, including 5 hours of solo cross-country and one solo cross-country of 150 nautical miles total with full-stop landings at three points.",
+      "summary": "Solo: 10 hours, 5 cross-country, one 150 nm cross-country with full-stop landings at three points.",
       "cites": [
         {
           "key": "14 CFR 61.109",
@@ -551,7 +561,7 @@
       "id": "R1i",
       "kind": "requirement",
       "label": "Part 61 solo: 50 nm leg, towered landings",
-      "summary": "One leg of that solo cross-country must be a straight-line distance of more than 50 nautical miles, and 3 solo takeoffs and full-stop landings are at an airport with an operating control tower.",
+      "summary": "One leg over 50 nm straight-line; 3 solo takeoffs and full-stop landings at a towered airport.",
       "cites": [
         {
           "key": "14 CFR 61.109",
@@ -581,7 +591,7 @@
       "id": "R1f",
       "kind": "requirement",
       "label": "Part 61: 3 h checkride prep within 2 months",
-      "summary": "Fly 3 hours of test preparation with an instructor within the 2 calendar months before the test.",
+      "summary": "3 hours of dual test prep within 2 calendar months.",
       "cites": [
         {
           "key": "14 CFR 61.109",
@@ -602,7 +612,6 @@
       "id": "R1g",
       "kind": "requirement",
       "label": "Practical test endorsement and test",
-      "summary": "Get the practical test endorsement and pass the practical test.",
       "cites": [
         {
           "key": "14 CFR 61.103",
@@ -822,13 +831,13 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md)",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {
-    "by": "studio QA",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }

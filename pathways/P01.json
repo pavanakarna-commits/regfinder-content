@@ -1,13 +1,27 @@
 {
   "id": "P01",
-  "version": 4,
+  "version": 5,
   "kind": "topic",
   "title": "Endorsements a CFI gives a student",
   "questions": [
     "what endorsements does a student pilot need",
     "which endorsements do I sign for a student before solo",
     "student pilot solo and cross country endorsements",
-    "CFI endorsements for a student pilot checkride"
+    "CFI endorsements for a student pilot checkride",
+    "what does my student need in his logbook before the first solo",
+    "pre-solo written test and pre-solo flight training sign-off",
+    "student solo endorsement 90 days make and model",
+    "what do I endorse before my student's first solo cross country",
+    "night solo endorsement for a student pilot",
+    "endorsement for a student to solo in class B airspace",
+    "student solo at an airport inside class B, what sign-off",
+    "how do I sign off a student for the private pilot knowledge test",
+    "endorsing my student for the private checkride, what has to be in the logbook",
+    "as a new CFI what endorsements will I give student pilots",
+    "list of all the sign-offs a CFI gives from pre-solo to the practical test",
+    "does a student need a new endorsement for every solo cross country flight",
+    "what does the CFI have to check before signing a student's solo cross country",
+    "CFI sign-off requirements for a student's solo flight"
   ],
   "startAt": [],
   "nodes": [
@@ -15,7 +29,6 @@
       "id": "E1",
       "kind": "requirement",
       "label": "Pre-solo knowledge test",
-      "summary": "The instructor gives a pre-solo knowledge test and reviews every wrong answer.",
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -41,7 +54,7 @@
       "id": "E2",
       "kind": "requirement",
       "label": "Solo endorsement: make and model, 90 days",
-      "summary": "The solo endorsement is for the make and model, given within 90 days, and renewed every 90 days.",
+      "summary": "Solo needs a make-and-model endorsement within 90 days of the flight, renewed every 90 days.",
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -70,7 +83,7 @@
       "id": "E3",
       "kind": "requirement",
       "label": "Night solo endorsement",
-      "summary": "Night solo needs night training at the airport where the solo will be flown, and its own make-and-model endorsement from an instructor who gave the training within the 90 days before the flight.",
+      "summary": "Night solo: night training at the airport and navigation near it, and a make-and-model endorsement from an instructor who gave that training within the 90 days before the flight.",
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -78,6 +91,15 @@
           "spans": [
             {
               "text": "Flight training at night on night flying procedures"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.87",
+          "path": "(o)(2)",
+          "spans": [
+            {
+              "text": "Navigation training at night in the vicinity of the airport"
             }
           ]
         },
@@ -99,7 +121,7 @@
       "id": "E4",
       "kind": "requirement",
       "label": "Solo cross-country endorsements",
-      "summary": "Each solo cross-country needs a category endorsement, a make-and-model endorsement and a flight endorsement after the planning review, except for the repeated flights below.",
+      "summary": "Each solo cross-country: category and make-and-model endorsements, and one per flight after a planning review (repeats: below).",
       "cites": [
         {
           "key": "14 CFR 61.93",
@@ -134,7 +156,7 @@
       "id": "E5a",
       "kind": "requirement",
       "label": "Solo to a nearby airport (25 nm): practice only",
-      "summary": "A solo flight to another airport within 25 nautical miles needs training at that airport and its own endorsement, and is only for practising takeoffs and landings there.",
+      "summary": "Solo to an airport within 25 nm: training there and its own endorsement, only to practise takeoffs and landings.",
       "cites": [
         {
           "key": "14 CFR 61.93",
@@ -169,7 +191,7 @@
       "id": "E5b",
       "kind": "requirement",
       "label": "Repeated solo XC within 50 nm",
-      "summary": "Repeated solo cross-countries to one airport within 50 nautical miles need training over that route in both directions, an endorsement that the student is proficient for such flights, and the solo cross-country endorsements, but not a new endorsement for each flight.",
+      "summary": "Repeated solo cross-countries to one airport within 50 nm need route training both ways, a proficiency endorsement and a cross-country endorsement, not one per flight.",
       "cites": [
         {
           "key": "14 CFR 61.93",
@@ -216,7 +238,7 @@
       "id": "E6",
       "kind": "requirement",
       "label": "Class B solo endorsement, 90 days",
-      "summary": "Solo in Class B needs training in that airspace and an endorsement dated within 90 days.",
+      "summary": "Class B solo: training in that airspace and an endorsement within 90 days.",
       "cites": [
         {
           "key": "14 CFR 61.95",
@@ -242,7 +264,7 @@
       "id": "E6b",
       "kind": "requirement",
       "label": "Class B airport solo endorsement, 90 days",
-      "summary": "Solo at an airport inside Class B needs a separate endorsement for that airport, dated within 90 days; at some listed airports student solo is not allowed at all.",
+      "summary": "Class B airport solo: its own endorsement within 90 days; listed airports bar student solo.",
       "cites": [
         {
           "key": "14 CFR 61.95",
@@ -277,7 +299,6 @@
       "id": "E7",
       "kind": "requirement",
       "label": "Knowledge test endorsement",
-      "summary": "Endorse the student as prepared for the knowledge test.",
       "cites": [
         {
           "key": "14 CFR 61.103",
@@ -303,7 +324,7 @@
       "id": "E8",
       "kind": "requirement",
       "label": "Practical test endorsement: training in last 2 months",
-      "summary": "Endorse the student as prepared for the practical test, with training within 2 calendar months, and certify that the student has shown satisfactory knowledge of the areas missed on the knowledge test.",
+      "summary": "Practical test: endorse after training within 2 calendar months, certifying satisfactory knowledge of the missed knowledge-test areas.",
       "cites": [
         {
           "key": "14 CFR 61.103",
@@ -338,7 +359,6 @@
       "id": "E9",
       "kind": "limit",
       "label": "Before signing: what the CFI must have done",
-      "summary": "Before signing, the instructor must have given the training and judged the student ready.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -373,7 +393,6 @@
       "id": "E10",
       "kind": "limit",
       "label": "Record solo and test endorsements",
-      "summary": "Keep a record of solo endorsements and test endorsements with dates and results.",
       "cites": [
         {
           "key": "14 CFR 61.189",
@@ -458,13 +477,13 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4 applies QA recheck 1 (qa/pathways-m2a-recheck1.md)",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4 applies QA recheck 1 (qa/pathways-m2a-recheck1.md); v5: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {
-    "by": "studio QA",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }

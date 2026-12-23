@@ -7,7 +7,18 @@
     "A commercial pilot from the military who flew helicopters wants to become a pilot at Delta. How does he get there?",
     "military helicopter pilot transition to the airlines",
     "army helicopter pilot to airline first officer requirements",
-    "can a military rotary wing pilot get a restricted ATP"
+    "can a military rotary wing pilot get a restricted ATP",
+    "what ratings does a military helicopter pilot add to reach the airlines",
+    "army aviator transitioning to a fixed wing airline career",
+    "former military rotary pilot, how to get an ATP",
+    "military helicopter pilot adding airplane category rating to commercial",
+    "rotor to fixed wing transition for military pilots heading to the airlines",
+    "how does a navy or marine helicopter pilot become a 121 first officer",
+    "military competency commercial certificate helicopter, then airplane, then ATP",
+    "Black Hawk or Chinook pilot wants to fly for an airline",
+    "helicopter pilot leaving the military, path to the regional airlines",
+    "military rotary wing to fixed wing airline pilot roadmap",
+    "coast guard helicopter pilot career change to airline pilot"
   ],
   "startAt": [
     {
@@ -1049,7 +1060,7 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; questions-only update (routing), content and check unchanged",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {

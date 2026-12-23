@@ -1,13 +1,24 @@
 {
   "id": "P29",
-  "version": 2,
+  "version": 3,
   "kind": "topic",
   "title": "Airline pilot qualification: first officer, captain, age, medical",
   "questions": [
     "what do I need to be an airline first officer",
     "requirements to be a part 121 captain",
     "can a restricted ATP fly for an airline",
-    "what medical does an airline pilot need"
+    "what medical does an airline pilot need",
+    "part 121 first officer requirements ATP and type rating",
+    "1000 hours in 121 operations before captain",
+    "mandatory retirement age for airline pilots",
+    "airline captain medical class requirements",
+    "first class medical rule for part 121 pilots age 60 and up",
+    "operating experience and consolidation hours for new airline pilots",
+    "SIC type rating vs full type rating for airline first officers",
+    "airline pilot age 65 rule",
+    "airline first officer and captain qualifications under part 121",
+    "captain upgrade at a 121 carrier: ATP, type and 1000 hours",
+    "can a 64 year old still fly for an airline"
   ],
   "startAt": [],
   "nodes": [
@@ -24,7 +35,7 @@
       "id": "Q1",
       "kind": "requirement",
       "label": "First officer: ATP and type rating",
-      "summary": "A first officer needs an ATP and a type rating for the airplane; a second-in-command type rating doesn't count.",
+      "summary": "First officers need an ATP and a type rating (not a second-in-command type rating).",
       "cites": [
         {
           "key": "14 CFR 121.436",
@@ -44,7 +55,7 @@
       "id": "Q2",
       "kind": "limit",
       "label": "First officer: a restricted ATP is limited",
-      "summary": "A restricted ATP may not act as pilot in command in these operations or serve as second in command on three-pilot crews.",
+      "summary": "A restricted ATP can't be PIC in these operations or SIC on three-pilot crews.",
       "cites": [
         {
           "key": "14 CFR 61.167",
@@ -70,7 +81,7 @@
       "id": "Q3",
       "kind": "requirement",
       "label": "Captain: unrestricted ATP, type, 1,000 h",
-      "summary": "A captain needs an ATP without the restriction, a type rating and 1,000 hours, such as second in command time in Part 121 operations.",
+      "summary": "A captain needs an unrestricted ATP, a type rating and 1,000 hours, such as Part 121 SIC time.",
       "cites": [
         {
           "key": "14 CFR 121.436",
@@ -114,7 +125,7 @@
       "id": "Q4",
       "kind": "limit",
       "label": "Captain: military credit toward the 1,000 h",
-      "summary": "Up to 500 hours of military time may count if flown as pilot in command in multiengine turbine fixed-wing or powered-lift aircraft in an operation requiring more than one pilot.",
+      "summary": "Up to 500 military PIC hours may count, in multiengine turbine fixed-wing or powered-lift aircraft needing more than one pilot.",
       "cites": [
         {
           "key": "14 CFR 121.436",
@@ -149,7 +160,7 @@
       "id": "Q5",
       "kind": "limit",
       "label": "Age 65 limit",
-      "summary": "Nobody may serve as a pilot in these operations once they have reached their 65th birthday.",
+      "summary": "No pilot may serve in these operations once they reach 65.",
       "cites": [
         {
           "key": "14 CFR 121.383",
@@ -166,7 +177,7 @@
       "id": "Q6",
       "kind": "requirement",
       "label": "First officer medical: at least second class",
-      "summary": "A first officer needs at least a second-class medical, or first class on three-pilot flag or supplemental crews.",
+      "summary": "First officers need at least second class; first class on three-pilot flag or supplemental crews and from the 60th birthday.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -194,6 +205,15 @@
               "text": "in a flag or supplemental operation in part 121 of this chapter that requires three or more pilots"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(1)(iii)",
+          "spans": [
+            {
+              "text": "if the pilot has reached his or her 60th birthday"
+            }
+          ]
         }
       ]
     },
@@ -201,7 +221,7 @@
       "id": "Q7",
       "kind": "requirement",
       "label": "Captain medical: first class; also from age 60",
-      "summary": "A captain needs a first-class medical, as does any airline pilot from the 60th birthday.",
+      "summary": "Captains need first class, as does any airline pilot from the 60th birthday.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -236,7 +256,7 @@
       "id": "Q8",
       "kind": "requirement",
       "label": "First class for PIC: 12 months, or 6 at 40+",
-      "summary": "For pilot-in-command privileges, first class lasts to the end of the 12th month if under 40 at the exam, or the 6th month if 40 or older.",
+      "summary": "For PIC, first class lasts 12 calendar months if under 40 at the exam, else 6.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -272,7 +292,7 @@
       "id": "Q9",
       "kind": "requirement",
       "label": "Operating experience and 100 h consolidation",
-      "summary": "New pilots complete operating experience and 100 hours of line flying within 120 days of the type rating test or proficiency check.",
+      "summary": "New pilots complete operating experience and 100 hours of line flying within 120 days of the type rating test or check.",
       "cites": [
         {
           "key": "14 CFR 121.434",
@@ -343,13 +363,13 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {
-    "by": "studio QA",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }

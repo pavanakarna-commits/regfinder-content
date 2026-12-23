@@ -1,13 +1,28 @@
 {
   "id": "P04",
-  "version": 3,
+  "version": 4,
   "kind": "journey",
   "title": "Commercial to flight instructor, airplane single-engine",
   "questions": [
     "what do I need to become a CFI",
     "flight instructor certificate airplane single engine requirements",
     "I have my commercial and instrument, how do I get my CFI",
-    "CFI initial eligibility and limitations"
+    "CFI initial eligibility and limitations",
+    "requirements for the initial CFI ASEL",
+    "FOI and CFI written test requirements",
+    "spin training endorsement for CFI applicants",
+    "how many hours do I need to become a flight instructor",
+    "CFI training at a part 141 school, hours required",
+    "CFI knowledge tests: FOI and FIA",
+    "steps to become a flight instructor airplane",
+    "what's required to add a CFI certificate to my commercial",
+    "how old do you have to be to be a CFI and what certificate do I need first",
+    "CFI initial requirements, 15 hours PIC in category and class",
+    "what's the path from commercial pilot to certified flight instructor",
+    "becoming a CFI: training, endorsements and checkride",
+    "can I add MEI later after my CFI",
+    "initial flight instructor certificate requirements, airplane single-engine",
+    "initial CFI airplane single engine requirements"
   ],
   "startAt": [
     {
@@ -25,7 +40,7 @@
       "id": "M0",
       "kind": "milestone",
       "label": "Flight instructor, airplane single-engine",
-      "summary": "The applicant must be 18 and hold a commercial or airline transport pilot certificate with an airplane single-engine rating.",
+      "summary": "Be 18, with a commercial or ATP certificate and an airplane single-engine rating.",
       "cites": [
         {
           "key": "14 CFR 61.183",
@@ -60,7 +75,6 @@
       "id": "R1",
       "kind": "requirement",
       "label": "Instrument rating on the pilot certificate",
-      "summary": "An airplane single-engine instructor needs an instrument rating.",
       "cites": [
         {
           "key": "14 CFR 61.183",
@@ -86,7 +100,7 @@
       "id": "R2b",
       "kind": "requirement",
       "label": "Medical for the checkride in an aircraft",
-      "summary": "The flight instructor practical test in an aircraft needs at least a third-class medical.",
+      "summary": "Checkride in an aircraft: at least third class.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -115,7 +129,7 @@
       "id": "R2",
       "kind": "limit",
       "label": "Medical when instructing: only as PIC or crew",
-      "summary": "After certification, a third-class medical is needed only when the instructor acts as pilot in command or as a required crewmember.",
+      "summary": "Later, a medical is needed only when acting as PIC or required crew.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -141,7 +155,6 @@
       "id": "R3",
       "kind": "requirement",
       "label": "Fundamentals of instructing: endorsement + test",
-      "summary": "Get an endorsement on the fundamentals of instructing and pass that knowledge test, unless exempt.",
       "cites": [
         {
           "key": "14 CFR 61.183",
@@ -170,7 +183,7 @@
       "id": "R4",
       "kind": "requirement",
       "label": "Aeronautical knowledge test",
-      "summary": "Pass the instructor aeronautical knowledge test within the 24 calendar months before the month of the practical test.",
+      "summary": "Knowledge test within 24 calendar months before the practical test.",
       "cites": [
         {
           "key": "14 CFR 61.183",
@@ -196,7 +209,6 @@
       "id": "R5",
       "kind": "requirement",
       "label": "Spin training endorsement",
-      "summary": "Get an endorsement after flight training in stall awareness, spins and spin recovery.",
       "cites": [
         {
           "key": "14 CFR 61.183",
@@ -216,7 +228,7 @@
       "id": "R5s",
       "kind": "requirement",
       "label": "Spins on the checkride",
-      "summary": "The examiner may accept the spin endorsement instead of a spin demonstration, except on a retest for spin deficiencies.",
+      "summary": "Spins: the examiner may accept the endorsement instead of a demonstration, except on a spin retest.",
       "cites": [
         {
           "key": "14 CFR 61.183",
@@ -236,7 +248,6 @@
       "id": "R6",
       "kind": "requirement",
       "label": "15 h PIC in the category and class",
-      "summary": "Log at least 15 hours as pilot in command in the category and class.",
       "cites": [
         {
           "key": "14 CFR 61.183",
@@ -253,7 +264,7 @@
       "id": "R7",
       "kind": "requirement",
       "label": "Training, practical test endorsement, test",
-      "summary": "Train on the areas of operation, get the endorsement (with training within 2 calendar months) and pass the practical test.",
+      "summary": "Train, get the endorsement (training within 2 calendar months), pass the practical test.",
       "cites": [
         {
           "key": "14 CFR 61.187",
@@ -288,7 +299,6 @@
       "id": "L1",
       "kind": "limit",
       "label": "Limit: 8 h of flight training per 24 h",
-      "summary": "No more than 8 hours of flight training in any 24 consecutive hours.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -308,7 +318,6 @@
       "id": "L2",
       "kind": "limit",
       "label": "Limit: teach only in category/class on the CFI",
-      "summary": "Teach only in aircraft whose category and class are on both the instructor and pilot certificates.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -343,14 +352,14 @@
       "id": "L3",
       "kind": "limit",
       "label": "Limit: IR and commercial/ATP instrument training: CFII",
-      "summary": "Instrument training toward an instrument rating, and the instrument training required for commercial and airline transport pilot certificates, needs an instrument rating on the instructor certificate.",
+      "summary": "Instrument training for an instrument rating, a type rating not limited to VFR, or the commercial or ATP certificate needs a CFII.",
       "cites": [
         {
           "key": "14 CFR 61.195",
           "path": "(c)",
           "spans": [
             {
-              "text": "instrument training for the issuance of an instrument rating"
+              "text": "issuance of an instrument rating, a type rating not limited to VFR"
             },
             {
               "text": "the instrument training required for commercial pilot and airline transport pilot certificates"
@@ -372,7 +381,7 @@
       "id": "L9x",
       "kind": "limit",
       "label": "Other attitude instrument training: CFI is enough",
-      "summary": "Other training on controlling an airplane solely by reference to the instruments needs only the category and class rating on the instructor certificate.",
+      "summary": "Other flying-by-instruments training needs only the category and class instructor rating.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -398,7 +407,7 @@
       "id": "L4",
       "kind": "limit",
       "label": "Limit: multiengine training needs 5 h in make/model",
-      "summary": "Training toward a certificate or rating in a multiengine airplane needs 5 hours as pilot in command in that make and model.",
+      "summary": "Multiengine training needs 5 hours PIC in that make and model.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -418,7 +427,6 @@
       "id": "L5",
       "kind": "limit",
       "label": "Limit: before endorsing a student for solo",
-      "summary": "Before a solo endorsement, the instructor must have given the training and judged the student prepared.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -444,7 +452,6 @@
       "id": "L6",
       "kind": "limit",
       "label": "Limit: flight-training initial CFI applicants",
-      "summary": "Flight training an initial instructor applicant needs 24 calendar months as an instructor and 200 hours of flight training given, or at least 5 practical-test applicants for a pilot certificate or rating endorsed in the last 24 calendar months with 80% passing first time, or the 200 hours plus graduation from an approved enhanced qualification program.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -491,7 +498,6 @@
       "id": "L7",
       "kind": "limit",
       "label": "Records: sign logbooks, keep records 3 years",
-      "summary": "Sign each trainee's logbook and keep the required records for 3 years.",
       "cites": [
         {
           "key": "14 CFR 61.189",
@@ -520,7 +526,6 @@
       "id": "L8",
       "kind": "limit",
       "label": "Limit: no self-endorsements",
-      "summary": "An instructor may not endorse themselves.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -537,7 +542,7 @@
       "id": "O1",
       "kind": "milestone",
       "label": "Optional later: multiengine instructor rating",
-      "summary": "A multiengine instructor rating uses the same eligibility rules, without the fundamentals test again.",
+      "summary": "Optional: multiengine instructor, same eligibility, no fundamentals test again.",
       "cites": [
         {
           "key": "14 CFR 61.191",
@@ -566,13 +571,13 @@
             }
           ]
         }
-      ]
+      ],
+      "optional": true
     },
     {
       "id": "F1",
       "kind": "requirement",
       "label": "Part 141 course: 40 h ground, 25 h flight",
-      "summary": "A Part 141 initial instructor course has at least 40 hours of ground training and 25 hours of flight training.",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix F to Part 141",
@@ -599,7 +604,7 @@
       "id": "F2",
       "kind": "requirement",
       "label": "Course graduate: practical test within 60 days",
-      "summary": "A course graduate is treated as meeting the experience, knowledge-training and areas-of-operation requirements if they pass the practical test within 60 days of graduation; the knowledge tests are still required.",
+      "summary": "Graduates presenting the certificate and passing the practical test within 60 days meet the experience, knowledge and areas-of-operation requirements; knowledge tests still apply.",
       "cites": [
         {
           "key": "14 CFR 61.71",
@@ -720,13 +725,13 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md)",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {
-    "by": "studio QA",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }

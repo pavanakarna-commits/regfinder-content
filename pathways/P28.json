@@ -1,13 +1,25 @@
 {
   "id": "P28",
-  "version": 3,
+  "version": 4,
   "kind": "journey",
   "title": "Commercial and instrument to ATP or restricted ATP, airplane",
   "questions": [
     "what are the requirements for an ATP certificate",
     "how do I get a restricted ATP",
     "R-ATP hours with an aviation degree",
-    "ATP CTP and knowledge test requirements"
+    "ATP CTP and knowledge test requirements",
+    "ATP certificate requirements 1500 hours",
+    "R-ATP requirements 1000 1250 750 hours",
+    "how do I get my ATP after commercial and instrument",
+    "ATP CTP course requirements",
+    "restricted ATP with an aviation degree from a part 141 school",
+    "ATP aeronautical experience: cross country, night, instrument hours",
+    "ATP written test after CTP, how long is it valid",
+    "what are the limits of a restricted ATP",
+    "steps to get an airline transport pilot certificate",
+    "how many hours do I need for an R-ATP",
+    "ATP vs R-ATP requirements",
+    "ATP practical test requirements"
   ],
   "startAt": [
     {
@@ -25,7 +37,6 @@
       "id": "M0",
       "kind": "milestone",
       "label": "Starting point: commercial + instrument",
-      "summary": "Start from a commercial certificate with an instrument rating.",
       "cites": [
         {
           "key": "14 CFR 61.153",
@@ -42,7 +53,7 @@
       "id": "R1",
       "kind": "requirement",
       "label": "ATP CTP before the knowledge test",
-      "summary": "Complete the ATP training program before applying for the knowledge test.",
+      "summary": "Complete the ATP training program before the knowledge test.",
       "cites": [
         {
           "key": "14 CFR 61.153",
@@ -62,7 +73,7 @@
       "id": "R2",
       "kind": "requirement",
       "label": "CTP: 30 h classroom, 10 h simulator",
-      "summary": "The program has at least 30 hours of classroom and 10 hours of simulator training, 6 of them in a Level C or higher simulator.",
+      "summary": "30 hours classroom, 10 simulator (6 in Level C or higher).",
       "cites": [
         {
           "key": "14 CFR 61.156",
@@ -97,7 +108,7 @@
       "id": "R3",
       "kind": "requirement",
       "label": "Knowledge test, valid 60 months",
-      "summary": "Pass the knowledge test; after the program it counts for 60 calendar months.",
+      "summary": "Pass the knowledge test; it counts for 60 calendar months.",
       "cites": [
         {
           "key": "14 CFR 61.153",
@@ -132,7 +143,7 @@
       "id": "F1",
       "kind": "milestone",
       "label": "Full ATP: age 23, 1,500 hours",
-      "summary": "The full certificate needs age 23 and 1,500 hours total time.",
+      "summary": "Full ATP: age 23 and 1,500 hours.",
       "cites": [
         {
           "key": "14 CFR 61.153",
@@ -158,7 +169,7 @@
       "id": "F2",
       "kind": "requirement",
       "label": "Both routes: class, instrument, airplane PIC hours",
-      "summary": "Both routes include 50 hours in the class of airplane, 75 hours of instrument time and 250 hours in an airplane as pilot in command (or second in command performing those duties), with 100 hours of cross-country and 25 of night inside the 250.",
+      "summary": "Both routes: 50 hours in the class, 75 instrument, 250 airplane PIC (or SIC doing PIC duties), including 100 cross-country and 25 night.",
       "cites": [
         {
           "key": "14 CFR 61.159",
@@ -214,7 +225,7 @@
       "id": "F3",
       "kind": "requirement",
       "label": "500 h cross-country (200 restricted), 100 h night",
-      "summary": "Include 100 hours of night time and 500 hours of cross-country, or 200 on the restricted route.",
+      "summary": "Plus 100 hours night and 500 cross-country (200 on the restricted route).",
       "cites": [
         {
           "key": "14 CFR 61.159",
@@ -249,7 +260,7 @@
       "id": "RA",
       "kind": "milestone",
       "label": "Restricted ATP: age 21, reduced hours",
-      "summary": "A restricted ATP needs age 21; military pilots may apply at 750 hours, and any applicant at 1,500 hours with 200 cross-country.",
+      "summary": "Restricted ATP: age 21; military pilots at 750 hours, anyone at 1,500 with 200 cross-country.",
       "cites": [
         {
           "key": "14 CFR 61.153",
@@ -287,7 +298,7 @@
       "id": "RA2",
       "kind": "requirement",
       "label": "Degree route (school's approved course): 1,000 or 1,250 h",
-      "summary": "Graduates of an authorized aviation degree program whose commercial and instrument training was part of the school's approved curriculum may apply at 1,000 hours (bachelor's with 60 credits) or 1,250 hours (associate's with at least 30 credits, or a bachelor's with at least 30 but fewer than 60).",
+      "summary": "Aviation-degree graduates trained in the school's approved course: 1,000 hours (bachelor's, 60 credits) or 1,250 (associate's with 30 credits, or bachelor's with at least 30 but fewer than 60).",
       "cites": [
         {
           "key": "14 CFR 61.160",
@@ -371,7 +382,7 @@
       "id": "RA3",
       "kind": "requirement",
       "label": "Restricted route: other minimums still apply",
-      "summary": "On the restricted route every other experience minimum still applies.",
+      "summary": "Every other experience minimum still applies.",
       "cites": [
         {
           "key": "14 CFR 61.160",
@@ -388,7 +399,7 @@
       "id": "RA4",
       "kind": "limit",
       "label": "Restricted ATP: limits until lifted",
-      "summary": "A restricted ATP may not act as pilot in command in airline operations or in the other operations listed (certain fractional ownership and charter flights that require an ATP), or serve as second in command on three-pilot crews.",
+      "summary": "Restricted: no PIC in airline or certain fractional and charter operations, no SIC on three-pilot crews.",
       "cites": [
         {
           "key": "14 CFR 61.167",
@@ -423,7 +434,7 @@
       "id": "MA",
       "kind": "milestone",
       "label": "ATP, airplane multiengine: practical test",
-      "summary": "Take the practical test in instrument conditions; a large airplane needs a type rating.",
+      "summary": "Practical test in instrument conditions; large airplanes need a type rating.",
       "cites": [
         {
           "key": "14 CFR 61.157",
@@ -546,13 +557,13 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md)",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {
-    "by": "studio QA",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }

@@ -95,3 +95,65 @@ QA's recheck 1 fixes were applied exactly as written. P01 and P13 are now versio
 - **P01 E8 (minor):** the summary now says the student "has shown satisfactory knowledge of the areas missed on the knowledge test".
 - **R1-P13-1:** P13 N6 adds the span "or of an aircraft certificated for more than one pilot flight crewmember" and takes QA's new label and summary. This also covers the N6 note deferred in Version 3.
 - **Not applied:** the non-gating P02/P04 L3 "type rating not limited to VFR" note. Both pathways are signed, so it is deferred to the next revision.
+
+## Content revision v-next: routing questions, shorter summaries, deferred minors (2026-12-23)
+
+Lead brief: 15–20 routing questions per pathway, summaries ≤ 150 words, the P04 optional node, and the deferred minor notes.
+
+### Re-sign needed (version bumped, `check` block cleared)
+
+| Pathway | New version | What changed (QA: re-read these nodes) |
+|---|---|---|
+| P01 | v5 | Summaries rewritten: E2, E3, E4, E5a, E5b, E6, E6b, E8. Summary removed: E1, E7, E9, E10. E3 adds 61.87(o)(2). |
+| P02 | v4 | Rewritten: L2, L3, L3x, L4, L6, L8g, L8. Removed: L0, L1, L5, L7, L9. L3 (c) span now includes "a type rating not limited to VFR". |
+| P04 | v4 | Rewritten: M0, R2b, R2, R4, R5s, R7, L3, L9x, L4, O1, F2. Removed: R1, R3, R5, R6, L1, L2, L5, L6, L7, L8, F1. L3 (c) span as in P02. O1 `"optional": true`. |
+| P10 | v4 | Rewritten: M0, R0a–R0d, R1b–R1f, R1h, R1i, B1, B3–B7. Removed: R1a, R1g, B2, B8. No cite changes. |
+| P12 | v3 | Rewritten: D1–D9, D9b, D11. Removed: D5b, D6b, D10. D1 (a)(1)(i) span is now the full paragraph "When exercising the pilot-in-command privileges of an airline transport pilot certificate;". |
+| P13 | v5 | Rewritten: N1–N7 (shorter wording, same conditions). No cite changes. |
+| P18 | v4 | Rewritten: M0, R2–R5, R5b, R7, C0–C4. Removed: R1, R6. No cite changes. |
+| P19 | v3 | Rewritten: I1, I6, I2–I5. I1 adds the (c)(1) span "as appropriate, for the instrument rating privileges to be maintained". I6 adds 91.109(c)(2) and (c)(3). |
+| P24 | v3 | Rewritten: R2t, R2, R4, R4b, R5, R5c, R6–R8, R8n, L1, D0, D1, D3–D7. Removed: R1, R3, R3g, R9, D2. D4 adds the App. D 4(b)(1)(i) span "Five hours of the 10 hours required on instrument training must be in a single engine airplane". |
+| P26 | v4 | Its own file changes only in questions. It embeds P04, P10, P18 and P24, so the compiled chart changes: S04/L3 span, S04/O1 optional, and the headline summaries of S10/M0, S10/M1, S18/M0, S24/M0, S04/M0 and S04/O1. |
+| P28 | v4 | Rewritten: R1, R2, R3, F1–F3, RA, RA2–RA4, MA. Removed: M0. No cite changes. |
+| P29 | v3 | Rewritten: Q1–Q9. Q6 adds 61.23(a)(1)(iii) "if the pilot has reached his or her 60th birthday", and its summary says first class from the 60th birthday. |
+
+**Questions only (version and `check` kept):** P03 and P27. Routing questions aren't regulatory content.
+
+### Summaries (≤ 150 words per training-basis view, as the app composes them)
+
+Word counts are now: P01 150, P02 150, P03 96, P04 126/149 (Part 61/Part 141 view), P10 148/148, P12 148, P13 147, P18 108/102, P19 148, P24 145/135, P26 77, P27 113, P28 120/149, P29 147.
+
+- **How:** I shortened every sentence and kept the deciding conditions QA asked for (E3's 90 days, E5b's route training and proficiency endorsement, E8's satisfactory knowledge, N6's multi-pilot trigger and type, L3/L9x's scope, the L8 "200 hours plus EQP" reading).
+- **Removed summaries:** where the label already says the whole point (for example "8 h of flight training per 24 h", "No self-endorsements", "Hold a private pilot certificate"), I removed the summary sentence instead of shortening it. The node still shows its label and its highlighted paragraph, so nothing claims to be complete when it isn't. This is allowed: a summary is 0–1 sentences per node.
+- **P12 D8 (BasicMed):** the summary now names the kinds of limit ("aircraft, passenger, altitude, speed and country limits"). The numbers stay in the highlight.
+- **Grounding:** every number left in a summary is in a span of its node or an ancestor (the compiler checks this per view). No summary claims more than its spans.
+- **Sub-pathway summaries:** not needed. P26 is 77 words with headline sentences only.
+
+### Deferred minors applied
+- **P29 Q6:** first class from the 60th birthday (QA-B rec. 1).
+- **P12 D1:** pilot-in-command span (QA-B rec. 2).
+- **P19 I1:** the category of the instrument privileges kept. **P19 I6:** the safety pilot's vision and dual controls (QA-B rec. 4). The I6 summary says "dual controls" and "adequate vision" without the throwover-wheel and competent-observer alternatives. That's the restrictive direction; both are in the highlighted paragraphs.
+- **P24 D4:** 5 of the 10 instrument hours in a single-engine airplane (QA-A minor).
+- **P02/P04 L3:** "a type rating not limited to VFR" (recheck 1, non-gating).
+- **P01 E3:** 61.87(o)(2) night navigation training (recheck 1 addendum).
+
+### Optional node
+P04 `O1` is `"optional": true`; the compiler supports it on any node (SPEC-2 §5.2). In P26 it compiles to `S04/O1` with the optional eyebrow.
+
+### Routing questions
+- **Counts:** P01 18, P02 17, P03 15, P04 19, P10 17, P12 17, P13 15, P18 16, P19 15, P24 16, P26 20, P27 15, P28 16, P29 15.
+- **Held-out copy check** (script; gte-small cosine, token Jaccard, character ratio against all held-out PATHWAY-GOLD rows):
+  - 0 pairs at cosine ≥ 0.95, Jaccard ≥ 0.5 or ratio ≥ 0.7.
+  - The closest pair is P26 "full path from student pilot to flight instructor with commercial single and multi engine" vs PG-006, at cosine 0.939.
+  - The old P12 question "do I need a medical to be a CFI" was a near-copy (0.971) of held-out PG-036, so I replaced it.
+- **Dev rows:** I didn't copy any dev row word for word. A few questions paraphrase dev rows, which the brief allows.
+- **Measured routing** (scratch copy of pack 14, `embed_into` + `calibrate()` from wip/m2a; I tuned on dev rows and the v1 dev split only, and scored held-out once at the end):
+  - `calibrate()` now picks threshold 0.8821, margin 0. Result: dev 56/56 (was 46/56), held-out 18/28 (was 13/28), negatives 29/30 (unchanged), v1 off-topic dev 19/198 (at the cap).
+  - **But v1 off-topic held-out is 18/88 (was 10/88).** The calibrator lowers the threshold and drops the margin until the dev cap is full, and that doesn't carry over to held-out.
+  - At equal settings the new questions beat the old ones on every measure. At 0.8768/0.012 (the M2a values): dev 53 vs 46, held-out 16 vs 13, v1 dev 13 vs 19, v1 held-out 15 vs 10. At 0.89/0.012: dev 53 vs 43, held-out 14 vs 10, v1 dev 7 vs 11, v1 held-out 9 vs 9.
+  - **For the Lead/engineer:** a tighter v1 cap (for example 5%) or a fixed minimum margin would keep most of the gain without the held-out off-topic rise. That's a calibration choice, not content. I didn't change any content after seeing held-out scores.
+
+### Mechanics
+- `pipeline/pathways.py check` (wip/m2a, against pack 14): **0 errors**, 14 pathways, 696 spans. The only warnings are 12 × "check.at missing", one for each re-sign pathway.
+- Independent span check (no pipeline code): **508/508 source spans OK**. Each one is an exact substring, unique, 3–60 words, 1–3 spans per cite, an active key, and within the 60% cap.
+- Gold doc: on wip/m2a, the expected-graph headers are regenerated and the three new cites and the optional node are added. Must-cites are unchanged, and `extract_pathway_gold.py` regenerates an identical fixture.

@@ -1,13 +1,26 @@
 {
   "id": "P12",
-  "version": 2,
+  "version": 3,
   "kind": "topic",
   "title": "Which medical? Class, duration, BasicMed, deficiency",
   "questions": [
     "which medical certificate do I need",
     "how long is my medical good for",
     "can I fly with BasicMed instead of a medical",
-    "do I need a medical to be a CFI"
+    "when does a flight instructor need a medical certificate",
+    "first class vs second class vs third class medical, who needs which",
+    "what class medical does a commercial pilot need",
+    "how long does a third class last if I'm 40 or older",
+    "when does my first class medical turn into a third class",
+    "BasicMed requirements and limitations",
+    "BasicMed course and doctor exam, how often",
+    "can I use BasicMed if my last medical was denied",
+    "medical certificate expiration under 40 vs over 40",
+    "I'm on medication, can I still fly with my medical",
+    "do I need a medical as a private pilot",
+    "what medical do I need for a student pilot certificate",
+    "BasicMed passenger and altitude limits",
+    "medical deficiency, when can't I fly"
   ],
   "startAt": [],
   "nodes": [
@@ -26,7 +39,7 @@
       "id": "D1",
       "kind": "requirement",
       "label": "First class: ATP PIC; some airline SIC; age 60+",
-      "summary": "Airline transport pilot-in-command privileges need a first-class medical certificate, as do second-in-command duties in flag or supplemental operations requiring three or more pilots, and any required airline pilot role from the 60th birthday.",
+      "summary": "First class: ATP pilot-in-command, three-pilot flag or supplemental SIC, and airline pilots 60 or older.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -42,7 +55,7 @@
           "path": "(a)(1)(i)",
           "spans": [
             {
-              "text": "privileges of an airline transport pilot certificate"
+              "text": "When exercising the pilot-in-command privileges of an airline transport pilot certificate;"
             }
           ]
         },
@@ -76,7 +89,7 @@
       "id": "D2",
       "kind": "requirement",
       "label": "Second class: commercial and airline SIC",
-      "summary": "Commercial privileges (other than balloon or glider), and other airline second-in-command privileges, need at least a second-class medical certificate.",
+      "summary": "Second class: commercial (not balloon or glider) and other airline SIC.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -114,7 +127,7 @@
       "id": "D3",
       "kind": "requirement",
       "label": "Third class: student, private, CFI as PIC",
-      "summary": "Student, recreational and private privileges, and instructing as pilot in command, need at least a third-class medical certificate (unless flying under BasicMed, below).",
+      "summary": "Third class: student, recreational, private, and instructing as PIC, unless on BasicMed.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -149,7 +162,7 @@
       "id": "D4",
       "kind": "requirement",
       "label": "No medical: CFI not acting as PIC, ground instructor",
-      "summary": "No medical is needed to give flight instruction while not acting as pilot in command or as a required pilot crewmember, or to use a ground instructor certificate.",
+      "summary": "None: instructing while not PIC or required crew, or ground instructing.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -175,7 +188,7 @@
       "id": "D5",
       "kind": "requirement",
       "label": "How long first class lasts",
-      "summary": "For airline pilot-in-command privileges, first class lasts to the end of the 12th month if under 40 at the exam, or the 6th month if 40 or older.",
+      "summary": "First class for ATP PIC: 12 calendar months if under 40 at the exam, else 6.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -201,7 +214,6 @@
       "id": "D5b",
       "kind": "requirement",
       "label": "First class keeps covering lower privileges",
-      "summary": "After that, a first-class certificate still covers commercial privileges to the end of the 12th month, and private, student and instructing-as-pilot-in-command privileges to the end of the 60th month if under 40 at the exam, or the 24th month if 40 or older.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -236,7 +248,7 @@
       "id": "D6",
       "kind": "requirement",
       "label": "How long second class lasts",
-      "summary": "For commercial and airline second-in-command privileges, second class lasts to the end of the 12th month.",
+      "summary": "Second class: 12 calendar months.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -257,7 +269,6 @@
       "id": "D6b",
       "kind": "requirement",
       "label": "Second class keeps covering lower privileges",
-      "summary": "After that, a second-class certificate still covers private, student and instructing-as-pilot-in-command privileges to the end of the 60th month if under 40 at the exam, or the 24th month if 40 or older.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -282,7 +293,7 @@
       "id": "D7",
       "kind": "requirement",
       "label": "How long third class lasts",
-      "summary": "Third class lasts to the end of the 60th month if under 40 at the exam, or the 24th month if 40 or older.",
+      "summary": "Third class: 60 calendar months if under 40 at the exam, else 24.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -308,7 +319,7 @@
       "id": "D8",
       "kind": "requirement",
       "label": "BasicMed instead of third class",
-      "summary": "A private pilot may fly without a medical certificate using a U.S. driver's license, in an aircraft authorized for no more than 7 occupants with a maximum takeoff weight of not more than 12,500 pounds, with no more than 6 passengers, not above 18,000 feet MSL, not faster than 250 knots indicated, and not outside the United States unless that country authorizes it.",
+      "summary": "BasicMed: a driver's license instead, within aircraft, passenger, altitude, speed and country limits.",
       "cites": [
         {
           "key": "14 CFR 61.113",
@@ -364,7 +375,7 @@
       "id": "D9b",
       "kind": "requirement",
       "label": "BasicMed: who can't use it",
-      "summary": "The most recent medical certificate may be expired but must not have been suspended or revoked, the most recent special issuance must not have been withdrawn, and the most recent medical application must not have been denied.",
+      "summary": "Not if the last medical was suspended or revoked, a special issuance withdrawn, or an application denied.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -408,7 +419,7 @@
       "id": "D9",
       "kind": "requirement",
       "label": "BasicMed: course 24 months, exam 48 months",
-      "summary": "Take the medical education course every 24 calendar months and a physician exam every 48, and have held a medical certificate after July 14, 2006.",
+      "summary": "Course every 24 calendar months, exam every 48; a medical held after July 14, 2006.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -443,7 +454,6 @@
       "id": "D10",
       "kind": "requirement",
       "label": "BasicMed: exam checklist and course record",
-      "summary": "The physician follows the FAA checklist, and the completed checklist and the course completion certificate stay in the pilot's logbook.",
       "cites": [
         {
           "key": "14 CFR 68.5",
@@ -487,7 +497,7 @@
       "id": "D11",
       "kind": "limit",
       "label": "Medical deficiency: don't fly",
-      "summary": "Don't act as pilot in command or crew with a known condition or treatment that means you no longer meet your medical, or that makes flying unsafe.",
+      "summary": "Don't act as PIC or crew with a known condition or medication that fails your medical or makes flying unsafe.",
       "cites": [
         {
           "key": "14 CFR 61.53",
@@ -576,13 +586,13 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {
-    "by": "studio QA",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }

@@ -7,7 +7,18 @@
     "what records does a CFI have to keep",
     "how long does a flight instructor keep records",
     "what goes in a CFI logbook endorsement for training",
-    "can a CFI log PIC time while instructing"
+    "can a CFI log PIC time while instructing",
+    "what CFIs must record about the students they endorse",
+    "do I have to sign my student's logbook after every lesson",
+    "what does a logbook entry for dual instruction need to include",
+    "CFI recordkeeping for solo endorsements and checkride results",
+    "record retention period for CFIs",
+    "logging actual instrument time as a flight instructor",
+    "can my student log the dual time as training received",
+    "logging PIC as a flight instructor",
+    "what does a CFI have to write in a student's logbook",
+    "signing a trainee's logbook as a CFI",
+    "who signs the logbook for flight training received"
   ],
   "startAt": [],
   "nodes": [
@@ -196,7 +207,7 @@
     "at": "2026-12-23",
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
-    "review": "independently reviewed (Claude), R1–R4, 2026-12-23",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; questions-only update (routing), content and check unchanged",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {

@@ -15,3 +15,6 @@ Conventions: these follow the compiler on RegFinder `wip/m2a` (`pipeline/pathway
 
 ## Version 2
 All 14 pathways are version 2 after the independent review (`pathways/reviews/R1.md`–`R4.md`). Each notes file ends with a "Version 2" section; where it contradicts earlier text (for example the rule-4 reasoning about short paragraphs, which are exempt), the Version 2 section wins. `authoring.review` records the review. The `check` block is still empty: QA hasn't checked these.
+
+## Content revision v-next (2026-12-23)
+15–20 routing questions per pathway, summaries trimmed to ≤ 150 words per view (some node summaries removed where the label says it all), the deferred QA minors, and P04 O1 optional. Twelve pathways have a new version and need QA re-sign; P03 and P27 changed questions only. Details: `pathways/reviews/RESPONSE.md`, "Content revision v-next". Where this contradicts a per-pathway notes file, this section and RESPONSE.md win.
