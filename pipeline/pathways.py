@@ -903,6 +903,20 @@ def route_question(question: str, scores: dict[str, float], routing: dict) -> tu
     return m, near, oos
 
 
+def route_tier(question: str, scores: dict[str, float], routing: dict) -> tuple[str | None, str | None, list[str], str | None]:
+    """SPEC-2 §6.1 two tiers (Lead 2026-12-23): `route_question`'s match is "open" (the chart opens, the results one tap
+    back) when its score >= open_threshold and its lead over the second pathway >= open_margin, else "card" (a
+    "Checked pathway" card above the results). Returns (match, tier, near, out-of-scope rule)."""
+    m, near, oos = route_question(question, scores, routing)
+    if m is None:
+        return None, None, near, oos
+    others = [v for k, v in scores.items() if k != m]
+    lead = scores[m] - (max(others) if others else -1.0)
+    ot, om = routing.get("open_threshold"), routing.get("open_margin")
+    tier = "open" if ot is not None and om is not None and scores[m] >= ot and lead >= om else "card"
+    return m, tier, near, oos
+
+
 def best_scores(con: sqlite3.Connection, qv) -> dict[str, float]:
     import numpy as np
     out: dict[str, float] = {}
@@ -932,21 +946,49 @@ def embed_into(con: sqlite3.Connection, embed) -> int:
     return len(rows)
 
 
-DEFAULT_ROUTING = {"employer_bar": 0.95, "threshold": 0.92, "margin": 0.004}
+DEFAULT_ROUTING = {"employer_bar": 0.95, "threshold": 0.92, "margin": 0.012, "open_threshold": 0.98, "open_margin": 0.05}
+
+# Two tiers (Lead 2026-12-23, SPEC-2 §6.1), both calibrated on the dev splits only:
+CARD_V1_MAX = 0.05            # share of v1 search gold (dev) questions allowed an unrelated match (card or open)
+CARD_MARGINS = (0.012, 0.016, 0.02, 0.025, 0.03)  # never 0: at margin 0 the held-out wrong cards doubled (PM, 18/88)
+OPEN_MARGINS = (0.03, 0.04, 0.05, 0.06, 0.08, 0.10)  # open: zero unrelated opens on any dev set, lead >= 0.03
 
 
-V1_OFFTOPIC_MAX = 0.10  # share of v1 search gold (dev) questions allowed to get an off-topic "Checked pathway" card
+def _midpoint(feasible: list[float]) -> float:
+    """The middle of the threshold range that gives the best result: robust on both sides (and to fp rounding)."""
+    return round((min(feasible) + max(feasible)) / 2, 5)
+
+
+def _cuts(scores) -> list[float]:
+    """Candidate thresholds between consecutive distinct scores (never on one: fp rounding can't flip a row)."""
+    v = sorted(set(scores))
+    if not v:
+        return []
+    return [round(v[0] - 0.0005, 5)] + [round((a + b) / 2, 5) for a, b in zip(v, v[1:])] + [round(v[-1] + 0.0005, 5)]
+
+
+def _leaks(con: sqlite3.Connection, rows: list[dict], at: float = 0.85) -> set[str]:
+    """Gold rows that are (near-)copies of a pathway routing question: their scores say nothing about routing."""
+    import difflib
+
+    def norm(t: str) -> str:
+        return re.sub(r"[^a-z0-9 ]", "", t.lower()).strip()
+    qs = [norm(q) for (g,) in con.execute("SELECT graph FROM pathways") for q in json.loads(g)["questions"]]
+    return {r.get("id", r["q"]) for r in rows
+            if any(difflib.SequenceMatcher(None, norm(r["q"]), q).ratio() > at for q in qs)}
 
 
 def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_path: Path | None = None) -> dict:
-    """pathwayThreshold/pathwayMargin (and the employer bar) on the DEV split of the pathway gold set (SPEC-2 §6.1, §9);
-    defaults without one. The chosen values route as many dev positives as possible to their pathway, then reject as
-    many dev negatives as they can, through `route_question` (keyword gates included). Held-out rows are scored and
-    reported, never used to choose.
+    """The two routing tiers (SPEC-2 §6.1, §9) on the DEV splits only; defaults without a pathway gold set.
 
-    With the v1 search gold set (`v1_gold_path`, Tests/Fixtures/goldset.json) the choice is constrained: at most
-    V1_OFFTOPIC_MAX of its dev questions may match a pathway that cites none of the question's expected sections
-    (2026-12-23: ordinary single-section questions score as high as pathway questions with gte-small)."""
+    Card tier (threshold, margin >= 0.012): at most CARD_V1_MAX of the v1 search gold dev questions may match a pathway
+    that cites none of their expected sections; within that, route as many pathway dev positives as possible to their
+    pathway, then reject as many dev negatives as possible, then prefer the larger margin.
+    Open tier (open_threshold >= threshold, open_margin >= 0.03): zero unrelated opens on the v1 dev questions, zero
+    wrong opens on the pathway dev positives and zero opens on the dev negatives; within that, open as many dev
+    positives as possible, then prefer the larger margin.
+    Both thresholds are the middle of the range that achieves the best result. Held-out rows are scored and reported,
+    never used to choose. Employer/school questions keep their bar (route_question)."""
     cfg = dict(DEFAULT_ROUTING, calibrated_on="defaults (no pathway gold set)")
     ids = {r[0] for r in con.execute("SELECT id FROM pathways")}
     gold = json.loads(gold_path.read_text()) if gold_path and gold_path.exists() else None
@@ -954,66 +996,98 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
     if gold and ids:
         pos = [g for g in gold.get("positives", []) if g.get("pathway") in ids]
         neg = gold.get("negatives", [])
-        scored_p = [(g, best_scores(con, embed(g["q"]))) for g in pos]
-        scored_n = [(g, best_scores(con, embed(g["q"]))) for g in neg]
-        dev_p = [x for x in scored_p if x[0].get("split", "dev") == "dev"]
-        dev_n = [x for x in scored_n if x[0].get("split", "dev") == "dev"]
         v1 = json.loads(v1_gold_path.read_text())["positives"] if v1_gold_path and v1_gold_path.exists() else []
+        sc_p = [(g, best_scores(con, embed(g["q"]))) for g in pos]
+        sc_n = [(g, best_scores(con, embed(g["q"]))) for g in neg]
+        sc_v = [(g, best_scores(con, embed(g["q"]))) for g in v1]
+
+        def split(rows, name):
+            return [x for x in rows if x[0].get("split", "dev") == name]
+        dev_p, dev_n, dev_v = split(sc_p, "dev"), split(sc_n, "dev"), split(sc_v, "dev")
         cites: dict[str, set[str]] = {}
         for pid, graph in con.execute("SELECT id, graph FROM pathways"):
             cites[pid] = {c["key"] for n in json.loads(graph)["nodes"] for c in (n.get("cites") or [])}
-        scored_v = [(g, best_scores(con, embed(g["q"]))) for g in v1]
-        dev_v = [x for x in scored_v if x[0].get("split", "dev") == "dev"]
 
-        def offtopic(rows, r) -> int:
-            n = 0
-            for g, sc in rows:
-                m = route_question(g["q"], sc, r)[0]
-                n += m is not None and not (cites.get(m, set()) & set(g.get("expected", [])))
-            return n
-        if dev_p:
-            # employer bar: just below the weakest dev positive that the employer rule fires on (else the default)
-            emp = [sc.get(g["pathway"], 0) for g, sc in dev_p if out_of_scope(g["q"]) == "airlineHiring"]
-            bar = round(min(emp) - 0.001, 4) if emp else DEFAULT_ROUTING["employer_bar"]
-            best = None
-            cands = sorted({round(s, 4) for _, sc in dev_p + dev_n for s in sc.values()})
-            for thr in cands:
-                for mg in (0.0, 0.002, 0.004, 0.008, 0.012, 0.02):
+        def unrelated(g, m) -> bool:
+            return m is not None and not (cites.get(m, set()) & set(g.get("expected", [])))
+
+        def tiers(rows, r):
+            return [(g, *route_tier(g["q"], sc, r)[:2]) for g, sc in rows]
+
+        emp = [sc.get(g["pathway"], 0) for g, sc in dev_p if out_of_scope(g["q"]) == "airlineHiring"]
+        bar = round(min(emp) - 0.001, 4) if emp else DEFAULT_ROUTING["employer_bar"]
+        tops = _cuts(max(sc.values()) for _, sc in dev_p + dev_n + dev_v if sc)
+        if dev_p and tops:
+            # 1. card tier
+            res: dict[float, dict[float, tuple]] = {}
+            for mg in CARD_MARGINS:
+                for thr in tops:
                     r = {"threshold": thr, "margin": mg, "employer_bar": max(bar, thr)}
-                    if dev_v and offtopic(dev_v, r) > V1_OFFTOPIC_MAX * len(dev_v):
+                    if dev_v and sum(unrelated(g, m) for g, m, _ in tiers(dev_v, r)) > CARD_V1_MAX * len(dev_v):
                         continue
-                    ok_p = sum(1 for g, sc in dev_p if route_question(g["q"], sc, r)[0] == g["pathway"])
-                    ok_n = sum(1 for g, sc in dev_n if route_question(g["q"], sc, r)[0] is None)
-                    key = (ok_p, ok_n, -thr)
-                    if best is None or key > best[0]:
-                        best = (key, r)
-            if best is None:  # nothing meets the v1 cap: the strictest threshold
-                best = (None, {"threshold": cands[-1] if cands else DEFAULT_ROUTING["threshold"], "margin": 0.02,
-                               "employer_bar": max(bar, cands[-1] if cands else 0)})
-            cfg = dict(best[1], calibrated_on="pathway gold set dev split" + (", v1 search gold cap" if dev_v else ""))
+                    ok_p = sum(m == g["pathway"] for g, m, _ in tiers(dev_p, r))
+                    ok_n = sum(m is None for g, m, _ in tiers(dev_n, r))
+                    res.setdefault(mg, {})[thr] = (ok_p, ok_n)
+            if res:
+                best = max((v, mg) for mg, d in res.items() for v in d.values())
+                (want, mg) = best
+                thr = _midpoint([t for t, v in res[mg].items() if v == want])
+                card = {"threshold": thr, "margin": mg, "employer_bar": max(bar, thr)}
+            else:  # nothing meets the v1 cap: the strictest card
+                card = {"threshold": tops[-1], "margin": CARD_MARGINS[-1], "employer_bar": max(bar, tops[-1])}
+            # 2. open tier, on top of the card tier
+            best_o = None
+            res_o: dict[float, dict[float, int]] = {}
+            for om in OPEN_MARGINS:
+                for ot in [t for t in tops if t >= card["threshold"]] + [1.01]:
+                    r = dict(card, open_threshold=ot, open_margin=max(om, card["margin"]))
+                    bad = sum(t == "open" and unrelated(g, m) for g, m, t in tiers(dev_v, r))
+                    bad += sum(t == "open" and m != g["pathway"] for g, m, t in tiers(dev_p, r))
+                    bad += sum(t == "open" for g, m, t in tiers(dev_n, r))
+                    if bad:
+                        continue
+                    ok = sum(t == "open" and m == g["pathway"] for g, m, t in tiers(dev_p, r))
+                    res_o.setdefault(om, {})[ot] = ok
+            best_o = max((v, om) for om, d in res_o.items() for v in d.values())
+            ok, om = best_o
+            ot = _midpoint([t for t, v in res_o[om].items() if v == ok])
+            cfg = dict(card, open_threshold=ot, open_margin=om,
+                       calibrated_on="pathway + v1 gold dev splits: card <= 5% unrelated, open 0 unrelated")
 
-        def score(rows, positive):
-            ok, misses = 0, []
-            for g, sc in rows:
-                m, _near, oos = route_question(g["q"], sc, cfg)
-                if positive:
+        def tally(rows, kind):
+            out = {"n": len(rows), "open": 0, "card": 0, "open_wrong": 0, "card_wrong": 0, "misses": []}
+            for g, m, t in tiers(rows, cfg):
+                if kind == "pos":
                     good = m == g["pathway"]
-                else:  # no chart, and the right fixed line (employer -> hiring line; else "not in the regulations",
-                    # shown by the rule or, for off-topic questions, by the app's v1 weak-match banner)
-                    good = m is None and (oos == "airlineHiring") == (g.get("kind") == "employer")
-                ok += good
-                if not good:
-                    misses.append(f"{g.get('id', '')}: {g['q'][:70]} -> {m or 'no chart'}" + (f" ({oos})" if oos else ""))
-            return {"n": len(rows), "ok": ok, "rate": round(ok / len(rows), 3) if rows else None, "misses": misses}
-        rep = {"dev_routing": score(dev_p, True), "holdout_routing": score([x for x in scored_p if x[0].get("split") == "holdout"], True),
-               "dev_negatives": score(dev_n, False), "holdout_negatives": score([x for x in scored_n if x[0].get("split") == "holdout"], False),
+                    if m is not None:
+                        out[t if good else t + "_wrong"] += 1
+                    if not good:
+                        out["misses"].append(f"{g.get('id', '')} -> {m or 'none'}" + (f" ({t})" if t else ""))
+                elif kind == "neg":
+                    if m is not None:
+                        out[t] += 1
+                        out["misses"].append(f"{g.get('id', '')} -> {m} ({t})")
+                else:
+                    if m is not None:
+                        out[t + ("_wrong" if unrelated(g, m) else "")] += 1
+            if kind == "pos":
+                out["ok"] = out["open"] + out["card"]
+            elif kind == "neg":
+                out["ok"] = out["n"] - out["open"] - out["card"]
+            else:  # v1: open/card = on-topic matches, *_wrong = unrelated
+                out.pop("misses")
+            return out
+        leaked = _leaks(con, [g for g, _ in dev_p + dev_n])
+        rep = {"dev_routing": tally(dev_p, "pos"), "holdout_routing": tally(split(sc_p, "holdout"), "pos"),
+               "dev_negatives": tally(dev_n, "neg"), "holdout_negatives": tally(split(sc_n, "holdout"), "neg"),
+               "dev_routing_unleaked": tally([x for x in dev_p if x[0].get("id") not in leaked], "pos"),
+               "dev_leaked": sorted(leaked),
                "gold_sha256": __import__("hashlib").sha256(gold_path.read_bytes()).hexdigest()}
-        if scored_v:
-            hold_v = [x for x in scored_v if x[0].get("split") == "holdout"]
-            rep["v1_offtopic"] = {"dev": f"{offtopic(dev_v, cfg)}/{len(dev_v)}", "holdout": f"{offtopic(hold_v, cfg)}/{len(hold_v)}",
-                                  "max": V1_OFFTOPIC_MAX}
-    con.execute("INSERT OR REPLACE INTO meta VALUES ('pathway_routing', ?)",
-                (json.dumps({k: cfg[k] for k in ("threshold", "margin", "employer_bar", "calibrated_on")}, sort_keys=True),))
+        if sc_v:
+            rep["v1_dev"] = tally(dev_v, "v1")
+            rep["v1_holdout"] = tally(split(sc_v, "holdout"), "v1")
+    keys = ("threshold", "margin", "employer_bar", "open_threshold", "open_margin", "calibrated_on")
+    con.execute("INSERT OR REPLACE INTO meta VALUES ('pathway_routing', ?)", (json.dumps({k: cfg[k] for k in keys}, sort_keys=True),))
     con.commit()
     return {**cfg, **rep}
 
@@ -1057,10 +1131,16 @@ def summary_lines(compiled: dict, routing: dict | None = None) -> list[str]:
     lines = [f"pathways compiled: {compiled['pathways']} ({compiled['spans']} spans); errors: {len(compiled.get('errors', []))}; "
              f"needs re-check: {', '.join(compiled['needs_recheck']) or 'none'}"]
     if routing:
-        lines.append(f"routing threshold {routing.get('threshold')} margin {routing.get('margin')} ({routing.get('calibrated_on', 'n/a')})")
+        lines.append(f"routing card >= {routing.get('threshold')} lead {routing.get('margin')}; open >= {routing.get('open_threshold')} "
+                     f"lead {routing.get('open_margin')} ({routing.get('calibrated_on', 'n/a')})")
         for k in ("dev_routing", "holdout_routing", "dev_negatives", "holdout_negatives"):
             if k in routing:
-                lines.append(f"{k.replace('_', ' ')}: {routing[k]['ok']}/{routing[k]['n']}")
+                r = routing[k]
+                lines.append(f"{k.replace('_', ' ')}: {r['ok']}/{r['n']} (open {r['open']}, card {r['card']})")
+        for k in ("v1_dev", "v1_holdout"):
+            if k in routing:
+                r = routing[k]
+                lines.append(f"{k.replace('_', ' ')}: unrelated cards {r['card_wrong']}, unrelated opens {r['open_wrong']} of {r['n']}")
     lines += [f"ERROR {e}" for e in compiled.get("errors", [])[:50]]
     lines += [f"warning: {w}" for w in compiled.get("warnings", [])]
     return lines

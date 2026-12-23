@@ -6,6 +6,7 @@ import copy
 import json
 import sqlite3
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -361,6 +362,72 @@ class RouterReference(unittest.TestCase):
         self.assertEqual(PW.route({"P10": 0.95, "P18": 0.90}, 0.92, 0.01), ("P10", []))
         self.assertEqual(PW.route({"P10": 0.95, "P18": 0.945}, 0.92, 0.01)[0], None)
         self.assertEqual(PW.route({"P10": 0.90, "P18": 0.80}, 0.92, 0.01), (None, ["P10"]))
+
+    def test_route_tiers(self):
+        r = {"threshold": 0.88, "margin": 0.012, "employer_bar": 0.99, "open_threshold": 0.95, "open_margin": 0.03}
+        q = "how many hours for a private pilot certificate"
+        self.assertEqual(PW.route_tier(q, {"P10": 0.97, "P18": 0.90}, r)[:2], ("P10", "open"))
+        self.assertEqual(PW.route_tier(q, {"P10": 0.97, "P18": 0.95}, r)[:2], ("P10", "card"))  # lead 0.02 < 0.03
+        self.assertEqual(PW.route_tier(q, {"P10": 0.92, "P18": 0.80}, r)[:2], ("P10", "card"))  # below open
+        self.assertEqual(PW.route_tier(q, {"P10": 0.87, "P18": 0.80}, r)[:2], (None, None))     # plain results
+        # employer questions: below the bar no chart at all, at the bar the tiers apply
+        self.assertEqual(PW.route_tier("how do I get hired at Delta", {"P29": 0.97, "P28": 0.90}, r)[:2], (None, None))
+        self.assertEqual(PW.route_tier("how do I get hired at Delta", {"P29": 0.995, "P28": 0.90}, r)[:2], ("P29", "open"))
+        # no open tier in the pack (older calibration): cards only
+        self.assertEqual(PW.route_tier(q, {"P10": 0.99, "P18": 0.80}, {"threshold": 0.88, "margin": 0.012})[:2], ("P10", "card"))
+
+    def test_midpoint_and_card_margin_floor(self):
+        self.assertEqual(PW._midpoint([0.90, 0.91, 0.94]), 0.92)
+        self.assertEqual(PW._cuts([0.9, 0.95, 0.9]), [0.8995, 0.925, 0.9505])
+        self.assertGreaterEqual(min(PW.CARD_MARGINS), 0.012)
+        self.assertGreaterEqual(min(PW.OPEN_MARGINS), 0.03)
+
+    def test_calibrate_two_tiers_on_dev_only(self):
+        """Synthetic library: vectors are one-hot, so a question's score for a pathway is chosen by the test."""
+        import numpy as np
+        con = sqlite3.connect(":memory:")
+        con.executescript(PW.CREATE + "CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);")
+        dims = {"P10": 0, "P18": 1}
+        for pid in dims:
+            con.execute("INSERT INTO pathways(id, version, kind, title, sort, needs_recheck, recheck_keys, cfi_reviewed, graph) "
+                        "VALUES (?,1,'journey',?,?,0,'[]',0,?)",
+                        (pid, pid, dims[pid], json.dumps({"questions": [], "nodes": [{"cites": [{"key": pid}]}]})))
+            v = np.zeros(4, dtype=np.int8)
+            v[dims[pid]] = 127
+            con.execute("INSERT INTO pathway_vectors(pathway_id, kind, text, scale, vec) VALUES (?,?,?,?,?)",
+                        (pid, "title", pid, 1 / 127, v.tobytes()))
+        table = {}
+
+        def q(text, a, b):
+            table[text] = np.array([a, b, 0, 0], dtype=np.float32)
+            return text
+        gold = {"positives": [
+            {"id": "d1", "q": q("strong ten", 0.99, 0.80), "pathway": "P10", "split": "dev"},
+            {"id": "d2", "q": q("medium ten", 0.93, 0.80), "pathway": "P10", "split": "dev"},
+            {"id": "d3", "q": q("strong eighteen", 0.70, 0.985), "pathway": "P18", "split": "dev"},
+            {"id": "h1", "q": q("held ten", 0.60, 0.20), "pathway": "P10", "split": "holdout"}],
+            "negatives": [{"id": "n1", "q": q("off topic", 0.85, 0.84), "split": "dev"}]}
+        v1 = {"positives": [{"q": q("v1 near ten", 0.955, 0.70), "expected": ["X"], "split": "dev"},
+                            {"q": q("v1 on ten", 0.96, 0.10), "expected": ["P10"], "split": "dev"}]}
+        tmp = Path(tempfile.mkdtemp())
+        (tmp / "g.json").write_text(json.dumps(gold))
+        (tmp / "v.json").write_text(json.dumps(v1))
+        cfg = PW.calibrate(con, lambda t: table[t], tmp / "g.json", tmp / "v.json")
+        r = {k: cfg[k] for k in ("threshold", "margin", "employer_bar", "open_threshold", "open_margin")}
+        # v1 "near ten" (0.955, unrelated): with 2 v1 rows the 5% cap allows none, so the card threshold sits above it
+        # (losing d2 at 0.93); the cut points 0.9575 and 0.9725 both route d1 and d3 -> their middle
+        self.assertEqual(r["threshold"], 0.965)
+        self.assertEqual(r["open_threshold"], 0.9725)
+        self.assertGreaterEqual(r["margin"], 0.012)
+        self.assertGreaterEqual(r["open_threshold"], r["threshold"])
+        self.assertGreaterEqual(r["open_margin"], 0.03)
+        self.assertEqual(PW.route_tier("strong ten", {"P10": 0.99, "P18": 0.80}, r)[:2], ("P10", "open"))
+        self.assertEqual(PW.route_tier("strong eighteen", {"P10": 0.70, "P18": 0.985}, r)[:2], ("P18", "open"))
+        self.assertEqual(cfg["holdout_routing"]["n"], 1)  # scored, never chosen on
+        self.assertEqual(cfg["v1_dev"]["card_wrong"] + cfg["v1_dev"]["open_wrong"], 0)
+        stored = json.loads(con.execute("SELECT value FROM meta WHERE key='pathway_routing'").fetchone()[0])
+        self.assertEqual(stored["open_threshold"], r["open_threshold"])
+        con.close()
 
 
 @unittest.skipUnless(PACK.exists(), "needs a built pack (build/pack/corpus.sqlite)")
