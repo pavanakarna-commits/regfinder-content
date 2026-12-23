@@ -313,3 +313,39 @@ Each checker was mutation-tested.
 | Composed words (cap 200) | P12 155, P19 155, P24 157/148, P28 124/150, P26 76/76. These match RESPONSE.md. |
 | P26 graph | Edges into `A`: only `S24/M0 → A`, and `A`'s only predecessor is S24/M0 in both views. Out of `A`: the 10 S04 roots. `S04/O1` is `optional: true`, with edges `S04/M0 → S04/O1 → S04/L4`. The 24 embedded S24 nodes match P24 v5 exactly. |
 | Gold set (`PATHWAY-GOLD.md` @ `e0b85e6`) | The expected graphs for P01, P12, P19, P24, P26 and P28 match: version headers (v6, v5, v5, v5, v6, v6), node counts, ids and order, kinds, basis tags, `optional`, cites, `anyOf` and flags. All 36 positive rows have their must-cites shown, with chip and basis applied. The must-not-cites of PG-004, PG-006 and PG-072 are trimmed. `extract_pathway_gold.py` regenerates an identical fixture. |
+
+---
+
+# Re-sign 4: P19 v6 (content `234eac6`)
+
+- **QA:** studio QA (qa-engineer agent). **Date:** 2026-12-23. **Pack:** 14, read-only (MD5 `55528d80…` unchanged).
+- **Inputs:** `content/pathways-m2a` @ `234eac6`, pulled. Gold and pipeline from app `origin/wip/m2a` @ `ba8db2d`. Both were in temporary detached worktrees, now removed.
+- **Diff check:** `17cb36a..234eac6` changes only P19's `I5` summary (the exact RS3-P19-1 text), its `version` (6) and its review string, plus RESPONSE.md. No span, cite, label, edge or flag changed.
+
+**Verdict: P19 v6 PASS, signed.** The check block now reads `{"by": "studio QA", "at": "2026-12-23", "packVersion": 14, "cfiReviewed": false}`.
+
+- **I5 is correct against 61.57(d)(3).** It names five groups:
+  - (i) an examiner;
+  - (iv) an authorized instructor;
+  - (iii) "certain company check pilots", where "certain" hedges the authorized-operator and both-employees conditions;
+  - (ii) "U.S. military check pilots for U.S. service members", which states both U.S. conditions;
+  - (v) "others the FAA approves".
+  
+  No qualifier is dropped.
+- **The composed P19 summary (157 words, cap 200) reads correctly in order:**
+  - I1: currency, "actual or simulated".
+  - I1b: tracking.
+  - I2: devices count for currency.
+  - I3: only an IPC after six more months.
+  - I4: IPC only in a category-appropriate aircraft, FFS or FTD.
+  - I5: who may give the IPC.
+  - I6: no IFR as PIC once lapsed; catch up in a device or in simulated instrument flight with a qualified safety pilot.
+  
+  No sentence contradicts or widens another.
+- **Mechanics:**
+  - `pipeline/pathways.py check` (`ba8db2d`): **0 errors**, 14 pathways, 702 spans, exit 0. After signing, no "check.at missing" warning remains.
+  - My exact-substring span checker: **512/512** in all 14 files. A mutation of the I5 (d)(3)(ii) span is caught.
+  - P19 graph: 7 nodes, 6 edges, acyclic, connected; every summary and label number is grounded.
+  - Gold: the P19 expected graph (v6, 7 nodes, cites, flags) matches; the 6 P19 rows (PG-061 to PG-066) have their must-cites; `extract_pathway_gold.py` regenerates an identical fixture. All 14 gold version headers match the files.
+
+**Check blocks: all 14 pathways now carry one** (P01, P02, P03, P04, P10, P12, P13, P18, P19, P24, P26, P27, P28, P29). The non-gating notes N2 and N4–N7 remain for the next content revision.
