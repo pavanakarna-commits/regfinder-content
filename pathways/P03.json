@@ -200,9 +200,9 @@
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
   },
   "check": {
-    "by": null,
-    "at": null,
-    "packVersion": null,
+    "by": "studio QA",
+    "at": "2026-12-23",
+    "packVersion": 14,
     "cfiReviewed": false
   }
 }
