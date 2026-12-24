@@ -859,11 +859,15 @@ OUT_OF_SCOPE_RULES = [  # (rule, pattern), first match wins; same list in Swift 
                       r"first officer|airline) (?:pay|salary|salaries)\b|\bpay (?:scale|rates?)\b|\bpays? (?:pilots|"
                       r"first officers|captains)\b|\bhow much (?:do|does|will) .{0,40}\bmake\b|\bsalary\b|"
                       r"\binterview\b|\b(?:four-year|college) degree\b|\b(?:delta air ?lines|united airlines|"
-                      r"american airlines|southwest airlines|alaska airlines|spirit airlines|frontier airlines|"
-                      r"hawaiian airlines|piedmont airlines|psa airlines|sun country airlines|republic airways|"
-                      r"endeavor air|envoy air|ups airlines|jetblue|skywest|fedex|netjets|allegiant|"
-                      r"(?<!class )(?<!taxiway )(?:delta|united|southwest|spirit|frontier|republic|"
-                      r"envoy))(?:'s)? (?:requires?|wants?|looks? for|expects?|minimums|requirements)\b"),
+                      r"american airlines|american eagle|southwest airlines|alaska airlines|spirit airlines|"
+                      r"frontier airlines|hawaiian airlines|piedmont airlines|psa airlines|sun country airlines|"
+                      r"republic airways|endeavor air|envoy air|ups airlines|jetblue|skywest|fedex|netjets|"
+                      r"allegiant)(?:'s)? (?:requires?|wants?|looks? for|expects?|minimums|requirements)\b|"
+                      r"^(?!.*\b(?:class (?:[a-g]|alpha|bravo|charlie|delta|echo|golf)|airspace|ceilings?|vfr|radio|"
+                      r"alpha|bravo|charlie|echo|foxtrot)\b).*\b(?:(?:united|southwest|spirit|frontier|republic|"
+                      r"envoy)(?:'s)? (?:requires?|wants?|looks? for|expects?|minimums|requirements)|"
+                      r"delta's (?:requires?|wants?|looks? for|expects?|minimums|requirements)|delta (?:requires?|"
+                      r"wants?|looks? for|expects?))\b"),
     # Material that isn't in the corpus: guidance and testing material (ACS/PTS, ACs, 8900.1, interpretations, test prep,
     # handbooks, oral exams), apps, and other transport modes (QA BUG-66). "knowledge test" alone is regulatory, and so
     # are the oral as part of the practical test, a CDL for BasicMed and a truck-towed glider (QA BUG-75).
@@ -883,18 +887,27 @@ OUT_OF_SCOPE_RULES = [  # (rule, pattern), first match wins; same list in Swift 
     # pilot to Delta" still gets its chart. Checked last: hiring wording above wins. Airline names only as airline names
     # (QA BUG-72): full names, "<name> pilots", or a bare name after employer wording ("fly for", "pilot at/to", "like"),
     # never "United States", "American registered", "delta wing", "run-ups", "Hawaiian islands", "Piedmont Triad".
-    ("employerNamed", r"\b(?:delta air ?lines|united airlines|american airlines|southwest airlines|alaska airlines|"
-                      r"spirit airlines|frontier airlines|hawaiian airlines|piedmont airlines|psa airlines|"
-                      r"sun country airlines|republic airways|endeavor air|envoy air|ups airlines|jetblue|skywest|"
-                      r"fedex|netjets|allegiant)\b|\b(?:delta|united|southwest|spirit|frontier|ups) (?:pilots?|"
-                      r"captains?|first officers?)\b|\b(?:delta|united|southwest|spirit|frontier|republic|envoy)'s\b|"
-                      r"\b(?:(?:fly|flying|flies|flew|work|working|works|worked) (?:for|at)|(?:pilots?|captains?|"
-                      r"first officers?|jobs?|careers?|positions?) (?:at|for|with|to)|hired (?:at|by)|(?:apply|"
-                      r"applying|applied) (?:to|at|for)|joins?|joining|(?:get|getting|go|going|move|moving|switch|"
-                      r"switching|transition|transitioning|path|pathway|route) (?:to|into)|like|such as) (?:delta|"
-                      r"united|american|southwest|spirit|frontier|republic|envoy|ups|sun country)\b(?! (?:states|"
-                      r"kingdom|nations|arab|wings?|airspace|islands?|airports?|soil|territory|citizens?|citizenship|"
-                      r"registered|registry|made|built|aircraft|licen[cs]es?|certificates?|of)\b)"),
+    # Pilots say "Delta" for Class D (QA BUG-77): with class letters, airspace, ceiling, VFR, radio or a phonetic letter
+    # in the question a bare name is never an airline, nor before a place ("Delta Junction", "Southwest Florida
+    # International"); "American" counts only at the end of a clause ("to American", "American as a first officer").
+    ("employerNamed", r"\b(?:delta air ?lines|united airlines|american airlines|american eagle|southwest airlines|"
+                      r"alaska airlines|spirit airlines|frontier airlines|hawaiian airlines|piedmont airlines|"
+                      r"psa airlines|sun country airlines|republic airways|endeavor air|envoy air|ups airlines|"
+                      r"jetblue|skywest|fedex|netjets|allegiant)\b|^(?!.*\b(?:class (?:[a-g]|alpha|bravo|charlie|"
+                      r"delta|echo|golf)|airspace|ceilings?|vfr|radio|alpha|bravo|charlie|echo|"
+                      r"foxtrot)\b).*\b(?:(?:delta|united|southwest|spirit|frontier|ups) (?:pilots?|captains?|"
+                      r"first officers?)\b|(?:delta|united|southwest|spirit|frontier|republic|envoy)'s\b|(?:(?:fly|"
+                      r"flying|flies|flew|work|working|works|worked) (?:for|at)|(?:pilots?|captains?|first officers?|"
+                      r"jobs?|careers?|positions?) (?:at|for|with|to)|hired (?:at|by)|(?:apply|applying|"
+                      r"applied) (?:to|at|for)|joins?|joining|(?:get|getting|go|going|move|moving|switch|switching|"
+                      r"transition|transitioning|path|pathway|route) to|like|such as) (?:(?:delta|united|southwest|"
+                      r"spirit|frontier|republic|envoy|ups|sun country)\b(?! (?:states|kingdom|nations|arab|wings?|"
+                      r"airspace|islands?|airports?|soil|territory|citizens?|citizenship|registered|registry|made|"
+                      r"built|aircraft|licen[cs]es?|certificates?|of|junction|international|regional|municipal|county|"
+                      r"field|airfield|executive|florida|georgia|oregon|texas|arizona|alaska|samoa|class|area|"
+                      r"ceilings?|requirements?|rules|minimums|weather|tower|approach|corridor|transition)\b)|"
+                      r"american(?=\s*(?:$|[,.?!;:)])|\s+(?:and|or|as|after|someday|one day|eventually|but|so|if|when|"
+                      r"now|soon|later|next|what|how|which|do|does|can|should|is)\b)))"),
 ]
 
 

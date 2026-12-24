@@ -346,8 +346,8 @@ class TrainingBasis(unittest.TestCase):
         self.assertTrue(any("basis must be one of" in e for e in run(s2).errors))
 
 
-# BEGIN OOS_PROBES (QA BUG-71 journeys, BUG-72 ordinary words, BUG-75 keywords): the same list, in the same order, is
-# Tests/PathwayTests.swift outOfScopeProbes. (expected rule or None, question)
+# BEGIN OOS_PROBES (QA BUG-71 journeys, BUG-72/77 ordinary words and airspace, BUG-75 keywords): the same list, in
+# the same order, is Tests/PathwayTests.swift outOfScopeProbes. (expected rule or None, question)
 OOS_PROBES = [
     ("employerNamed", "military helicopter pilot to Delta"),
     ("employerNamed", "military helicopter pilot to delta"),
@@ -414,6 +414,49 @@ OOS_PROBES = [
     ("notInCorpus", "How do I get a CDL?"),
     ("notInCorpus", "train conductor certification steps"),
     ("notInCorpus", "What does the PHAK say about density altitude?"),
+    (None, "What is class Delta's ceiling?"),
+    (None, "What are the Delta requirements for VFR?"),
+    (None, "What are the Charlie and Delta requirements?"),
+    (None, "Do I need two-way radio in airspace like Delta or Charlie?"),
+    (None, "What are the rules for flying at Delta Junction?"),
+    (None, "What are the rules for flying at Southwest Florida International?"),
+    (None, "Can I go to American Samoa on a US private pilot certificate?"),
+    (None, "When moving into Delta from class E, do I need to call the tower?"),
+    (None, "Can I work for American companies abroad with an FAA certificate?"),
+    (None, "What are the Delta minimums?"),
+    (None, "Delta weather minimums for a student pilot"),
+    (None, "Can I fly out of Delta without talking to the tower?"),
+    (None, "What's the difference between Bravo, Charlie, Delta and Echo?"),
+    (None, "Can a student pilot fly into Delta?"),
+    (None, "Is a transponder required in Delta?"),
+    (None, "How high does Delta go?"),
+    (None, "Do I need a radio to fly into delta?"),
+    (None, "Can I fly VFR to Delta Regional Airport at night?"),
+    (None, "What are the rules for flying to Southwest Oregon Regional?"),
+    (None, "Can I fly to Delta County Airport without a medical?"),
+    (None, "Can a private pilot work for American flight schools as a ferry pilot?"),
+    (None, "Can I go to American airports with a foreign license?"),
+    (None, "Do I need an instrument rating to fly in American airspace?"),
+    (None, "What is the ceiling of class Delta airspace?"),
+    (None, "Do I need permission to fly through Delta airspace?"),
+    (None, "How do I get a clearance to transition to Delta from class E?"),
+    (None, "Is Delta's ceiling 2,500 feet AGL?"),
+    ("employerNamed", "ex-military helicopter pilot wants to become a Delta pilot"),
+    ("employerNamed", "military helicopter pilot to American"),
+    ("employerNamed", "ex-Army helicopter pilot dreams of flying for united"),
+    ("employerNamed", "military helicopter pilot to Delta, what do I need?"),
+    ("employerNamed", "military helicopter pilot hoping to fly for American Eagle"),
+    ("employerNamed", "Can a military helicopter pilot go to American as a first officer?"),
+    ("employerNamed", "Army helo pilot transitioning to Delta someday"),
+    ("airlineHiring", "What are Delta's requirements for new pilots?"),
+    ("airlineHiring", "what does Delta require?"),
+    (None, "What are the Frontier airspace rules near the border?"),
+    (None, "Can I land at Republic Airport in Farmingdale without a clearance?"),
+    (None, "Does the spirit of the 91.103 rule apply to local flights?"),
+    (None, "Can I log PIC in a Piper Delta?"),
+    (None, "Can I transition to Delta airspace without a clearance?"),
+    (None, "Can a private pilot make UPS deliveries for free?"),
+    (None, "Does a United States citizen need a passport to fly to Canada?"),
 ]
 # END OOS_PROBES
 
