@@ -7,6 +7,7 @@ Gates
  G4 exact text       per CFR section: all text in the RAW XML section (minus HEAD and tables) == the DB blocks
                      (whitespace-insensitive). Per AIM paragraph / P/CG term: parsed source text == DB blocks.
                      Every table cell == source cell. chunk.text == "\n".join(its blocks) (NFR-6 pipeline side).
+                     Every top-level AIM / P/CG source <table> is a parsed table (count).
  G5 table headers    every table whose source declares a header row has header text, or is listed in qa_baseline.json with a reason
  G6 figures          every source image (figures, inline symbols, table-cell images) is referenced by the pack and exists
  G7 cross-refs       in-corpus reference resolution >= baseline; AIM links whose text is a paragraph number resolve to
@@ -183,10 +184,14 @@ def main() -> int:
             return [[(c["t"], c["h"], c["cs"], c["rs"], [o for o, _ in c.get("im", [])]) for c in r] for r in rows]
         cell_fail = sum(1 for a, b in zip(db_cells, parsed_cells) if texts(a) != texts(b))
     allowed = set(base.get("exact_text_known", {}))
+    am = C.read_json(C.REPORTS / "aim_metrics.json")
+    aim_tables = (am.get("tables"), am.get("tables_in_source"))
+    pcg_tables = (am.get("pcg_tables"), am.get("pcg_tables_in_source"))
     gate("G4_exact_text", not (set(cfr_fail) - allowed) and not (set(aim_fail) - allowed) and not (set(pcg_fail) - allowed)
-         and not chunk_fail and cell_fail == 0,
+         and not chunk_fail and cell_fail == 0 and aim_tables[0] == aim_tables[1] and pcg_tables[0] == pcg_tables[1],
          cfr_checked=sum(1 for k in db_blocks if " CFR " in k), cfr_fail=cfr_fail[:10], aim_fail=aim_fail[:10],
-         pcg_fail=pcg_fail[:10], chunk_text_fail=chunk_fail[:10], table_cell_fail=cell_fail)
+         pcg_fail=pcg_fail[:10], chunk_text_fail=chunk_fail[:10], table_cell_fail=cell_fail,
+         aim_tables_parsed_vs_source=list(aim_tables), pcg_tables_parsed_vs_source=list(pcg_tables))
 
     # A table whose source declares header rows (thead / th) must have header text. Tables the source publishes
     # without any header row (fee schedules, code/definition lists, layout tables) are counted, not failed.

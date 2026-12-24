@@ -224,8 +224,11 @@ class Unit:
         out: list = []
         run: list = []
         for sub in container.children:
+            # a wrapper div around a list/table/box (12/24/2026 edition: <div class="p"><ol>… inside a NOTE, AIM 4-4-14)
+            # is structural too, or rich() would skip the list inside it and its text would be lost
             structural = isinstance(sub, Tag) and (sub.name in SKIP_IN_TEXT or
-                                                   (sub.name == "div" and "table-scroll-box" in (sub.get("class") or [])))
+                                                   (sub.name == "div" and ("table-scroll-box" in (sub.get("class") or [])
+                                                                           or sub.find(list(SKIP_IN_TEXT)) is not None)))
             if structural:
                 if run:
                     out.append(run)
@@ -278,9 +281,19 @@ class Unit:
             self.add(path, "table", None, "", level, text_triplet=("", [], []), table_index=len(self.tables) - 1)
         elif ch.name == "figure":
             f = parse_figure(ch, page_url)
-            self.figures.append(f)
-            cap = (f["number"] + " " + f["title"]).strip()
-            self.add(path, "figure", None, "", level, text_triplet=(cap, [], []), figure_index=len(self.figures) - 1)
+            tables = [t for t in ch.find_all("table") if t.find_parent("table") is None]
+            if f["srcs"] or not tables:
+                self.figures.append(f)
+                cap = (f["number"] + " " + f["title"]).strip()
+                self.add(path, "figure", None, "", level, text_triplet=(cap, [], []), figure_index=len(self.figures) - 1)
+            # from the 12/24/2026 edition some figures are printed as HTML tables (FIG 5-4-12, FIG 7-3-1): keep every
+            # table as a table (verbatim cells), captioned with the figure's number and title
+            for tb in tables:
+                t = parse_table(tb)
+                t["number"] = t["number"] or f["number"]
+                t["title"] = t["title"] or f["title"]
+                self.tables.append(t)
+                self.add(path, "table", None, "", level, text_triplet=("", [], []), table_index=len(self.tables) - 1)
         elif ch.name == "div" and ("table-scroll-box" in cls or ch.find(["table", "figure", "ol", "ul", "aside"])):
             for sub in ch.children:
                 if isinstance(sub, Tag):
@@ -301,6 +314,14 @@ class Unit:
         return {"key": self.key, **self.meta, "blocks": self.blocks, "tables": self.tables, "figures": self.figures}
 
 
+def table_caption(el: Tag) -> bool:
+    """The figcaption of a figure printed as a table (no image): it becomes that table's caption, and table captions
+    are not running text."""
+    if el.name != "figcaption" or el.parent is None or el.parent.name != "figure":
+        return False
+    return el.parent.find("img") is None and el.parent.find("table") is not None
+
+
 def source_text(els: list[Tag]) -> str:
     """Independent extraction for the exact-text gate: every text node under the elements except inside
     tables, figure images (captions count) and the CSS-generated list labels (not in the HTML at all)."""
@@ -309,7 +330,7 @@ def source_text(els: list[Tag]) -> str:
         for s in el.find_all(string=True) if isinstance(el, Tag) else [el]:
             if type(s).__name__ in ("Comment", "Doctype"):
                 continue
-            if any(p.name == "table" or HIDDEN & set(p.get("class") or []) for p in s.parents):
+            if any(p.name == "table" or HIDDEN & set(p.get("class") or []) or table_caption(p) for p in s.parents):
                 continue
             bits.append(str(s))
     return "".join(bits)
@@ -420,6 +441,16 @@ def parse_pcg(pages: list[dict]) -> list[dict]:
     return out
 
 
+def source_tables(pages: list[dict]) -> int:
+    """Top-level <table> elements in the content area of the given raw pages."""
+    n = 0
+    for pg in pages:
+        soup = BeautifulSoup((C.DATA / "aim" / "raw" / pg["file"]).read_text(encoding="utf-8"), "lxml")
+        root = soup.find("article") or soup.find("main") or soup.body
+        n += sum(1 for t in root.find_all("table") if t.find_parent("table") is None)
+    return n
+
+
 def main() -> None:
     src = C.read_json(C.DATA / "sources.json")["aim"]
     paras = []
@@ -444,7 +475,11 @@ def main() -> None:
                                                               if t["rows"] and not any(c["t"] for c in t["rows"][0])),
          "figures": sum(len(p["figures"]) for p in paras), "links": dict(links),
          "pcg_terms": len(pcg), "pcg_duplicates": [t["key"] for t in pcg if re.search(r" \(\d+\)$", t["key"])],
-         "preamble_chars": sum(len(p.get("preamble_text", "")) for p in paras)}
+         "preamble_chars": sum(len(p.get("preamble_text", "")) for p in paras),
+         # completeness (QA G4): every top-level <table> of the source pages is a parsed table. Table text is excluded
+         # from source_text, so a table the parser never reached would otherwise vanish without failing any gate.
+         "tables_in_source": source_tables(src["aim_pages"]), "pcg_tables": sum(len(t["tables"]) for t in pcg),
+         "pcg_tables_in_source": source_tables(src["pcg_pages"])}
     C.write_json(C.REPORTS / "aim_metrics.json", m)
     print(m)
 
