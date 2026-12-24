@@ -364,6 +364,22 @@ class RouterReference(unittest.TestCase):
             self.assertIsNone(PW.out_of_scope(q), q)
         self.assertEqual(PW.out_of_scope("is the ATP CTP at ATP Flight School good?"), "airlineHiring")
         self.assertEqual(PW.out_of_scope("what's on the CFI FOI oral, learning theory questions"), "notInCorpus")
+        # QA BUG-71: a bare employer name is its own rule (routed as usual); hiring wording still wins
+        for q in ["military helicopter pilot to Delta", "military helicopter pilot wants to fly for Delta",
+                  "I'm a military helicopter pilot and want to fly for an airline like Delta"]:
+            self.assertEqual(PW.out_of_scope(q), "employerNamed", q)
+        for q in ["does Delta hire pilots with 1000 hours", "Republic Airways pilot interview", "What are Delta's hiring minimums?",
+                  "Which airline pays pilots the most?", "How much do regional airline first officers make?",
+                  "Is Republic Airways hiring pilots right now?", "what does Delta require?"]:
+            self.assertEqual(PW.out_of_scope(q), "airlineHiring", q)
+        # QA BUG-66: handbooks, apps, oral exams, other transport modes; not the POH
+        for q in ["What does the PHAK say about density altitude?", "What does the Airplane Flying Handbook say about crosswind landings?",
+                  "How do I log a flight in ForeFlight?", "What is on the private pilot oral exam?",
+                  "What questions are on the private pilot written test?", "train conductor certification steps",
+                  "how do I get a commercial driver's license for trucks"]:
+            self.assertEqual(PW.out_of_scope(q), "notInCorpus", q)
+        for q in ["Do I need to carry the pilot operating handbook?", "Can I fly as a sport pilot with a driver's license?"]:
+            self.assertIsNone(PW.out_of_scope(q), q)
 
     def test_route_threshold_and_margin(self):
         self.assertEqual(PW.route({"P10": 0.95, "P18": 0.90}, 0.92, 0.01), ("P10", []))
@@ -380,6 +396,10 @@ class RouterReference(unittest.TestCase):
         # employer questions: below the bar no chart at all, at the bar the tiers apply
         self.assertEqual(PW.route_tier("how do I get hired at Delta", {"P29": 0.97, "P28": 0.90}, r)[:2], (None, None))
         self.assertEqual(PW.route_tier("how do I get hired at Delta", {"P29": 0.995, "P28": 0.90}, r)[:2], ("P29", "open"))
+        # an employer only named: the usual tiers, with the hiring rule reported alongside (QA BUG-71)
+        self.assertEqual(PW.route_tier("military helicopter pilot to Delta", {"P27": 0.95, "P24": 0.85}, r),
+                         ("P27", "open", [], "employerNamed"))
+        self.assertEqual(PW.route_tier("military helicopter pilot to Delta", {"P27": 0.92, "P24": 0.85}, r)[:2], ("P27", "card"))
         # no open tier in the pack (older calibration): cards only
         self.assertEqual(PW.route_tier(q, {"P10": 0.99, "P18": 0.80}, {"threshold": 0.88, "margin": 0.012})[:2], ("P10", "card"))
 
@@ -434,6 +454,14 @@ class RouterReference(unittest.TestCase):
         self.assertEqual(cfg["v1_dev"]["card_wrong"] + cfg["v1_dev"]["open_wrong"], 0)
         stored = json.loads(con.execute("SELECT value FROM meta WHERE key='pathway_routing'").fetchone()[0])
         self.assertEqual(stored["open_threshold"], r["open_threshold"])
+        # keep: the rebuilt pack's thresholds stay when still optimal on dev (0.96 routes d1 and d3 too) ...
+        kept = PW.calibrate(con, lambda t: table[t], tmp / "g.json", tmp / "v.json",
+                            keep={"threshold": 0.96, "margin": r["margin"], "open_threshold": 0.975, "open_margin": r["open_margin"]})
+        self.assertEqual((kept["threshold"], kept["open_threshold"]), (0.96, 0.975))
+        # ... and are replaced when they would break a gate (0.95 matches the unrelated v1 "near ten")
+        moved = PW.calibrate(con, lambda t: table[t], tmp / "g.json", tmp / "v.json",
+                             keep={"threshold": 0.95, "margin": r["margin"], "open_threshold": 0.95, "open_margin": r["open_margin"]})
+        self.assertEqual((moved["threshold"], moved["open_threshold"]), (0.965, 0.9725))
         con.close()
 
 

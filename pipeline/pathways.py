@@ -846,29 +846,43 @@ START_RULES = [  # (level, pattern) — first match wins; same list in Sources/S
     ("private", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:private|ppl)\b"),
     ("student", r"\b(?:i'?m an?|i am an?|as an?) student\b|\bstudent pilot certificate\b|\bjust soloed\b|\bstudent (?:pilot )?(?:who )?(?:just )?soloed\b"),
 ]
-OUT_OF_SCOPE_RULES = [  # (fixed text, pattern), first match wins; same list in Swift (PathwayRouter.outOfScopeRules)
-    # Clearly matching questions only (QA BUG-56): "for hire", "pay for the fuel", "flight school" alone are regulatory.
-    # Employer / school questions (SPEC-2 J11): airline hiring isn't regulation.
-    ("airlineHiring", r"\b(?:delta|united airlines|american airlines|southwest|jetblue|alaska airlines|spirit|"
-                     r"frontier|fedex|ups|skywest|envoy|republic|endeavor|piedmont|psa|allegiant|sun country|"
-                     r"hawaiian|netjets)\b|\b(?:at|does|do|for|join|to) (?:united|american)\b|\b(?:get|gets|"
-                     r"getting|got|be|being) hired\b|\bhiring (?:minimums|requirements|process|standards|"
-                     r"criteria)\b|\b(?:airlines?|regionals?|majors?|carriers?) (?:are |is )?hiring\b|\bhire (?:me|"
-                     r"pilots)\b|\bnew hires?\b|\bairline(?:'s|s)? (?:minimums|requirements|requires?|want|have)\b|"
-                     r"\b(?:best|which|good|top|cheapest|choose|choosing|pick|picking) (?:an? |"
-                     r"the )?flight schools?\b|\bflight schools? (?:costs?|prices?|reviews?|rankings?|good|"
-                     r"any good|worth it|reputable)\b|\bcadet programs?\b|\b(?:starting|first[- ]year|pilot|"
-                     r"captain|first officer|airline) (?:pay|salary|salaries)\b|\bpay (?:scale|rates?)\b|"
-                     r"\bsalary\b|\binterview\b|\b(?:four-year|college) degree\b"),
-    # guidance and testing material that isn't in the corpus (ACS/PTS, ACs, Order 8900.1, interpretations, test prep);
-    # "knowledge test" alone is regulatory (61.35, 61.39)
+OUT_OF_SCOPE_RULES = [  # (rule, pattern), first match wins; same list in Swift (PathwayRouter.outOfScopeRules)
+    # Hiring / pay / school questions (SPEC-2 J11): the hiring line, and a chart only at or above employer_bar. Clearly
+    # matching wording only (QA BUG-56): "for hire", "pay for the fuel", "flight school" alone are regulatory.
+    ("airlineHiring", r"\b(?:get|gets|getting|got|be|being) hired\b|\bhiring (?:minimums|requirements|process|"
+                      r"standards|criteria)\b|\b(?:airlines?|regionals?|majors?|carriers?) (?:are |is )?hiring\b|"
+                      r"\bhir(?:e|es|ing) (?:me|pilots|first officers|captains|cfis)\b|\b(?:is|"
+                      r"are) .{0,30}\bhiring\b|\bnew hires?\b|\b(?:at|upon) hire\b|\bairline(?:'s|s)? (?:minimums|"
+                      r"requirements|requires?|want|have)\b|\b(?:best|which|good|top|cheapest|choose|choosing|pick|"
+                      r"picking) (?:an? |the )?flight schools?\b|\bflight schools? (?:costs?|prices?|reviews?|"
+                      r"rankings?|good|any good|worth it|reputable)\b|\bcadet programs?\b|\b(?:starting|"
+                      r"first[- ]year|pilot|captain|first officer|airline) (?:pay|salary|salaries)\b|\bpay (?:scale|"
+                      r"rates?)\b|\bpays? (?:pilots|first officers|captains)\b|\bhow much (?:do|does|"
+                      r"will) .{0,40}\bmake\b|\bsalary\b|\binterview\b|\b(?:four-year|college) degree\b|\b(?:delta|"
+                      r"united airlines|american airlines|southwest|jetblue|alaska airlines|spirit airlines|"
+                      r"frontier airlines|fedex|ups|skywest|envoy|republic airways|endeavor|piedmont|psa|allegiant|"
+                      r"sun country|hawaiian|netjets|united|american)(?:'s)? (?:requires?|wants?|looks? for|"
+                      r"expects?|minimums|requirements)\b"),
+    # Material that isn't in the corpus: guidance and testing material (ACS/PTS, ACs, 8900.1, interpretations, test prep,
+    # handbooks, oral exams), apps, and other transport modes (QA BUG-66). "knowledge test" alone is regulatory.
     ("notInCorpus", r"\bacs\b|airman certification standards?|\bpts\b|practical test standards|\bac \d{2,3}-\d|"
-                   r"advisory circular|\border 8900|\b8900\.1\b|chief counsel|\b(?:legal|faa) interpretations?\b|"
-                   r"\binterpretation letters?\b|\binterpretations? (?:say|says|said)\b|\bfoi (?:oral|content|"
-                   r"topics|study|book|questions|material)\b|\blearning theory\b|"
-                   r"fundamentals of instructing (?:content|topics|book|handbook)|\b(?:knowledge|"
-                   r"written) (?:test|exam) (?:questions|answers|topics|content|study|prep|bank)\b|"
-                   r"\bquestion bank\b|\btest prep\b|passing score|\btask list\b"),
+                    r"advisory circular|\border 8900|\b8900\.1\b|chief counsel|\b(?:legal|faa) interpretations?\b|"
+                    r"\binterpretation letters?\b|\binterpretations? (?:say|says|said)\b|\bfoi (?:oral|content|"
+                    r"topics|study|book|questions|material)\b|\blearning theory\b|"
+                    r"fundamentals of instructing (?:content|topics|book|handbook)|\b(?:knowledge|"
+                    r"written) (?:test|exam) (?:questions|answers|topics|content|study|prep|bank)\b|"
+                    r"\bquestion bank\b|\bquestions (?:are )?(?:on|in) the\b.{0,40}\b(?:written|knowledge|oral)\b|"
+                    r"\boral (?:exam|test)\b|\btest prep\b|passing score|\btask list\b|\bphak\b|"
+                    r"pilot's handbook of aeronautical knowledge|\bafh\b|"
+                    r"(?<!operating )(?<!owner's )\bhandbooks?\b|\bforeflight\b|\bgarmin pilot\b|\bmyflightbook\b|"
+                    r"\blogten\b|\bfltplan\b|\btrain conductors?\b|\brailroads?\b|\blocomotives?\b|\bcdl\b|"
+                    r"\bcommercial driver's licen[cs]e\b|\btrucks?\b|\btrucking\b"),
+    # An employer only named (QA BUG-71): the hiring line alongside, the normal tiers apply, so "military helicopter
+    # pilot to Delta" still gets its chart. Checked last: hiring wording above wins.
+    ("employerNamed", r"\b(?:delta|united airlines|american airlines|southwest|jetblue|alaska airlines|"
+                      r"spirit airlines|frontier airlines|fedex|ups|skywest|envoy|republic airways|endeavor|"
+                      r"piedmont|psa|allegiant|sun country|hawaiian|netjets)\b|\b(?:at|does|do|for|join|to|"
+                      r"like) (?:united|american|spirit|frontier|republic)\b"),
 ]
 
 
@@ -903,8 +917,9 @@ def route(scores: dict[str, float], threshold: float, margin: float) -> tuple[st
 def route_question(question: str, scores: dict[str, float], routing: dict) -> tuple[str | None, list[str], str | None]:
     """The whole routing decision (SPEC-2 §6.1, J11), mirrored by the app's PathwayRouter.route(question:):
     - guidance/testing material that isn't in the corpus (ACS, ACs, 8900.1, interpretations): no chart, notInCorpus line;
-    - employer/school questions: the hiring line, and a chart only for a strong match (score >= employer_bar), so the
-      regulatory part of e.g. "military helicopter pilot to Delta" still gets its pathway;
+    - hiring/pay/school questions: the hiring line, and a chart only for a strong match (score >= employer_bar);
+    - an employer only named ("military helicopter pilot to Delta"): the hiring line alongside, threshold + margin as usual
+      (QA BUG-71);
     - otherwise threshold + margin."""
     oos = out_of_scope(question)
     if oos == "notInCorpus":
@@ -958,6 +973,7 @@ def embed_into(con: sqlite3.Connection, embed) -> int:
     return len(rows)
 
 
+NO_EMPLOYER_CHART = 1.01  # above any cosine score
 DEFAULT_ROUTING = {"employer_bar": 0.95, "threshold": 0.92, "margin": 0.012, "open_threshold": 0.98, "open_margin": 0.05}
 
 # Two tiers (Lead 2026-12-23, SPEC-2 §6.1), both calibrated on the dev splits only:
@@ -990,7 +1006,8 @@ def _leaks(con: sqlite3.Connection, rows: list[dict], at: float = 0.85) -> set[s
             if any(difflib.SequenceMatcher(None, norm(r["q"]), q).ratio() > at for q in qs)}
 
 
-def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_path: Path | None = None) -> dict:
+def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_path: Path | None = None,
+              keep: dict | None = None) -> dict:
     """The two routing tiers (SPEC-2 §6.1, §9) on the DEV splits only; defaults without a pathway gold set.
 
     Card tier (threshold, margin >= 0.012): at most CARD_V1_MAX of the v1 search gold dev questions may match a pathway
@@ -999,8 +1016,10 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
     Open tier (open_threshold >= threshold, open_margin >= 0.03): zero unrelated opens on the v1 dev questions, zero
     wrong opens on the pathway dev positives and zero opens on the dev negatives; within that, open as many dev
     positives as possible, then prefer the larger margin.
-    Both thresholds are the middle of the range that achieves the best result. Held-out rows are scored and reported,
-    never used to choose. Employer/school questions keep their bar (route_question)."""
+    Both thresholds are the middle of the range that achieves the best result, unless `keep` (the routing of the pack
+    being rebuilt) still achieves that best result and every gate: then its tier stays put, so a re-calibration that
+    doesn't need to move a threshold doesn't. Held-out rows are scored and reported, never used to choose.
+    Hiring questions keep their bar (route_question)."""
     cfg = dict(DEFAULT_ROUTING, calibrated_on="defaults (no pathway gold set)")
     ids = {r[0] for r in con.execute("SELECT id FROM pathways")}
     gold = json.loads(gold_path.read_text()) if gold_path and gold_path.exists() else None
@@ -1026,8 +1045,10 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
         def tiers(rows, r):
             return [(g, *route_tier(g["q"], sc, r)[:2]) for g, sc in rows]
 
+        # employer bar: just below the weakest dev positive the hiring rule fires on; none (the usual case since BUG-71
+        # moved bare employer names to their own rule) -> hiring questions never get a chart
         emp = [sc.get(g["pathway"], 0) for g, sc in dev_p if out_of_scope(g["q"]) == "airlineHiring"]
-        bar = round(min(emp) - 0.001, 4) if emp else DEFAULT_ROUTING["employer_bar"]
+        bar = round(min(emp) - 0.001, 4) if emp else NO_EMPLOYER_CHART
         tops = _cuts(max(sc.values()) for _, sc in dev_p + dev_n + dev_v if sc)
         if dev_p and tops:
             # 1. card tier
@@ -1044,6 +1065,12 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
                 best = max((v, mg) for mg, d in res.items() for v in d.values())
                 (want, mg) = best
                 thr = _midpoint([t for t, v in res[mg].items() if v == want])
+                if keep and keep.get("margin") == mg and "threshold" in keep:
+                    k = {"threshold": keep["threshold"], "margin": mg, "employer_bar": max(bar, keep["threshold"])}
+                    v1_ok = not dev_v or sum(unrelated(g, m) for g, m, _ in tiers(dev_v, k)) <= CARD_V1_MAX * len(dev_v)
+                    got = (sum(m == g["pathway"] for g, m, _ in tiers(dev_p, k)), sum(m is None for g, m, _ in tiers(dev_n, k)))
+                    if v1_ok and got == want:
+                        thr = keep["threshold"]
                 card = {"threshold": thr, "margin": mg, "employer_bar": max(bar, thr)}
             else:  # nothing meets the v1 cap: the strictest card
                 card = {"threshold": tops[-1], "margin": CARD_MARGINS[-1], "employer_bar": max(bar, tops[-1])}
@@ -1063,6 +1090,14 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
             best_o = max((v, om) for om, d in res_o.items() for v in d.values())
             ok, om = best_o
             ot = _midpoint([t for t, v in res_o[om].items() if v == ok])
+            if keep and keep.get("open_margin") == om and keep.get("open_threshold") is not None \
+                    and keep["open_threshold"] >= card["threshold"]:
+                r = dict(card, open_threshold=keep["open_threshold"], open_margin=om)
+                bad = sum(t == "open" and unrelated(g, m) for g, m, t in tiers(dev_v, r))
+                bad += sum(t == "open" and m != g["pathway"] for g, m, t in tiers(dev_p, r))
+                bad += sum(t == "open" for g, m, t in tiers(dev_n, r))
+                if not bad and sum(t == "open" and m == g["pathway"] for g, m, t in tiers(dev_p, r)) == ok:
+                    ot = keep["open_threshold"]
             cfg = dict(card, open_threshold=ot, open_margin=om,
                        calibrated_on="pathway + v1 gold dev splits: card <= 5% unrelated, open 0 unrelated")
 
