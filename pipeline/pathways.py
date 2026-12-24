@@ -851,38 +851,50 @@ OUT_OF_SCOPE_RULES = [  # (rule, pattern), first match wins; same list in Swift 
     # matching wording only (QA BUG-56): "for hire", "pay for the fuel", "flight school" alone are regulatory.
     ("airlineHiring", r"\b(?:get|gets|getting|got|be|being) hired\b|\bhiring (?:minimums|requirements|process|"
                       r"standards|criteria)\b|\b(?:airlines?|regionals?|majors?|carriers?) (?:are |is )?hiring\b|"
-                      r"\bhir(?:e|es|ing) (?:me|pilots|first officers|captains|cfis)\b|\b(?:is|"
-                      r"are) .{0,30}\bhiring\b|\bnew hires?\b|\b(?:at|upon) hire\b|\bairline(?:'s|s)? (?:minimums|"
-                      r"requirements|requires?|want|have)\b|\b(?:best|which|good|top|cheapest|choose|choosing|pick|"
-                      r"picking) (?:an? |the )?flight schools?\b|\bflight schools? (?:costs?|prices?|reviews?|"
-                      r"rankings?|good|any good|worth it|reputable)\b|\bcadet programs?\b|\b(?:starting|"
-                      r"first[- ]year|pilot|captain|first officer|airline) (?:pay|salary|salaries)\b|\bpay (?:scale|"
-                      r"rates?)\b|\bpays? (?:pilots|first officers|captains)\b|\bhow much (?:do|does|"
-                      r"will) .{0,40}\bmake\b|\bsalary\b|\binterview\b|\b(?:four-year|college) degree\b|\b(?:delta|"
-                      r"united airlines|american airlines|southwest|jetblue|alaska airlines|spirit airlines|"
-                      r"frontier airlines|fedex|ups|skywest|envoy|republic airways|endeavor|piedmont|psa|allegiant|"
-                      r"sun country|hawaiian|netjets|united|american)(?:'s)? (?:requires?|wants?|looks? for|"
-                      r"expects?|minimums|requirements)\b"),
+                      r"\bhir(?:e|es|ing) (?:me|pilots|first officers|captains|cfis)\b|\b(?:is|are) .{0,30}\bhiring\b|"
+                      r"\bnew hires?\b|\b(?:at|upon) hire\b|\bairline(?:'s|s)? (?:minimums|requirements|requires?|"
+                      r"want|have)\b|\b(?:best|which|good|top|cheapest|choose|choosing|pick|picking) (?:an? |"
+                      r"the )?flight schools?\b|\bflight schools? (?:costs?|prices?|reviews?|rankings?|good|any good|"
+                      r"worth it|reputable)\b|\bcadet programs?\b|\b(?:starting|first[- ]year|pilot|captain|"
+                      r"first officer|airline) (?:pay|salary|salaries)\b|\bpay (?:scale|rates?)\b|\bpays? (?:pilots|"
+                      r"first officers|captains)\b|\bhow much (?:do|does|will) .{0,40}\bmake\b|\bsalary\b|"
+                      r"\binterview\b|\b(?:four-year|college) degree\b|\b(?:delta air ?lines|united airlines|"
+                      r"american airlines|southwest airlines|alaska airlines|spirit airlines|frontier airlines|"
+                      r"hawaiian airlines|piedmont airlines|psa airlines|sun country airlines|republic airways|"
+                      r"endeavor air|envoy air|ups airlines|jetblue|skywest|fedex|netjets|allegiant|"
+                      r"(?<!class )(?<!taxiway )(?:delta|united|southwest|spirit|frontier|republic|"
+                      r"envoy))(?:'s)? (?:requires?|wants?|looks? for|expects?|minimums|requirements)\b"),
     # Material that isn't in the corpus: guidance and testing material (ACS/PTS, ACs, 8900.1, interpretations, test prep,
-    # handbooks, oral exams), apps, and other transport modes (QA BUG-66). "knowledge test" alone is regulatory.
+    # handbooks, oral exams), apps, and other transport modes (QA BUG-66). "knowledge test" alone is regulatory, and so
+    # are the oral as part of the practical test, a CDL for BasicMed and a truck-towed glider (QA BUG-75).
     ("notInCorpus", r"\bacs\b|airman certification standards?|\bpts\b|practical test standards|\bac \d{2,3}-\d|"
                     r"advisory circular|\border 8900|\b8900\.1\b|chief counsel|\b(?:legal|faa) interpretations?\b|"
-                    r"\binterpretation letters?\b|\binterpretations? (?:say|says|said)\b|\bfoi (?:oral|content|"
-                    r"topics|study|book|questions|material)\b|\blearning theory\b|"
-                    r"fundamentals of instructing (?:content|topics|book|handbook)|\b(?:knowledge|"
-                    r"written) (?:test|exam) (?:questions|answers|topics|content|study|prep|bank)\b|"
-                    r"\bquestion bank\b|\bquestions (?:are )?(?:on|in) the\b.{0,40}\b(?:written|knowledge|oral)\b|"
-                    r"\boral (?:exam|test)\b|\btest prep\b|passing score|\btask list\b|\bphak\b|"
-                    r"pilot's handbook of aeronautical knowledge|\bafh\b|"
+                    r"\binterpretation letters?\b|\binterpretations? (?:say|says|said)\b|\bfoi (?:oral|content|topics|"
+                    r"study|book|questions|material)\b|\blearning theory\b|fundamentals of instructing (?:content|"
+                    r"topics|book|handbook)|\b(?:knowledge|written) (?:test|exam) (?:questions|answers|topics|content|"
+                    r"study|prep|bank)\b|\bquestion bank\b|\bquestions (?:are )?(?:on|in) the\b.{0,40}\b(?:written|"
+                    r"knowledge|oral)\b|^(?!.*\b(?:practical test|checkride)).*\boral (?:exam|test)\b|\btest prep\b|"
+                    r"passing score|\btask list\b|\bphak\b|pilot's handbook of aeronautical knowledge|\bafh\b|"
                     r"(?<!operating )(?<!owner's )\bhandbooks?\b|\bforeflight\b|\bgarmin pilot\b|\bmyflightbook\b|"
-                    r"\blogten\b|\bfltplan\b|\btrain conductors?\b|\brailroads?\b|\blocomotives?\b|\bcdl\b|"
-                    r"\bcommercial driver's licen[cs]e\b|\btrucks?\b|\btrucking\b"),
+                    r"\blogten\b|\bfltplan\b|\btrain conductors?\b|\brailroads?\b|\blocomotives?\b|"
+                    r"^(?!.*\b(?:basicmed|basic med|medical)\b).*(?:\bcdl\b|\bcommercial driver's licen[cs]e\b)|"
+                    r"\btrucks?\b(?![- ]tow)|\btrucking\b"),
     # An employer only named (QA BUG-71): the hiring line alongside, the normal tiers apply, so "military helicopter
-    # pilot to Delta" still gets its chart. Checked last: hiring wording above wins.
-    ("employerNamed", r"\b(?:delta|united airlines|american airlines|southwest|jetblue|alaska airlines|"
-                      r"spirit airlines|frontier airlines|fedex|ups|skywest|envoy|republic airways|endeavor|"
-                      r"piedmont|psa|allegiant|sun country|hawaiian|netjets)\b|\b(?:at|does|do|for|join|to|"
-                      r"like) (?:united|american|spirit|frontier|republic)\b"),
+    # pilot to Delta" still gets its chart. Checked last: hiring wording above wins. Airline names only as airline names
+    # (QA BUG-72): full names, "<name> pilots", or a bare name after employer wording ("fly for", "pilot at/to", "like"),
+    # never "United States", "American registered", "delta wing", "run-ups", "Hawaiian islands", "Piedmont Triad".
+    ("employerNamed", r"\b(?:delta air ?lines|united airlines|american airlines|southwest airlines|alaska airlines|"
+                      r"spirit airlines|frontier airlines|hawaiian airlines|piedmont airlines|psa airlines|"
+                      r"sun country airlines|republic airways|endeavor air|envoy air|ups airlines|jetblue|skywest|"
+                      r"fedex|netjets|allegiant)\b|\b(?:delta|united|southwest|spirit|frontier|ups) (?:pilots?|"
+                      r"captains?|first officers?)\b|\b(?:delta|united|southwest|spirit|frontier|republic|envoy)'s\b|"
+                      r"\b(?:(?:fly|flying|flies|flew|work|working|works|worked) (?:for|at)|(?:pilots?|captains?|"
+                      r"first officers?|jobs?|careers?|positions?) (?:at|for|with|to)|hired (?:at|by)|(?:apply|"
+                      r"applying|applied) (?:to|at|for)|joins?|joining|(?:get|getting|go|going|move|moving|switch|"
+                      r"switching|transition|transitioning|path|pathway|route) (?:to|into)|like|such as) (?:delta|"
+                      r"united|american|southwest|spirit|frontier|republic|envoy|ups|sun country)\b(?! (?:states|"
+                      r"kingdom|nations|arab|wings?|airspace|islands?|airports?|soil|territory|citizens?|citizenship|"
+                      r"registered|registry|made|built|aircraft|licen[cs]es?|certificates?|of)\b)"),
 ]
 
 

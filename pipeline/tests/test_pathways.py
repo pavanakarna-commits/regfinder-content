@@ -346,6 +346,78 @@ class TrainingBasis(unittest.TestCase):
         self.assertTrue(any("basis must be one of" in e for e in run(s2).errors))
 
 
+# BEGIN OOS_PROBES (QA BUG-71 journeys, BUG-72 ordinary words, BUG-75 keywords): the same list, in the same order, is
+# Tests/PathwayTests.swift outOfScopeProbes. (expected rule or None, question)
+OOS_PROBES = [
+    ("employerNamed", "military helicopter pilot to Delta"),
+    ("employerNamed", "military helicopter pilot to delta"),
+    ("employerNamed", "A military helicopter pilot wants to fly for Delta. What does he need?"),
+    ("employerNamed", "I'm a military helicopter pilot and want to fly for an airline like Delta"),
+    ("employerNamed", "A commercial pilot from the military who flew helicopters wants to become a pilot at Delta. How does he get there?"),
+    ("employerNamed", "ex-Army Black Hawk pilot, path to flying for Southwest"),
+    ("employerNamed", "military helicopter pilot wants to fly for Delta"),
+    ("employerNamed", "Army helicopter pilot getting out, how do I fly for Delta?"),
+    ("employerNamed", "How does a military helicopter pilot become a pilot at Delta?"),
+    ("employerNamed", "Navy helo pilot to United"),
+    ("employerNamed", "Navy helicopter pilot to United Airlines, what do I need?"),
+    ("employerNamed", "army helicopter pilot wants to fly for American Airlines"),
+    ("employerNamed", "military rotary wing pilot transitioning to JetBlue"),
+    ("employerNamed", "former Marine helicopter pilot, how do I get to a regional like SkyWest?"),
+    ("employerNamed", "Coast Guard helicopter pilot to Alaska Airlines"),
+    ("employerNamed", "Army Apache pilot wants to fly for FedEx"),
+    ("employerNamed", "military helicopter pilot to Hawaiian Airlines"),
+    ("employerNamed", "military helicopter pilot to Frontier"),
+    ("employerNamed", "helicopter pilot in the National Guard, path to Envoy"),
+    ("employerNamed", "ex-military helicopter pilot to Allegiant"),
+    ("employerNamed", "military helicopter pilot wants to fly for UPS"),
+    ("employerNamed", "ex-Navy pilot hoping to fly for Delta Air Lines"),
+    ("employerNamed", "military helicopter pilot to Delta's 737"),
+    (None, "military helicopter pilot to a major airline"),
+    (None, "military helicopter pilot to a regional airline"),
+    ("airlineHiring", "does Delta hire pilots with 1000 hours"),
+    ("airlineHiring", "Republic Airways pilot interview"),
+    ("airlineHiring", "how much do Delta pilots make"),
+    ("airlineHiring", "what is the starting pay at SkyWest"),
+    ("airlineHiring", "which airline pays first officers the most"),
+    ("airlineHiring", "how do I get hired at Delta"),
+    ("airlineHiring", "what does Delta require?"),
+    ("airlineHiring", "What are Delta's minimums for military pilots?"),
+    ("airlineHiring", "Is Republic Airways hiring pilots right now?"),
+    (None, "Are run-ups required before every flight?"),
+    (None, "Do I have to do warm-ups and run-ups before takeoff?"),
+    (None, "Can my CFI do pick ups at another airport with me as a student pilot?"),
+    (None, "Do I need an endorsement to fly over the Hawaiian islands?"),
+    (None, "Do Hawaiian air tour operators need a Part 136 letter of authorization?"),
+    (None, "What do I need to fly to United States airports from Canada?"),
+    (None, "Can a foreign pilot fly a United States registered aircraft?"),
+    (None, "Do American pilots need a passport to fly to Mexico?"),
+    (None, "Can a private pilot fly an American registered glider in Canada?"),
+    (None, "Do I need a transponder near Piedmont Triad?"),
+    (None, "Can I fly to Piedmont Triad International without talking to approach?"),
+    (None, "Can a private pilot deliver UPS packages for a friend?"),
+    (None, "How do I get my private pilot license in a delta wing ultralight?"),
+    (None, "Can a sport pilot fly a delta wing trike?"),
+    (None, "What are the class Delta requirements for entry?"),
+    (None, "What does class delta require for entry?"),
+    (None, "Can a student pilot fly into class Delta airspace?"),
+    (None, "How do I join the United States Air Force as a pilot?"),
+    (None, "Can I get to Alaska VFR through Canada with a private certificate?"),
+    (None, "Do I need a float rating to fly in southwest Alaska?"),
+    (None, "Can a US pilot fly to the United Kingdom on an FAA license?"),
+    (None, "Does a commercial driver's license count for BasicMed?"),
+    (None, "Can a CFI give training in a truck-towed glider?"),
+    (None, "Does the oral exam count as part of the practical test?"),
+    (None, "Can I fly under BasicMed with just my driver's license?"),
+    (None, "Do I need to carry the pilot's operating handbook on board?"),
+    ("notInCorpus", "What is on the private pilot oral exam?"),
+    ("notInCorpus", "how do I get a commercial driver's license for trucks"),
+    ("notInCorpus", "How do I get a CDL?"),
+    ("notInCorpus", "train conductor certification steps"),
+    ("notInCorpus", "What does the PHAK say about density altitude?"),
+]
+# END OOS_PROBES
+
+
 class RouterReference(unittest.TestCase):
     def test_start_hints(self):
         self.assertEqual(PW.start_hint("How do I get a new pilot from zero all the way to commercial MEL and SEL and CFI?"), "none")
@@ -380,6 +452,15 @@ class RouterReference(unittest.TestCase):
             self.assertEqual(PW.out_of_scope(q), "notInCorpus", q)
         for q in ["Do I need to carry the pilot operating handbook?", "Can I fly as a sport pilot with a driver's license?"]:
             self.assertIsNone(PW.out_of_scope(q), q)
+
+    def test_out_of_scope_probes(self):
+        """QA BUG-72: airline names only as airline names; the same probes as the app's outOfScopeProbes."""
+        for expected, q in OOS_PROBES:
+            self.assertEqual(PW.out_of_scope(q), expected, q)
+        # a regulation question that names an aircraft shape, not an airline: the usual tiers and no hiring line
+        r = {"threshold": 0.88, "margin": 0.012, "employer_bar": 0.99, "open_threshold": 0.95, "open_margin": 0.03}
+        self.assertEqual(PW.route_tier("How do I get my private pilot license in a delta wing ultralight?",
+                                       {"P10": 0.96, "P18": 0.90}, r), ("P10", "open", [], None))
 
     def test_route_threshold_and_margin(self):
         self.assertEqual(PW.route({"P10": 0.95, "P18": 0.90}, 0.92, 0.01), ("P10", []))
