@@ -1,0 +1,8 @@
+{
+ "_doc": "Routing of the pack the app already ships (pack 17 thresholds as re-calibrated for build 4, QA-1.0.0-b4: card 0.88245/0.016, open 0.92371/0.03, employer_bar 1.01). calibrate.py passes it to pathways.calibrate(keep=...): a tier stays put wherever it still achieves the best dev result and every gate, so a corpus refresh (e.g. a new AIM edition) doesn't move thresholds QA signed. Update only with a QA routing sign-off.",
+ "threshold": 0.88245,
+ "margin": 0.016,
+ "open_threshold": 0.92371,
+ "open_margin": 0.03,
+ "employer_bar": 1.01
+}
