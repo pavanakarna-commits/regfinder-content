@@ -1,0 +1,15 @@
+{
+  "id": "F03", "version": 1, "kind": "journey",
+  "title": "Private pilot then the medical topic (test fixture, sub-pathway)",
+  "questions": ["fixture: private pilot and the medical"],
+  "startAt": ["M0"],
+  "nodes": [
+    {"id": "M0", "kind": "milestone", "label": "Private pilot, airplane single-engine",
+     "summary": "Hold a private pilot certificate (age 17).",
+     "cites": [{"key": "14 CFR 61.103", "path": "(a)",
+                "spans": [{"text": "Be at least 17 years of age for a rating in other than a glider or balloon."}]}]},
+    {"id": "S1", "kind": "subpathway", "label": "Which medical", "pathway": "F02"}
+  ],
+  "edges": [["M0", "S1"]],
+  "authoring": {"by": "ios-engineer (test fixture, not a curated pathway)", "at": "2026-12-23", "packVersion": 14, "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"}
+}

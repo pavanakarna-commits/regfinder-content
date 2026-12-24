@@ -1,5 +1,6 @@
 """Step 6: calibrate + evaluate retrieval with the Python reference search, then write the ranking config
-(incl. the weak-match threshold, RES-4) into the pack's meta table. Also exports the citation-jump test list (A2.1).
+(incl. the weak-match threshold, RES-4) into the pack's meta table, and the curated-pathway question vectors and
+routing thresholds (SPEC-2 §6.1). Also exports the citation-jump test list (A2.1).
 
 Weak-match threshold: feature = top dense cosine + coverage_weight * query-word coverage of the top-3 dense chunks
 (spike: AUC 0.975). Calibrated on the spike's 20 out-of-corpus questions plus the gold set's DEV negatives (>= 95% of
@@ -146,6 +147,15 @@ def main() -> None:
     w = sqlite3.connect(C.PACK / "corpus.sqlite")
     w.execute("INSERT OR REPLACE INTO meta VALUES ('ranking', ?)", (json.dumps(R.RANKING, sort_keys=True),))
     w.commit()
+    # curated pathways (SPEC-2 §6.1): question vectors + routing threshold/margin, calibrated on the pathway gold set's
+    # DEV split (held-out reported only). Same query-style embedding as the app's encoder.
+    import pathways as PW
+    if w.execute("SELECT 1 FROM sqlite_master WHERE name='pathways'").fetchone():
+        n_vec = PW.embed_into(w, embed)
+        prep = PW.calibrate(w, embed, C.FIXTURES / "pathway_gold.json", C.FIXTURES / "goldset.json")
+        prep["vectors"] = n_vec
+        C.write_json(C.REPORTS / "pathway_routing.json", prep)
+        print("pathway routing:", json.dumps(prep))
     w.close()
     print(json.dumps({k: v for k, v in rep.items() if k not in ("per_query", "negatives")}, indent=1))
     print("negatives:", [(x["id"], x["weak"], x["weak_score"]) for x in neg])

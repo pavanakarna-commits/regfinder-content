@@ -17,6 +17,8 @@ Gates
  G11 paragraph paths every CFR block path is possible: (a) → (1) → (i) → (A) → (1) → (i) (QA BUG-37/38; an appendix
                      path may start with "Section N"; defined-term brackets are not checked); no section block
                      starts with a marker it wasn't given (BUG-46/47); every [Term] block starts with its term (BUG-48)
+ G12 pathways        every curated pathway span's stored offsets give exactly its text (scalar/UTF-16/UTF-8); graph span ids
+                     exist; question vectors present. needs_recheck pathways are listed for the approver (SPEC-2 §5.3.9)
  G10 table patches   AIM heading patches (pipeline/table_patches.json) are verbatim on the cited page of the recorded
                      FAA PDF of the same edition; every patched table is stored with provenance, and header_source=pdf
                      exactly when the patch filled an empty cell
@@ -282,6 +284,13 @@ def main() -> int:
             inherited.append(f"{k} {p}: {t[:60]}")
     gate("G11_paragraph_paths", not bad_paths and not missed and not inherited, impossible=len(bad_paths),
          missed_markers=len(missed), inherited_terms=len(inherited), examples=(bad_paths + missed + inherited)[:10])
+
+    # G12: curated pathways (SPEC-2 §5.4 on the final bytes; the compiler already enforced §5.3 at build time)
+    import pathways as PW
+    pv = PW.verify_pack(con)
+    recheck = [r[0] for r in con.execute("SELECT id FROM pathways WHERE needs_recheck=1")] if pv["pathways"] else []
+    gate("G12_pathways", not pv["bad"] and not pv["missing_vectors"], pathways=pv["pathways"], spans=pv["spans"],
+         bad=pv["bad"][:10], missing_vectors=pv["missing_vectors"], needs_recheck=recheck)
 
     ok = all(g["pass"] for g in res.values())
     C.write_json(C.REPORTS / "qa.json", {"pass": ok, "corpus_sha256": C.sha256_file(C.PACK / "corpus.sqlite"), "gates": res})

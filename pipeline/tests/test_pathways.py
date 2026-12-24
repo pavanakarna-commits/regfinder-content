@@ -1,0 +1,604 @@
+"""Pathway compiler (SPEC-2 §5.3): every rule fails the build. A tiny synthetic corpus stands in for the pack, so these
+run in CI before anything is fetched. Run: python -m unittest discover -s pipeline/tests"""
+from __future__ import annotations
+
+import copy
+import json
+import sqlite3
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+import pathways as PW  # noqa: E402
+
+PACK = HERE.parents[1] / "build" / "pack" / "corpus.sqlite"
+FIXTURES = HERE / "fixtures" / "pathways"
+
+
+def corpus() -> sqlite3.Connection:
+    con = sqlite3.connect(":memory:")
+    con.executescript("""
+    CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+    CREATE TABLE document(id TEXT PRIMARY KEY);
+    CREATE TABLE node(id INTEGER PRIMARY KEY, doc_id TEXT, key TEXT, status TEXT);
+    CREATE TABLE block(id INTEGER PRIMARY KEY, node_id INTEGER, seq INTEGER, path TEXT, kind TEXT, text TEXT,
+                       table_id INTEGER, label_len INTEGER);
+    CREATE TABLE tbl(id INTEGER PRIMARY KEY, cells TEXT);
+    INSERT INTO document VALUES ('14CFR61'), ('14CFR141');
+    INSERT INTO node VALUES (1, '14CFR61', '14 CFR 61.103', 'active'), (2, '14CFR61', '14 CFR 61.109', 'active'),
+                            (3, '14CFR61', '14 CFR 61.99', 'reserved'), (4, '14CFR61', '14 CFR 61.23', 'active'),
+                            (5, '14CFR141', '14 CFR Part 141, Appendix B to Part 141', 'active'),
+                            (6, '14CFR61', '14 CFR 61.65', 'active');
+    """)
+    rows = [
+        (1, 1, 1, "(a)", "para", "(a) Be at least 17 years of age for a rating in other than a glider or balloon.", None, 3),
+        (2, 1, 2, "(b)", "para", "(b) Be able to read, speak, write, and understand the English language. If the applicant is unable "
+                                 "to meet one of these requirements due to medical reasons, then the Administrator may place limitations.", None, 3),
+        (3, 2, 1, "(a)", "para", "(a) For an airplane single-engine rating. A person who applies for a private pilot certificate must log "
+                                 "at least 40 hours of flight time that includes at least 20 hours of flight training from an authorized "
+                                 "instructor and 10 hours of solo flight training, and the training must include at least 3 hours of night "
+                                 "flight training and 3 hours of cross-country flight training in a single-engine airplane.", None, 3),
+        (4, 4, 1, "(d)", "para", "(d) Duration of a medical certificate. Use the following table.", None, 3),
+        (5, 4, 2, "(d)", "table", "", 1, 0),
+        (6, 5, 1, "Section 4(a)(1)", "para", "(1) 35 hours of training if the course is for an airplane, rotorcraft, powered-lift, or airship rating.", None, 3),
+        (7, 6, 1, "(a)(1)", "para", "(1) Hold at least a current private pilot certificate, or be concurrently applying for a private pilot "
+                                    "certificate, with an airplane, helicopter, or powered-lift rating appropriate to the instrument rating sought;", None, 3),
+    ]
+    con.executemany("INSERT INTO block VALUES (?,?,?,?,?,?,?,?)", rows)
+    cells = [[{"t": "If you hold"}, {"t": "Then it expires at the end of the"}],
+             [{"t": "(1) A third-class medical certificate"}, {"t": "60th month after the month of the date ofexamination"}],
+             [{"t": "(2) A second-class medical certificate"}, {"t": "12th month after the month of the date ofexamination"}]]
+    con.execute("INSERT INTO tbl VALUES (1, ?)", (json.dumps(cells),))
+    return con
+
+
+BASE = {
+    "id": "P90", "version": 1, "kind": "journey", "title": "Test journey",
+    "questions": ["how do I get a private pilot certificate"],
+    "startAt": ["M0", "M1"],
+    "nodes": [
+        {"id": "M0", "kind": "milestone", "label": "Student", "summary": "Start as a student.",
+         "cites": [{"key": "14 CFR 61.103", "path": "(b)",
+                    "spans": [{"text": "understand the English language"}]}]},
+        {"id": "R1", "kind": "requirement", "label": "Flight time",
+         "cites": [{"key": "14 CFR 61.109", "path": "(a)",
+                    "spans": [{"text": "must log at least 40 hours of flight time"}]}]},
+        {"id": "M1", "kind": "milestone", "label": "Private pilot", "summary": "Then the private certificate (age 17, 40 hours).",
+         "cites": [{"key": "14 CFR 61.103", "path": "(a)",
+                    "spans": [{"text": "Be at least 17 years of age for a rating in other than a glider or balloon."}]}]},
+    ],
+    "edges": [["M0", "R1"], ["R1", "M1"]],
+    "check": {"by": "qa", "at": "2026-12-23", "packVersion": 14},
+    "authoring": {"by": "test", "at": "2026-12-22", "packVersion": 14, "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026"},
+}
+
+
+def run(*srcs, amended=None) -> PW.Result:
+    sources = {s["id"]: s for s in srcs}
+    return PW.compile_all(corpus(), sources, amended)
+
+
+def mutate(fn) -> dict:
+    s = copy.deepcopy(BASE)
+    fn(s)
+    return s
+
+
+class CompilerRules(unittest.TestCase):
+    def assertFails(self, res: PW.Result, needle: str):
+        self.assertTrue(any(needle in e for e in res.errors), f"expected an error containing {needle!r}, got {res.errors}")
+        self.assertEqual(res.compiled, [])
+
+    def test_base_compiles_with_exact_offsets(self):
+        res = run(BASE)
+        self.assertEqual(res.errors, [])
+        c = res.compiled[0]
+        self.assertEqual(c["needs_recheck"], 0)
+        con = corpus()
+        for sid, pid, nid, ci, key, path, bid, r, col, s, e, s16, e16, s8, e8, text in res.spans:
+            block = con.execute("SELECT text FROM block WHERE id=?", (bid,)).fetchone()[0]
+            self.assertEqual(block[s:e], text)
+            self.assertEqual(block.encode("utf-16-le")[2 * s16:2 * e16].decode("utf-16-le"), text)
+            self.assertEqual(block.encode()[s8:e8].decode(), text)
+
+    def test_rule1_missing_section(self):
+        self.assertFails(run(mutate(lambda s: s["nodes"][0]["cites"][0].update(key="14 CFR 61.555"))), "isn't in the pack (rule 1)")
+
+    def test_rule1_reserved_section(self):
+        self.assertFails(run(mutate(lambda s: s["nodes"][0]["cites"][0].update(key="14 CFR 61.99"))), "not active (rule 1)")
+
+    def test_rule2_missing_paragraph(self):
+        self.assertFails(run(mutate(lambda s: s["nodes"][0]["cites"][0].update(path="(z)"))), "no paragraph (z)")
+
+    def test_rule2_not_exact_substring(self):
+        # one changed character, and whitespace folding is not allowed
+        self.assertFails(run(mutate(lambda s: s["nodes"][0]["cites"][0]["spans"][0].update(text="understand the english language"))),
+                         "not an exact substring")
+        self.assertFails(run(mutate(lambda s: s["nodes"][0]["cites"][0]["spans"][0].update(text="understand  the English language"))),
+                         "not an exact substring")
+
+    def test_rule2_span_in_wrong_paragraph(self):
+        self.assertFails(run(mutate(lambda s: s["nodes"][0]["cites"][0].update(path="(a)"))), "not an exact substring")
+
+    def test_rule2_table_cell_keeps_pack_quirks(self):
+        def f(s):
+            s["nodes"][0]["cites"] = [{"key": "14 CFR 61.23", "path": "(d)",
+                                       "spans": [{"text": "60th month after the month of the date ofexamination"}]}]
+            s["nodes"][0]["summary"] = "Start as a student; a medical lasts 60 months."
+        res = run(mutate(f))
+        self.assertEqual(res.errors, [])
+        span = next(x for x in res.spans if x[2] == "M0")
+        self.assertEqual((span[7], span[8]), (1, 1))  # cell row/col
+        self.assertFails(run(mutate(lambda s: (f(s), s["nodes"][0]["cites"][0]["spans"][0].update(
+            text="60th month after the month of the date of examination")))), "not an exact substring")
+
+    def test_rule3_ambiguous_span_needs_occurrence(self):
+        def f(s):
+            s["nodes"][0]["cites"] = [{"key": "14 CFR 61.23", "path": "(d)", "spans": [{"text": "month after the month of"}]}]
+        self.assertFails(run(mutate(f)), "occurs 2 times")
+        ok = mutate(lambda s: (f(s), s["nodes"][0]["cites"][0]["spans"][0].update(occurrence=2)))
+        res = run(ok)
+        self.assertEqual(res.errors, [])
+        self.assertEqual(next(x for x in res.spans if x[2] == "M0")[7], 2)
+        self.assertFails(run(mutate(lambda s: (f(s), s["nodes"][0]["cites"][0]["spans"][0].update(occurrence=3)))), "occurrence 3")
+
+    def test_rule4_span_length(self):
+        self.assertFails(run(mutate(lambda s: s["nodes"][0]["cites"][0]["spans"][0].update(text="English language"))), "(rule 4)")
+
+    def test_rule4_sixty_percent_cap_and_short_paragraph_exemption(self):
+        long_span = ("A person who applies for a private pilot certificate must log at least 40 hours of flight time that "
+                     "includes at least 20 hours of flight training from an authorized instructor and 10 hours of solo flight "
+                     "training, and the training must include at least 3 hours of night flight training")
+        self.assertFails(run(mutate(lambda s: s["nodes"][1]["cites"][0]["spans"][0].update(text=long_span))), "at most 60%")
+        # M1's span is the whole of a 16-word paragraph: exempt
+        self.assertEqual(run(BASE).errors, [])
+
+    def test_rule5_cycle(self):
+        self.assertFails(run(mutate(lambda s: s["edges"].append(["M1", "M0"]))), "cycle")
+
+    def test_rule5_not_connected(self):
+        self.assertFails(run(mutate(lambda s: s["edges"].remove(["R1", "M1"]))), "isn't connected")
+
+    def test_rule5_edge_to_missing_node(self):
+        self.assertFails(run(mutate(lambda s: s["edges"].append(["M1", "M9"]))), "doesn't exist (rule 5)")
+
+    def test_rule5_anyof_needs_two(self):
+        def f(s):
+            s["nodes"].append({"id": "G1", "kind": "decision", "label": "Pick one", "anyOf": ["M1"]})
+            s["edges"] = [["M0", "R1"], ["R1", "G1"]]
+        self.assertFails(run(mutate(f)), "at least 2 alternatives")
+
+    def test_rule5_anyof_member_in_edges(self):
+        def f(s):
+            s["nodes"].append({"id": "M2", "kind": "milestone", "label": "Other",
+                               "cites": [{"key": "14 CFR 61.103", "path": "(b)", "spans": [{"text": "read, speak, write"}]}]})
+            s["nodes"].append({"id": "G1", "kind": "decision", "label": "Pick one", "anyOf": ["M1", "M2"]})
+            s["edges"] = [["M0", "R1"], ["R1", "G1"], ["R1", "M1"]]
+        self.assertFails(run(mutate(f)), "must not appear in edges")
+
+    def test_rule5_startat_exists(self):
+        self.assertFails(run(mutate(lambda s: s["startAt"].append("M7"))), "startAt 'M7' doesn't exist")
+
+    def test_rule6_grounding(self):
+        self.assertFails(run(mutate(lambda s: s["nodes"][2].update(summary="Then the private certificate (age 18)."))), "(rule 6)")
+        # spelled-out numbers are normalised; ancestors count
+        self.assertEqual(run(mutate(lambda s: s["nodes"][2].update(summary="Forty hours and age seventeen."))).errors, [])
+        # a descendant's span doesn't ground an ancestor's summary
+        self.assertFails(run(mutate(lambda s: s["nodes"][0].update(summary="You will need 40 hours."))), "(rule 6)")
+        self.assertEqual(PW.numbers("1,500 hours, the 65th birthday, twenty-four months, three hundred"),
+                         {"1500", "65", "24", "300"})
+
+    def test_rule7_citation_like_text(self):
+        self.assertFails(run(mutate(lambda s: s["nodes"][2].update(label="Private pilot (61.113)"))), "(rule 7)")
+        self.assertFails(run(mutate(lambda s: s["nodes"][2].update(label="See § 91.103"))), "(rule 7)")
+        self.assertEqual(run(mutate(lambda s: s["nodes"][2].update(label="Private pilot (61.103)"))).errors, [])
+        self.assertEqual(run(mutate(lambda s: s["nodes"][1].update(label="Part 61 flight time"))).errors, [])
+
+    def test_rule8_banned_phrases(self):
+        for phrase in ("FAA-approved course", "You are legal to fly", "guaranteed pass", "Certified by a CFI", "official steps"):
+            self.assertFails(run(mutate(lambda s, p=phrase: s["nodes"][2].update(label=p))), "(rule 8)")
+
+    def test_rule9_amended_after_check(self):
+        res = run(BASE, amended={"14 CFR 61.109": "2026-12-30"})
+        self.assertEqual(res.errors, [])
+        self.assertEqual(res.compiled[0]["needs_recheck"], 1)
+        self.assertEqual(json.loads(res.compiled[0]["recheck_keys"]), ["14 CFR 61.109"])
+        unchecked = run(mutate(lambda s: s.pop("check")))
+        self.assertEqual(unchecked.compiled[0]["needs_recheck"], 1)
+        self.assertEqual(json.loads(unchecked.compiled[0]["recheck_keys"]), [])  # not checked yet != text changed
+
+    def test_label_length_and_kinds(self):
+        self.assertFails(run(mutate(lambda s: s["nodes"][2].update(label="x" * 61))), "max 60")
+        self.assertFails(run(mutate(lambda s: s["nodes"][1].update(kind="step"))), "kind 'step'")
+        self.assertFails(run(mutate(lambda s: s["nodes"][1].pop("cites"))), "needs at least one citation")
+        self.assertFails(run(mutate(lambda s: s["nodes"].append({"id": "X1", "kind": "outOfScope", "label": "Employer",
+                                                                  "fixedText": "somethingElse"}))), "fixedText")
+
+    def test_subpathway_expansion_and_errors(self):
+        child = copy.deepcopy(BASE)
+        parent = {"id": "P91", "version": 1, "kind": "journey", "title": "Parent", "questions": ["parent question"],
+                  "startAt": ["S1/M1"],
+                  "nodes": [{"id": "S1", "kind": "subpathway", "label": "Private", "pathway": "P90"},
+                            {"id": "L1", "kind": "limit", "label": "English",
+                             "cites": [{"key": "14 CFR 61.103", "path": "(b)", "spans": [{"text": "read, speak, write"}]}]}],
+                  "edges": [["S1", "L1"]], "check": {"by": "qa", "at": "2026-12-23"}, "authoring": BASE["authoring"]}
+        res = run(child, parent)
+        self.assertEqual(res.errors, [])
+        g = next(c for c in res.compiled if c["id"] == "P91")["graph"]
+        self.assertIn(["S1/M1", "L1"], g["edges"])
+        self.assertIn("S1/M0", {n["id"] for n in g["nodes"]})
+        bad = run(copy.deepcopy(BASE), dict(parent, nodes=[dict(parent["nodes"][0], pathway="P77"), parent["nodes"][1]]))
+        self.assertTrue(any("unresolved sub-pathway" in e for e in bad.errors), bad.errors)
+        self.assertNotIn("P91", [c["id"] for c in bad.compiled])
+        loop = dict(parent, id="P92", nodes=[{"id": "S1", "kind": "subpathway", "label": "Me", "pathway": "P92"}], edges=[])
+        self.assertTrue(any("cycle" in e for e in run(loop).errors))
+
+
+    def assertErr(self, res: PW.Result, needle: str):
+        self.assertTrue(any(needle in e for e in res.errors), res.errors)
+        self.assertNotIn("P91", [c["id"] for c in res.compiled])
+
+    def parent(self, **sub) -> dict:
+        return {"id": "P91", "version": 1, "kind": "journey", "title": "Parent", "questions": ["parent question"],
+                "startAt": ["S1/M1"], "authoring": BASE["authoring"], "check": {"by": "qa", "at": "2026-12-23"},
+                "nodes": [dict({"id": "S1", "kind": "subpathway", "label": "Private", "pathway": "P90"}, **sub),
+                          {"id": "L1", "kind": "limit", "label": "English",
+                           "cites": [{"key": "14 CFR 61.103", "path": "(b)", "spans": [{"text": "read, speak, write"}]}]}],
+                "edges": [["S1", "L1"]]}
+
+    def test_subpathway_summary_replaces_and_is_grounded(self):
+        res = run(copy.deepcopy(BASE), self.parent(summary="Get the private certificate first (age 17, 40 hours)."))
+        self.assertEqual(res.errors, [])
+        g = next(c for c in res.compiled if c["id"] == "P91")["graph"]
+        self.assertEqual(g["groups"], [{"id": "S1", "label": "Private", "pathway": "P90",
+                                        "summary": "Get the private certificate first (age 17, 40 hours)."}])
+        self.assertTrue(all(n.get("groupPath") == ["S1"] for n in g["nodes"] if n["id"].startswith("S1/")))
+        self.assertErr(run(copy.deepcopy(BASE), self.parent(summary="Get the private certificate first (age 18).")),
+                         "sub-pathway S1: summary number(s) ['18']")
+        self.assertErr(run(copy.deepcopy(BASE), self.parent(summary="The FAA-approved way to get the private.")), "banned phrase")
+        self.assertErr(run(copy.deepcopy(BASE), self.parent(summary="  ")), "sub-pathway summary must be a non-empty string")
+
+    def test_subpathway_exits_from_its_final_milestone_not_its_limits(self):
+        # QA 2026-12-23: P24's last milestone has only limits after it, and P26's next node hung off those limits
+        child = mutate(lambda s: (s["nodes"].append(
+            {"id": "L9", "kind": "limit", "label": "English",
+             "cites": [{"key": "14 CFR 61.103", "path": "(b)", "spans": [{"text": "read, speak, write"}]}]}),
+            s["edges"].append(["M1", "L9"])))
+        nxt = {"id": "M2", "kind": "milestone", "label": "Next",
+               "cites": [{"key": "14 CFR 61.109", "path": "(a)", "spans": [{"text": "must log at least 40 hours of flight time"}]}]}
+        for extra in ([], [["S1/M1", "M2"]]):  # with and without the PM's stopgap edge
+            par = self.parent()
+            par["nodes"] = [par["nodes"][0], nxt]
+            par["edges"] = [["S1", "M2"]] + extra
+            res = run(copy.deepcopy(child), par)
+            self.assertEqual(res.errors, [])
+            edges = next(c for c in res.compiled if c["id"] == "P91")["graph"]["edges"]
+            self.assertIn(["S1/M1", "M2"], edges)
+            self.assertNotIn(["S1/L9", "M2"], edges)
+            self.assertEqual(edges.count(["S1/M1", "M2"]), 1)
+        # and the rule that catches it: a milestone or decision never follows a limit
+        bad = mutate(lambda s: (s["nodes"].append(dict(nxt, id="L2", kind="limit")), s["nodes"].append(nxt),
+                                s["edges"].extend([["M1", "L2"], ["L2", "M2"]])))
+        self.assertFails(run(bad), "edge L2 -> M2 leaves a limit")
+
+    def test_optional_flag(self):
+        res = run(copy.deepcopy(BASE), self.parent(optional=True))
+        g = next(c for c in res.compiled if c["id"] == "P91")["graph"]
+        self.assertTrue(g["groups"][0]["optional"])
+        node_opt = run(mutate(lambda s: s["nodes"][1].update(optional=True)))
+        self.assertTrue(next(n for n in node_opt.compiled[0]["graph"]["nodes"] if n["id"] == "R1")["optional"])
+        self.assertFails(run(mutate(lambda s: s["nodes"][1].update(optional="yes"))), "optional must be true or false")
+
+    def test_authoring_metadata(self):
+        self.assertFails(run(mutate(lambda s: s.pop("authoring"))), "authoring needs by and at")
+        self.assertFails(run(mutate(lambda s: s["authoring"].update(packVersion="14"))), "authoring.packVersion")
+        self.assertFails(run(mutate(lambda s: s["authoring"].update(sourceEdition=""))), "authoring.sourceEdition")
+        warn = run(mutate(lambda s: s["authoring"].pop("sourceEdition")))
+        self.assertEqual(warn.errors, [])
+        self.assertTrue(any("sourceEdition missing" in w for w in warn.warnings))
+        self.assertEqual(run(copy.deepcopy(BASE)).compiled[0]["graph"]["authoring"]["packVersion"], 14)
+
+
+class TrainingBasis(unittest.TestCase):
+    def variant(self) -> dict:
+        s = copy.deepcopy(BASE)
+        s["nodes"][1]["basis"] = "61"
+        s["nodes"].append({"id": "R1b", "kind": "requirement", "label": "Part 141 course: 35 hours", "basis": "141",
+                           "summary": "In a Part 141 course, 35 hours of training.",
+                           "cites": [{"key": "14 CFR Part 141, Appendix B to Part 141", "path": "Section 4(a)(1)",
+                                      "spans": [{"text": "35 hours of training if the course is for an airplane"}]}]})
+        s["edges"].append(["M0", "R1b"])
+        s["edges"].append(["R1b", "M1"])
+        s["nodes"][2]["summary"] = "Then the private certificate (age 17)."
+        return s
+
+    def test_variants_compile_and_are_tagged(self):
+        res = run(self.variant())
+        self.assertEqual(res.errors, [])
+        g = res.compiled[0]["graph"]
+        self.assertEqual(g["bases"], ["61", "141"])
+        self.assertEqual({n["id"]: n.get("basis") for n in g["nodes"]}["R1b"], ["141"])
+
+    def test_each_view_is_grounded_on_its_own(self):
+        s = self.variant()
+        s["nodes"][2]["summary"] = "Then the private certificate (age 17, 40 hours)."  # 40 only exists in the Part 61 view
+        res = run(s)
+        self.assertTrue(any("(rule 6) [Part 141 view]" in e for e in res.errors), res.errors)
+        self.assertFalse(any("[Part 61 view]" in e for e in res.errors), res.errors)
+
+    def test_each_view_must_be_connected(self):
+        s = self.variant()
+        s["edges"] = [["M0", "R1"], ["R1", "M1"], ["M0", "R1b"]]  # Part 141 view: M1 cut off from M0
+        res = run(s)
+        self.assertTrue(any("isn't connected" in e and "[Part 141 view]" in e for e in res.errors), res.errors)
+
+    def test_needs_part_61_and_two_bases(self):
+        s = self.variant()
+        for n in s["nodes"]:
+            n.pop("basis", None)
+        s["nodes"][1]["basis"] = "141"
+        self.assertTrue(any("only Part 141" in e or "Part 61 view" in e for e in run(s).errors))
+        s2 = self.variant()
+        s2["nodes"][1]["basis"] = "142"
+        self.assertTrue(any("basis must be one of" in e for e in run(s2).errors))
+
+
+# BEGIN OOS_PROBES (QA BUG-71 journeys, BUG-72/77 ordinary words and airspace, BUG-75 keywords): the same list, in
+# the same order, is Tests/PathwayTests.swift outOfScopeProbes. (expected rule or None, question)
+OOS_PROBES = [
+    ("employerNamed", "military helicopter pilot to Delta"),
+    ("employerNamed", "military helicopter pilot to delta"),
+    ("employerNamed", "A military helicopter pilot wants to fly for Delta. What does he need?"),
+    ("employerNamed", "I'm a military helicopter pilot and want to fly for an airline like Delta"),
+    ("employerNamed", "A commercial pilot from the military who flew helicopters wants to become a pilot at Delta. How does he get there?"),
+    ("employerNamed", "ex-Army Black Hawk pilot, path to flying for Southwest"),
+    ("employerNamed", "military helicopter pilot wants to fly for Delta"),
+    ("employerNamed", "Army helicopter pilot getting out, how do I fly for Delta?"),
+    ("employerNamed", "How does a military helicopter pilot become a pilot at Delta?"),
+    ("employerNamed", "Navy helo pilot to United"),
+    ("employerNamed", "Navy helicopter pilot to United Airlines, what do I need?"),
+    ("employerNamed", "army helicopter pilot wants to fly for American Airlines"),
+    ("employerNamed", "military rotary wing pilot transitioning to JetBlue"),
+    ("employerNamed", "former Marine helicopter pilot, how do I get to a regional like SkyWest?"),
+    ("employerNamed", "Coast Guard helicopter pilot to Alaska Airlines"),
+    ("employerNamed", "Army Apache pilot wants to fly for FedEx"),
+    ("employerNamed", "military helicopter pilot to Hawaiian Airlines"),
+    ("employerNamed", "military helicopter pilot to Frontier"),
+    ("employerNamed", "helicopter pilot in the National Guard, path to Envoy"),
+    ("employerNamed", "ex-military helicopter pilot to Allegiant"),
+    ("employerNamed", "military helicopter pilot wants to fly for UPS"),
+    ("employerNamed", "ex-Navy pilot hoping to fly for Delta Air Lines"),
+    ("employerNamed", "military helicopter pilot to Delta's 737"),
+    (None, "military helicopter pilot to a major airline"),
+    (None, "military helicopter pilot to a regional airline"),
+    ("airlineHiring", "does Delta hire pilots with 1000 hours"),
+    ("airlineHiring", "Republic Airways pilot interview"),
+    ("airlineHiring", "how much do Delta pilots make"),
+    ("airlineHiring", "what is the starting pay at SkyWest"),
+    ("airlineHiring", "which airline pays first officers the most"),
+    ("airlineHiring", "how do I get hired at Delta"),
+    ("airlineHiring", "what does Delta require?"),
+    ("airlineHiring", "What are Delta's minimums for military pilots?"),
+    ("airlineHiring", "Is Republic Airways hiring pilots right now?"),
+    (None, "Are run-ups required before every flight?"),
+    (None, "Do I have to do warm-ups and run-ups before takeoff?"),
+    (None, "Can my CFI do pick ups at another airport with me as a student pilot?"),
+    (None, "Do I need an endorsement to fly over the Hawaiian islands?"),
+    (None, "Do Hawaiian air tour operators need a Part 136 letter of authorization?"),
+    (None, "What do I need to fly to United States airports from Canada?"),
+    (None, "Can a foreign pilot fly a United States registered aircraft?"),
+    (None, "Do American pilots need a passport to fly to Mexico?"),
+    (None, "Can a private pilot fly an American registered glider in Canada?"),
+    (None, "Do I need a transponder near Piedmont Triad?"),
+    (None, "Can I fly to Piedmont Triad International without talking to approach?"),
+    (None, "Can a private pilot deliver UPS packages for a friend?"),
+    (None, "How do I get my private pilot license in a delta wing ultralight?"),
+    (None, "Can a sport pilot fly a delta wing trike?"),
+    (None, "What are the class Delta requirements for entry?"),
+    (None, "What does class delta require for entry?"),
+    (None, "Can a student pilot fly into class Delta airspace?"),
+    (None, "How do I join the United States Air Force as a pilot?"),
+    (None, "Can I get to Alaska VFR through Canada with a private certificate?"),
+    (None, "Do I need a float rating to fly in southwest Alaska?"),
+    (None, "Can a US pilot fly to the United Kingdom on an FAA license?"),
+    (None, "Does a commercial driver's license count for BasicMed?"),
+    (None, "Can a CFI give training in a truck-towed glider?"),
+    (None, "Does the oral exam count as part of the practical test?"),
+    (None, "Can I fly under BasicMed with just my driver's license?"),
+    (None, "Do I need to carry the pilot's operating handbook on board?"),
+    ("notInCorpus", "What is on the private pilot oral exam?"),
+    ("notInCorpus", "how do I get a commercial driver's license for trucks"),
+    ("notInCorpus", "How do I get a CDL?"),
+    ("notInCorpus", "train conductor certification steps"),
+    ("notInCorpus", "What does the PHAK say about density altitude?"),
+    (None, "What is class Delta's ceiling?"),
+    (None, "What are the Delta requirements for VFR?"),
+    (None, "What are the Charlie and Delta requirements?"),
+    (None, "Do I need two-way radio in airspace like Delta or Charlie?"),
+    (None, "What are the rules for flying at Delta Junction?"),
+    (None, "What are the rules for flying at Southwest Florida International?"),
+    (None, "Can I go to American Samoa on a US private pilot certificate?"),
+    (None, "When moving into Delta from class E, do I need to call the tower?"),
+    (None, "Can I work for American companies abroad with an FAA certificate?"),
+    (None, "What are the Delta minimums?"),
+    (None, "Delta weather minimums for a student pilot"),
+    (None, "Can I fly out of Delta without talking to the tower?"),
+    (None, "What's the difference between Bravo, Charlie, Delta and Echo?"),
+    (None, "Can a student pilot fly into Delta?"),
+    (None, "Is a transponder required in Delta?"),
+    (None, "How high does Delta go?"),
+    (None, "Do I need a radio to fly into delta?"),
+    (None, "Can I fly VFR to Delta Regional Airport at night?"),
+    (None, "What are the rules for flying to Southwest Oregon Regional?"),
+    (None, "Can I fly to Delta County Airport without a medical?"),
+    (None, "Can a private pilot work for American flight schools as a ferry pilot?"),
+    (None, "Can I go to American airports with a foreign license?"),
+    (None, "Do I need an instrument rating to fly in American airspace?"),
+    (None, "What is the ceiling of class Delta airspace?"),
+    (None, "Do I need permission to fly through Delta airspace?"),
+    (None, "How do I get a clearance to transition to Delta from class E?"),
+    (None, "Is Delta's ceiling 2,500 feet AGL?"),
+    ("employerNamed", "ex-military helicopter pilot wants to become a Delta pilot"),
+    ("employerNamed", "military helicopter pilot to American"),
+    ("employerNamed", "ex-Army helicopter pilot dreams of flying for united"),
+    ("employerNamed", "military helicopter pilot to Delta, what do I need?"),
+    ("employerNamed", "military helicopter pilot hoping to fly for American Eagle"),
+    ("employerNamed", "Can a military helicopter pilot go to American as a first officer?"),
+    ("employerNamed", "Army helo pilot transitioning to Delta someday"),
+    ("airlineHiring", "What are Delta's requirements for new pilots?"),
+    ("airlineHiring", "what does Delta require?"),
+    (None, "What are the Frontier airspace rules near the border?"),
+    (None, "Can I land at Republic Airport in Farmingdale without a clearance?"),
+    (None, "Does the spirit of the 91.103 rule apply to local flights?"),
+    (None, "Can I log PIC in a Piper Delta?"),
+    (None, "Can I transition to Delta airspace without a clearance?"),
+    (None, "Can a private pilot make UPS deliveries for free?"),
+    (None, "Does a United States citizen need a passport to fly to Canada?"),
+]
+# END OOS_PROBES
+
+
+class RouterReference(unittest.TestCase):
+    def test_start_hints(self):
+        self.assertEqual(PW.start_hint("How do I get a new pilot from zero all the way to commercial MEL and SEL and CFI?"), "none")
+        self.assertEqual(PW.start_hint("I already have my private, what's next for commercial"), "private")
+        self.assertEqual(PW.start_hint("I'm a commercial pilot, how do I become a CFI"), "commercial")
+        self.assertIsNone(PW.start_hint("what are the requirements for a commercial certificate"))
+
+    def test_out_of_scope(self):
+        self.assertEqual(PW.out_of_scope("what does Delta require?"), "airlineHiring")
+        self.assertEqual(PW.out_of_scope("how do I get hired at an airline"), "airlineHiring")
+        self.assertIsNone(PW.out_of_scope("how many hours for a private pilot certificate"))
+        # QA BUG-56: clearly matching questions only
+        for q in ["Can a private pilot carry passengers for hire?", "Can my passengers pay for the fuel?",
+                  "How long is my knowledge test valid?", "Who can endorse a student for the knowledge test?",
+                  "Do I need a second class medical to fly for hire?", "Can a flight school use a TAA for commercial training?"]:
+            self.assertIsNone(PW.out_of_scope(q), q)
+        self.assertEqual(PW.out_of_scope("is the ATP CTP at ATP Flight School good?"), "airlineHiring")
+        self.assertEqual(PW.out_of_scope("what's on the CFI FOI oral, learning theory questions"), "notInCorpus")
+        # QA BUG-71: a bare employer name is its own rule (routed as usual); hiring wording still wins
+        for q in ["military helicopter pilot to Delta", "military helicopter pilot wants to fly for Delta",
+                  "I'm a military helicopter pilot and want to fly for an airline like Delta"]:
+            self.assertEqual(PW.out_of_scope(q), "employerNamed", q)
+        for q in ["does Delta hire pilots with 1000 hours", "Republic Airways pilot interview", "What are Delta's hiring minimums?",
+                  "Which airline pays pilots the most?", "How much do regional airline first officers make?",
+                  "Is Republic Airways hiring pilots right now?", "what does Delta require?"]:
+            self.assertEqual(PW.out_of_scope(q), "airlineHiring", q)
+        # QA BUG-66: handbooks, apps, oral exams, other transport modes; not the POH
+        for q in ["What does the PHAK say about density altitude?", "What does the Airplane Flying Handbook say about crosswind landings?",
+                  "How do I log a flight in ForeFlight?", "What is on the private pilot oral exam?",
+                  "What questions are on the private pilot written test?", "train conductor certification steps",
+                  "how do I get a commercial driver's license for trucks"]:
+            self.assertEqual(PW.out_of_scope(q), "notInCorpus", q)
+        for q in ["Do I need to carry the pilot operating handbook?", "Can I fly as a sport pilot with a driver's license?"]:
+            self.assertIsNone(PW.out_of_scope(q), q)
+
+    def test_out_of_scope_probes(self):
+        """QA BUG-72: airline names only as airline names; the same probes as the app's outOfScopeProbes."""
+        for expected, q in OOS_PROBES:
+            self.assertEqual(PW.out_of_scope(q), expected, q)
+        # a regulation question that names an aircraft shape, not an airline: the usual tiers and no hiring line
+        r = {"threshold": 0.88, "margin": 0.012, "employer_bar": 0.99, "open_threshold": 0.95, "open_margin": 0.03}
+        self.assertEqual(PW.route_tier("How do I get my private pilot license in a delta wing ultralight?",
+                                       {"P10": 0.96, "P18": 0.90}, r), ("P10", "open", [], None))
+
+    def test_route_threshold_and_margin(self):
+        self.assertEqual(PW.route({"P10": 0.95, "P18": 0.90}, 0.92, 0.01), ("P10", []))
+        self.assertEqual(PW.route({"P10": 0.95, "P18": 0.945}, 0.92, 0.01)[0], None)
+        self.assertEqual(PW.route({"P10": 0.90, "P18": 0.80}, 0.92, 0.01), (None, ["P10"]))
+
+    def test_route_tiers(self):
+        r = {"threshold": 0.88, "margin": 0.012, "employer_bar": 0.99, "open_threshold": 0.95, "open_margin": 0.03}
+        q = "how many hours for a private pilot certificate"
+        self.assertEqual(PW.route_tier(q, {"P10": 0.97, "P18": 0.90}, r)[:2], ("P10", "open"))
+        self.assertEqual(PW.route_tier(q, {"P10": 0.97, "P18": 0.95}, r)[:2], ("P10", "card"))  # lead 0.02 < 0.03
+        self.assertEqual(PW.route_tier(q, {"P10": 0.92, "P18": 0.80}, r)[:2], ("P10", "card"))  # below open
+        self.assertEqual(PW.route_tier(q, {"P10": 0.87, "P18": 0.80}, r)[:2], (None, None))     # plain results
+        # employer questions: below the bar no chart at all, at the bar the tiers apply
+        self.assertEqual(PW.route_tier("how do I get hired at Delta", {"P29": 0.97, "P28": 0.90}, r)[:2], (None, None))
+        self.assertEqual(PW.route_tier("how do I get hired at Delta", {"P29": 0.995, "P28": 0.90}, r)[:2], ("P29", "open"))
+        # an employer only named: the usual tiers, with the hiring rule reported alongside (QA BUG-71)
+        self.assertEqual(PW.route_tier("military helicopter pilot to Delta", {"P27": 0.95, "P24": 0.85}, r),
+                         ("P27", "open", [], "employerNamed"))
+        self.assertEqual(PW.route_tier("military helicopter pilot to Delta", {"P27": 0.92, "P24": 0.85}, r)[:2], ("P27", "card"))
+        # no open tier in the pack (older calibration): cards only
+        self.assertEqual(PW.route_tier(q, {"P10": 0.99, "P18": 0.80}, {"threshold": 0.88, "margin": 0.012})[:2], ("P10", "card"))
+
+    def test_midpoint_and_card_margin_floor(self):
+        self.assertEqual(PW._midpoint([0.90, 0.91, 0.94]), 0.92)
+        self.assertEqual(PW._cuts([0.9, 0.95, 0.9]), [0.8995, 0.925, 0.9505])
+        self.assertGreaterEqual(min(PW.CARD_MARGINS), 0.012)
+        self.assertGreaterEqual(min(PW.OPEN_MARGINS), 0.03)
+
+    def test_calibrate_two_tiers_on_dev_only(self):
+        """Synthetic library: vectors are one-hot, so a question's score for a pathway is chosen by the test."""
+        import numpy as np
+        con = sqlite3.connect(":memory:")
+        con.executescript(PW.CREATE + "CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);")
+        dims = {"P10": 0, "P18": 1}
+        for pid in dims:
+            con.execute("INSERT INTO pathways(id, version, kind, title, sort, needs_recheck, recheck_keys, cfi_reviewed, graph) "
+                        "VALUES (?,1,'journey',?,?,0,'[]',0,?)",
+                        (pid, pid, dims[pid], json.dumps({"questions": [], "nodes": [{"cites": [{"key": pid}]}]})))
+            v = np.zeros(4, dtype=np.int8)
+            v[dims[pid]] = 127
+            con.execute("INSERT INTO pathway_vectors(pathway_id, kind, text, scale, vec) VALUES (?,?,?,?,?)",
+                        (pid, "title", pid, 1 / 127, v.tobytes()))
+        table = {}
+
+        def q(text, a, b):
+            table[text] = np.array([a, b, 0, 0], dtype=np.float32)
+            return text
+        gold = {"positives": [
+            {"id": "d1", "q": q("strong ten", 0.99, 0.80), "pathway": "P10", "split": "dev"},
+            {"id": "d2", "q": q("medium ten", 0.93, 0.80), "pathway": "P10", "split": "dev"},
+            {"id": "d3", "q": q("strong eighteen", 0.70, 0.985), "pathway": "P18", "split": "dev"},
+            {"id": "h1", "q": q("held ten", 0.60, 0.20), "pathway": "P10", "split": "holdout"}],
+            "negatives": [{"id": "n1", "q": q("off topic", 0.85, 0.84), "split": "dev"}]}
+        v1 = {"positives": [{"q": q("v1 near ten", 0.955, 0.70), "expected": ["X"], "split": "dev"},
+                            {"q": q("v1 on ten", 0.96, 0.10), "expected": ["P10"], "split": "dev"}]}
+        tmp = Path(tempfile.mkdtemp())
+        (tmp / "g.json").write_text(json.dumps(gold))
+        (tmp / "v.json").write_text(json.dumps(v1))
+        cfg = PW.calibrate(con, lambda t: table[t], tmp / "g.json", tmp / "v.json")
+        r = {k: cfg[k] for k in ("threshold", "margin", "employer_bar", "open_threshold", "open_margin")}
+        # v1 "near ten" (0.955, unrelated): with 2 v1 rows the 5% cap allows none, so the card threshold sits above it
+        # (losing d2 at 0.93); the cut points 0.9575 and 0.9725 both route d1 and d3 -> their middle
+        self.assertEqual(r["threshold"], 0.965)
+        self.assertEqual(r["open_threshold"], 0.9725)
+        self.assertGreaterEqual(r["margin"], 0.012)
+        self.assertGreaterEqual(r["open_threshold"], r["threshold"])
+        self.assertGreaterEqual(r["open_margin"], 0.03)
+        self.assertEqual(PW.route_tier("strong ten", {"P10": 0.99, "P18": 0.80}, r)[:2], ("P10", "open"))
+        self.assertEqual(PW.route_tier("strong eighteen", {"P10": 0.70, "P18": 0.985}, r)[:2], ("P18", "open"))
+        self.assertEqual(cfg["holdout_routing"]["n"], 1)  # scored, never chosen on
+        self.assertEqual(cfg["v1_dev"]["card_wrong"] + cfg["v1_dev"]["open_wrong"], 0)
+        stored = json.loads(con.execute("SELECT value FROM meta WHERE key='pathway_routing'").fetchone()[0])
+        self.assertEqual(stored["open_threshold"], r["open_threshold"])
+        # keep: the rebuilt pack's thresholds stay when still optimal on dev (0.96 routes d1 and d3 too) ...
+        kept = PW.calibrate(con, lambda t: table[t], tmp / "g.json", tmp / "v.json",
+                            keep={"threshold": 0.96, "margin": r["margin"], "open_threshold": 0.975, "open_margin": r["open_margin"]})
+        self.assertEqual((kept["threshold"], kept["open_threshold"]), (0.96, 0.975))
+        # ... and are replaced when they would break a gate (0.95 matches the unrelated v1 "near ten")
+        moved = PW.calibrate(con, lambda t: table[t], tmp / "g.json", tmp / "v.json",
+                             keep={"threshold": 0.95, "margin": r["margin"], "open_threshold": 0.95, "open_margin": r["open_margin"]})
+        self.assertEqual((moved["threshold"], moved["open_threshold"]), (0.965, 0.9725))
+        con.close()
+
+
+@unittest.skipUnless(PACK.exists(), "needs a built pack (build/pack/corpus.sqlite)")
+class FixturesAgainstThePack(unittest.TestCase):
+    def test_fixtures_compile(self):
+        sources, errs = PW.load_sources(FIXTURES)
+        self.assertEqual(errs, [])
+        con = sqlite3.connect(f"file:{PACK}?mode=ro", uri=True)
+        res = PW.compile_all(con, sources)
+        self.assertEqual(res.errors, [])
+        self.assertEqual(sorted(c["id"] for c in res.compiled), ["F01", "F02", "F03"])
+
+
+if __name__ == "__main__":
+    unittest.main()

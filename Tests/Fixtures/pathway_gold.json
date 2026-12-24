@@ -1,0 +1,2128 @@
+{
+ "version": 1,
+ "positives": [
+  {
+   "id": "PG-001",
+   "q": "How do I get a new pilot from zero all the way to commercial MEL and SEL and CFI?",
+   "pathway": "P26",
+   "split": "dev",
+   "start": "Nothing",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.103",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.109",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.65",
+     "path": "(d)(2)"
+    },
+    {
+     "key": "14 CFR 61.123",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.63",
+     "path": "(c)(2)"
+    },
+    {
+     "key": "14 CFR 61.183",
+     "path": "(j)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-003",
+   "q": "What's the full roadmap from first lesson to CFI, including the multi commercial?",
+   "pathway": "P26",
+   "split": "dev",
+   "start": "Nothing",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.109",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.65",
+     "path": "(d)(1)"
+    },
+    {
+     "key": "14 CFR 61.129",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.63",
+     "path": "(c)(1)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-004",
+   "q": "I have my private and instrument, what's left to get commercial single and multi plus my CFI?",
+   "pathway": "P26",
+   "split": "dev",
+   "start": "Private + IR",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.129",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.63",
+     "path": "(c)(2)"
+    },
+    {
+     "key": "14 CFR 61.183",
+     "path": "(c)(2)"
+    }
+   ],
+   "must_not_cite": [
+    {
+     "key": "14 CFR 61.103",
+     "path": ""
+    },
+    {
+     "key": "14 CFR 61.109",
+     "path": ""
+    },
+    {
+     "key": "14 CFR 61.65",
+     "path": ""
+    }
+   ]
+  },
+  {
+   "id": "PG-005",
+   "q": "order of ratings for a career pilot: PPL, IR, commercial SEL/MEL, then CFI",
+   "pathway": "P26",
+   "split": "dev",
+   "start": "Nothing",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.103",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.65",
+     "path": "(a)(1)"
+    },
+    {
+     "key": "14 CFR 61.123",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.183",
+     "path": "(a)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-006",
+   "q": "student just soloed, what does he still need to be a multi-engine commercial pilot and instructor?",
+   "pathway": "P26",
+   "split": "holdout",
+   "start": "Student pilot",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.109",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.65",
+     "path": "(d)(2)"
+    },
+    {
+     "key": "14 CFR 61.63",
+     "path": "(c)(2)"
+    },
+    {
+     "key": "14 CFR 61.183",
+     "path": "(j)"
+    }
+   ],
+   "must_not_cite": [
+    {
+     "key": "14 CFR 61.83",
+     "path": ""
+    }
+   ]
+  },
+  {
+   "id": "PG-007",
+   "q": "Is it better to do the commercial in a twin first or single-engine first and add multi, and then CFI?",
+   "pathway": "P26",
+   "split": "holdout",
+   "start": "Nothing",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.63",
+     "path": "(c)(1)"
+    },
+    {
+     "key": "14 CFR 61.63",
+     "path": "(c)(3)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-002",
+   "q": "A commercial pilot from the military who flew helicopters wants to become a pilot at Delta. How does he get there?",
+   "pathway": "P27",
+   "split": "dev",
+   "start": "FAA commercial helicopter + IR",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.63",
+     "path": "(b)(1)"
+    },
+    {
+     "key": "14 CFR 61.159",
+     "path": "(a)(5)"
+    },
+    {
+     "key": "14 CFR 61.160",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.153",
+     "path": "(e)"
+    },
+    {
+     "key": "14 CFR 121.436",
+     "path": "(b)"
+    },
+    {
+     "key": "14 CFR 121.436",
+     "path": "(c)(1)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-008",
+   "q": "Army Black Hawk pilot getting out, what does he need to fly for an airline?",
+   "pathway": "P27",
+   "split": "dev",
+   "start": "FAA commercial helicopter + IR",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.63",
+     "path": "(b)(4)"
+    },
+    {
+     "key": "14 CFR 61.159",
+     "path": "(a)(5)"
+    },
+    {
+     "key": "14 CFR 61.160",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 121.436",
+     "path": "(b)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-009",
+   "q": "can a rotary wing military pilot use the 750 hour restricted ATP",
+   "pathway": "P27",
+   "split": "dev",
+   "start": "FAA commercial helicopter + IR",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.160",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.160",
+     "path": "(a)(2)"
+    },
+    {
+     "key": "14 CFR 61.160",
+     "path": "(e)"
+    },
+    {
+     "key": "14 CFR 61.159",
+     "path": "(a)(5)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-010",
+   "q": "ex-navy helo pilot with an FAA commercial rotorcraft, path to regional airline first officer",
+   "pathway": "P27",
+   "split": "dev",
+   "start": "FAA commercial helicopter + IR",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.63",
+     "path": "(b)(1)"
+    },
+    {
+     "key": "14 CFR 61.65",
+     "path": "(d)(1)"
+    },
+    {
+     "key": "14 CFR 61.156",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 121.436",
+     "path": "(b)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-011",
+   "q": "military helicopter guy wants to go to the majors, does his heli time count toward ATP?",
+   "pathway": "P27",
+   "split": "holdout",
+   "start": "FAA commercial helicopter + IR",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.159",
+     "path": "(a)(5)"
+    },
+    {
+     "key": "14 CFR 61.159",
+     "path": "(a)(4)"
+    },
+    {
+     "key": "14 CFR 61.160",
+     "path": "(e)"
+    },
+    {
+     "key": "14 CFR 121.436",
+     "path": "(c)(1)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-012",
+   "q": "transitioning from Apache to airline pilot, what certificates and hours do I need",
+   "pathway": "P27",
+   "split": "holdout",
+   "start": "FAA commercial helicopter + IR",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.63",
+     "path": "(b)(1)"
+    },
+    {
+     "key": "14 CFR 61.160",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.153",
+     "path": "(e)"
+    },
+    {
+     "key": "14 CFR 121.436",
+     "path": "(b)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-013",
+   "q": "what endorsements do I need to give my student before first solo?",
+   "pathway": "P01",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.87",
+     "path": "(b)"
+    },
+    {
+     "key": "14 CFR 61.87",
+     "path": "(n)"
+    },
+    {
+     "key": "14 CFR 61.195",
+     "path": "(d)(1)(i)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-014",
+   "q": "solo cross country endorsements for a student pilot",
+   "pathway": "P01",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.93",
+     "path": "(c)(1)"
+    },
+    {
+     "key": "14 CFR 61.93",
+     "path": "(c)(2)"
+    },
+    {
+     "key": "14 CFR 61.93",
+     "path": "(c)(3)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-015",
+   "q": "as a CFI what do I sign so my student can solo into class B?",
+   "pathway": "P01",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.95",
+     "path": "(a)(1)"
+    },
+    {
+     "key": "14 CFR 61.95",
+     "path": "(b)"
+    },
+    {
+     "key": "14 CFR 61.195",
+     "path": "(d)(3)(i)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-016",
+   "q": "list of student pilot endorsements from pre-solo to checkride",
+   "pathway": "P01",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.87",
+     "path": "(n)"
+    },
+    {
+     "key": "14 CFR 61.93",
+     "path": "(c)(1)"
+    },
+    {
+     "key": "14 CFR 61.103",
+     "path": "(d)(2)"
+    },
+    {
+     "key": "14 CFR 61.103",
+     "path": "(f)(2)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-017",
+   "q": "how long is my student's solo endorsement good for and who has to renew it?",
+   "pathway": "P01",
+   "split": "holdout",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.87",
+     "path": "(n)"
+    },
+    {
+     "key": "14 CFR 61.87",
+     "path": "(p)(4)"
+    },
+    {
+     "key": "14 CFR 61.189",
+     "path": "(b)(1)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-018",
+   "q": "my student wants to fly solo to an airport 20 miles away to practice landings, what endorsement?",
+   "pathway": "P01",
+   "split": "holdout",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.93",
+     "path": "(b)(1)"
+    },
+    {
+     "key": "14 CFR 61.93",
+     "path": "(b)(1)(v)"
+    },
+    {
+     "key": "14 CFR 61.87",
+     "path": "(n)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-019",
+   "q": "what are the limitations on a CFI?",
+   "pathway": "P02",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.195",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.195",
+     "path": "(b)(1)"
+    },
+    {
+     "key": "14 CFR 61.195",
+     "path": "(i)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-020",
+   "q": "how many hours can a flight instructor teach in 24 hours",
+   "pathway": "P02",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.195",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.195",
+     "path": "(b)(1)"
+    },
+    {
+     "key": "14 CFR 61.195",
+     "path": "(f)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-021",
+   "q": "can I give instrument instruction with just a CFI and no CFII?",
+   "pathway": "P02",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.195",
+     "path": "(c)"
+    },
+    {
+     "key": "14 CFR 61.195",
+     "path": "(c)(1)"
+    },
+    {
+     "key": "14 CFR 61.195",
+     "path": "(l)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-022",
+   "q": "new CFI, can I train someone for their initial CFI?",
+   "pathway": "P02",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.195",
+     "path": "(h)(2)(i)"
+    },
+    {
+     "key": "14 CFR 61.195",
+     "path": "(h)(2)(ii)"
+    },
+    {
+     "key": "14 CFR 61.195",
+     "path": "(h)(2)(i)(A)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-023",
+   "q": "do I need 5 hours in a Seminole before teaching multi in it?",
+   "pathway": "P02",
+   "split": "holdout",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.195",
+     "path": "(f)"
+    },
+    {
+     "key": "14 CFR 61.195",
+     "path": "(b)(1)"
+    },
+    {
+     "key": "14 CFR 61.195",
+     "path": "(e)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-024",
+   "q": "can a CFI endorse his own logbook for a flight review?",
+   "pathway": "P02",
+   "split": "holdout",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.195",
+     "path": "(i)"
+    },
+    {
+     "key": "14 CFR 61.195",
+     "path": "(d)(5)"
+    },
+    {
+     "key": "14 CFR 61.195",
+     "path": "(d)(6)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-025",
+   "q": "what records does a flight instructor have to keep and for how long?",
+   "pathway": "P03",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.189",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.189",
+     "path": "(b)(2)"
+    },
+    {
+     "key": "14 CFR 61.189",
+     "path": "(c)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-026",
+   "q": "what has to be in a CFI's logbook entry for dual given?",
+   "pathway": "P03",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.51",
+     "path": "(h)(2)(i)"
+    },
+    {
+     "key": "14 CFR 61.51",
+     "path": "(h)(2)(ii)"
+    },
+    {
+     "key": "14 CFR 61.189",
+     "path": "(a)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-027",
+   "q": "can I log PIC while instructing a student?",
+   "pathway": "P03",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.51",
+     "path": "(e)(3)"
+    },
+    {
+     "key": "14 CFR 61.51",
+     "path": "(h)(1)"
+    },
+    {
+     "key": "14 CFR 61.189",
+     "path": "(a)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-028",
+   "q": "CFI record keeping requirements for endorsements",
+   "pathway": "P03",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.189",
+     "path": "(b)(1)"
+    },
+    {
+     "key": "14 CFR 61.189",
+     "path": "(b)(2)"
+    },
+    {
+     "key": "14 CFR 61.189",
+     "path": "(c)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-029",
+   "q": "as an instructor, can I log instrument time when my student is under the hood?",
+   "pathway": "P03",
+   "split": "holdout",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.51",
+     "path": "(g)(2)"
+    },
+    {
+     "key": "14 CFR 61.51",
+     "path": "(e)(3)"
+    },
+    {
+     "key": "14 CFR 61.51",
+     "path": "(h)(1)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-030",
+   "q": "how many years do I keep my instructing records",
+   "pathway": "P03",
+   "split": "holdout",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.189",
+     "path": "(c)"
+    },
+    {
+     "key": "14 CFR 61.189",
+     "path": "(b)(1)"
+    },
+    {
+     "key": "14 CFR 61.189",
+     "path": "(a)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-031",
+   "q": "what do I need to get my CFI certificate?",
+   "pathway": "P04",
+   "split": "dev",
+   "start": "Commercial + instrument",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.183",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.183",
+     "path": "(c)"
+    },
+    {
+     "key": "14 CFR 61.183",
+     "path": "(j)"
+    },
+    {
+     "key": "14 CFR 61.187",
+     "path": "(a)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-032",
+   "q": "requirements for the initial CFI airplane single engine",
+   "pathway": "P04",
+   "split": "dev",
+   "start": "Commercial + instrument",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.183",
+     "path": "(c)(2)"
+    },
+    {
+     "key": "14 CFR 61.183",
+     "path": "(d)"
+    },
+    {
+     "key": "14 CFR 61.183",
+     "path": "(i)(1)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-033",
+   "q": "do I need a spin endorsement for my CFI checkride?",
+   "pathway": "P04",
+   "split": "dev",
+   "start": "Commercial + instrument",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.183",
+     "path": "(i)(1)"
+    },
+    {
+     "key": "14 CFR 61.183",
+     "path": "(i)(2)"
+    },
+    {
+     "key": "14 CFR 61.183",
+     "path": "(h)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-034",
+   "q": "CFI course at a Part 141 school, how many hours",
+   "pathway": "P04",
+   "split": "dev",
+   "start": "Commercial + instrument",
+   "must_cite": [
+    {
+     "key": "14 CFR Part 141, Appendix F to Part 141",
+     "path": "Section 3(a)(1)"
+    },
+    {
+     "key": "14 CFR Part 141, Appendix F to Part 141",
+     "path": "Section 4(a)(1)"
+    },
+    {
+     "key": "14 CFR 61.71",
+     "path": "(a)"
+    }
+   ],
+   "must_not_cite": [],
+   "basis": "141"
+  },
+  {
+   "id": "PG-035",
+   "q": "I just passed my commercial, how do I become a flight instructor?",
+   "pathway": "P04",
+   "split": "holdout",
+   "start": "Commercial + instrument",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.183",
+     "path": "(c)"
+    },
+    {
+     "key": "14 CFR 61.183",
+     "path": "(e)"
+    },
+    {
+     "key": "14 CFR 61.183",
+     "path": "(j)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-036",
+   "q": "do I need a medical to be a CFI and what tests do I take?",
+   "pathway": "P04",
+   "split": "holdout",
+   "start": "Commercial + instrument",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.23",
+     "path": "(a)(3)(iii)"
+    },
+    {
+     "key": "14 CFR 61.23",
+     "path": "(a)(3)(ii)"
+    },
+    {
+     "key": "14 CFR 61.183",
+     "path": "(f)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-037",
+   "q": "how many hours do I need to get my private pilot license?",
+   "pathway": "P10",
+   "split": "dev",
+   "start": "Nothing",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.109",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.103",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.109",
+     "path": "(a)(5)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-038",
+   "q": "what are the steps to get a PPL from nothing?",
+   "pathway": "P10",
+   "split": "dev",
+   "start": "Nothing",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.83",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.87",
+     "path": "(n)"
+    },
+    {
+     "key": "14 CFR 61.103",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.109",
+     "path": "(a)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-039",
+   "q": "private pilot requirements at a part 141 flight school",
+   "pathway": "P10",
+   "split": "dev",
+   "start": "Nothing",
+   "must_cite": [
+    {
+     "key": "14 CFR Part 141, Appendix B to Part 141",
+     "path": "Section 4(a)(1)"
+    },
+    {
+     "key": "14 CFR Part 141, Appendix B to Part 141",
+     "path": "Section 4(b)(1)"
+    },
+    {
+     "key": "14 CFR 61.71",
+     "path": "(a)"
+    }
+   ],
+   "must_not_cite": [],
+   "basis": "141"
+  },
+  {
+   "id": "PG-040",
+   "q": "I'm a student pilot, what do I still need for my private checkride?",
+   "pathway": "P10",
+   "split": "dev",
+   "start": "Student pilot",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.109",
+     "path": "(a)(4)"
+    },
+    {
+     "key": "14 CFR 61.103",
+     "path": "(f)(2)"
+    },
+    {
+     "key": "14 CFR 61.109",
+     "path": "(a)(5)(ii)"
+    }
+   ],
+   "must_not_cite": [
+    {
+     "key": "14 CFR 61.83",
+     "path": ""
+    }
+   ]
+  },
+  {
+   "id": "PG-041",
+   "q": "how old do you have to be to solo and to get a private license",
+   "pathway": "P10",
+   "split": "holdout",
+   "start": "Nothing",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.83",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.103",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.87",
+     "path": "(n)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-042",
+   "q": "what night and cross country training is required for private airplane",
+   "pathway": "P10",
+   "split": "holdout",
+   "start": "Nothing",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.109",
+     "path": "(a)(2)"
+    },
+    {
+     "key": "14 CFR 61.109",
+     "path": "(a)(2)(i)"
+    },
+    {
+     "key": "14 CFR 61.109",
+     "path": "(a)(5)(ii)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-043",
+   "q": "which class of medical do I need?",
+   "pathway": "P12",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.23",
+     "path": "(a)(1)"
+    },
+    {
+     "key": "14 CFR 61.23",
+     "path": "(a)(2)"
+    },
+    {
+     "key": "14 CFR 61.23",
+     "path": "(a)(3)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-044",
+   "q": "how long is a third class medical good for if I'm over 40?",
+   "pathway": "P12",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.23",
+     "path": "(d)"
+    },
+    {
+     "key": "14 CFR 61.23",
+     "path": "(a)(3)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-045",
+   "q": "can I fly with BasicMed instead of a medical certificate?",
+   "pathway": "P12",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.113",
+     "path": "(i)"
+    },
+    {
+     "key": "14 CFR 61.23",
+     "path": "(c)(3)(i)(C)"
+    },
+    {
+     "key": "14 CFR 61.23",
+     "path": "(c)(3)(i)(D)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-046",
+   "q": "can I fly if I'm taking medication that disqualifies me?",
+   "pathway": "P12",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.53",
+     "path": "(a)(2)"
+    },
+    {
+     "key": "14 CFR 61.53",
+     "path": "(a)(1)"
+    },
+    {
+     "key": "14 CFR 61.53",
+     "path": "(b)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-047",
+   "q": "does a CFI need a medical to teach from the right seat?",
+   "pathway": "P12",
+   "split": "holdout",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.23",
+     "path": "(b)(7)"
+    },
+    {
+     "key": "14 CFR 61.23",
+     "path": "(a)(3)(ii)"
+    },
+    {
+     "key": "14 CFR 61.23",
+     "path": "(a)(3)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-048",
+   "q": "first class medical duration for an airline captain over 40",
+   "pathway": "P12",
+   "split": "holdout",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.23",
+     "path": "(d)"
+    },
+    {
+     "key": "14 CFR 61.23",
+     "path": "(a)(1)(i)"
+    },
+    {
+     "key": "14 CFR 61.23",
+     "path": "(a)(1)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-049",
+   "q": "when is my flight review due?",
+   "pathway": "P13",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.56",
+     "path": "(c)"
+    },
+    {
+     "key": "14 CFR 61.56",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.56",
+     "path": "(d)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-050",
+   "q": "what do I need to carry passengers at night?",
+   "pathway": "P13",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.57",
+     "path": "(b)(1)"
+    },
+    {
+     "key": "14 CFR 61.57",
+     "path": "(a)(1)"
+    },
+    {
+     "key": "14 CFR 61.56",
+     "path": "(c)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-051",
+   "q": "does a checkride count as a BFR?",
+   "pathway": "P13",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.56",
+     "path": "(d)"
+    },
+    {
+     "key": "14 CFR 61.56",
+     "path": "(d)(1)"
+    },
+    {
+     "key": "14 CFR 61.56",
+     "path": "(c)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-052",
+   "q": "passenger currency in a tailwheel",
+   "pathway": "P13",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.57",
+     "path": "(a)(1)"
+    },
+    {
+     "key": "14 CFR 61.57",
+     "path": "(a)(1)(ii)"
+    },
+    {
+     "key": "14 CFR 61.56",
+     "path": "(c)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-053",
+   "q": "haven't flown in a year, am I current to take my family up?",
+   "pathway": "P13",
+   "split": "holdout",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.57",
+     "path": "(a)(1)"
+    },
+    {
+     "key": "14 CFR 61.56",
+     "path": "(c)"
+    },
+    {
+     "key": "14 CFR 61.57",
+     "path": "(b)(1)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-054",
+   "q": "does a WINGS phase replace the flight review",
+   "pathway": "P13",
+   "split": "holdout",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.56",
+     "path": "(e)"
+    },
+    {
+     "key": "14 CFR 61.56",
+     "path": "(c)"
+    },
+    {
+     "key": "14 CFR 61.56",
+     "path": "(a)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-055",
+   "q": "what do I need for my instrument rating?",
+   "pathway": "P18",
+   "split": "dev",
+   "start": "Private",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.65",
+     "path": "(a)(1)"
+    },
+    {
+     "key": "14 CFR 61.65",
+     "path": "(d)(1)"
+    },
+    {
+     "key": "14 CFR 61.65",
+     "path": "(d)(2)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-056",
+   "q": "how much hood time and cross country do I need for the IFR rating",
+   "pathway": "P18",
+   "split": "dev",
+   "start": "Private",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.65",
+     "path": "(d)(1)"
+    },
+    {
+     "key": "14 CFR 61.65",
+     "path": "(d)(2)"
+    },
+    {
+     "key": "14 CFR 61.65",
+     "path": "(d)(2)(ii)(A)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-057",
+   "q": "instrument rating requirements at a part 141 school",
+   "pathway": "P18",
+   "split": "dev",
+   "start": "Private",
+   "must_cite": [
+    {
+     "key": "14 CFR Part 141, Appendix C to Part 141",
+     "path": "Section 3(a)(1)"
+    },
+    {
+     "key": "14 CFR Part 141, Appendix C to Part 141",
+     "path": "Section 4(a)(1)"
+    },
+    {
+     "key": "14 CFR 61.71",
+     "path": "(a)"
+    }
+   ],
+   "must_not_cite": [],
+   "basis": "141"
+  },
+  {
+   "id": "PG-058",
+   "q": "how many sim hours can count toward my instrument rating",
+   "pathway": "P18",
+   "split": "dev",
+   "start": "Private",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.65",
+     "path": "(j)"
+    },
+    {
+     "key": "14 CFR 61.65",
+     "path": "(d)(2)"
+    },
+    {
+     "key": "14 CFR 61.65",
+     "path": "(a)(1)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-059",
+   "q": "does the long IFR cross country for the instrument rating have to be 250 nm?",
+   "pathway": "P18",
+   "split": "holdout",
+   "start": "Private",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.65",
+     "path": "(d)(2)(ii)(A)"
+    },
+    {
+     "key": "14 CFR 61.65",
+     "path": "(d)(2)(ii)"
+    },
+    {
+     "key": "14 CFR 61.65",
+     "path": "(d)(2)(i)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-060",
+   "q": "I'm a private pilot, what's next to get instrument rated?",
+   "pathway": "P18",
+   "split": "holdout",
+   "start": "Private",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.65",
+     "path": "(a)(1)"
+    },
+    {
+     "key": "14 CFR 61.65",
+     "path": "(a)(7)"
+    },
+    {
+     "key": "14 CFR 61.65",
+     "path": "(d)(2)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-061",
+   "q": "how do I stay instrument current?",
+   "pathway": "P19",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.57",
+     "path": "(c)(1)"
+    },
+    {
+     "key": "14 CFR 61.57",
+     "path": "(c)(1)(i)"
+    },
+    {
+     "key": "14 CFR 61.57",
+     "path": "(d)(1)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-062",
+   "q": "I'm 7 months out of IFR currency, what do I need?",
+   "pathway": "P19",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.57",
+     "path": "(d)(1)"
+    },
+    {
+     "key": "14 CFR 61.57",
+     "path": "(c)"
+    },
+    {
+     "key": "14 CFR 61.57",
+     "path": "(d)(3)(iv)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-063",
+   "q": "can I log approaches in a sim for instrument currency?",
+   "pathway": "P19",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.57",
+     "path": "(c)(2)"
+    },
+    {
+     "key": "14 CFR 61.57",
+     "path": "(c)(1)"
+    },
+    {
+     "key": "14 CFR 61.57",
+     "path": "(c)(1)(i)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-064",
+   "q": "who can give an IPC",
+   "pathway": "P19",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.57",
+     "path": "(d)(3)(i)"
+    },
+    {
+     "key": "14 CFR 61.57",
+     "path": "(d)(3)(iv)"
+    },
+    {
+     "key": "14 CFR 61.57",
+     "path": "(d)(3)(iii)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-065",
+   "q": "6 approaches holding and tracking in 6 months, is that still the rule?",
+   "pathway": "P19",
+   "split": "holdout",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.57",
+     "path": "(c)(1)"
+    },
+    {
+     "key": "14 CFR 61.57",
+     "path": "(c)(1)(i)"
+    },
+    {
+     "key": "14 CFR 61.57",
+     "path": "(c)(1)(ii)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-066",
+   "q": "lapsed instrument currency, can a safety pilot fix it or do I need an IPC",
+   "pathway": "P19",
+   "split": "holdout",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.57",
+     "path": "(d)(1)"
+    },
+    {
+     "key": "14 CFR 91.109",
+     "path": "(c)(1)"
+    },
+    {
+     "key": "14 CFR 61.57",
+     "path": "(c)(2)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-067",
+   "q": "what are the requirements for a commercial pilot certificate?",
+   "pathway": "P24",
+   "split": "dev",
+   "start": "Private + IR",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.123",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.129",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.133",
+     "path": "(b)(1)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-068",
+   "q": "commercial ASEL aeronautical experience, 250 hours breakdown",
+   "pathway": "P24",
+   "split": "dev",
+   "start": "Private + IR",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.129",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.129",
+     "path": "(a)(2)"
+    },
+    {
+     "key": "14 CFR 61.129",
+     "path": "(a)(3)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-069",
+   "q": "commercial pilot at a part 141 school, how many hours",
+   "pathway": "P24",
+   "split": "dev",
+   "start": "Private + IR",
+   "must_cite": [
+    {
+     "key": "14 CFR Part 141, Appendix D to Part 141",
+     "path": "Section 4(a)(1)"
+    },
+    {
+     "key": "14 CFR Part 141, Appendix D to Part 141",
+     "path": "Section 4(b)(1)"
+    },
+    {
+     "key": "14 CFR 61.71",
+     "path": "(a)"
+    }
+   ],
+   "must_not_cite": [],
+   "basis": "141"
+  },
+  {
+   "id": "PG-070",
+   "q": "do I need a complex or TAA for the commercial?",
+   "pathway": "P24",
+   "split": "dev",
+   "start": "Private + IR",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.129",
+     "path": "(a)(3)(ii)"
+    },
+    {
+     "key": "14 CFR 61.129",
+     "path": "(a)(3)"
+    },
+    {
+     "key": "14 CFR 61.123",
+     "path": "(a)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-071",
+   "q": "what's the long cross country for the commercial checkride",
+   "pathway": "P24",
+   "split": "holdout",
+   "start": "Private + IR",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.129",
+     "path": "(a)(4)(i)"
+    },
+    {
+     "key": "14 CFR 61.129",
+     "path": "(a)(4)"
+    },
+    {
+     "key": "14 CFR 61.129",
+     "path": "(a)(3)(iii)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-072",
+   "q": "I have my instrument rating, what do I need for commercial single engine?",
+   "pathway": "P24",
+   "split": "holdout",
+   "start": "Private + IR",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.123",
+     "path": "(h)"
+    },
+    {
+     "key": "14 CFR 61.129",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.129",
+     "path": "(a)(3)"
+    }
+   ],
+   "must_not_cite": [
+    {
+     "key": "14 CFR 61.65",
+     "path": ""
+    }
+   ]
+  },
+  {
+   "id": "PG-073",
+   "q": "what are the requirements for an ATP?",
+   "pathway": "P28",
+   "split": "dev",
+   "start": "Commercial + instrument",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.159",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.153",
+     "path": "(a)(1)"
+    },
+    {
+     "key": "14 CFR 61.153",
+     "path": "(e)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-074",
+   "q": "how do I get a restricted ATP?",
+   "pathway": "P28",
+   "split": "dev",
+   "start": "Commercial + instrument",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.160",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.160",
+     "path": "(f)"
+    },
+    {
+     "key": "14 CFR 61.153",
+     "path": "(a)(2)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-075",
+   "q": "R-ATP hours with a bachelor's aviation degree",
+   "pathway": "P28",
+   "split": "dev",
+   "start": "Commercial + instrument",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.160",
+     "path": "(b)"
+    },
+    {
+     "key": "14 CFR 61.160",
+     "path": "(b)(1)"
+    },
+    {
+     "key": "14 CFR 61.160",
+     "path": "(d)"
+    }
+   ],
+   "must_not_cite": [],
+   "basis": "141"
+  },
+  {
+   "id": "PG-076",
+   "q": "do I need the ATP CTP before the ATP written?",
+   "pathway": "P28",
+   "split": "dev",
+   "start": "Commercial + instrument",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.153",
+     "path": "(e)"
+    },
+    {
+     "key": "14 CFR 61.156",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.39",
+     "path": "(a)(1)(ii)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-077",
+   "q": "1500 hours, what else do I need for my ATP multi?",
+   "pathway": "P28",
+   "split": "holdout",
+   "start": "Commercial + instrument",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.159",
+     "path": "(a)(3)"
+    },
+    {
+     "key": "14 CFR 61.159",
+     "path": "(a)(5)"
+    },
+    {
+     "key": "14 CFR 61.153",
+     "path": "(e)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-078",
+   "q": "can a 21 year old get an ATP",
+   "pathway": "P28",
+   "split": "holdout",
+   "start": "Commercial + instrument",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.153",
+     "path": "(a)(2)"
+    },
+    {
+     "key": "14 CFR 61.160",
+     "path": "(f)"
+    },
+    {
+     "key": "14 CFR 61.167",
+     "path": "(b)(1)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-079",
+   "q": "what do I need to be an airline first officer?",
+   "pathway": "P29",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 121.436",
+     "path": "(b)"
+    },
+    {
+     "key": "14 CFR 61.23",
+     "path": "(a)(2)(i)"
+    },
+    {
+     "key": "14 CFR 121.383",
+     "path": "(e)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-080",
+   "q": "part 121 captain requirements",
+   "pathway": "P29",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 121.436",
+     "path": "(a)(1)"
+    },
+    {
+     "key": "14 CFR 121.436",
+     "path": "(a)(3)"
+    },
+    {
+     "key": "14 CFR 61.23",
+     "path": "(a)(1)(i)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-081",
+   "q": "can I fly for an airline with a restricted ATP?",
+   "pathway": "P29",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.167",
+     "path": "(b)(1)"
+    },
+    {
+     "key": "14 CFR 61.167",
+     "path": "(b)(2)"
+    },
+    {
+     "key": "14 CFR 121.436",
+     "path": "(b)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-082",
+   "q": "what's the age limit for airline pilots",
+   "pathway": "P29",
+   "split": "dev",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 121.383",
+     "path": "(e)"
+    },
+    {
+     "key": "14 CFR 61.23",
+     "path": "(a)(1)(iii)"
+    },
+    {
+     "key": "14 CFR 121.436",
+     "path": "(b)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-083",
+   "q": "does military time count toward the 1000 hours to upgrade to captain?",
+   "pathway": "P29",
+   "split": "holdout",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 121.436",
+     "path": "(c)"
+    },
+    {
+     "key": "14 CFR 121.436",
+     "path": "(c)(1)"
+    },
+    {
+     "key": "14 CFR 121.436",
+     "path": "(a)(3)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
+   "id": "PG-084",
+   "q": "what medical class does an FO at a regional need",
+   "pathway": "P29",
+   "split": "holdout",
+   "start": "—",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.23",
+     "path": "(a)(2)(i)"
+    },
+    {
+     "key": "14 CFR 61.23",
+     "path": "(a)(1)(ii)"
+    },
+    {
+     "key": "14 CFR 121.436",
+     "path": "(b)"
+    }
+   ],
+   "must_not_cite": []
+  }
+ ],
+ "negatives": [
+  {
+   "id": "PN-01",
+   "q": "What are Delta's hiring minimums?",
+   "split": "dev",
+   "kind": "employer"
+  },
+  {
+   "id": "PN-02",
+   "q": "how do I get hired at United",
+   "split": "dev",
+   "kind": "employer"
+  },
+  {
+   "id": "PN-03",
+   "q": "does Southwest require a first class medical at hire",
+   "split": "dev",
+   "kind": "employer"
+  },
+  {
+   "id": "PN-04",
+   "q": "is the ATP CTP at ATP Flight School good?",
+   "split": "dev",
+   "kind": "employer"
+  },
+  {
+   "id": "PN-05",
+   "q": "what's the starting pay for a regional first officer",
+   "split": "dev",
+   "kind": "employer"
+  },
+  {
+   "id": "PN-06",
+   "q": "which airlines have cadet programs for CFIs",
+   "split": "dev",
+   "kind": "employer"
+  },
+  {
+   "id": "PN-07",
+   "q": "how many hours does NetJets want for a new hire",
+   "split": "dev",
+   "kind": "employer"
+  },
+  {
+   "id": "PN-08",
+   "q": "does American require a four-year degree",
+   "split": "holdout",
+   "kind": "employer"
+  },
+  {
+   "id": "PN-09",
+   "q": "what's the best flight school in Florida for a career track",
+   "split": "holdout",
+   "kind": "employer"
+  },
+  {
+   "id": "PN-10",
+   "q": "how competitive is the Delta interview",
+   "split": "holdout",
+   "kind": "employer"
+  },
+  {
+   "id": "PN-11",
+   "q": "what are the ACS tolerances for steep turns on the commercial",
+   "split": "dev",
+   "kind": "acs"
+  },
+  {
+   "id": "PN-12",
+   "q": "what does AC 61-65 say the solo endorsement wording should be",
+   "split": "dev",
+   "kind": "acs"
+  },
+  {
+   "id": "PN-13",
+   "q": "what's on the CFI FOI oral, learning theory questions",
+   "split": "dev",
+   "kind": "acs"
+  },
+  {
+   "id": "PN-14",
+   "q": "what did the Mangiamele interpretation say about logging PIC",
+   "split": "dev",
+   "kind": "acs"
+  },
+  {
+   "id": "PN-15",
+   "q": "ACS private pilot task list for slow flight",
+   "split": "dev",
+   "kind": "acs"
+  },
+  {
+   "id": "PN-16",
+   "q": "what does Order 8900.1 say about IACRA for military competency",
+   "split": "dev",
+   "kind": "acs"
+  },
+  {
+   "id": "PN-17",
+   "q": "AC 120-110 guidance for the ATP CTP syllabus",
+   "split": "dev",
+   "kind": "acs"
+  },
+  {
+   "id": "PN-18",
+   "q": "what's the passing score on the FAA knowledge test",
+   "split": "holdout",
+   "kind": "acs"
+  },
+  {
+   "id": "PN-19",
+   "q": "Chief Counsel letter on safety pilot logging",
+   "split": "holdout",
+   "kind": "acs"
+  },
+  {
+   "id": "PN-20",
+   "q": "instrument ACS approach tolerances plus or minus 100 feet",
+   "split": "holdout",
+   "kind": "acs"
+  },
+  {
+   "id": "PN-21",
+   "q": "how do I renew my car registration",
+   "split": "dev",
+   "kind": "off"
+  },
+  {
+   "id": "PN-22",
+   "q": "best recipe for banana bread",
+   "split": "dev",
+   "kind": "off"
+  },
+  {
+   "id": "PN-23",
+   "q": "what's the capital of Australia",
+   "split": "dev",
+   "kind": "off"
+  },
+  {
+   "id": "PN-24",
+   "q": "how do I get a commercial driver's license for trucks",
+   "split": "dev",
+   "kind": "off"
+  },
+  {
+   "id": "PN-25",
+   "q": "how many credits for a bachelor's degree in nursing",
+   "split": "dev",
+   "kind": "off"
+  },
+  {
+   "id": "PN-26",
+   "q": "what are the requirements to become a ship captain",
+   "split": "dev",
+   "kind": "off"
+  },
+  {
+   "id": "PN-27",
+   "q": "how do I file my taxes as a contractor",
+   "split": "dev",
+   "kind": "off"
+  },
+  {
+   "id": "PN-28",
+   "q": "what is the speed limit on the interstate in Texas",
+   "split": "holdout",
+   "kind": "off"
+  },
+  {
+   "id": "PN-29",
+   "q": "how do I get a real estate license",
+   "split": "holdout",
+   "kind": "off"
+  },
+  {
+   "id": "PN-30",
+   "q": "train conductor certification steps",
+   "split": "holdout",
+   "kind": "off"
+  }
+ ]
+}

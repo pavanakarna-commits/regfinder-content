@@ -57,7 +57,7 @@ jobs:
         run: python pipeline/fetch_sources.py --refresh-titles
       - name: Parse
         run: python pipeline/parse_ecfr.py && python pipeline/parse_aim.py && python pipeline/goldset.py > /dev/null
-      - name: Build pack
+      - name: Build pack (fails on any curated-pathway violation, SPEC-2 §5.3)
         run: python pipeline/build_pack.py
       - name: Embed
         run: python pipeline/embed.py
@@ -81,6 +81,8 @@ jobs:
               f.write("### Gold set\n" + "\n".join(f"- {l}" for l in lines) + "\n")
           sys.exit(0 if r["dev"]["R@5"] >= 0.90 else 1)
           PY
+      - name: Pathways report (compile result, needs re-check, routing on the pathway gold set)
+        run: python pipeline/pathways.py summary build/reports | tee build/reports/pathways_summary.txt
       - name: Update the embedding cache asset
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
@@ -99,6 +101,7 @@ jobs:
           d=reports/pack-$v
           mkdir -p $d
           cp build/reports/qa.json build/reports/eval_python.json build/reports/pack_metrics.json build/reports/calibrate.txt build/reports/goldset_summary.txt $d/ 2>/dev/null || true
+          cp build/reports/pathways.json build/reports/pathway_routing.json build/reports/pathways_summary.txt $d/ 2>/dev/null || true
           cp Tests/Fixtures/reference_eval.json Tests/Fixtures/citations_corpus.json $d/ 2>/dev/null || true
           python - "$v" "$GITHUB_RUN_ID" > $d/build.json <<'PY'
           import json, sys
@@ -114,10 +117,14 @@ jobs:
           git commit -m "Pack $v: QA report"
           git push -u origin content/pack-$v
           gold=$(sed 's/^/- /' build/reports/goldset_summary.txt)
+          pw=$(sed 's/^/- /' build/reports/pathways_summary.txt 2>/dev/null || echo "- no pathway report")
           body="Built by run $GITHUB_RUN_ID. QA gates and gold set passed (see reports/pack-$v).
 
           Gold set:
           $gold
+
+          Pathways (one marked needs re-check ships amber unless QA re-approves it first, SPEC-2 §5.3.9):
+          $pw
 
           Tier 1: publishing needs the \`tier1-approved\` label from the studio QA agent; nothing is published automatically."
           gh pr create --title "Content pack $v" --body "$body" --label "tier1-pending" || \

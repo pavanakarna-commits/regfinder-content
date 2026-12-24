@@ -167,7 +167,14 @@ def main() -> int:
             rel = p.relative_to(C.PACK).as_posix()
             files.append({"name": rel, "sha256": C.sha256_file(p), "bytes": p.stat().st_size})
     t = src["ecfr"]["titles"]
-    m = {"schema": C.CONFIG["pack"]["schema"], "pack_version": version,
+    con2 = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+    has_pw = con2.execute("SELECT 1 FROM sqlite_master WHERE name='pathways'").fetchone() is not None
+    pw_rows = con2.execute("SELECT id, version, needs_recheck FROM pathways ORDER BY sort").fetchall() if has_pw else []
+    con2.close()
+    # schema stays 1 (1.0.0 (1) rejects schema > 1); additive content is announced by schema_minor (SPEC-2 §5.2)
+    m = {"schema": C.CONFIG["pack"]["schema"], "schema_minor": C.CONFIG["pack"].get("schema_minor", 0), "pack_version": version,
+         "pathways": {"count": len(pw_rows), "versions": {r[0]: r[1] for r in pw_rows},
+                      "needs_recheck": [r[0] for r in pw_rows if r[2]]},
          "previous_pack_version": int(previous) if previous else None, "created_at": created,
          "activates_at": None, "min_app_version": C.CONFIG["pack"]["min_app_version"],
          "embedding_model_id": C.CONFIG["embedding"]["id"], "chunks": n_chunks,

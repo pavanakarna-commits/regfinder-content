@@ -15,6 +15,8 @@ Schema (read-only on the device; the app's Swift `CorpusDB` mirrors it):
   chunk(id, node_id, doc_id, key, citation, path, kind, block_first, block_last, heading, context, text)
   chunk_fts  FTS5 external-content over chunk(heading, context, text)
   synonym(phrase, terms, cites)
+  pathways, pathway_span, pathway_vectors   curated pathways (SPEC-2 §5; pipeline/pathways.py). The compiler fails the
+                                            build on any §5.3 violation. Packs without them still open (schema 1).
 
 Verbatim rule: block.text is source text (whitespace-collapsed). chunk.text is "\n".join(block.text) for its
 blocks (checked by qa.py and by the app's fixed-text guard test). Table/figure chunks carry search text only;
@@ -32,6 +34,7 @@ from html import unescape
 from pathlib import Path
 
 import common as C
+import pathways as PW
 import patches
 
 PATCH_EDITION_OK = False  # set in main(): heading patches apply only to the edition they were verified against
@@ -140,6 +143,7 @@ class Builder:
         self.tables = 0
         self.figures = 0
         self.stats = Counter()
+        self.amended: dict[str, str] = {}  # section key -> last amended (pathway rule 9)
 
     def node(self, doc, parent, kind, key, label, heading, title, sort, status="active", note="", depth=0) -> int:
         self.node_id += 1
@@ -299,6 +303,8 @@ def build_cfr(B: Builder, sources: dict, figs: dict) -> None:
             nid = B.node(doc_id, parent, "section" if s["type"] == "section" else "appendix", s["key"], label,
                          s["heading"], ttl, sort, s["status"], "", depth)
             B.paths_by_key[s["key"]] = set()
+            if s.get("last_amended"):
+                B.amended[s["key"]] = s["last_amended"]
             crumbs = [part_crumb] + ([trunc(s["subpart_heading"], 100)] if s["subpart"] else []) + [s["heading"]]
             text_by_path: dict[str, str] = {}
             seq = 0
@@ -737,6 +743,9 @@ def main() -> None:
                     [(k, json.dumps(v.get("terms", [])), json.dumps(v.get("cite", v.get("cites", []))), json.dumps(v.get("parts", [])))
                      for k, v in syn.items() if not k.startswith("_")])
     con.commit()
+    print("pathways…", flush=True)
+    pw = PW.compile_into(con, amended=B.amended)  # SystemExit (build fails) on any SPEC-2 §5.3 violation
+    C.write_json(C.REPORTS / "pathways.json", pw)
     size_no_fts = db.stat().st_size
     con.executescript(f"""
     CREATE VIRTUAL TABLE chunk_fts USING fts5(heading, context, text, content='chunk', content_rowid='id',
@@ -757,7 +766,8 @@ def main() -> None:
              "db_bytes_no_fts": size_no_fts, "db_bytes": db.stat().st_size, "fts_prefix": FTS_PREFIX,
              "figure_bytes": sum(v["bytes"] for v in figs.values()), "figure_files": len(figs),
              "study_list_rows": n_study, "pending_amendments": len(amend["rules"]),
-             "pending_dropped_no_corpus_sections": amend["dropped_no_corpus_sections"], "table_patches_applied": PATCH_EDITION_OK}
+             "pending_dropped_no_corpus_sections": amend["dropped_no_corpus_sections"], "table_patches_applied": PATCH_EDITION_OK,
+             "pathways": pw["pathways"], "pathway_spans": pw["spans"], "pathways_needs_recheck": pw["needs_recheck"]}
     C.write_json(C.REPORTS / "pack_metrics.json", stats)
     print(json.dumps(stats, indent=1))
 
