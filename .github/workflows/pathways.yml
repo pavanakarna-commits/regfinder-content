@@ -4,9 +4,9 @@ name: pathways
 # verified first). No rebuild and no publishing; the full pack build compiles them again and fails on any violation.
 on:
   push:
-    paths: ["pathways/**", "pipeline/pathways.py", "pipeline/tests/test_pathways.py", "pipeline/tests/fixtures/**"]
+    paths: ["pathways/**", "pipeline/pathways.py", "pipeline/tests/test_pathways.py", "pipeline/tests/fixtures/**", ".github/workflows/pathways.yml"]
   pull_request:
-    paths: ["pathways/**", "pipeline/pathways.py", "pipeline/tests/test_pathways.py", "pipeline/tests/fixtures/**"]
+    paths: ["pathways/**", "pipeline/pathways.py", "pipeline/tests/test_pathways.py", "pipeline/tests/fixtures/**", ".github/workflows/pathways.yml"]
   workflow_dispatch:
     inputs:
       channel: { description: "Validate against the prod or dev pack", required: true, default: prod }
@@ -20,7 +20,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
-      - run: pip install -q cryptography==51.0.1
+      # numpy: the routing calibration (and its synthetic test) uses it; same pin as pipeline/requirements.txt
+      - run: pip install -q cryptography==51.0.1 numpy==2.5.5
       - name: Compiler tests (every rule has a failing case)
         run: python -m unittest discover -s pipeline/tests -p "test_pathways.py" -v
       - name: Validate pathways against the published pack
