@@ -847,16 +847,28 @@ START_RULES = [  # (level, pattern) — first match wins; same list in Sources/S
     ("student", r"\b(?:i'?m an?|i am an?|as an?) student\b|\bstudent pilot certificate\b|\bjust soloed\b|\bstudent (?:pilot )?(?:who )?(?:just )?soloed\b"),
 ]
 OUT_OF_SCOPE_RULES = [  # (fixed text, pattern), first match wins; same list in Swift (PathwayRouter.outOfScopeRules)
-    # employer / school questions (SPEC-2 J11): airline hiring isn't regulation
-    ("airlineHiring", r"\b(?:delta|united airlines|american airlines|southwest|jetblue|alaska airlines|spirit|frontier|fedex|ups|"
-                      r"skywest|envoy|republic|endeavor|piedmont|psa|allegiant|sun country|hawaiian|netjets)\b|"
-                      r"\b(?:at|does|do|for|join|to) (?:united|american)\b|\bhir(?:e|ed|es|ing)\b|\bnew hire\b|"
-                      r"\bairline(?:'s|s)? (?:minimums|requirements|requires?|want|have)\b|(?<!141 )\bflight school\b|\bcadet programs?\b|"
-                      r"\b(?:starting )?pay\b|\bsalary\b|\binterview\b|\b(?:four-year|college) degree\b"),
-    # guidance and testing material that isn't in the corpus (ACS/PTS, ACs, Order 8900.1, Chief Counsel letters, tests)
-    ("notInCorpus", r"\bacs\b|airman certification standards?|\bpts\b|practical test standards|\bac \d{2,3}-\d|advisory circular|"
-                    r"\border 8900|\b8900\.1\b|chief counsel|\binterpretation\b|\bfoi\b|fundamentals of instruct|"
-                    r"knowledge test|written (?:test|exam)|passing score|\btask list\b"),
+    # Clearly matching questions only (QA BUG-56): "for hire", "pay for the fuel", "flight school" alone are regulatory.
+    # Employer / school questions (SPEC-2 J11): airline hiring isn't regulation.
+    ("airlineHiring", r"\b(?:delta|united airlines|american airlines|southwest|jetblue|alaska airlines|spirit|"
+                     r"frontier|fedex|ups|skywest|envoy|republic|endeavor|piedmont|psa|allegiant|sun country|"
+                     r"hawaiian|netjets)\b|\b(?:at|does|do|for|join|to) (?:united|american)\b|\b(?:get|gets|"
+                     r"getting|got|be|being) hired\b|\bhiring (?:minimums|requirements|process|standards|"
+                     r"criteria)\b|\b(?:airlines?|regionals?|majors?|carriers?) (?:are |is )?hiring\b|\bhire (?:me|"
+                     r"pilots)\b|\bnew hires?\b|\bairline(?:'s|s)? (?:minimums|requirements|requires?|want|have)\b|"
+                     r"\b(?:best|which|good|top|cheapest|choose|choosing|pick|picking) (?:an? |"
+                     r"the )?flight schools?\b|\bflight schools? (?:costs?|prices?|reviews?|rankings?|good|"
+                     r"any good|worth it|reputable)\b|\bcadet programs?\b|\b(?:starting|first[- ]year|pilot|"
+                     r"captain|first officer|airline) (?:pay|salary|salaries)\b|\bpay (?:scale|rates?)\b|"
+                     r"\bsalary\b|\binterview\b|\b(?:four-year|college) degree\b"),
+    # guidance and testing material that isn't in the corpus (ACS/PTS, ACs, Order 8900.1, interpretations, test prep);
+    # "knowledge test" alone is regulatory (61.35, 61.39)
+    ("notInCorpus", r"\bacs\b|airman certification standards?|\bpts\b|practical test standards|\bac \d{2,3}-\d|"
+                   r"advisory circular|\border 8900|\b8900\.1\b|chief counsel|\b(?:legal|faa) interpretations?\b|"
+                   r"\binterpretation letters?\b|\binterpretations? (?:say|says|said)\b|\bfoi (?:oral|content|"
+                   r"topics|study|book|questions|material)\b|\blearning theory\b|"
+                   r"fundamentals of instructing (?:content|topics|book|handbook)|\b(?:knowledge|"
+                   r"written) (?:test|exam) (?:questions|answers|topics|content|study|prep|bank)\b|"
+                   r"\bquestion bank\b|\btest prep\b|passing score|\btask list\b"),
 ]
 
 

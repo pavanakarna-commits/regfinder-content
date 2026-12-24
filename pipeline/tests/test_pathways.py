@@ -357,6 +357,13 @@ class RouterReference(unittest.TestCase):
         self.assertEqual(PW.out_of_scope("what does Delta require?"), "airlineHiring")
         self.assertEqual(PW.out_of_scope("how do I get hired at an airline"), "airlineHiring")
         self.assertIsNone(PW.out_of_scope("how many hours for a private pilot certificate"))
+        # QA BUG-56: clearly matching questions only
+        for q in ["Can a private pilot carry passengers for hire?", "Can my passengers pay for the fuel?",
+                  "How long is my knowledge test valid?", "Who can endorse a student for the knowledge test?",
+                  "Do I need a second class medical to fly for hire?", "Can a flight school use a TAA for commercial training?"]:
+            self.assertIsNone(PW.out_of_scope(q), q)
+        self.assertEqual(PW.out_of_scope("is the ATP CTP at ATP Flight School good?"), "airlineHiring")
+        self.assertEqual(PW.out_of_scope("what's on the CFI FOI oral, learning theory questions"), "notInCorpus")
 
     def test_route_threshold_and_margin(self):
         self.assertEqual(PW.route({"P10": 0.95, "P18": 0.90}, 0.92, 0.01), ("P10", []))
