@@ -1,0 +1,375 @@
+{
+  "id": "P29",
+  "version": 3,
+  "kind": "topic",
+  "title": "Airline pilot qualification: first officer, captain, age, medical",
+  "questions": [
+    "what do I need to be an airline first officer",
+    "requirements to be a part 121 captain",
+    "can a restricted ATP fly for an airline",
+    "what medical does an airline pilot need",
+    "part 121 first officer requirements ATP and type rating",
+    "1000 hours in 121 operations before captain",
+    "mandatory retirement age for airline pilots",
+    "airline captain medical class requirements",
+    "first class medical rule for part 121 pilots age 60 and up",
+    "operating experience and consolidation hours for new airline pilots",
+    "SIC type rating vs full type rating for airline first officers",
+    "airline pilot age 65 rule",
+    "airline first officer and captain qualifications under part 121",
+    "captain upgrade at a 121 carrier: ATP, type and 1000 hours",
+    "can a 64 year old still fly for an airline"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "G",
+      "kind": "decision",
+      "label": "First officer or captain",
+      "anyOf": [
+        "Q1",
+        "Q3"
+      ]
+    },
+    {
+      "id": "Q1",
+      "kind": "requirement",
+      "label": "First officer: ATP and type rating",
+      "summary": "First officers need an ATP and a type rating (not a second-in-command type rating).",
+      "cites": [
+        {
+          "key": "14 CFR 121.436",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "holds an airline transport pilot certificate and an appropriate aircraft type rating"
+            },
+            {
+              "text": "A second-in-command type rating obtained under § 61.55 does not satisfy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "kind": "limit",
+      "label": "First officer: a restricted ATP is limited",
+      "summary": "A restricted ATP can't be PIC in these operations or SIC on three-pilot crews.",
+      "cites": [
+        {
+          "key": "14 CFR 61.167",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "Act as pilot in command in operations conducted under part 121"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.167",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "requiring three or more pilots"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "kind": "requirement",
+      "label": "Captain: unrestricted ATP, type, 1,000 h",
+      "summary": "A captain needs an unrestricted ATP, a type rating and 1,000 hours, such as Part 121 SIC time.",
+      "cites": [
+        {
+          "key": "14 CFR 121.436",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "not subject to the limitations in § 61.167"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 121.436",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "Holds an appropriate aircraft type rating for the aircraft being flown; and"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 121.436",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "has 1,000 hours as:"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 121.436",
+          "path": "(a)(3)(i)",
+          "spans": [
+            {
+              "text": "Second in command in operations under this part;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "kind": "limit",
+      "label": "Captain: military credit toward the 1,000 h",
+      "summary": "Up to 500 military PIC hours may count, in multiengine turbine fixed-wing or powered-lift aircraft needing more than one pilot.",
+      "cites": [
+        {
+          "key": "14 CFR 121.436",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "may credit 500 hours of military flight time"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 121.436",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "multiengine, turbine-powered, fixed-wing airplane or powered-lift aircraft"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 121.436",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "In an operation requiring more than one pilot."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "kind": "limit",
+      "label": "Age 65 limit",
+      "summary": "No pilot may serve in these operations once they reach 65.",
+      "cites": [
+        {
+          "key": "14 CFR 121.383",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "has reached his or her 65th birthday"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q6",
+      "kind": "requirement",
+      "label": "First officer medical: at least second class",
+      "summary": "First officers need at least second class; first class on three-pilot flag or supplemental crews and from the 60th birthday.",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "second class medical certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(2)(i)",
+          "spans": [
+            {
+              "text": "Second-in-command privileges of an airline transport pilot certificate in part 121"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(1)(ii)",
+          "spans": [
+            {
+              "text": "in a flag or supplemental operation in part 121 of this chapter that requires three or more pilots"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(1)(iii)",
+          "spans": [
+            {
+              "text": "if the pilot has reached his or her 60th birthday"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q7",
+      "kind": "requirement",
+      "label": "Captain medical: first class; also from age 60",
+      "summary": "Captains need first class, as does any airline pilot from the 60th birthday.",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "first-class medical certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(1)(i)",
+          "spans": [
+            {
+              "text": "When exercising the pilot-in-command privileges of an airline transport pilot certificate;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(1)(iii)",
+          "spans": [
+            {
+              "text": "if the pilot has reached his or her 60th birthday"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q8",
+      "kind": "requirement",
+      "label": "First class for PIC: 12 months, or 6 at 40+",
+      "summary": "For PIC, first class lasts 12 calendar months if under 40 at the exam, else 6.",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "(i) Under age 40",
+              "occurrence": 1
+            },
+            {
+              "text": "12th month after the month of the date of examination",
+              "occurrence": 1
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "(ii) Age 40 or older",
+              "occurrence": 1
+            },
+            {
+              "text": "6th month after the month of the date of examination",
+              "occurrence": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q9",
+      "kind": "requirement",
+      "label": "Operating experience and 100 h consolidation",
+      "summary": "New pilots complete operating experience and 100 hours of line flying within 120 days of the type rating test or check.",
+      "cites": [
+        {
+          "key": "14 CFR 121.434",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "the operating experience, operating cycles, and the line operating flight time for consolidation of knowledge and skills"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 121.434",
+          "path": "(g)",
+          "spans": [
+            {
+              "text": "at least 100 hours of line operating flight time"
+            },
+            {
+              "text": "within 120 days"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 121.434",
+          "path": "(g)(1)",
+          "spans": [
+            {
+              "text": "an airline transport pilot certificate with type rating practical test"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "G",
+      "Q2"
+    ],
+    [
+      "G",
+      "Q6"
+    ],
+    [
+      "G",
+      "Q4"
+    ],
+    [
+      "G",
+      "Q7"
+    ],
+    [
+      "Q7",
+      "Q8"
+    ],
+    [
+      "G",
+      "Q5"
+    ],
+    [
+      "G",
+      "Q9"
+    ]
+  ],
+  "flags": [],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+  },
+  "check": {
+    "by": "studio QA",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "cfiReviewed": false
+  }
+}

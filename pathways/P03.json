@@ -1,0 +1,219 @@
+{
+  "id": "P03",
+  "version": 2,
+  "kind": "topic",
+  "title": "CFI records and logbook signing",
+  "questions": [
+    "what records does a CFI have to keep",
+    "how long does a flight instructor keep records",
+    "what goes in a CFI logbook endorsement for training",
+    "can a CFI log PIC time while instructing",
+    "what CFIs must record about the students they endorse",
+    "do I have to sign my student's logbook after every lesson",
+    "what does a logbook entry for dual instruction need to include",
+    "CFI recordkeeping for solo endorsements and checkride results",
+    "record retention period for CFIs",
+    "logging actual instrument time as a flight instructor",
+    "can my student log the dual time as training received",
+    "logging PIC as a flight instructor",
+    "what does a CFI have to write in a student's logbook",
+    "signing a trainee's logbook as a CFI",
+    "who signs the logbook for flight training received"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "R1",
+      "kind": "requirement",
+      "label": "Sign every trainee's logbook",
+      "summary": "Sign the logbook of everyone you give flight or ground training.",
+      "cites": [
+        {
+          "key": "14 CFR 61.189",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must sign the logbook of each person"
+            },
+            {
+              "text": "has given flight training or ground training"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "requirement",
+      "label": "Record solo and test endorsements",
+      "summary": "Keep a record of solo endorsements and of test endorsements with kind, date and result.",
+      "cites": [
+        {
+          "key": "14 CFR 61.189",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "endorsed for solo flight privileges, and the date of the endorsement"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.189",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "the kind of test, the date, and the results"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "kind": "requirement",
+      "label": "Keep the records 3 years",
+      "summary": "Keep these records for at least 3 years.",
+      "cites": [
+        {
+          "key": "14 CFR 61.189",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "must retain the records"
+            },
+            {
+              "text": "for at least 3 years"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "kind": "requirement",
+      "label": "What a training entry must contain",
+      "summary": "Each training entry is endorsed legibly and includes a description of the training, the lesson length, and the instructor's signature and certificate number.",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(h)(2)(i)",
+          "spans": [
+            {
+              "text": "endorsed in a legible manner"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.51",
+          "path": "(h)(2)(ii)",
+          "spans": [
+            {
+              "text": "a description of the training given, the length of the training lesson"
+            },
+            {
+              "text": "the authorized instructor's signature, certificate number"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "kind": "requirement",
+      "label": "Trainee logs training time",
+      "summary": "The trainee may log training time received from an authorized instructor.",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(h)(1)",
+          "spans": [
+            {
+              "text": "A person may log training time when that person receives training from an authorized instructor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "kind": "requirement",
+      "label": "CFI logs PIC time while instructing",
+      "summary": "An instructor may log pilot in command time while serving as the authorized instructor, if rated.",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(e)(3)",
+          "spans": [
+            {
+              "text": "may log pilot in command flight time"
+            },
+            {
+              "text": "rated to act as pilot in command of that aircraft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "kind": "requirement",
+      "label": "CFI logs instrument time only in actual",
+      "summary": "An instructor may log instrument time when instructing in actual instrument conditions.",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(g)(2)",
+          "spans": [
+            {
+              "text": "may log instrument time"
+            },
+            {
+              "text": "in actual instrument flight conditions"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "R1",
+      "R2"
+    ],
+    [
+      "R2",
+      "R3"
+    ],
+    [
+      "R1",
+      "R4"
+    ],
+    [
+      "R1",
+      "R5"
+    ],
+    [
+      "R1",
+      "R6"
+    ],
+    [
+      "R1",
+      "R7"
+    ]
+  ],
+  "flags": [],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; questions-only update (routing), content and check unchanged",
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+  },
+  "check": {
+    "by": "studio QA",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "cfiReviewed": false
+  }
+}

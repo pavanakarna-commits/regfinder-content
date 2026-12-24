@@ -1,0 +1,498 @@
+{
+  "id": "P18",
+  "version": 4,
+  "kind": "journey",
+  "title": "Private to instrument rating, airplane",
+  "questions": [
+    "what do I need for my instrument rating",
+    "instrument rating airplane requirements",
+    "how many hours of instrument time for the IFR rating",
+    "after my PPL, what are the instrument rating requirements",
+    "IR requirements 50 hours cross country PIC and 40 hours instrument",
+    "instrument rating at a part 141 school",
+    "how much simulator time counts toward the instrument rating",
+    "instrument rating written and checkride requirements",
+    "steps to get an IFR rating",
+    "what do I need to get my IR",
+    "instrument rating training with a CFII, how many hours",
+    "getting instrument rated in an airplane: experience, knowledge test and practical test",
+    "can I do the instrument rating at the same time as my private",
+    "what are the aeronautical experience requirements for an instrument rating",
+    "how long does it take to get an instrument rating, minimum hours",
+    "part 61 instrument rating hour requirements"
+  ],
+  "startAt": [
+    {
+      "id": "M0",
+      "label": "Private",
+      "holds": "private"
+    }
+  ],
+  "bases": [
+    "61",
+    "141"
+  ],
+  "nodes": [
+    {
+      "id": "M0",
+      "kind": "milestone",
+      "label": "Instrument rating, airplane",
+      "summary": "Hold a private pilot certificate, or apply for both at once.",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "Hold at least a current private pilot certificate, or be concurrently applying for a private pilot certificate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "kind": "requirement",
+      "label": "Part 61: Ground training or home study",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "Receive and log ground training from an authorized instructor or accomplish a home-study course"
+            }
+          ]
+        }
+      ],
+      "basis": "61"
+    },
+    {
+      "id": "R2",
+      "kind": "requirement",
+      "label": "Knowledge test: endorsement, test, 24 months",
+      "summary": "Knowledge test: endorsement first; the pass counts for 24 calendar months.",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(a)(4)",
+          "spans": [
+            {
+              "text": "prepared to take the required knowledge test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.65",
+          "path": "(a)(7)",
+          "spans": [
+            {
+              "text": "Pass the required knowledge test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(1)(i)",
+          "spans": [
+            {
+              "text": "Within the 24-calendar-month period"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "kind": "requirement",
+      "label": "Part 61: 50 h cross-country as pilot in command",
+      "summary": "50 hours of cross-country as PIC, 10 in an airplane.",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "50 hours of cross-country time as pilot in command"
+            },
+            {
+              "text": "10 hours must have been in an airplane"
+            }
+          ]
+        }
+      ],
+      "basis": "61"
+    },
+    {
+      "id": "R4",
+      "kind": "requirement",
+      "label": "Part 61: 40 h instrument time, 15 h with a CFII",
+      "summary": "40 hours of actual or simulated instrument time, 15 from an instrument-airplane instructor.",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "Forty hours of actual or simulated instrument time"
+            },
+            {
+              "text": "15 hours must have been received from an authorized instructor who holds an instrument-airplane rating"
+            }
+          ]
+        }
+      ],
+      "basis": "61"
+    },
+    {
+      "id": "R5",
+      "kind": "requirement",
+      "label": "Part 61: 3 h in airplane within 2 months; 250 nm IFR XC",
+      "summary": "Includes 3 hours of airplane instrument training within 2 calendar months of the test, and a 250 nm IFR cross-country along airways or ATC routing.",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(d)(2)(i)",
+          "spans": [
+            {
+              "text": "Three hours of instrument flight training from an authorized instructor in an airplane"
+            },
+            {
+              "text": "within 2 calendar months"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.65",
+          "path": "(d)(2)(ii)(A)",
+          "spans": [
+            {
+              "text": "A flight of 250 nautical miles along airways or by directed routing from an air traffic control facility"
+            }
+          ]
+        }
+      ],
+      "basis": "61"
+    },
+    {
+      "id": "R5b",
+      "kind": "requirement",
+      "label": "Part 61 IFR XC: filed IFR, approaches",
+      "summary": "Flown with an instructor under IFR on a filed flight plan, with an approach at each airport and 3 kinds of approaches.",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(d)(2)(ii)",
+          "spans": [
+            {
+              "text": "one cross country flight in an airplane with an authorized instructor, that is performed under instrument flight rules, when a flight plan has been filed"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.65",
+          "path": "(d)(2)(ii)(B)",
+          "spans": [
+            {
+              "text": "An instrument approach at each airport"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.65",
+          "path": "(d)(2)(ii)(C)",
+          "spans": [
+            {
+              "text": "Three different kinds of approaches with the use of navigation systems"
+            }
+          ]
+        }
+      ],
+      "basis": "61"
+    },
+    {
+      "id": "R6",
+      "kind": "requirement",
+      "label": "Practical test endorsement and test",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(a)(6)",
+          "spans": [
+            {
+              "text": "prepared to take the required practical test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.65",
+          "path": "(a)(8)",
+          "spans": [
+            {
+              "text": "Pass the required practical test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "kind": "requirement",
+      "label": "Part 61: Simulator and training-device credit cap",
+      "summary": "Generally at most 20 hours of device time count, 10 in a basic aviation training device.",
+      "cites": [
+        {
+          "key": "14 CFR 61.65",
+          "path": "(j)",
+          "spans": [
+            {
+              "text": "may not credit more than 20 total hours of instrument time"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.65",
+          "path": "(i)",
+          "spans": [
+            {
+              "text": "A maximum of 10 hours of instrument time received in a basic aviation training device"
+            }
+          ]
+        }
+      ],
+      "basis": "61"
+    },
+    {
+      "id": "C1",
+      "kind": "requirement",
+      "label": "Part 141 course: 30 h ground, 35 h instrument",
+      "summary": "At least 30 hours of ground and 35 hours of instrument training.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 3(a)(1)",
+          "spans": [
+            {
+              "text": "30 hours of training if the course is for an initial instrument rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 4(a)(1)",
+          "spans": [
+            {
+              "text": "35 hours of instrument training if the course is for an initial instrument rating"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "C2",
+      "kind": "requirement",
+      "label": "Part 141 course: simulator credit limit",
+      "summary": "Simulator credit at most 50 percent of flight training hours, training devices 40 percent.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 4(b)(2)",
+          "spans": [
+            {
+              "text": "cannot exceed 50 percent of the total flight training hour requirements"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 4(b)(3)",
+          "spans": [
+            {
+              "text": "cannot exceed 40 percent of the total flight training hour requirements"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "C3",
+      "kind": "requirement",
+      "label": "Course graduate: practical test within 60 days",
+      "summary": "Graduates presenting the certificate and passing the practical test within 60 days of graduating meet the experience minimums.",
+      "cites": [
+        {
+          "key": "14 CFR 61.71",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "presents the graduation certificate"
+            },
+            {
+              "text": "is considered to have met the applicable aeronautical experience"
+            },
+            {
+              "text": "within the 60-day period after the date of graduation"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "C4",
+      "kind": "requirement",
+      "label": "Part 141 course: 250 nm IFR cross-country",
+      "summary": "An IFR cross-country of at least 250 nm along airways or ATC routing, one 100 nm straight-line leg, an approach at each airport, 3 kinds of approaches.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 4(c)(1)(i)",
+          "spans": [
+            {
+              "text": "is performed under IFR"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 4(c)(1)(ii)",
+          "spans": [
+            {
+              "text": "at least 250 nautical miles along airways or ATC-directed routing"
+            },
+            {
+              "text": "straight-line distance of 100 nautical miles"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 4(c)(1)(iii)",
+          "spans": [
+            {
+              "text": "Involves an instrument approach at each airport"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 4(c)(1)(iv)",
+          "spans": [
+            {
+              "text": "Involves three different kinds of approaches"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "C0",
+      "kind": "requirement",
+      "label": "Part 141 course: private before flight portion",
+      "summary": "The private certificate comes before the course's flight portion.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 2",
+          "spans": [
+            {
+              "text": "must hold at least a private pilot certificate"
+            },
+            {
+              "text": "prior to enrolling in the flight portion"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    }
+  ],
+  "edges": [
+    [
+      "C0",
+      "M0"
+    ],
+    [
+      "R1",
+      "M0"
+    ],
+    [
+      "R2",
+      "M0"
+    ],
+    [
+      "R3",
+      "M0"
+    ],
+    [
+      "R4",
+      "M0"
+    ],
+    [
+      "R5",
+      "M0"
+    ],
+    [
+      "R5b",
+      "M0"
+    ],
+    [
+      "R7",
+      "M0"
+    ],
+    [
+      "R6",
+      "M0"
+    ],
+    [
+      "C1",
+      "M0"
+    ],
+    [
+      "C2",
+      "M0"
+    ],
+    [
+      "C4",
+      "M0"
+    ],
+    [
+      "C3",
+      "M0"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "R3",
+      "kind": "interpretation",
+      "note": "An applicant for a combined private pilot certificate and instrument rating may credit up to 45 hours of cross-country time flown performing the duties of pilot in command with an instructor (61.65(g))."
+    },
+    {
+      "node": "R2",
+      "kind": "interpretation",
+      "note": "In a Part 141 course, the school's graduation certificate or a statement of accomplishment for the ground school is accepted as authorization for the knowledge test (FAA AC 61-65J, 10.2). The knowledge test itself is still required."
+    },
+    {
+      "node": "C3",
+      "kind": "interpretation",
+      "note": "The rule doesn't say what happens after the 60 days. Read plainly, the graduate must then show the Part 61 experience. Ask an examiner for a specific case."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+  },
+  "check": {
+    "by": "studio QA",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "cfiReviewed": false
+  }
+}

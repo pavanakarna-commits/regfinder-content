@@ -1,0 +1,737 @@
+{
+  "id": "P04",
+  "version": 4,
+  "kind": "journey",
+  "title": "Commercial to flight instructor, airplane single-engine",
+  "questions": [
+    "what do I need to become a CFI",
+    "flight instructor certificate airplane single engine requirements",
+    "I have my commercial and instrument, how do I get my CFI",
+    "CFI initial eligibility and limitations",
+    "requirements for the initial CFI ASEL",
+    "FOI and CFI written test requirements",
+    "spin training endorsement for CFI applicants",
+    "how many hours do I need to become a flight instructor",
+    "CFI training at a part 141 school, hours required",
+    "CFI knowledge tests: FOI and FIA",
+    "steps to become a flight instructor airplane",
+    "what's required to add a CFI certificate to my commercial",
+    "how old do you have to be to be a CFI and what certificate do I need first",
+    "CFI initial requirements, 15 hours PIC in category and class",
+    "what's the path from commercial pilot to certified flight instructor",
+    "becoming a CFI: training, endorsements and checkride",
+    "can I add MEI later after my CFI",
+    "initial flight instructor certificate requirements, airplane single-engine",
+    "initial CFI airplane single engine requirements"
+  ],
+  "startAt": [
+    {
+      "id": "M0",
+      "label": "Commercial + instrument",
+      "holds": "commercial"
+    }
+  ],
+  "bases": [
+    "61",
+    "141"
+  ],
+  "nodes": [
+    {
+      "id": "M0",
+      "kind": "milestone",
+      "label": "Flight instructor, airplane single-engine",
+      "summary": "Be 18, with a commercial or ATP certificate and an airplane single-engine rating.",
+      "cites": [
+        {
+          "key": "14 CFR 61.183",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "18 years of age"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.183",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "Hold either a commercial pilot certificate or airline transport pilot certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.183",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "An aircraft category and class rating that is appropriate to the flight instructor rating sought"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "kind": "requirement",
+      "label": "Instrument rating on the pilot certificate",
+      "cites": [
+        {
+          "key": "14 CFR 61.183",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "An instrument rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.183",
+          "path": "(c)(2)(i)",
+          "spans": [
+            {
+              "text": "airplane category and single-engine class rating"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2b",
+      "kind": "requirement",
+      "label": "Medical for the checkride in an aircraft",
+      "summary": "Checkride in an aircraft: at least third class.",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "Must hold at least a third-class medical certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(3)(iii)",
+          "spans": [
+            {
+              "text": "When taking a practical test in an aircraft"
+            },
+            {
+              "text": "or for a flight instructor certificate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "limit",
+      "label": "Medical when instructing: only as PIC or crew",
+      "summary": "Later, a medical is needed only when acting as PIC or required crew.",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(3)(ii)",
+          "spans": [
+            {
+              "text": "acting as the pilot in command or as a required flightcrew member"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(b)(7)",
+          "spans": [
+            {
+              "text": "not acting as pilot in command or serving as a required pilot flight crewmember"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "kind": "requirement",
+      "label": "Fundamentals of instructing: endorsement + test",
+      "cites": [
+        {
+          "key": "14 CFR 61.183",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "on the fundamentals of instructing"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.183",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "Pass a knowledge test"
+            },
+            {
+              "text": "unless the applicant"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "kind": "requirement",
+      "label": "Aeronautical knowledge test",
+      "summary": "Knowledge test within 24 calendar months before the practical test.",
+      "cites": [
+        {
+          "key": "14 CFR 61.183",
+          "path": "(f)",
+          "spans": [
+            {
+              "text": "Pass a knowledge test on the aeronautical knowledge areas"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(1)(i)",
+          "spans": [
+            {
+              "text": "Within the 24-calendar-month period"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "kind": "requirement",
+      "label": "Spin training endorsement",
+      "cites": [
+        {
+          "key": "14 CFR 61.183",
+          "path": "(i)(1)",
+          "spans": [
+            {
+              "text": "Receive a logbook endorsement from an authorized instructor"
+            },
+            {
+              "text": "stall awareness, spin entry, spins, and spin recovery procedures"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R5s",
+      "kind": "requirement",
+      "label": "Spins on the checkride",
+      "summary": "Spins: the examiner may accept the endorsement instead of a demonstration, except on a spin retest.",
+      "cites": [
+        {
+          "key": "14 CFR 61.183",
+          "path": "(i)(2)",
+          "spans": [
+            {
+              "text": "an examiner may accept that endorsement as satisfactory evidence"
+            },
+            {
+              "text": "provided that the practical test is not a retest"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "kind": "requirement",
+      "label": "15 h PIC in the category and class",
+      "cites": [
+        {
+          "key": "14 CFR 61.183",
+          "path": "(j)",
+          "spans": [
+            {
+              "text": "Log at least 15 hours as pilot in command in the category and class of aircraft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "kind": "requirement",
+      "label": "Training, practical test endorsement, test",
+      "summary": "Train, get the endorsement (training within 2 calendar months), pass the practical test.",
+      "cites": [
+        {
+          "key": "14 CFR 61.187",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "The applicant's logbook must contain an endorsement from an authorized instructor certifying that the person is proficient to pass a practical test on those areas of operation."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.183",
+          "path": "(h)",
+          "spans": [
+            {
+              "text": "Pass the required practical test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(i)",
+          "spans": [
+            {
+              "text": "within 2 calendar months preceding the month of application"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L1",
+      "kind": "limit",
+      "label": "Limit: 8 h of flight training per 24 h",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "In any 24-consecutive-hour period"
+            },
+            {
+              "text": "more than 8 hours of flight training"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "kind": "limit",
+      "label": "Limit: teach only in category/class on the CFI",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "may not conduct flight training in any aircraft unless"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "with the applicable category and class rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "Holds a pilot certificate with the applicable category and class rating"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "kind": "limit",
+      "label": "Limit: IR and commercial/ATP instrument training: CFII",
+      "summary": "Instrument training for an instrument rating, a type rating not limited to VFR, or the commercial or ATP certificate needs a CFII.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "issuance of an instrument rating, a type rating not limited to VFR"
+            },
+            {
+              "text": "the instrument training required for commercial pilot and airline transport pilot certificates"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "must hold an instrument rating appropriate to the aircraft used for the instrument training"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L9x",
+      "kind": "limit",
+      "label": "Other attitude instrument training: CFI is enough",
+      "summary": "Other flying-by-instruments training needs only the category and class instructor rating.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(l)",
+          "spans": [
+            {
+              "text": "may conduct flight training on control and maneuvering an airplane solely by reference to the flight instruments"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(l)(1)",
+          "spans": [
+            {
+              "text": "Holds a flight instructor certificate with the applicable category and class rating"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "kind": "limit",
+      "label": "Limit: multiengine training needs 5 h in make/model",
+      "summary": "Multiengine training needs 5 hours PIC in that make and model.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(f)",
+          "spans": [
+            {
+              "text": "may not give training required for the issuance of a certificate or rating"
+            },
+            {
+              "text": "at least 5 flight hours of pilot-in-command time in the specific make and model of multiengine airplane"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "kind": "limit",
+      "label": "Limit: before endorsing a student for solo",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(1)(i)",
+          "spans": [
+            {
+              "text": "the flight training required for solo flight privileges"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(1)(ii)",
+          "spans": [
+            {
+              "text": "Determined that the student is prepared to conduct the flight safely"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "kind": "limit",
+      "label": "Limit: flight-training initial CFI applicants",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(h)(2)(i)",
+          "spans": [
+            {
+              "text": "for at least 24 calendar months"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(h)(2)(i)(A)",
+          "spans": [
+            {
+              "text": "have given at least 200 hours of flight training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(h)(2)(ii)",
+          "spans": [
+            {
+              "text": "at least five applicants for a practical test for a pilot certificate or rating, and at least 80 percent"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(h)(2)(iii)",
+          "spans": [
+            {
+              "text": "After completing the flight training requirements"
+            },
+            {
+              "text": "have graduated from an FAA-approved flight instructor enhanced qualification training program"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "kind": "limit",
+      "label": "Records: sign logbooks, keep records 3 years",
+      "cites": [
+        {
+          "key": "14 CFR 61.189",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must sign the logbook of each person"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.189",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "must retain the records"
+            },
+            {
+              "text": "for at least 3 years"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "kind": "limit",
+      "label": "Limit: no self-endorsements",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(i)",
+          "spans": [
+            {
+              "text": "shall not make any self-endorsement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "O1",
+      "kind": "milestone",
+      "label": "Optional later: multiengine instructor rating",
+      "summary": "Optional: multiengine instructor, same eligibility, no fundamentals test again.",
+      "cites": [
+        {
+          "key": "14 CFR 61.191",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must meet the eligibility requirements listed in § 61.183"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.191",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "is not required to pass the knowledge test on the areas listed in § 61.185(a)(1)"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.183",
+          "path": "(c)(2)(ii)",
+          "spans": [
+            {
+              "text": "airplane category and multiengine class rating"
+            }
+          ]
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "F1",
+      "kind": "requirement",
+      "label": "Part 141 course: 40 h ground, 25 h flight",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix F to Part 141",
+          "path": "Section 3(a)(1)",
+          "spans": [
+            {
+              "text": "40 hours of training if the course is for an initial issuance of a flight instructor certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix F to Part 141",
+          "path": "Section 4(a)(1)",
+          "spans": [
+            {
+              "text": "25 hours, if the course is for an airplane"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "F2",
+      "kind": "requirement",
+      "label": "Course graduate: practical test within 60 days",
+      "summary": "Graduates presenting the certificate and passing the practical test within 60 days meet the experience, knowledge and areas-of-operation requirements; knowledge tests still apply.",
+      "cites": [
+        {
+          "key": "14 CFR 61.71",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "applicable aeronautical experience, aeronautical knowledge, and areas of operation requirements"
+            },
+            {
+              "text": "presents the graduation certificate and passes the required practical test within the 60-day period after the date of graduation"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    }
+  ],
+  "edges": [
+    [
+      "R1",
+      "M0"
+    ],
+    [
+      "R2b",
+      "M0"
+    ],
+    [
+      "R3",
+      "M0"
+    ],
+    [
+      "R4",
+      "M0"
+    ],
+    [
+      "R5",
+      "M0"
+    ],
+    [
+      "R5s",
+      "M0"
+    ],
+    [
+      "R6",
+      "M0"
+    ],
+    [
+      "R7",
+      "M0"
+    ],
+    [
+      "F1",
+      "M0"
+    ],
+    [
+      "F2",
+      "M0"
+    ],
+    [
+      "M0",
+      "R2"
+    ],
+    [
+      "M0",
+      "L1"
+    ],
+    [
+      "M0",
+      "L2"
+    ],
+    [
+      "M0",
+      "L3"
+    ],
+    [
+      "M0",
+      "L9x"
+    ],
+    [
+      "M0",
+      "L5"
+    ],
+    [
+      "M0",
+      "L6"
+    ],
+    [
+      "M0",
+      "L7"
+    ],
+    [
+      "M0",
+      "L8"
+    ],
+    [
+      "M0",
+      "O1"
+    ],
+    [
+      "O1",
+      "L4"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "R2b",
+      "kind": "interpretation",
+      "note": "BasicMed holders may use the BasicMed exception for the practical test."
+    },
+    {
+      "node": "R2",
+      "kind": "interpretation",
+      "note": "BasicMed holders may use the BasicMed exception when acting as pilot in command."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+  },
+  "check": {
+    "by": "studio QA",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "cfiReviewed": false
+  }
+}

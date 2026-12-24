@@ -1,0 +1,160 @@
+{
+  "id": "P26",
+  "version": 6,
+  "kind": "journey",
+  "title": "Zero to commercial SEL + MEL and CFI",
+  "questions": [
+    "how do I get a new pilot from zero to commercial MEL and SEL and CFI",
+    "zero to hero private instrument commercial multi and CFI",
+    "full path from student pilot to flight instructor with commercial single and multi engine",
+    "what certificates and ratings in order to become a CFI with commercial multi",
+    "roadmap from first flight lesson to CFI with commercial multi",
+    "order of ratings to become a flight instructor: private, instrument, commercial, multi, CFI",
+    "how long does the whole path from zero to CFI take, all the requirements",
+    "training plan: PPL, instrument, commercial single and multi, then CFI",
+    "complete flight training path to commercial multi and single engine plus CFI",
+    "I want to become a flight instructor starting from nothing, what's the sequence",
+    "what ratings do I need to work as a CFI, starting from scratch",
+    "I have my PPL, what's left to get commercial SEL, MEL and my CFI",
+    "commercial multi add-on and CFI after instrument rating, what's the plan",
+    "private through CFI with multi engine, all the steps",
+    "zero time to commercial pilot and flight instructor",
+    "PPL IR CPL ME CFI requirements in order",
+    "how do I go from private pilot to commercial multi and CFI",
+    "already instrument rated, next steps for commercial single and multi engine and the CFI",
+    "pilot career path checklist: private, instrument, commercial, multi-engine, CFI",
+    "I'm private and instrument rated, what remains for commercial single, multi and CFI"
+  ],
+  "startAt": [
+    {
+      "id": "S10/M0",
+      "label": "Nothing",
+      "holds": "none"
+    },
+    {
+      "id": "S10/M1",
+      "label": "Student pilot",
+      "holds": "student"
+    },
+    {
+      "id": "S18/M0",
+      "label": "Private",
+      "holds": "private"
+    },
+    {
+      "id": "S24/M0",
+      "label": "Private + IR",
+      "holds": "instrument"
+    },
+    {
+      "id": "A",
+      "label": "Commercial single-engine",
+      "holds": "commercial"
+    },
+    {
+      "id": "S04/M0",
+      "label": "Commercial SEL + MEL",
+      "holds": "commercial"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "S10",
+      "kind": "subpathway",
+      "label": "Student to private pilot",
+      "pathway": "P10"
+    },
+    {
+      "id": "S18",
+      "kind": "subpathway",
+      "label": "Instrument rating, airplane",
+      "pathway": "P18"
+    },
+    {
+      "id": "S24",
+      "kind": "subpathway",
+      "label": "Commercial pilot, airplane single-engine",
+      "pathway": "P24"
+    },
+    {
+      "id": "A",
+      "kind": "milestone",
+      "label": "Add multiengine as a class rating",
+      "summary": "Then add multiengine as a class rating: an endorsement and a practical test, with no minimum training time.",
+      "cites": [
+        {
+          "key": "14 CFR 61.63",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "endorsement from an authorized instructor attesting that the person was found competent"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.63",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "Must pass the practical test."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.63",
+          "path": "(c)(3)",
+          "spans": [
+            {
+              "text": "Need not meet the specified training time requirements"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "kind": "subpathway",
+      "label": "Flight instructor, airplane single-engine",
+      "pathway": "P04"
+    }
+  ],
+  "edges": [
+    [
+      "S10",
+      "S18"
+    ],
+    [
+      "S18",
+      "S24"
+    ],
+    [
+      "S24/M0",
+      "A"
+    ],
+    [
+      "A",
+      "S04"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "A",
+      "kind": "interpretation",
+      "note": "Alternative order: commercial multiengine first (aeronautical experience of the multiengine paragraph, incl. 10 h in a multiengine complex or turbine airplane), then add single-engine as a class rating (endorsement + practical test, no knowledge test). Needs sub-pathway alternatives to chart."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; re-sign because the embedded P04, P10, P18 and P24 changed; v5: re-sign because the embedded P24 changed (RS-B); v6: re-sign because the embedded P24 changed (QA re-sign 2)",
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+  },
+  "check": {
+    "by": "studio QA",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "cfiReviewed": false
+  }
+}

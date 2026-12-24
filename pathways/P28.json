@@ -1,0 +1,572 @@
+{
+  "id": "P28",
+  "version": 6,
+  "kind": "journey",
+  "title": "Commercial and instrument to ATP or restricted ATP, airplane",
+  "questions": [
+    "what are the requirements for an ATP certificate",
+    "how do I get a restricted ATP",
+    "R-ATP hours with an aviation degree",
+    "ATP CTP and knowledge test requirements",
+    "ATP certificate requirements 1500 hours",
+    "R-ATP requirements 1000 1250 750 hours",
+    "how do I get my ATP after commercial and instrument",
+    "ATP CTP course requirements",
+    "restricted ATP with an aviation degree from a part 141 school",
+    "ATP aeronautical experience: cross country, night, instrument hours",
+    "ATP written test after CTP, how long is it valid",
+    "what are the limits of a restricted ATP",
+    "steps to get an airline transport pilot certificate",
+    "how many hours do I need for an R-ATP",
+    "ATP vs R-ATP requirements",
+    "ATP practical test requirements"
+  ],
+  "startAt": [
+    {
+      "id": "M0",
+      "label": "Commercial + instrument",
+      "holds": "commercial"
+    }
+  ],
+  "bases": [
+    "61",
+    "141"
+  ],
+  "nodes": [
+    {
+      "id": "M0",
+      "kind": "milestone",
+      "label": "Starting point: commercial + instrument",
+      "cites": [
+        {
+          "key": "14 CFR 61.153",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "commercial pilot certificate with an instrument rating"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "kind": "requirement",
+      "label": "ATP CTP before the knowledge test",
+      "summary": "Complete the ATP training program before the knowledge test.",
+      "cites": [
+        {
+          "key": "14 CFR 61.153",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "receive a graduation certificate from an authorized training provider"
+            },
+            {
+              "text": "before applying for the knowledge test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "requirement",
+      "label": "CTP: 30 h classroom, 10 h simulator",
+      "summary": "30 hours classroom, 10 simulator (6 in Level C or higher).",
+      "cites": [
+        {
+          "key": "14 CFR 61.156",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must receive at least 30 hours of classroom instruction"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.156",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "must receive at least 10 hours of training in a flight simulation training device"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.156",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "At least 6 hours of training in a Level C or higher full flight simulator"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "kind": "requirement",
+      "label": "Knowledge test, valid 60 months",
+      "summary": "Pass the knowledge test; after the program it counts for 60 calendar months.",
+      "cites": [
+        {
+          "key": "14 CFR 61.153",
+          "path": "(g)",
+          "spans": [
+            {
+              "text": "Pass a knowledge test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(1)(ii)",
+          "spans": [
+            {
+              "text": "Within the 60-calendar month period"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "kind": "decision",
+      "label": "Full ATP or restricted ATP",
+      "anyOf": [
+        "F1",
+        "RA"
+      ]
+    },
+    {
+      "id": "F1",
+      "kind": "milestone",
+      "label": "Full ATP: age 23, 1,500 hours",
+      "summary": "Full ATP: age 23 and 1,500 hours.",
+      "cites": [
+        {
+          "key": "14 CFR 61.153",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "be at least 23 years of age"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.159",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must have at least 1,500 hours of total time as a pilot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "requirement",
+      "label": "Both routes: class, instrument, airplane PIC hours",
+      "summary": "Both routes: 50 hours in the class, 75 instrument, 250 airplane PIC (or SIC doing PIC duties), including 100 cross-country and 25 night.",
+      "cites": [
+        {
+          "key": "14 CFR 61.159",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "50 hours of flight time in the class of airplane for the rating sought."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.159",
+          "path": "(a)(4)",
+          "spans": [
+            {
+              "text": "75 hours of instrument flight time"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.159",
+          "path": "(a)(5)",
+          "spans": [
+            {
+              "text": "250 hours of flight time in an airplane as a pilot in command"
+            },
+            {
+              "text": "or as second in command performing the duties of pilot in command"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.159",
+          "path": "(a)(5)(i)(A)",
+          "spans": [
+            {
+              "text": "100 hours of cross-country time; and"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.159",
+          "path": "(a)(5)(i)(B)",
+          "spans": [
+            {
+              "text": "25 hours of night flight time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "requirement",
+      "label": "500 h cross-country (200 restricted), 100 h night",
+      "summary": "Plus 100 hours night and 500 cross-country (200 on the restricted route).",
+      "cites": [
+        {
+          "key": "14 CFR 61.159",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "500 hours of cross-country time."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.159",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "100 hours of night flight time."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "200 hours of cross-country time"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RA",
+      "kind": "milestone",
+      "label": "Restricted ATP: age 21, reduced hours",
+      "summary": "Restricted ATP: age 21; U.S. military pilots at 750 hours, anyone at 1,500 with 200 cross-country.",
+      "cites": [
+        {
+          "key": "14 CFR 61.153",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "be at least 21 years of age"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "a U.S. military pilot or former U.S. military pilot may apply"
+            },
+            {
+              "text": "with a minimum of 750 hours of total time as a pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(f)",
+          "spans": [
+            {
+              "text": "1,500 hours total time as a pilot, 200 hours of cross-country time"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RA2",
+      "kind": "requirement",
+      "label": "Degree route (school's approved course): 1,000 or 1,250 h",
+      "summary": "Aviation-degree graduates of an authorized school, trained in its approved course: 1,000 hours (bachelor's, 60 credits) or 1,250 (associate's or bachelor's with at least 30 credits).",
+      "cites": [
+        {
+          "key": "14 CFR 61.160",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "with a minimum of 1,000 hours of total time as a pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "Bachelor's degree with an aviation major"
+            },
+            {
+              "text": "issued a letter of authorization by the Administrator"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "Completes 60 semester credit hours of aviation and aviation-related coursework"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(b)(3)(ii)",
+          "spans": [
+            {
+              "text": "The required flight training was completed as part of an approved part 141 curriculum"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "with a minimum of 1,250 hours of total time as a pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "Holds an Associate's degree with an aviation major"
+            },
+            {
+              "text": "issued a letter of authorization by the Administrator"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "at least 30 semester credit hours"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "completes fewer than 60 semester credit hours but at least 30 credit hours"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "RA3",
+      "kind": "requirement",
+      "label": "Restricted route: other minimums still apply",
+      "summary": "Every other experience minimum still applies.",
+      "cites": [
+        {
+          "key": "14 CFR 61.160",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "must otherwise meet the aeronautical experience requirements of § 61.159"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "RA4",
+      "kind": "limit",
+      "label": "Restricted ATP: limits until lifted",
+      "summary": "Restricted: no PIC in airline or certain fractional and charter operations, no SIC on three-pilot crews.",
+      "cites": [
+        {
+          "key": "14 CFR 61.167",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "Act as pilot in command in operations conducted under part 121, § 91.1053(a)(2)(i), or § 135.243(a)(1) of this chapter, or"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.167",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "requiring three or more pilots"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(g)",
+          "spans": [
+            {
+              "text": "Restricted in accordance with 14 CFR 61.167."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "MA",
+      "kind": "milestone",
+      "label": "ATP, airplane multiengine: practical test",
+      "summary": "Practical test in instrument conditions; large airplanes need a type rating.",
+      "cites": [
+        {
+          "key": "14 CFR 61.157",
+          "path": "(b)(3)",
+          "spans": [
+            {
+              "text": "in actual or simulated instrument conditions"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.153",
+          "path": "(h)",
+          "spans": [
+            {
+              "text": "Pass the practical test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must hold a type rating for that aircraft"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "Large aircraft (except lighter-than-air)."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "M0",
+      "G"
+    ],
+    [
+      "G",
+      "MA"
+    ],
+    [
+      "R1",
+      "MA"
+    ],
+    [
+      "R2",
+      "MA"
+    ],
+    [
+      "R3",
+      "MA"
+    ],
+    [
+      "F2",
+      "MA"
+    ],
+    [
+      "F3",
+      "MA"
+    ],
+    [
+      "RA2",
+      "MA"
+    ],
+    [
+      "RA3",
+      "MA"
+    ],
+    [
+      "M0",
+      "R1"
+    ],
+    [
+      "M0",
+      "R2"
+    ],
+    [
+      "M0",
+      "R3"
+    ],
+    [
+      "M0",
+      "F2"
+    ],
+    [
+      "M0",
+      "F3"
+    ],
+    [
+      "M0",
+      "RA2"
+    ],
+    [
+      "M0",
+      "RA3"
+    ],
+    [
+      "MA",
+      "RA4"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "RA",
+      "kind": "interpretation",
+      "note": "The military route has further conditions (military records, not removed from flying status for proficiency or discipline). See the military helicopter to airline pathway."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v5: QA re-sign RS-B fix (RA2 authorized school); R3 'after the program' (RS-B rec 4); v6: QA re-sign 2 fix (RA U.S. military pilots)",
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+  },
+  "check": {
+    "by": "studio QA",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "cfiReviewed": false
+  }
+}

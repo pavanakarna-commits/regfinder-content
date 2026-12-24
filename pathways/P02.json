@@ -1,0 +1,399 @@
+{
+  "id": "P02",
+  "version": 4,
+  "kind": "topic",
+  "title": "CFI limitations",
+  "questions": [
+    "what are the limitations on a flight instructor",
+    "how many hours can a CFI instruct in a day",
+    "can a CFI give instrument training without a CFII",
+    "flight instructor limitations and qualifications",
+    "8 hour rule for flight instructors in 24 hours",
+    "can I teach in a multi engine airplane with only a single engine CFI",
+    "MEI 5 hours PIC in make and model rule",
+    "can a CFI teach in an airplane that requires a type rating",
+    "what does a CFI need to train someone for their initial CFI certificate",
+    "requirements to give ground training to an initial flight instructor applicant",
+    "24 months and 200 hours rule for training CFI applicants",
+    "flight instructor self-endorsement prohibition",
+    "can a CFI without an instrument rating teach attitude instrument flying",
+    "what instrument training can a CFI give without being a CFII",
+    "CFI limits on endorsing a flight review or IPC",
+    "does the airplane need two pilot stations for flight training",
+    "rules a flight instructor has to follow when teaching"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "L0",
+      "kind": "limit",
+      "label": "Limits on every flight instructor",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "",
+          "spans": [
+            {
+              "text": "subject to the following limitations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L1",
+      "kind": "limit",
+      "label": "8 h of flight training per 24 h",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "In any 24-consecutive-hour period"
+            },
+            {
+              "text": "more than 8 hours of flight training"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "kind": "limit",
+      "label": "Category and class on both certificates",
+      "summary": "Outside the instrument cases below, teach only in a category and class on both certificates.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "with the applicable category and class rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "Holds a pilot certificate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "kind": "limit",
+      "label": "IR and commercial/ATP instrument training: CFII",
+      "summary": "Instrument training for an instrument rating, a type rating not limited to VFR, or the commercial or ATP certificate needs a CFII; multiengine airplanes add rules.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "issuance of an instrument rating, a type rating not limited to VFR"
+            },
+            {
+              "text": "the instrument training required for commercial pilot and airline transport pilot certificates"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "must hold an instrument rating appropriate to the aircraft used for the instrument training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "If the flight instructor is conducting the instrument training in a multiengine airplane"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L3x",
+      "kind": "limit",
+      "label": "Other attitude instrument training: CFI is enough",
+      "summary": "Other flying-by-instruments training needs only the category and class instructor rating.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(l)",
+          "spans": [
+            {
+              "text": "may conduct flight training on control and maneuvering an airplane solely by reference to the flight instruments"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(l)(1)",
+          "spans": [
+            {
+              "text": "Holds a flight instructor certificate with the applicable category and class rating"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "kind": "limit",
+      "label": "Endorsement limits: flight review, IPC",
+      "summary": "Endorse a flight review or IPC only after giving it.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(5)",
+          "spans": [
+            {
+              "text": "unless that instructor has conducted a review of that pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(6)",
+          "spans": [
+            {
+              "text": "unless that instructor has tested that pilot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "kind": "limit",
+      "label": "Type-rated aircraft need a type rating",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "in an aircraft that requires the pilot in command to hold a type rating unless the flight instructor holds a type rating"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "kind": "limit",
+      "label": "Multi, helicopter, powered-lift: 5 h in make/model",
+      "summary": "Training toward a certificate or rating in a multiengine airplane, helicopter or powered-lift needs 5 hours as PIC in that make and model.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(f)",
+          "spans": [
+            {
+              "text": "may not give training required for the issuance of a certificate or rating"
+            },
+            {
+              "text": "at least 5 flight hours of pilot-in-command time in the specific make and model"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L7",
+      "kind": "limit",
+      "label": "Aircraft needs two pilot stations",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(g)(2)",
+          "spans": [
+            {
+              "text": "provides flight training for a pilot certificate or rating issued under this part"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(g)(2)(i)",
+          "spans": [
+            {
+              "text": "The aircraft must have at least two pilot stations"
+            },
+            {
+              "text": "same category, class, and type, if appropriate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L8g",
+      "kind": "limit",
+      "label": "Ground training initial CFI applicants",
+      "summary": "Ground training an initial instructor applicant needs 24 calendar months and 40 hours of ground training given, or 100 hours in an approved course.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(h)(1)(i)",
+          "spans": [
+            {
+              "text": "has held that certificate for at least 24 calendar months, and has given at least 40 hours of ground training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(h)(1)(ii)",
+          "spans": [
+            {
+              "text": "has given at least 100 hours of ground training in an FAA-approved course"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L8",
+      "kind": "limit",
+      "label": "Training initial CFI applicants",
+      "summary": "Flight training an initial applicant needs 24 calendar months and 200 hours given, or 5 applicants for a pilot certificate or rating endorsed in 24 months with 80% passing first time, or the 200 hours plus an approved enhanced qualification program.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(h)(2)(i)",
+          "spans": [
+            {
+              "text": "for at least 24 calendar months"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(h)(2)(i)(A)",
+          "spans": [
+            {
+              "text": "have given at least 200 hours of flight training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(h)(2)(ii)",
+          "spans": [
+            {
+              "text": "at least five applicants for a practical test for a pilot certificate or rating, and at least 80 percent"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(h)(2)(iii)",
+          "spans": [
+            {
+              "text": "After completing the flight training requirements"
+            },
+            {
+              "text": "have graduated from an FAA-approved flight instructor enhanced qualification training program"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L9",
+      "kind": "limit",
+      "label": "No self-endorsements",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(i)",
+          "spans": [
+            {
+              "text": "shall not make any self-endorsement"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "L0",
+      "L1"
+    ],
+    [
+      "L0",
+      "L2"
+    ],
+    [
+      "L0",
+      "L3"
+    ],
+    [
+      "L0",
+      "L4"
+    ],
+    [
+      "L0",
+      "L5"
+    ],
+    [
+      "L0",
+      "L6"
+    ],
+    [
+      "L0",
+      "L7"
+    ],
+    [
+      "L0",
+      "L8"
+    ],
+    [
+      "L0",
+      "L9"
+    ],
+    [
+      "L0",
+      "L3x"
+    ],
+    [
+      "L0",
+      "L8g"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "L0",
+      "kind": "interpretation",
+      "note": "Specialised limits (Category II and III, night vision goggles, simplified flight controls) are not shown here."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+  },
+  "check": {
+    "by": "studio QA",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "cfiReviewed": false
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "id": "P13",
+  "version": 5,
+  "kind": "topic",
+  "title": "PIC currency: flight review, passengers, night",
+  "questions": [
+    "when is my flight review due",
+    "what do I need to carry passengers",
+    "night currency requirements to carry passengers",
+    "am I current to act as pilot in command",
+    "how often do I need a flight review",
+    "what does a flight review consist of",
+    "does passing a checkride reset my BFR",
+    "90 day passenger currency, 3 takeoffs and landings",
+    "night landings to a full stop for passenger currency",
+    "do student pilots need a flight review",
+    "do I need 90 day landing currency to fly a two-pilot aircraft without passengers",
+    "pilot currency: flight review, day and night passenger landings",
+    "BFR and 90 day currency explained",
+    "three takeoffs and landings in 90 days before carrying passengers",
+    "flight review rules for private pilots"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "N1",
+      "kind": "requirement",
+      "label": "Flight review every 24 calendar months",
+      "summary": "To act as PIC, complete an endorsed flight review since the start of the 24th calendar month before.",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "since the beginning of the 24th calendar month before the month in which that pilot acts as pilot in command"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.56",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "given in an aircraft for which that pilot is rated by an authorized instructor"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.56",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "A logbook endorsed from an authorized instructor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N2",
+      "kind": "requirement",
+      "label": "What a flight review is: 1 h ground, 1 h flight",
+      "summary": "It is at least 1 hour of ground and 1 hour of flight training.",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "a minimum of 1 hour of flight training and 1 hour of ground training"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N3",
+      "kind": "requirement",
+      "label": "A checkride or examiner's check counts",
+      "summary": "An examiner's practical test, or a proficiency check by an examiner, approved check airman or U.S. Armed Force, in that period replaces it.",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "need not accomplish the flight review"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.56",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "conducted by an examiner, an approved pilot check airman, or a U.S. Armed Force"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.56",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "A practical test conducted by an examiner"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N4",
+      "kind": "requirement",
+      "label": "A pilot proficiency program phase counts",
+      "summary": "So does a completed FAA-sponsored proficiency program phase.",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "one or more phases of an FAA-sponsored pilot proficiency program"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N5",
+      "kind": "requirement",
+      "label": "Student pilots with a solo endorsement",
+      "summary": "A student pilot with a current solo endorsement needs none.",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(g)",
+          "spans": [
+            {
+              "text": "A student pilot need not accomplish the flight review"
+            },
+            {
+              "text": "has a current solo flight endorsement"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N6",
+      "kind": "requirement",
+      "label": "Passengers or multi-pilot aircraft: 3 landings, 90 days",
+      "summary": "To carry passengers, or act as PIC of an aircraft certificated for more than one pilot: 3 takeoffs and landings in the preceding 90 days as sole manipulator, same category, class and type (if a type rating is required); to a full stop in a tailwheel.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "at least three takeoffs and three landings within the preceding 90 days"
+            },
+            {
+              "text": "or of an aircraft certificated for more than one pilot flight crewmember"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(a)(1)(i)",
+          "spans": [
+            {
+              "text": "acted as the sole manipulator of the flight controls"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(a)(1)(ii)",
+          "spans": [
+            {
+              "text": "same category, class, and type (if a class or type rating is required)"
+            },
+            {
+              "text": "made to a full stop in an airplane with a tailwheel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N7",
+      "kind": "requirement",
+      "label": "Night passengers: 3 full-stop landings at night",
+      "summary": "From 1 hour after sunset to 1 hour before sunrise, carrying passengers needs the 3 takeoffs and landings to a full stop in that period, otherwise as above.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "carrying persons during the period beginning 1 hour after sunset and ending 1 hour before sunrise"
+            },
+            {
+              "text": "within the preceding 90 days that person has made at least three takeoffs and three landings to a full stop"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(b)(1)(i)",
+          "spans": [
+            {
+              "text": "That person acted as sole manipulator of the flight controls"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(b)(1)(ii)",
+          "spans": [
+            {
+              "text": "same category, class, and type (if a class or type rating is required)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "N1",
+      "N2"
+    ],
+    [
+      "N1",
+      "N3"
+    ],
+    [
+      "N1",
+      "N4"
+    ],
+    [
+      "N1",
+      "N5"
+    ],
+    [
+      "N1",
+      "N6"
+    ],
+    [
+      "N6",
+      "N7"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "N3",
+      "kind": "interpretation",
+      "note": "An instrument proficiency check given by a flight instructor is not on this list, so on its own it doesn't replace the flight review (FAA AC 61-98E, 4.1.2.3.1). An instructor may combine the two, giving and endorsing both."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4 applies QA recheck 1 (qa/pathways-m2a-recheck1.md); v5: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+  },
+  "check": {
+    "by": "studio QA",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "cfiReviewed": false
+  }
+}

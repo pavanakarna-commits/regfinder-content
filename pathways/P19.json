@@ -1,0 +1,341 @@
+{
+  "id": "P19",
+  "version": 6,
+  "kind": "topic",
+  "title": "Instrument currency and the IPC",
+  "questions": [
+    "how do I stay instrument current",
+    "what do I need to stay IFR current",
+    "my instrument currency lapsed, what now",
+    "who can give an instrument proficiency check",
+    "instrument experience requirements in the last 6 calendar months",
+    "can I use a simulator or ATD for IFR currency",
+    "what is an IPC and when do I need one",
+    "grace period for instrument currency",
+    "what does an instrument proficiency check include",
+    "can a CFII give me an IPC",
+    "how many approaches do I need to log to stay current",
+    "out of instrument currency for more than a year, what do I need",
+    "logging approaches and holds for currency",
+    "instrument currency rules",
+    "instrument proficiency check after losing IFR currency"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "I1",
+      "kind": "requirement",
+      "label": "6 months: 6 approaches, holding, tracking",
+      "summary": "To act as PIC under IFR or below VFR minimums: log 6 approaches and holding (plus the tasks below) within the 6 calendar months before the month of the flight, actual or simulated, in the aircraft category being kept current.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "may act as pilot in command under IFR or weather conditions less than the minimums prescribed for VFR only if"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "Within the 6 calendar months preceding the month of the flight"
+            },
+            {
+              "text": "in actual weather conditions, or under simulated conditions using a view-limiting device"
+            },
+            {
+              "text": "as appropriate, for the instrument rating privileges to be maintained"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(c)(1)(i)",
+          "spans": [
+            {
+              "text": "Six instrument approaches."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(c)(1)(ii)",
+          "spans": [
+            {
+              "text": "Holding procedures and tasks."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I6",
+      "kind": "limit",
+      "label": "Lapsed: no IFR as PIC until you catch up",
+      "summary": "Once lapsed, you may not act as PIC under IFR or below VFR minimums; catch up in a training device, or in simulated instrument flight with dual controls and a safety pilot holding at least a private certificate for that category and class, with adequate vision.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "may act as pilot in command under IFR or weather conditions less than the minimums prescribed for VFR only if"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.109",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "occupied by a safety pilot who possesses at least"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.109",
+          "path": "(c)(1)(i)",
+          "spans": [
+            {
+              "text": "A private pilot certificate with category and class ratings appropriate to the aircraft being flown"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.109",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "The safety pilot has adequate vision forward and to each side of the aircraft"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.109",
+          "path": "(c)(3)",
+          "spans": [
+            {
+              "text": "that aircraft is equipped with fully functioning dual controls"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I1b",
+      "kind": "requirement",
+      "label": "Also: intercepting and tracking courses",
+      "summary": "The tasks also include intercepting and tracking courses.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(c)(1)(iii)",
+          "spans": [
+            {
+              "text": "Intercepting and tracking courses"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I2",
+      "kind": "requirement",
+      "label": "Simulators and training devices count",
+      "summary": "Simulators and training devices representing the category count.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "in a full flight simulator, flight training device, or aviation training device provided the device represents the category of aircraft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "kind": "requirement",
+      "label": "Lapsed 6 more months: IPC only",
+      "summary": "After more than six calendar months out of currency, only an IPC restores it.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "failed to meet the instrument experience requirements of paragraph (c) of this section for more than six calendar months"
+            },
+            {
+              "text": "only by completing an instrument proficiency check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I4",
+      "kind": "requirement",
+      "label": "What the IPC covers",
+      "summary": "It covers the applicable ACS areas in a category-appropriate aircraft, full flight simulator or flight training device.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "must include the areas of operation contained in the applicable Airman Certification Standards"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(2)(i)",
+          "spans": [
+            {
+              "text": "In an aircraft that is appropriate to the aircraft category"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(2)(ii)",
+          "spans": [
+            {
+              "text": "in a full flight simulator or flight training device that is representative of the aircraft category"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I5",
+      "kind": "requirement",
+      "label": "Who can give an IPC",
+      "summary": "Given by an examiner, an authorized instructor, certain company check pilots, U.S. military check pilots for U.S. service members, or others the FAA approves.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(3)",
+          "spans": [
+            {
+              "text": "The instrument proficiency check must be given by"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(3)(i)",
+          "spans": [
+            {
+              "text": "(i) An examiner;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(3)(iv)",
+          "spans": [
+            {
+              "text": "An authorized instructor; or"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(3)(iii)",
+          "spans": [
+            {
+              "text": "A company check pilot who is authorized to conduct instrument flight tests"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(3)(ii)",
+          "spans": [
+            {
+              "text": "provided the person being tested is a member of the U.S. Armed Forces"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(3)(v)",
+          "spans": [
+            {
+              "text": "A person approved by the Administrator to conduct instrument practical tests"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(6)",
+          "spans": [
+            {
+              "text": "Logbook of a pilot for an instrument proficiency check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "I1",
+      "I1b"
+    ],
+    [
+      "I1",
+      "I2"
+    ],
+    [
+      "I1",
+      "I6"
+    ],
+    [
+      "I6",
+      "I3"
+    ],
+    [
+      "I3",
+      "I4"
+    ],
+    [
+      "I3",
+      "I5"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "I6",
+      "kind": "interpretation",
+      "note": "The operating rules require the safety pilot, so the safety pilot serves as a required pilot crewmember and needs a medical certificate or BasicMed. Flying with an instructor or another pilot who is current and acts as pilot in command is another way to log the tasks."
+    },
+    {
+      "node": "I5",
+      "kind": "interpretation",
+      "note": "FAA guidance (AC 61-98E, 5.1.1) says an instructor giving an IPC must hold an instrument rating on both the pilot and flight instructor certificates for the category and class used."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v4: QA re-sign RS-B fix (I4 where an IPC can be given); v5: QA re-sign 2 fix (I6 simulated instrument flight); I5 military check pilots for service members (N3); v6: QA re-sign 3 fix (I5 U.S. military check pilots for U.S. service members)",
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+  },
+  "check": {
+    "by": "studio QA",
+    "at": "2026-12-23",
+    "packVersion": 14,
+    "cfiReviewed": false
+  }
+}
