@@ -151,7 +151,11 @@ def main() -> None:
     import pathways as PW
     if w.execute("SELECT 1 FROM sqlite_master WHERE name='pathways'").fetchone():
         n_vec = PW.embed_into(w, embed)
-        prep = PW.calibrate(w, embed, C.FIXTURES / "pathway_gold.json", C.FIXTURES / "goldset.json")
+        # keep the shipped routing wherever it is still optimal on dev (same rule as scripts/dev_pathway_pack.py)
+        kp = C.PIPE / "pathway_routing_keep.json"
+        keep = {k: v for k, v in C.read_json(kp).items() if not k.startswith("_")} if kp.exists() else None
+        prep = PW.calibrate(w, embed, C.FIXTURES / "pathway_gold.json", C.FIXTURES / "goldset.json", keep=keep)
+        prep["kept"] = {k: prep.get(k) == keep.get(k) for k in keep} if keep else None
         prep["vectors"] = n_vec
         C.write_json(C.REPORTS / "pathway_routing.json", prep)
         print("pathway routing:", json.dumps(prep))
