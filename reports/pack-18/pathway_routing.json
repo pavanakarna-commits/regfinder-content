@@ -1,0 +1,117 @@
+{
+ "threshold": 0.88245,
+ "margin": 0.016,
+ "employer_bar": 1.01,
+ "open_threshold": 0.91822,
+ "open_margin": 0.04,
+ "calibrated_on": "pathway + v1 gold dev splits: card <= 5% unrelated, open 0 unrelated",
+ "dev_routing": {
+  "n": 56,
+  "open": 38,
+  "card": 15,
+  "open_wrong": 0,
+  "card_wrong": 0,
+  "misses": [
+   "PG-020 -> none",
+   "PG-031 -> none",
+   "PG-068 -> none"
+  ],
+  "ok": 53
+ },
+ "holdout_routing": {
+  "n": 28,
+  "open": 4,
+  "card": 12,
+  "open_wrong": 1,
+  "card_wrong": 0,
+  "misses": [
+   "PG-007 -> none",
+   "PG-011 -> none",
+   "PG-012 -> none",
+   "PG-023 -> none",
+   "PG-024 -> none",
+   "PG-047 -> none",
+   "PG-048 -> P29 (open)",
+   "PG-053 -> none",
+   "PG-065 -> none",
+   "PG-071 -> none",
+   "PG-072 -> none",
+   "PG-084 -> none"
+  ],
+  "ok": 16
+ },
+ "dev_negatives": {
+  "n": 21,
+  "open": 0,
+  "card": 1,
+  "open_wrong": 0,
+  "card_wrong": 0,
+  "misses": [
+   "PN-26 -> P29 (card)"
+  ],
+  "ok": 20
+ },
+ "holdout_negatives": {
+  "n": 9,
+  "open": 0,
+  "card": 0,
+  "open_wrong": 0,
+  "card_wrong": 0,
+  "misses": [],
+  "ok": 9
+ },
+ "dev_routing_unleaked": {
+  "n": 40,
+  "open": 22,
+  "card": 15,
+  "open_wrong": 0,
+  "card_wrong": 0,
+  "misses": [
+   "PG-020 -> none",
+   "PG-031 -> none",
+   "PG-068 -> none"
+  ],
+  "ok": 37
+ },
+ "dev_leaked": [
+  "PG-001",
+  "PG-002",
+  "PG-037",
+  "PG-039",
+  "PG-045",
+  "PG-049",
+  "PG-050",
+  "PG-055",
+  "PG-057",
+  "PG-061",
+  "PG-067",
+  "PG-070",
+  "PG-073",
+  "PG-074",
+  "PG-075",
+  "PG-079"
+ ],
+ "gold_sha256": "ff6d0a827f44d467a87a6de4f17931f59a16b0b6623974ce48147d3810f38ef5",
+ "v1_dev": {
+  "n": 198,
+  "open": 20,
+  "card": 12,
+  "open_wrong": 0,
+  "card_wrong": 5
+ },
+ "v1_holdout": {
+  "n": 88,
+  "open": 6,
+  "card": 3,
+  "open_wrong": 1,
+  "card_wrong": 7
+ },
+ "kept": {
+  "threshold": true,
+  "margin": true,
+  "open_threshold": false,
+  "open_margin": false,
+  "employer_bar": true
+ },
+ "vectors": 245
+}
