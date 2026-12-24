@@ -426,7 +426,7 @@ def build_unit_blocks(B: Builder, nid: int, u: dict, figs: dict, family: str) ->
         bid = B.block(nid, seq, b, table_id=tid, figure_id=fid)
         B.paths_by_key.setdefault(u["key"], set()).add(b["path"])
         for s0, e0, href in b.get("links", []):
-            B.pending_xrefs.append((bid, {"kind": "aimhref", "href": href, "start": s0, "end": e0}))
+            B.pending_xrefs.append((bid, {"kind": "aimhref", "href": href, "start": s0, "end": e0, "text": b["text"][s0:e0]}))
         if family == "AIM":
             for m in CFR_IN_AIM_RE.finditer(b["text"]):
                 B.pending_xrefs.append((bid, {"kind": "aimcfr", "part": m.group(1), "sec": m.group(2),
@@ -540,6 +540,9 @@ def build_pcg(B: Builder, sources: dict, figs: dict, sort0: int) -> None:
                                                       "start": m.start(1), "end": m.end(1)}))
 
 
+AIM_PARA_TEXT_RE = re.compile(r"(\d{1,2})[-\u2212](\d{1,2})[-\u2212](\d{1,3})")   # link text "4-6-9" / "4−6−9"
+
+
 def resolve_xrefs(B: Builder) -> dict:
     stats = Counter()
     pcg_terms = {k[5:].upper(): k for k in B.key_to_node if k.startswith("P/CG ")}
@@ -573,13 +576,19 @@ def resolve_xrefs(B: Builder) -> dict:
             rows.append((bid, x["start"], x["end"], "part", f"part:{x['title']}:{x['part']}", "", 1 if ok else 0))
             stats["part_in_corpus" if ok else "part_out_of_corpus"] += 1
         elif k == "aimhref":
-            anchor = x["href"].split("#")[-1] if "#" in x["href"] else ""
-            key = f"AIM {anchor}"
-            if re.match(r"^\d+-\d+-\d+$", anchor) and key in B.key_to_node:
+            key = C.aim_anchor_key(x["href"])
+            numbered = AIM_PARA_TEXT_RE.fullmatch(x.get("text", "").strip())
+            if numbered:
+                stats["aim_numbered_links"] += 1
+            if key and key in B.key_to_node:
                 rows.append((bid, x["start"], x["end"], "aim", key, "", 1))
                 stats["aim_resolved"] += 1
+                if numbered and key != "AIM " + "-".join(str(int(g)) for g in numbered.groups()):
+                    stats["aim_numbered_mismatch"] += 1
             else:
                 stats["aim_other_anchor"] += 1
+                if numbered:
+                    stats["aim_numbered_unresolved"] += 1
         elif k == "aimcfr":
             t = 49 if x["part"] in {str(p) for p in C.CONFIG["ecfr"]["parts"]["49"]} else 14
             key = f"{t} CFR {x['part']}.{x['sec']}"
@@ -672,8 +681,9 @@ def study_lists(B: Builder) -> int:
 
 
 def pending_amendments(B: Builder, sources: dict) -> dict:
-    """Federal Register final rules not yet in effect that amend sections IN the corpus (UPD-4 for CFR). Verbatim
-    amendatory text only; it is shown as a preview and never applied to the regulation text."""
+    """Federal Register final rules not yet in our text (effective after the title's eCFR up-to-date date: pending, or
+    in effect but not yet consolidated) that amend sections IN the corpus (UPD-4 for CFR). Verbatim amendatory text
+    only; it is shown as a preview and never applied to the regulation text."""
     keys = {k for (k,) in B.con.execute("SELECT key FROM node WHERE key IS NOT NULL")}
     out, dropped = [], []
     for r in sources.get("fr", {}).get("rules", []):
@@ -684,7 +694,8 @@ def pending_amendments(B: Builder, sources: dict) -> dict:
         out.append({k: r[k] for k in ("document_number", "title", "action", "citation", "publication_date", "effective_on",
                                       "html_url", "xml_url", "xml_sha256", "parts", "regtext")} | {"sections": secs})
     return {"_doc": "Federal Register amendatory text (verbatim; not consolidated). Shown as a preview on the listed sections.",
-            "queried_effective_gte": sources.get("fr", {}).get("queried_effective_gte"), "rules": out,
+            "queried_effective_gte": sources.get("fr", {}).get("queried_effective_gte"),
+            "queried_effective_gte_by_title": sources.get("fr", {}).get("queried_effective_gte_by_title"), "rules": out,
             "dropped_no_corpus_sections": dropped}
 
 

@@ -1,61 +1,141 @@
 {
- "_doc": "Curated column headings for AIM tables whose FAA HTML header row is blank (SPEC A3.3). Every heading string is copied verbatim from the FAA PDF of the SAME edition and is re-checked against that PDF by qa.py (G10): the PDF's SHA-256 must match and each heading must appear in the text of the cited page after the only two normalisations listed in 'pdf_text_rules'. Cell text below the header rows is never touched. Patched tables are stored with header_source = 'pdf' and this provenance in header_note. A new AIM edition invalidates every entry (edition + pdf_sha256 must match), so the table QA gate fails until the patches are re-done for that edition.",
- "edition": {"aim_effective": "7/9/2026", "aim_change": "3"},
+ "_doc": "Curated column headings for AIM tables whose FAA HTML header row is blank or not marked as a header (SPEC A3.3). Every heading string is copied verbatim from the FAA PDF of the SAME edition and is re-checked against that PDF by qa.py (G10): the PDF's SHA-256 must match and each heading must appear in the text of the cited page after the only two normalisations listed in 'pdf_text_rules'. Only EMPTY header cells are ever filled; a non-empty HTML cell must already equal the PDF string (else the build fails). Cell text below the header rows is never touched. A table whose patch filled at least one cell is stored with header_source = 'pdf' (the app then says 'Column headings from the FAA PDF of this edition'); a table whose patch only marks header rows or drops a blank spacer row keeps header_source = 'html'. Both carry this provenance in header_note. A new AIM edition invalidates every entry (edition + pdf_sha256 must match), so the table QA gate fails until the patches are re-done for that edition.",
+ "edition": {
+  "aim_effective": "12/24/2026",
+  "aim_change": "Basic"
+ },
  "pdf": {
-  "url": "https://www.faa.gov/air_traffic/publications/media/aim_basic_w_chg1_chg2_and_chg3_dtd_7_9_26_notice_to_airmen.pdf",
-  "title": "Aeronautical Information Manual, Basic with Change 1, 2 and 3 (effective 7/9/2026)",
-  "sha256": "87a4823e9d4298f9791510ebb37c39e63fa211165c7d2894e9d1cfc03143a6e9",
-  "bytes": 40824857,
-  "last_modified": "Tue, 10 Nov 2026 17:00:59 GMT"
+  "url": "https://www.faa.gov/air_traffic/publications/media/AIM_Basic_dtd_12-24-26_Final.pdf",
+  "title": "Aeronautical Information Manual, Basic (effective 12/24/2026)",
+  "sha256": "6cab646efa7313fde49c590da1e5a57fa95f94e4f399fd33bf986d2726b8cb0b",
+  "bytes": 128708008,
+  "last_modified": "Wed, 23 Dec 2026 18:13:16 GMT"
  },
  "pdf_text_rules": [
   "runs of whitespace (incl. line breaks inside a heading cell) collapse to one space, as for all source text (common.norm_ws)",
   "U+2212 MINUS SIGN -> U+002D HYPHEN-MINUS: the PDF text layer encodes every hyphen as U+2212; the HTML edition of the same text uses U+002D"
  ],
  "extracted_with": "pypdf 6.1.1 PdfReader.extract_text()",
- "reviewed": "2026-12-08 ios-engineer (M1b); headings assigned to columns by reading the printed table",
+ "reviewed": "2026-12-24 ios-engineer (AIM Basic 12/24/2026). The FAA HTML of this edition now prints every heading string itself (it was blank in Change 3): TBL 3-1-1 (AIM 3-1-4) has a proper <th> header row and needs no entry; the other tables carry their headings in ordinary body rows, so their entries only mark those rows as header rows (each string equal to the HTML cell and verbatim on the PDF page). AIM 4-6-9 still has a blank spacer first row and no printed column headings. Headings assigned to columns by reading the printed tables.",
+ "superseded": {
+  "edition": {
+   "aim_effective": "7/9/2026",
+   "aim_change": "3"
+  },
+  "pdf_sha256": "87a4823e9d4298f9791510ebb37c39e63fa211165c7d2894e9d1cfc03143a6e9",
+  "entries": 6,
+  "note": "AIM Change 3 (7/9/2026) patches, used through pack 17."
+ },
  "tables": [
   {
-   "key": "AIM 3-1-4", "html_number": "TBL 3-1-4", "title": "Basic VFR Weather Minimums",
-   "pdf_number": "TBL 3-1-1", "pdf_page_index": 175, "pdf_page_label": "3-1-2",
+   "key": "AIM 1-1-17",
+   "html_number": "TBL 1−1−5",
+   "title": "GPS IFR Equipment Classes/Categories",
+   "pdf_number": "TBL 1-1-5",
+   "pdf_page_index": 57,
+   "pdf_page_label": "1-1-40",
+   "header_rows": 2,
+   "rows": [
+    [
+     "TSO-C129"
+    ],
+    [
+     "Equipment Class",
+     "RAIM",
+     "Int. Nav. Sys. to Prov. RAIM Equiv.",
+     "Oceanic",
+     "En Route",
+     "Terminal",
+     "Non-precision Approach Capable"
+    ]
+   ],
+   "note": "Row 1 (spanning cell TSO-C129) and row 2 (column headings) are both in the HTML of this edition as ordinary rows; the PDF prints them as the two heading rows. Nothing is filled."
+  },
+  {
+   "key": "AIM 2-1-8",
+   "html_number": "TBL 2−1−1",
+   "title": "Runways With Approach Lights",
+   "pdf_number": "TBL 2-1-1",
+   "pdf_page_index": 98,
+   "pdf_page_label": "2-1-13",
+   "header_rows": 2,
+   "rows": [
+    [
+     "Lighting System",
+     "No. of Int. Steps",
+     "Status During Nonuse Period",
+     "Intensity Step Selected Per No. of Mike Clicks"
+    ],
+    [
+     "",
+     "",
+     "",
+     "3 Clicks",
+     "5 Clicks",
+     "7 Clicks"
+    ]
+   ],
+   "note": "Both heading rows are in the HTML as ordinary rows; the three blank cells of row 2 sit under the first three headings, which the PDF prints spanning both rows. Nothing is filled."
+  },
+  {
+   "key": "AIM 2-1-8",
+   "html_number": "TBL 2−1−2",
+   "title": "Runways Without Approach Lights",
+   "pdf_number": "TBL 2-1-2",
+   "pdf_page_index": 98,
+   "pdf_page_label": "2-1-13",
+   "header_rows": 2,
+   "rows": [
+    [
+     "Lighting System",
+     "No. of Int. Steps",
+     "Status During Nonuse Period",
+     "Intensity Step Selected Per No. of Mike Clicks"
+    ],
+    [
+     "",
+     "",
+     "",
+     "3 Clicks",
+     "5 Clicks",
+     "7 Clicks"
+    ]
+   ],
+   "note": "As TBL 2-1-1 (same page). Nothing is filled."
+  },
+  {
+   "key": "AIM 2-3-3",
+   "html_number": "TBL 2−3−1",
+   "title": "Runway Marking Elements",
+   "pdf_number": "TBL 2-3-1",
+   "pdf_page_index": 104,
+   "pdf_page_label": "2-3-1",
    "header_rows": 1,
-   "rows": [["Airspace", "Flight Visibility", "Distance from Clouds"]]
+   "rows": [
+    [
+     "Marking Element",
+     "Visual Runway",
+     "Nonprecision Instrument Runway",
+     "Precision Instrument Runway"
+    ]
+   ],
+   "note": "The heading row is in the HTML as an ordinary row. Nothing is filled."
   },
   {
-   "key": "AIM 1-1-17", "html_number": "TBL 1-1-17", "title": "GPS IFR Equipment Classes/Categories",
-   "pdf_number": "TBL 1-1-5", "pdf_page_index": 100, "pdf_page_label": "1-1-34",
-   "header_rows": 2,
-   "rows": [["TSO-C129"]],
-   "note": "Row 1 (the spanning cell) is blank in the HTML; the PDF prints TSO-C129 there. Row 2 already holds the column headings in the HTML (unchanged text) and becomes a header row."
-  },
-  {
-   "key": "AIM 2-1-8", "html_number": "TBL 2-1-8", "title": "Runways With Approach Lights",
-   "pdf_number": "TBL 2-1-1", "pdf_page_index": 130, "pdf_page_label": "2-1-11",
-   "header_rows": 2,
-   "rows": [["Lighting System", "No. of Int. Steps", "Status During Nonuse Period", "Intensity Step Selected Per No. of Mike Clicks"],
-            ["", "", "", "3 Clicks", "5 Clicks", "7 Clicks"]]
-  },
-  {
-   "key": "AIM 2-1-8", "html_number": "TBL 2-1-8", "title": "Runways Without Approach Lights",
-   "pdf_number": "TBL 2-1-2", "pdf_page_index": 130, "pdf_page_label": "2-1-11",
-   "header_rows": 2,
-   "rows": [["Lighting System", "No. of Int. Steps", "Status During Nonuse Period", "Intensity Step Selected Per No. of Mike Clicks"],
-            ["", "", "", "3 Clicks", "5 Clicks", "7 Clicks"]]
-  },
-  {
-   "key": "AIM 2-3-3", "html_number": "TBL 2-3-3", "title": "Runway Marking Elements",
-   "pdf_number": "TBL 2-3-1", "pdf_page_index": 137, "pdf_page_label": "2-3-1",
-   "header_rows": 1,
-   "rows": [["Marking Element", "Visual Runway", "Nonprecision Instrument Runway", "Precision Instrument Runway"]]
-  },
-  {
-   "key": "AIM 4-6-9", "html_number": "TBL 4-6-9",
+   "key": "AIM 4-6-9",
+   "html_number": "TBL 4−6−2",
    "title": "Contingency Actions: Weather Encounters and Aircraft System Failures that Occur After Entry into RVSM Airspace",
-   "pdf_number": "TBL 4-6-2", "pdf_page_index": 316, "pdf_page_label": "4-6-8",
+   "pdf_number": "TBL 4-6-2",
+   "pdf_page_index": 320,
+   "pdf_page_label": "4-6-9",
    "header_rows": 0,
    "rows": [],
-   "drop_blank_rows": [0],
-   "verify": ["Initial Pilot Actions in Contingency Situations"],
+   "drop_blank_rows": [
+    0
+   ],
+   "verify": [
+    "Initial Pilot Actions in Contingency Situations"
+   ],
    "note": "The printed table has no column-heading row: it opens with the spanning heading 'Initial Pilot Actions in Contingency Situations'. The blank first HTML row is a layout spacer, so it is dropped (it holds no text) and the table is marked as having no header row."
   }
  ]

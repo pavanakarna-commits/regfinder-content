@@ -17,6 +17,7 @@ The private key is read from the PEM path only; it is never printed or written a
 from __future__ import annotations
 
 import base64
+import calendar
 import hashlib
 import json
 import re
@@ -107,6 +108,10 @@ def cmd_index() -> int:
     prev = {}
     if arg("--previous-index") and Path(arg("--previous-index")).exists():
         prev = json.loads(Path(arg("--previous-index")).read_text())
+    problems = publish_problems(m, prev, channel, time.time())
+    if problems:
+        print("refusing:\n  " + "\n  ".join(problems))
+        return 2
     prev_files = {f["sha256"]: f for p in ([prev["current"]] if prev.get("current") else []) for f in p["files"]}
     assets = out / "assets"
     assets.mkdir(parents=True, exist_ok=True)
@@ -150,6 +155,39 @@ def cmd_index() -> int:
                       "new_assets": sum(1 for f in files if f["url"].startswith(rel)), "files": len(files),
                       "url": f"{PAGES}/{CHANNEL_PATH[channel]}/manifest.json"}))
     return 0
+
+
+def publish_problems(m: dict, prev: dict, channel: str, now: float) -> list[str]:
+    """Why this pack must not become the channel's CURRENT pack (empty = fine). The index has no activation time for
+    `current`: every installed app switches to it as soon as it downloads it, so
+      - its AIM/P/CG edition must already be in effect (calendar `installed` entry, activates_at = 0901Z on the
+        effective date; DECISIONS M1b). Publishing a new edition earlier would switch apps before the effective date;
+      - its pack_version must be above the channel's current one (apps ignore anything else);
+      - prod only: pipeline/prod_floor.json (minimum pack number, pathways that shipped builds depend on)."""
+    out = []
+    inst = [c for c in m.get("calendar") or [] if c.get("installed")]
+    for c in inst:
+        at = c.get("activates_at") or ""
+        try:
+            t = calendar.timegm(time.strptime(at, "%Y-%m-%dT%H:%M:%SZ")) if at else None
+        except ValueError:
+            t = None
+        if t is None:
+            out.append(f"calendar entry {c.get('edition')} has no valid activates_at ({at!r})")
+        elif t > now:
+            out.append(f"{c.get('edition')} activates at {at}; publish it as current only after that instant")
+    cur = (prev.get("current") or {}).get("pack_version")
+    if cur is not None and int(m["pack_version"]) <= int(cur):
+        out.append(f"pack {m['pack_version']} is not above the channel's current pack {cur}")
+    if channel == "prod":
+        floor = json.loads((C.PIPE / "prod_floor.json").read_text())
+        if int(m["pack_version"]) < floor["min_pack_version"]:
+            out.append(f"pack {m['pack_version']} < prod floor {floor['min_pack_version']}: {floor['min_pack_version_why']}")
+        have = set((m.get("pathways") or {}).get("versions", {}))
+        missing = [p for p in floor["pathways"] if p not in have]
+        if missing:
+            out.append(f"pathways missing from the pack: {', '.join(missing)} ({floor['pathways_why']})")
+    return out
 
 
 def changed_docs(m: dict, prev: dict) -> list[str] | None:

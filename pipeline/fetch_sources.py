@@ -3,8 +3,8 @@
 eCFR: titles.json -> per part full XML at the title's up_to_date_as_of date + version history + title structure.
 AIM : section pages + appendices + every figure image; P/CG letter pages; edition headers; publication schedule.
 
-Federal Register: future-effective final rules that amend parts in the corpus (UPD-4 for CFR): the VERBATIM
-     amendatory text (REGTEXT) only, never applied to the regulation text.
+Federal Register: final rules effective after the title's eCFR up-to-date date that amend parts in the corpus (UPD-4
+     for CFR): the VERBATIM amendatory text (REGTEXT) only, never applied to the regulation text.
 AIM PDF: the edition PDF named in pipeline/table_patches.json (heading patches are verified against it, QA G10).
 FAA publications page: which scheduled AIM editions have been posted (calendar "published" evidence, UPD-9).
 
@@ -44,7 +44,7 @@ def fetch_ecfr(refresh: bool) -> dict:
             xml = C.http_get(url)
             (raw / f"{title}-{part}.xml").write_bytes(xml)
             vurl = f"{api}/versions/title-{title}.json?part={part}"
-            ver = C.http_get(vurl)
+            ver = C.http_get(vurl, tag=date)  # amendment dates (pathway rule 9): per eCFR date, not per day
             (raw / f"versions-{title}-{part}.json").write_bytes(ver)
             m = C.http_meta(url)
             out["parts"].append({
@@ -121,11 +121,18 @@ def fetch_aim(refresh: bool) -> dict:
     out = {"aim_index_url": base + "index.html", "pcg_index_url": pbase + "index.html",
            "aim_edition": edition(idx), "pcg_edition": edition(pidx), "schedule": schedule(desc),
            "aim_pages": [], "pcg_pages": [], "images": []}
+    # Page and image URLs don't name the edition, so their cache entries are scoped to the edition the (always
+    # refreshed) index pages announce: a new edition is never assembled from a previous edition's cached pages
+    # (CI run 51459034626 restored the same-day cache and built the 12/24/2026 index over Change 3 page text).
+    if not out["aim_edition"] or not out["pcg_edition"]:
+        raise SystemExit(f"AIM/P/CG index without an edition header: {out['aim_edition']} {out['pcg_edition']}")
+    atag = "aim:" + json.dumps(out["aim_edition"], sort_keys=True)
+    ptag = "pcg:" + json.dumps(out["pcg_edition"], sort_keys=True)
     seen_img = set()
     for p in pages:
-        b = C.http_get(base + p)
+        b = C.http_get(base + p, tag=atag)
         (raw / p).write_bytes(b)
-        m = C.http_meta(base + p)
+        m = C.http_meta(base + p, atag)
         out["aim_pages"].append({"file": p, "url": base + p, "bytes": len(b), "sha256": C.sha256_bytes(b),
                                  "last_modified": m.get("headers", {}).get("Last-Modified"), "fetched": m.get("fetched")})
         soup = BeautifulSoup(b.decode("utf-8", "replace"), "lxml")
@@ -136,15 +143,15 @@ def fetch_aim(refresh: bool) -> dict:
                 continue
             seen_img.add(src)
             url = urljoin(base + p, src)
-            ib = C.http_get(url)
+            ib = C.http_get(url, tag=atag)
             name = url.rsplit("/", 1)[-1]
             (figs / name).write_bytes(ib)
             out["images"].append({"src": src, "file": name, "url": url, "bytes": len(ib), "sha256": C.sha256_bytes(ib)})
         print(f"AIM {p}: {len(b):,} B, images so far {len(out['images'])}", flush=True)
     for p in pcg:
-        b = C.http_get(pbase + p)
+        b = C.http_get(pbase + p, tag=ptag)
         (raw / f"pcg_{p}").write_bytes(b)
-        m = C.http_meta(pbase + p)
+        m = C.http_meta(pbase + p, ptag)
         out["pcg_pages"].append({"file": f"pcg_{p}", "url": pbase + p, "bytes": len(b), "sha256": C.sha256_bytes(b),
                                  "last_modified": m.get("headers", {}).get("Last-Modified"), "fetched": m.get("fetched")})
     return out
@@ -177,15 +184,28 @@ def regtext_lines(el) -> list[dict]:
     return [l for l in out if l.get("t") or l.get("cells")]
 
 
-def fetch_fr(refresh: bool) -> dict:
-    """Future-effective final rules (Federal Register API, no key) that amend sections in the corpus."""
+def fr_window_start(as_of: str | None, tomorrow: str) -> str:
+    """First effective date (ISO) still missing from regulation text consolidated to `as_of` (eCFR up-to-date date):
+    the day after it, never later than tomorrow."""
+    return min(tomorrow, (dt.date.fromisoformat(as_of) + dt.timedelta(days=1)).isoformat()) if as_of else tomorrow
+
+
+def fetch_fr(refresh: bool, up_to_date: dict[str, str] | None = None) -> dict:
+    """Final rules (Federal Register API, no key) that amend sections in the corpus and are NOT yet in our text: effective
+    after the title's eCFR "up to date as of" date (the date the pack's regulation text is consolidated to). That keeps a
+    rule that took effect today but that eCFR hasn't consolidated yet, which the app shows amber "in effect, not yet in
+    this text" from the pilot's local midnight (DECISIONS UPD-4; Currency.swift `effectiveOn > upToDateAsOf`).
+    Without `up_to_date` (or for a title missing from it) the window starts tomorrow (UTC)."""
     from lxml import etree
     api = C.CONFIG["federal_register"]["api"]
     tomorrow = (dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=1)).isoformat()
     corpus = {t: {str(p) for p in ps} for t, ps in C.CONFIG["ecfr"]["parts"].items()}
     rules = []
+    gte_by_title = {}
     for title in corpus:
-        q = [("conditions[cfr][title]", title), ("conditions[type][]", "RULE"), ("conditions[effective_date][gte]", tomorrow),
+        gte = fr_window_start((up_to_date or {}).get(title), tomorrow)
+        gte_by_title[title] = gte
+        q = [("conditions[cfr][title]", title), ("conditions[type][]", "RULE"), ("conditions[effective_date][gte]", gte),
              ("per_page", "200"), ("order", "oldest")]
         q += [("fields[]", f) for f in ("document_number", "title", "effective_on", "publication_date", "citation",
                                         "cfr_references", "full_text_xml_url", "html_url", "action")]
@@ -217,7 +237,7 @@ def fetch_fr(refresh: bool) -> dict:
             print(f"FR {r['document_number']} effective {r['effective_on']}: parts {sorted({b['part'] for b in blocks})}, "
                   f"{len(sections)} sections", flush=True)
     rules.sort(key=lambda r: (r["effective_on"], r["document_number"]))
-    return {"queried_effective_gte": tomorrow, "rules": rules}
+    return {"queried_effective_gte": min(gte_by_title.values()), "queried_effective_gte_by_title": gte_by_title, "rules": rules}
 
 
 def fetch_aim_pdf() -> dict:
@@ -243,7 +263,9 @@ def posted_aim_editions(refresh: bool) -> list[str]:
 
 def main() -> None:
     refresh = "--refresh-titles" in sys.argv
-    src = {"ecfr": fetch_ecfr(refresh), "aim": fetch_aim(refresh), "fr": fetch_fr(refresh)}
+    ecfr = fetch_ecfr(refresh)
+    src = {"ecfr": ecfr, "aim": fetch_aim(refresh),
+           "fr": fetch_fr(refresh, {t: v["up_to_date_as_of"] for t, v in ecfr["titles"].items()})}
     src["aim"]["pdf"] = fetch_aim_pdf()
     src["aim"]["posted_editions"] = posted_aim_editions(refresh)
     src["fetched_at"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")

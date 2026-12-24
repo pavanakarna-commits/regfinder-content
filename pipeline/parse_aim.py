@@ -188,7 +188,7 @@ def parse_figure(f: Tag, page_url: str) -> dict:
 def aside_kind(a: Tag) -> tuple[str, str]:
     bt = a.find(class_="block-title")
     lab = C.norm_ws(bt.get_text()) if bt else ""
-    return (lab.rstrip("-‐–:").strip() or "BOX"), lab
+    return (lab.rstrip("-‐–−:").strip() or "BOX"), lab   # "NOTE-" (Change 3) / "NOTE−" (U+2212, Basic 12/24/2026)
 
 
 class Unit:
@@ -434,7 +434,8 @@ def main() -> None:
         for b in p["blocks"]:
             for s, e, href in b["links"]:
                 anchor = href.split("#")[-1] if "#" in href else ""
-                links["aim_para_ok" if anchor in pids else ("aim_para_missing" if re.match(r"^\d+-\d+-\d+$", anchor) else "other")] += 1
+                ak = C.aim_anchor_key(href)
+                links["aim_para_ok" if ak and ak[4:] in pids else ("aim_para_missing" if ak else "other")] += 1
     blocks = [b for p in paras for b in p["blocks"]]
     tables = [t for p in paras for t in p["tables"]]
     m = {"paragraphs": len(paras), "duplicate_ids": [k for k, v in Counter(p["key"] for p in paras).items() if v > 1],

@@ -45,7 +45,8 @@ def citation_cases(cp: R.Corpus) -> list[dict]:
                           "target": k, "path": ""})
         elif m := re.match(r"^AIM (\d+-\d+-\d+)$", k):
             cases.append({"input": f"AIM {m.group(1)}", "target": k, "path": ""})
-    labelled = [(k, p) for k in keys if re.match(r"^\d+ CFR \d", k) for p in cp.unit_paths[k]
+    # sorted: unit_paths holds sets, whose order changes with PYTHONHASHSEED, so the sample (and G2) was not repeatable
+    labelled = [(k, p) for k in keys if re.match(r"^\d+ CFR \d", k) for p in sorted(cp.unit_paths[k])
                 if p and re.fullmatch(r"(\([a-zA-Z0-9]+\))+", p)]
     for k, p in rng.sample(labelled, 100):
         cases.append({"input": k.split(" CFR ")[1] + p, "target": k, "path": p})

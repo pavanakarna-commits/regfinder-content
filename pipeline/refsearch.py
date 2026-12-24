@@ -93,16 +93,17 @@ class Corpus:
 
 
 # ------------------------------------------------------------------ citation jump (KW-3)
+# paragraph tokens up to 7 characters: 14 CFR 91.1705(h)(2)(xxviii) and Part 43 App. A (b)(1)(xxviii) (Swift: CitationParser)
 CFR_RE = re.compile(
     r"^(?:(?P<title>14|49)\s*c\.?\s*f\.?\s*r\.?\s*)?(?:far\s*|far/aim\s*)?(?:§§?|sec(?:tion)?\.?)?\s*"
-    r"(?P<part>\d{1,4})\.(?P<sec>\d{1,4}[a-z]?)\s*(?P<para>(?:\(\s*[a-zA-Z0-9]{1,5}\s*\)\s*)*)"
+    r"(?P<part>\d{1,4})\.(?P<sec>\d{1,4}[a-z]?)\s*(?P<para>(?:\(\s*[a-zA-Z0-9]{1,7}\s*\)\s*)*)"
     r"(?P<bare>(?:[a-z]\d{0,2}|\d{1,2})(?=\s*$))?\s*(?P<rest>.*)$", re.I)
 PART_RE = re.compile(r"^(?:(?P<title>14|49)\s*c\.?\s*f\.?\s*r\.?\s*)?(?:far\s*)?part\s*(?P<part>\d{1,4})"
                      r"(?:\s*,?\s*subpart\s*(?P<sub>[a-z]{1,2}))?\s*$", re.I)
 AIM_RE = re.compile(r"^(?:(?P<aim>aim)\s*(?:para(?:graph)?\.?\s*)?)?(?P<c>\d{1,2})\s*-\s*(?P<s>\d{1,2})\s*-\s*(?P<p>\d{1,3})"
                     r"\s*(?P<sub>(?:[a-z]|\d{1,2}|\([a-z0-9]{1,2}\))(?:\s*(?:[a-z]|\d{1,2}|\([a-z0-9]{1,2}\)))*)?\s*$", re.I)
 PCG_RE = re.compile(r"^(?:p\s*/\s*c\s*g|pcg|pilot\s*/?\s*controller\s+glossary)\s*[:\-]?\s+(?P<term>.+)$", re.I)
-HYPHENS = dict.fromkeys(map(ord, "‐‑‒–—"), "-")
+HYPHENS = dict.fromkeys(map(ord, "‐‑‒–—−"), "-")  # incl. U+2212, which the AIM HTML uses from the 12/24/2026 edition
 
 
 def parse_citation(cp: Corpus, q: str) -> dict | None:

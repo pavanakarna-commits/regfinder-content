@@ -9,14 +9,16 @@ Gates
                      Every table cell == source cell. chunk.text == "\n".join(its blocks) (NFR-6 pipeline side).
  G5 table headers    every table whose source declares a header row has header text, or is listed in qa_baseline.json with a reason
  G6 figures          every source image (figures, inline symbols, table-cell images) is referenced by the pack and exists
- G7 cross-refs       in-corpus reference resolution >= baseline
+ G7 cross-refs       in-corpus reference resolution >= baseline; AIM links whose text is a paragraph number resolve to
+                     that paragraph (>= baseline rate, no mismatches)
  G8 vectors          vectors.bin count == chunks, dim 384, int8 cosine >= 0.999
  G9 retrieval        Python reference R@5 >= 0.90 on the gold set; citation list 100%
  G11 paragraph paths every CFR block path is possible: (a) → (1) → (i) → (A) → (1) → (i) (QA BUG-37/38; an appendix
                      path may start with "Section N"; defined-term brackets are not checked); no section block
                      starts with a marker it wasn't given (BUG-46/47); every [Term] block starts with its term (BUG-48)
  G10 table patches   AIM heading patches (pipeline/table_patches.json) are verbatim on the cited page of the recorded
-                     FAA PDF of the same edition; every patched table is stored with header_source=pdf + provenance
+                     FAA PDF of the same edition; every patched table is stored with provenance, and header_source=pdf
+                     exactly when the patch filled an empty cell
 """
 from __future__ import annotations
 
@@ -206,9 +208,14 @@ def main() -> int:
     # G10: every PDF heading patch is verbatim on the cited page of the recorded PDF (same edition), and every
     # patched table in the pack carries header_source=pdf with provenance
     pv = patches.verify() if patch_ok else {"pass": False, "error": "AIM edition differs from table_patches.json edition"}
-    n_pdf = con.execute("SELECT COUNT(*) FROM tbl WHERE header_source='pdf' AND header_note LIKE '%pdf_sha256%'").fetchone()[0]
-    gate("G10_table_patches", pv["pass"] and n_pdf == len(patches.PATCHES["tables"]), patched_tables=n_pdf,
-         expected=len(patches.PATCHES["tables"]), **{k: v for k, v in pv.items() if k != "pass"})
+    # header_source = 'pdf' exactly when the patch filled a cell (the app credits the PDF for those headings only)
+    n_pdf, src_wrong = 0, []
+    for num, hs, note in con.execute("SELECT number, header_source, header_note FROM tbl WHERE header_note LIKE '%pdf_sha256%'"):
+        n_pdf += 1
+        if (hs == "pdf") != (json.loads(note).get("cells_filled", 0) > 0):
+            src_wrong.append(num)
+    gate("G10_table_patches", pv["pass"] and n_pdf == len(patches.PATCHES["tables"]) and not src_wrong, patched_tables=n_pdf,
+         expected=len(patches.PATCHES["tables"]), header_source_wrong=src_wrong, **{k: v for k, v in pv.items() if k != "pass"})
 
     # every source image is referenced from the pack (figure, extra figure image, inline symbol, table-cell image)
     # and every referenced file exists
@@ -233,7 +240,13 @@ def main() -> int:
     ok_sec = pm.get("section_resolved", 0) + pm.get("para_resolved", 0)
     bad_sec = pm.get("section_section_missing", 0) + pm.get("section_para_missing", 0) + pm.get("para_para_missing", 0) + pm.get("para_section_missing", 0)
     rate = ok_sec / max(1, ok_sec + bad_sec)
-    gate("G7_cross_refs", rate >= base["xref_min_rate"], in_corpus_rate=round(rate, 4), stats=pm)
+    # AIM -> AIM links whose text is a paragraph number ("4-6-9" / "4−6−9") must resolve to that paragraph: the FAA
+    # changed its anchor style with the 12/24/2026 edition, which silently dropped every AIM link until it was mapped
+    n_num = pm.get("aim_numbered_links", 0)
+    num_rate = (n_num - pm.get("aim_numbered_unresolved", 0)) / max(1, n_num)
+    gate("G7_cross_refs", rate >= base["xref_min_rate"] and num_rate >= base["aim_numbered_link_min_rate"]
+         and pm.get("aim_numbered_mismatch", 0) == 0 and n_num > 0,
+         in_corpus_rate=round(rate, 4), aim_numbered_link_rate=round(num_rate, 4), stats=pm)
 
     with open(C.PACK / "vectors.bin", "rb") as f:
         magic, n, dim, _ = struct.unpack("<4sIII", f.read(16))

@@ -1,0 +1,7 @@
+{
+ "_doc": "What every pack published to the PROD channel (v1/) must carry, because TestFlight/App Store builds already depend on it. publish.py index refuses a prod pack that breaks any of these. Raise the floor, never lower it, and note why.",
+ "min_pack_version": 18,
+ "min_pack_version_why": "Build 1.0.0 (2) (M2a) bundles production-signed pack 17 and ignores any prod pack numbered 17 or below (pack version is monotonic per device; lessons 2026-12-24).",
+ "pathways": ["P01", "P02", "P03", "P04", "P10", "P12", "P13", "P18", "P19", "P24", "P26", "P27", "P28", "P29"],
+ "pathways_why": "Pack 17 (bundled in build 1.0.0 (2)) carries these 14 QA-signed pathways from content 010ec18. A prod pack without them would remove the flowcharts from build 2 by an over-the-air update."
+}

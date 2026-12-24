@@ -91,13 +91,20 @@ def body_problem(body: bytes, content_type: str, expect: str | None) -> str | No
     return None
 
 
-def http_get(url: str, *, refresh: bool = False, timeout: int = 120, expect: str | None = "auto") -> bytes:
+def _cache_key(url: str, tag: str | None) -> str:
+    return hashlib.sha1((url if not tag else f"{url}\n{tag}").encode()).hexdigest()
+
+
+def http_get(url: str, *, refresh: bool = False, timeout: int = 120, expect: str | None = "auto",
+             tag: str | None = None) -> bytes:
     """GET with an on-disk cache and >= 2 s between network requests. The body must be what the URL promises
     (`expect`, by default from the extension; see body_problem); a mismatch is retried like a 5xx, never cached, and
-    raises if it persists. A cached body that fails the same check is a cache miss."""
+    raises if it persists. A cached body that fails the same check is a cache miss.
+    `tag` scopes the cache entry (e.g. the AIM edition): a URL whose content belongs to an edition or date that the URL
+    itself doesn't name is cached per tag, so a new edition is never served from an older edition's cache entry."""
     global _last
     CACHE.mkdir(parents=True, exist_ok=True)
-    key = hashlib.sha1(url.encode()).hexdigest()
+    key = _cache_key(url, tag)
     body_p, meta_p = CACHE / f"{key}.bin", CACHE / f"{key}.meta.json"
     kind = expected_kind(url) if expect == "auto" else expect
     if body_p.exists() and not refresh:
@@ -135,8 +142,8 @@ def http_get(url: str, *, refresh: bool = False, timeout: int = 120, expect: str
     raise RuntimeError(f"giving up on {url}" + (f": {problem}" if problem else ""))
 
 
-def http_meta(url: str) -> dict:
-    p = CACHE / f"{hashlib.sha1(url.encode()).hexdigest()}.meta.json"
+def http_meta(url: str, tag: str | None = None) -> dict:
+    p = CACHE / f"{_cache_key(url, tag)}.meta.json"
     return json.loads(p.read_text()) if p.exists() else {}
 
 
@@ -180,3 +187,25 @@ def title_for_part(part: str) -> int:
         if int(part) in parts:
             return int(t)
     return 14
+
+
+def aim_anchor_key(href: str) -> str | None:
+    """AIM paragraph key of an AIM HTML cross-reference, or None. Two anchor styles:
+    Change 3 and earlier  "chap4_section_6.html#4-6-9"
+    Basic 12/24/2026      "chap4_section_6.html#c_contingency_actions_..._4_6_9" (paragraph), with "__…-tbl_1" /
+                          "__…-fig_2" appended for a table or figure in that paragraph (linked to the paragraph, as before).
+    The page name must agree with the chapter and section of the anchor."""
+    page, _, anchor = href.partition("#")
+    if re.fullmatch(r"\d+-\d+-\d+", anchor):
+        c, s, p = anchor.split("-")
+    else:
+        # the slug is cut at a fixed length, so it may end in "_" ("…_descent_from__4_6_11"); a table or figure
+        # suffix starts with "__" and a letter ("__c_…-tbl_1", "__fig_fqy_jjg_nkc")
+        m = re.search(r"_(\d{1,2})_(\d{1,2})_(\d{1,3})(?:__[a-z].*)?$", anchor)
+        if not m:
+            return None
+        c, s, p = m.groups()
+    pm = re.search(r"chap(\d+)_section_(\d+)\.html$", page)
+    if pm and (int(pm.group(1)), int(pm.group(2))) != (int(c), int(s)):
+        return None
+    return f"AIM {int(c)}-{int(s)}-{int(p)}"

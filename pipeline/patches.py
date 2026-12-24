@@ -1,7 +1,10 @@
 """AIM table heading patches from the FAA PDF of the same edition (pipeline/table_patches.json, SPEC A3.3).
 
 apply(table, key)  -> (patched table dict, header_source, header_note) used by build_pack.py AND by qa.py on the parsed
-                      source rows, so the exact-text gate compares like with like.
+                      source rows, so the exact-text gate compares like with like. header_source is "pdf" only if the
+                      patch filled at least one empty cell (the app then credits the PDF for the headings); a patch
+                      that only marks header rows or drops a blank spacer row keeps "html". header_note always holds
+                      the provenance.
 verify()           -> QA G10: the PDF on disk is the one recorded (SHA-256), and every heading string appears verbatim
                       on the cited PDF page (after whitespace collapse and U+2212 -> '-', the two documented rules).
 
@@ -26,12 +29,12 @@ def _entry(key: str, title: str) -> dict | None:
     return None
 
 
-def provenance(e: dict) -> str:
+def provenance(e: dict, filled: int = 0) -> str:
     p = PATCHES["pdf"]
     return json.dumps({"pdf_url": p["url"], "pdf_sha256": p["sha256"], "pdf_page_index": e["pdf_page_index"],
                        "pdf_page_label": e["pdf_page_label"], "pdf_table_number": e["pdf_number"],
                        "extracted_with": PATCHES["extracted_with"], "rules": PATCHES["pdf_text_rules"],
-                       "reviewed": PATCHES["reviewed"]}, ensure_ascii=False, sort_keys=True)
+                       "reviewed": PATCHES["reviewed"], "cells_filled": filled}, ensure_ascii=False, sort_keys=True)
 
 
 def edition_matches(aim_edition: dict) -> bool:
@@ -50,6 +53,7 @@ def apply(t: dict, key: str) -> tuple[dict, str, str]:
         if any(c["t"] or c.get("im") for c in rows[ri]):
             raise SystemExit(f"patch {key} {t['title']}: row {ri} is not blank; refusing to drop it")
         del rows[ri]
+    filled = 0
     for ri, cells in enumerate(e["rows"]):
         if len(cells) > len(rows[ri]):
             raise SystemExit(f"patch {key} {t['title']}: row {ri} has {len(rows[ri])} cells, patch has {len(cells)}")
@@ -57,13 +61,14 @@ def apply(t: dict, key: str) -> tuple[dict, str, str]:
             cur = rows[ri][ci]["t"]
             if cur and cur != text:
                 raise SystemExit(f"patch {key} {t['title']}: cell {ri},{ci} has source text {cur!r}; not overwriting")
-            if text:
+            if text and not cur:
                 rows[ri][ci]["t"] = text
+                filled += 1
     out["header_rows"] = e["header_rows"]
     for ri in range(e["header_rows"]):
         for c in rows[ri]:
             c["h"] = True
-    return out, "pdf", provenance(e)
+    return out, ("pdf" if filled else "html"), provenance(e, filled)
 
 
 def _norm(s: str) -> str:
