@@ -341,8 +341,10 @@ def cmd_step() -> int:
 
 
 def manifest_field(step_file: Path, version: int, db: Path | None = None) -> dict | None:
-    """The manifest's `key_map`: the previous pack's steps plus this one (if it maps anything). None = omit the field.
-    With `db`, refuses a step computed for different units (a stale build/reports/key_map_step.json)."""
+    """The manifest's `key_map`: {format, baseline, steps}. `baseline` is the pack this one was diffed against (publish.py
+    refuses a prod pack whose baseline isn't the channel's current pack); `steps` are the previous pack's steps plus this
+    one if it maps anything. None (no previous pack) = omit the field. With `db`, refuses a step computed for different
+    units (a stale build/reports/key_map_step.json)."""
     if not step_file.exists():
         return None
     s = json.loads(step_file.read_text())
@@ -355,7 +357,7 @@ def manifest_field(step_file: Path, version: int, db: Path | None = None) -> dic
     steps = [x for x in s.get("previous_steps", []) if x["to"] <= s["from"]]
     if s["map"]:
         steps.append({"from": s["from"], "to": version, "map": s["map"]})
-    return {"format": FORMAT, "steps": steps} if steps else None
+    return {"format": FORMAT, "baseline": s["from"], "steps": steps}
 
 
 def attack(db, docs=DOCS) -> dict:

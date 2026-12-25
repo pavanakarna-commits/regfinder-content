@@ -196,10 +196,12 @@ class ManifestFieldTests(Base):
         prev = [{"from": 18, "to": 19, "map": {"AIM 1-1-1": "AIM 1-1-2"}}]
         f = K.manifest_field(self.write({"from": 19, "map": {"P/CG A": "P/CG B"}, "previous_steps": prev,
                                          "previous_format": 1}), 21)
-        self.assertEqual(f, {"format": 1, "steps": prev + [{"from": 19, "to": 21, "map": {"P/CG A": "P/CG B"}}]})
+        self.assertEqual(f, {"format": 1, "baseline": 19,
+                             "steps": prev + [{"from": 19, "to": 21, "map": {"P/CG A": "P/CG B"}}]})
 
-    def test_empty_map_adds_no_step_and_no_field(self):
-        self.assertIsNone(K.manifest_field(self.write({"from": 18, "map": {}, "previous_steps": []}), 19))
+    def test_empty_map_adds_no_step_but_records_the_baseline(self):
+        self.assertEqual(K.manifest_field(self.write({"from": 18, "map": {}, "previous_steps": []}), 19),
+                         {"format": 1, "baseline": 18, "steps": []})
         self.assertIsNone(K.manifest_field(self.d / "missing.json", 19))
 
     def test_keeps_previous_steps_when_nothing_changed(self):
