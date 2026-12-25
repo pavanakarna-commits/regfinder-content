@@ -1,0 +1,126 @@
+{
+ "pass": true,
+ "corpus_sha256": "3db3e72401583f76ccd33af75813c9057ba7b066ad428518aa1165fd298bd5ea",
+ "gates": {
+  "G1_section_counts": {
+   "pass": true,
+   "sections": 2122,
+   "appendices": 78,
+   "aim_paragraphs": 437,
+   "pcg_terms": 1561,
+   "units_db": 4216,
+   "structure_mismatch": []
+  },
+  "G2_ids_resolve": {
+   "pass": true,
+   "chunk_orphans": 0,
+   "term_orphans": 0,
+   "nav_orphans": 0,
+   "xref_bad": [],
+   "citation_cases": 2690,
+   "citation_failed": 0
+  },
+  "G3_no_empty_units": {
+   "pass": true,
+   "empty": [],
+   "status_counts": {
+    "active": 4106,
+    "removed": 18,
+    "reserved": 92
+   }
+  },
+  "G4_exact_text": {
+   "pass": true,
+   "cfr_checked": 2108,
+   "cfr_fail": [],
+   "aim_fail": [],
+   "pcg_fail": [],
+   "chunk_text_fail": [],
+   "table_cell_fail": 0,
+   "aim_tables_parsed_vs_source": [
+    116,
+    116
+   ],
+   "pcg_tables_parsed_vs_source": [
+    0,
+    0
+   ]
+  },
+  "G5_table_headers": {
+   "pass": true,
+   "tables": 195,
+   "declared_header_blank": 0,
+   "new_blank": [],
+   "source_headerless": 23,
+   "known_blank_awaiting_pdf_patch": []
+  },
+  "G10_table_patches": {
+   "pass": true,
+   "patched_tables": 5,
+   "expected": 5,
+   "header_source_wrong": [],
+   "strings_checked": 32,
+   "missing": [],
+   "tables": 5
+  },
+  "G6_figures": {
+   "pass": true,
+   "figures": 277,
+   "files_referenced": 284,
+   "source_images": 284,
+   "missing": [],
+   "unreferenced": []
+  },
+  "G7_cross_refs": {
+   "pass": true,
+   "in_corpus_rate": 0.9949,
+   "aim_numbered_link_rate": 1.0,
+   "stats": {
+    "part_out_of_corpus": 348,
+    "part_in_corpus": 993,
+    "section_resolved": 2944,
+    "section_out_of_corpus": 376,
+    "para_resolved": 2175,
+    "para_para_missing": 4,
+    "section_para_missing": 12,
+    "section_section_missing": 10,
+    "aim_cfr_resolved": 249,
+    "aim_other_anchor": 158,
+    "aim_numbered_links": 196,
+    "aim_resolved": 597,
+    "pcg_see_resolved": 995,
+    "pcg_see_unresolved": 39
+   }
+  },
+  "G8_vectors": {
+   "pass": true,
+   "count": 29872,
+   "chunks": 29872,
+   "dim": 384,
+   "int8_cos_min": 0.99939
+  },
+  "G9_retrieval": {
+   "pass": true,
+   "R1": 0.646,
+   "R5": 0.929,
+   "weak_threshold": 0.9524662971496582,
+   "gold_negatives_weak": 0.957,
+   "positives_flagged_weak": 0.154
+  },
+  "G11_paragraph_paths": {
+   "pass": true,
+   "impossible": 0,
+   "missed_markers": 0,
+   "inherited_terms": 0,
+   "examples": []
+  },
+  "G12_pathways": {
+   "pass": true,
+   "pathways": 14,
+   "spans": 702,
+   "bad": [],
+   "missing_vectors": [],
+   "needs_recheck": []
+  }
+ }
+}
