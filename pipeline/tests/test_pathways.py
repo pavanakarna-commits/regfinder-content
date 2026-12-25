@@ -346,8 +346,8 @@ class TrainingBasis(unittest.TestCase):
         self.assertTrue(any("basis must be one of" in e for e in run(s2).errors))
 
 
-# BEGIN OOS_PROBES (QA BUG-71 journeys, BUG-72/77 ordinary words and airspace, BUG-75 keywords): the same list, in
-# the same order, is Tests/PathwayTests.swift outOfScopeProbes. (expected rule or None, question)
+# BEGIN OOS_PROBES (QA BUG-71 journeys, BUG-72/77/78 ordinary words and airspace, BUG-75 keywords): the same list,
+# in the same order, is Tests/PathwayTests.swift outOfScopeProbes. (expected rule or None, question)
 OOS_PROBES = [
     ("employerNamed", "military helicopter pilot to Delta"),
     ("employerNamed", "military helicopter pilot to delta"),
@@ -457,6 +457,14 @@ OOS_PROBES = [
     (None, "Can I transition to Delta airspace without a clearance?"),
     (None, "Can a private pilot make UPS deliveries for free?"),
     (None, "Does a United States citizen need a passport to fly to Canada?"),
+    (None, "Do I need a clearance to get to Delta from the ramp?"),
+    (None, "What do I need to transition to Delta from uncontrolled?"),
+    (None, "Can I taxi to Delta without talking to ground?"),
+    (None, "Do I need to call the tower before I go to Delta?"),
+    (None, "Can I hold short of runway 27 and then go to Delta?"),
+    (None, "Am I cleared to transition to Delta at the intersection?"),
+    ("employerNamed", "helicopter pilot in the National Guard, path to Delta"),
+    ("employerNamed", "ex-military pilot wants to get to Delta eventually"),
 ]
 # END OOS_PROBES
 
