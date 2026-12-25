@@ -163,7 +163,8 @@ def publish_problems(m: dict, prev: dict, channel: str, now: float) -> list[str]
       - its AIM/P/CG edition must already be in effect (calendar `installed` entry, activates_at = 0901Z on the
         effective date; DECISIONS M1b). Publishing a new edition earlier would switch apps before the effective date;
       - its pack_version must be above the channel's current one (apps ignore anything else);
-      - prod only: pipeline/prod_floor.json (minimum pack number, pathways that shipped builds depend on)."""
+      - prod only: pipeline/prod_floor.json (minimum pack number, pathways that shipped builds depend on), and a
+        key_map (BUG-95) must have been computed against the channel's current pack."""
     out = []
     inst = [c for c in m.get("calendar") or [] if c.get("installed")]
     for c in inst:
@@ -183,6 +184,12 @@ def publish_problems(m: dict, prev: dict, channel: str, now: float) -> list[str]
         floor = json.loads((C.PIPE / "prod_floor.json").read_text())
         if int(m["pack_version"]) < floor["min_pack_version"]:
             out.append(f"pack {m['pack_version']} < prod floor {floor['min_pack_version']}: {floor['min_pack_version_why']}")
+        # BUG-95: the key map's newest step must start at the pack installed apps have now. A pack diffed against an
+        # older baseline (another pack was published while its PR waited) would move items saved on the newer one.
+        km = m.get("key_map")
+        if km is not None and cur is not None and int(km.get("baseline", -1)) != int(cur):
+            out.append(f"key_map was computed against pack {km.get('baseline')}, but the channel's current pack is {cur}: "
+                       "rebuild so the map starts at the current pack")
         have = set((m.get("pathways") or {}).get("versions", {}))
         missing = [p for p in floor["pathways"] if p not in have]
         if missing:

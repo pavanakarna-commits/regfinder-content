@@ -176,11 +176,29 @@ def parse_table(t: Tag) -> dict:
             "rows": rows, "header_rows": header_rows}
 
 
+def in_table_within(el: Tag, top: Tag) -> bool:
+    """True if `el` sits inside a <table> that is itself inside `top` (a table cell of a figure printed as a table)."""
+    for p in el.parents:
+        if p is top or p is None:
+            return False
+        if p.name == "table":
+            return True
+    return False
+
+
+def figure_images(f: Tag) -> list[Tag]:
+    """A figure's own images: <img> outside any table in it. From the 12/24/2026 edition some figures are printed as
+    HTML tables with seals in their cells (FIG 7−1−22/23: FAA and NOAA logos in the first row). Those are table-cell
+    images, kept in the cells; they are not the figure (QA BUG-82: the FAA seal was shown full width as the figure)."""
+    return [i for i in f.find_all("img") if i.get("src") and not in_table_within(i, f)]
+
+
 def parse_figure(f: Tag, page_url: str) -> dict:
     num = f.find("span", class_="fig-number")
     ttl = f.find("span", class_="fig-title")
-    imgs = [i.get("src") for i in f.find_all("img") if i.get("src")]
-    alt = next((i.get("alt") for i in f.find_all("img") if i.get("alt")), "")
+    own = figure_images(f)
+    imgs = [i.get("src") for i in own]
+    alt = next((i.get("alt") for i in own if i.get("alt")), "")
     return {"number": C.norm_ws(num.get_text()) if num else "", "title": C.norm_ws(ttl.get_text()) if ttl else "",
             "srcs": imgs, "alt": C.norm_ws(alt or "")}
 
@@ -282,16 +300,20 @@ class Unit:
         elif ch.name == "figure":
             f = parse_figure(ch, page_url)
             tables = [t for t in ch.find_all("table") if t.find_parent("table") is None]
-            if f["srcs"] or not tables:
+            captioned = bool(f["srcs"] or not tables)
+            if captioned:
                 self.figures.append(f)
                 cap = (f["number"] + " " + f["title"]).strip()
                 self.add(path, "figure", None, "", level, text_triplet=(cap, [], []), figure_index=len(self.figures) - 1)
             # from the 12/24/2026 edition some figures are printed as HTML tables (FIG 5-4-12, FIG 7-3-1): keep every
-            # table as a table (verbatim cells), captioned with the figure's number and title
+            # table as a table (verbatim cells). The figure's number and title caption the first one only: FIG 7−1−22/23
+            # are each split into 3 tables, and repeating the heading on every part read as 3 figures (QA BUG-82)
             for tb in tables:
                 t = parse_table(tb)
-                t["number"] = t["number"] or f["number"]
-                t["title"] = t["title"] or f["title"]
+                if not captioned:
+                    t["number"] = t["number"] or f["number"]
+                    t["title"] = t["title"] or f["title"]
+                    captioned = True
                 self.tables.append(t)
                 self.add(path, "table", None, "", level, text_triplet=("", [], []), table_index=len(self.tables) - 1)
         elif ch.name == "div" and ("table-scroll-box" in cls or ch.find(["table", "figure", "ol", "ul", "aside"])):
@@ -315,11 +337,11 @@ class Unit:
 
 
 def table_caption(el: Tag) -> bool:
-    """The figcaption of a figure printed as a table (no image): it becomes that table's caption, and table captions
-    are not running text."""
+    """The figcaption of a figure printed as a table (no image of its own; images inside its table cells don't count,
+    QA BUG-82): it becomes that table's caption, and table captions are not running text."""
     if el.name != "figcaption" or el.parent is None or el.parent.name != "figure":
         return False
-    return el.parent.find("img") is None and el.parent.find("table") is not None
+    return not figure_images(el.parent) and el.parent.find("table") is not None
 
 
 def source_text(els: list[Tag]) -> str:

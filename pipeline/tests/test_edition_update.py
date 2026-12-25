@@ -104,7 +104,7 @@ class FederalRegisterWindowTests(unittest.TestCase):
 class PublishGuardTests(unittest.TestCase):
     NOW = 1798102800  # 2026-12-24T09:00:00Z
 
-    def manifest(self, version=18, at="2026-12-24T09:01:00Z", pathways=None):
+    def manifest(self, version=19, at="2026-12-24T09:01:00Z", pathways=None):
         floor = json.loads((C.PIPE / "prod_floor.json").read_text())
         ids = floor["pathways"] if pathways is None else pathways
         return {"pack_version": version, "calendar": [{"edition": "AIM Basic", "activates_at": at, "installed": True}],
@@ -117,13 +117,25 @@ class PublishGuardTests(unittest.TestCase):
 
     def test_prod_floor(self):
         late = self.NOW + 3600
-        self.assertTrue(any("prod floor" in p for p in PB.publish_problems(self.manifest(version=17), {}, "prod", late)))
+        self.assertTrue(any("prod floor" in p for p in PB.publish_problems(self.manifest(version=18), {}, "prod", late)))
+        self.assertEqual(PB.publish_problems(self.manifest(version=19), {}, "prod", late), [])
         self.assertTrue(any("pathways missing" in p for p in PB.publish_problems(self.manifest(pathways=[]), {}, "prod", late)))
         self.assertEqual(PB.publish_problems(self.manifest(version=17, pathways=[]), {}, "dev", late), [])
 
     def test_pack_version_must_increase(self):
-        prev = {"current": {"pack_version": 18}}
-        self.assertTrue(any("not above" in p for p in PB.publish_problems(self.manifest(18), prev, "prod", self.NOW + 3600)))
+        prev = {"current": {"pack_version": 19}}
+        self.assertTrue(any("not above" in p for p in PB.publish_problems(self.manifest(19), prev, "prod", self.NOW + 3600)))
+
+    def test_key_map_must_start_at_the_current_prod_pack(self):
+        """BUG-95: pack 20 diffed against 18 must not go out after 19 was published (devices on 19 would get 18's map)."""
+        late = self.NOW + 3600
+        m = {**self.manifest(20), "key_map": {"format": 1, "baseline": 18, "steps": [{"from": 18, "to": 20, "map": {}}]}}
+        self.assertEqual(PB.publish_problems(m, {"current": {"pack_version": 18}}, "prod", late), [])
+        self.assertTrue(any("key_map was computed against pack 18" in p
+                            for p in PB.publish_problems(m, {"current": {"pack_version": 19}}, "prod", late)))
+        self.assertEqual(PB.publish_problems(m, {"current": {"pack_version": 19}}, "dev", late), [])
+        # packs from before the key map (no field) are not blocked by it
+        self.assertEqual(PB.publish_problems(self.manifest(20), {"current": {"pack_version": 19}}, "prod", late), [])
 
 
 if __name__ == "__main__":
