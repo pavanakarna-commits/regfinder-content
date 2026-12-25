@@ -4,6 +4,8 @@
                              sources snapshot, files[] (amendments.json is one of the files)
   build/pack/manifest.sig    base64 Ed25519 signature over the exact manifest bytes
   pipeline/pack.lock.json    (committed) manifest SHA-256 + key id: the Xcode build refuses any other bundled pack
+  key_map                    optional (BUG-95): keymap.py step's map from the previous prod pack, appended to that
+                             pack's steps. Needs build/reports/key_map_step.json computed for this corpus.
 
 Keys
   --key PEM        sign with this key. If its public half equals the production key pinned in
@@ -30,6 +32,7 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
 import common as C
+import keymap as KM
 
 CAL_OVERRIDES = C.PIPE / "calendar_overrides.json"
 
@@ -190,6 +193,11 @@ def main() -> int:
                      "aim": src["aim"]["aim_edition"], "pcg": src["aim"]["pcg_edition"]},
          "calendar": calendar(src), "changes": changes,
          "qa": {k: v["pass"] for k, v in qa["gates"].items()}, "files": files}
+    # BUG-95: where saved items' keys went since earlier packs (keymap.py). Optional and additive: builds 1.0.0 (1)-(5)
+    # decode the manifest with Swift's synthesized Decodable, which ignores unknown keys.
+    km = KM.manifest_field(C.REPORTS / "key_map_step.json", version, db)
+    if km:
+        m["key_map"] = km
     body = json.dumps(m, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
     (C.PACK / "manifest.json").write_bytes(body)
     sig_p = C.PACK / "manifest.sig"

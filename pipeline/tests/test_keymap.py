@@ -211,6 +211,13 @@ class ManifestFieldTests(Base):
         with self.assertRaises(SystemExit):
             K.manifest_field(self.write({"from": 19, "map": {"a": "b"}, "previous_steps": []}), 19)
 
+    def test_refuses_a_step_computed_for_another_pack(self):
+        db = make_db(self.d / "p.sqlite", PCG_COMMON)
+        good = {"from": 18, "map": {"a": "b"}, "previous_steps": [], "units_digest": K.units_digest(db)}
+        self.assertEqual(K.manifest_field(self.write(good), 19, db)["steps"][0]["to"], 19)
+        with self.assertRaises(SystemExit):
+            K.manifest_field(self.write({**good, "units_digest": "0" * 64}), 19, db)
+
     def test_refuses_an_unknown_previous_format(self):
         with self.assertRaises(SystemExit):
             K.manifest_field(self.write({"from": 18, "map": {}, "previous_steps": [], "previous_format": 2}), 19)

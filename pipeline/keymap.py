@@ -291,6 +291,16 @@ def arg(name: str, default=None):
     return sys.argv[sys.argv.index(name) + 1] if name in sys.argv else default
 
 
+def units_digest(db) -> str:
+    """SHA-256 over the AIM/P/CG keys and texts of a pack: ties a key map step to the pack it was computed for (sign.py
+    rewrites meta and VACUUMs corpus.sqlite, so the file hash changes; the units don't)."""
+    import hashlib
+    h = hashlib.sha256()
+    for k, u in sorted(load_units(db).items()):
+        h.update(f"{k}\x00{u.title}\x00{u.text}\x01".encode())
+    return h.hexdigest()
+
+
 def compute(old_db, new_db) -> tuple[dict, list[dict], dict]:
     old, new = Side(load_units(old_db)), Side(load_units(new_db))
     m, rows = diff(old, new)
@@ -323,18 +333,21 @@ def cmd_step() -> int:
     pm = json.loads((prev / "manifest.json").read_text())
     m, rows, summary = compute(prev / "corpus.sqlite", pack / "corpus.sqlite")
     step = {"from": int(pm["pack_version"]), "map": m, "previous_steps": (pm.get("key_map") or {}).get("steps", []),
-            "previous_format": (pm.get("key_map") or {}).get("format")}
+            "previous_format": (pm.get("key_map") or {}).get("format"), "units_digest": units_digest(pack / "corpus.sqlite")}
     C.write_json(out, step)
     C.write_json(C.REPORTS / "key_map_report.json", {"from": step["from"], "summary": summary, "map": m, "evidence": rows})
     print(json.dumps({"from": step["from"], **summary}, indent=1))
     return 0
 
 
-def manifest_field(step_file: Path, version: int) -> dict | None:
-    """The manifest's `key_map`: the previous pack's steps plus this one (if it maps anything). None = omit the field."""
+def manifest_field(step_file: Path, version: int, db: Path | None = None) -> dict | None:
+    """The manifest's `key_map`: the previous pack's steps plus this one (if it maps anything). None = omit the field.
+    With `db`, refuses a step computed for different units (a stale build/reports/key_map_step.json)."""
     if not step_file.exists():
         return None
     s = json.loads(step_file.read_text())
+    if db is not None and s.get("units_digest") != units_digest(db):
+        raise SystemExit(f"{step_file.name} was computed for another pack: run keymap.py step again")
     if s.get("previous_format") not in (None, FORMAT):
         raise SystemExit(f"previous pack's key_map format {s['previous_format']} is not {FORMAT}")
     if s["from"] >= version:

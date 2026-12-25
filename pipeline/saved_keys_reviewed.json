@@ -1,0 +1,5 @@
+{
+ "_doc": "BUG-95 gate (pipeline/saved_keys.py). Each entry acknowledges one finding for one baseline pack (the previous prod pack the new one is diffed against): what builds 1.0.0 (1)-(5), which don't read key_map, will do with saved items. An entry needs a reason ('why'); entries without one don't count. Never edit key_map to agree with the old rule; a harmful finding needs an app change or a different pack.",
+ "_fields": "baseline_pack, finding (legacy_wrong | reused_key), old, legacy_to, map_to (null = no entry or retired), why, reviewer, date",
+ "reviewed": []
+}
