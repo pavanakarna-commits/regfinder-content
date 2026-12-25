@@ -864,7 +864,8 @@ OUT_OF_SCOPE_RULES = [  # (rule, pattern), first match wins; same list in Swift 
                       r"republic airways|endeavor air|envoy air|ups airlines|jetblue|skywest|fedex|netjets|"
                       r"allegiant)(?:'s)? (?:requires?|wants?|looks? for|expects?|minimums|requirements)\b|"
                       r"^(?!.*\b(?:class (?:[a-g]|alpha|bravo|charlie|delta|echo|golf)|airspace|ceilings?|vfr|radio|"
-                      r"alpha|bravo|charlie|echo|foxtrot)\b).*\b(?:(?:united|southwest|spirit|frontier|republic|"
+                      r"alpha|bravo|charlie|echo|foxtrot|clearance|cleared|taxi|taxiway|tower|ramp|uncontrolled|"
+                      r"hold short|runways?|intersection)\b).*\b(?:(?:united|southwest|spirit|frontier|republic|"
                       r"envoy)(?:'s)? (?:requires?|wants?|looks? for|expects?|minimums|requirements)|"
                       r"delta's (?:requires?|wants?|looks? for|expects?|minimums|requirements)|delta (?:requires?|"
                       r"wants?|looks? for|expects?))\b"),
@@ -887,15 +888,17 @@ OUT_OF_SCOPE_RULES = [  # (rule, pattern), first match wins; same list in Swift 
     # pilot to Delta" still gets its chart. Checked last: hiring wording above wins. Airline names only as airline names
     # (QA BUG-72): full names, "<name> pilots", or a bare name after employer wording ("fly for", "pilot at/to", "like"),
     # never "United States", "American registered", "delta wing", "run-ups", "Hawaiian islands", "Piedmont Triad".
-    # Pilots say "Delta" for Class D (QA BUG-77): with class letters, airspace, ceiling, VFR, radio or a phonetic letter
+    # Pilots say "Delta" for Class D (QA BUG-77): with class letters, airspace, ceiling, VFR, radio, a phonetic letter or
+    # taxiway/tower words (clearance, taxi, tower, ramp, uncontrolled, hold short, runway, intersection; QA BUG-78)
     # in the question a bare name is never an airline, nor before a place ("Delta Junction", "Southwest Florida
     # International"); "American" counts only at the end of a clause ("to American", "American as a first officer").
     ("employerNamed", r"\b(?:delta air ?lines|united airlines|american airlines|american eagle|southwest airlines|"
                       r"alaska airlines|spirit airlines|frontier airlines|hawaiian airlines|piedmont airlines|"
                       r"psa airlines|sun country airlines|republic airways|endeavor air|envoy air|ups airlines|"
                       r"jetblue|skywest|fedex|netjets|allegiant)\b|^(?!.*\b(?:class (?:[a-g]|alpha|bravo|charlie|"
-                      r"delta|echo|golf)|airspace|ceilings?|vfr|radio|alpha|bravo|charlie|echo|"
-                      r"foxtrot)\b).*\b(?:(?:delta|united|southwest|spirit|frontier|ups) (?:pilots?|captains?|"
+                      r"delta|echo|golf)|airspace|ceilings?|vfr|radio|alpha|bravo|charlie|echo|foxtrot|clearance|"
+                      r"cleared|taxi|taxiway|tower|ramp|uncontrolled|hold short|runways?|"
+                      r"intersection)\b).*\b(?:(?:delta|united|southwest|spirit|frontier|ups) (?:pilots?|captains?|"
                       r"first officers?)\b|(?:delta|united|southwest|spirit|frontier|republic|envoy)'s\b|(?:(?:fly|"
                       r"flying|flies|flew|work|working|works|worked) (?:for|at)|(?:pilots?|captains?|first officers?|"
                       r"jobs?|careers?|positions?) (?:at|for|with|to)|hired (?:at|by)|(?:apply|applying|"
