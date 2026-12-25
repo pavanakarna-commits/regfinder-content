@@ -18,3 +18,24 @@ Ed25519-signed content packs that the app downloads and verifies on the device.
 
 The pipeline code is synced from the app repository (`scripts/sync_content_repo.sh`). GitHub-hosted runners reach
 eCFR, the Federal Register and faa.gov directly (probe run on 2026-12-08), so no self-hosted fallback is used.
+
+## Saved-item key map (BUG-95)
+
+A new AIM/P/CG edition can rename a P/CG term or renumber AIM paragraphs (and reuse a number for a different
+paragraph). The app keys highlights, notes, bookmarks and history by unit key, so each pack's signed manifest carries an
+optional `key_map`, computed by `build` against the current prod pack (`pipeline/prevpack.py`, `pipeline/keymap.py`):
+
+```json
+"key_map": {"format": 1, "baseline": 18,
+            "steps": [{"from": 18, "to": 19, "map": {"P/CG OLD NAME": "P/CG NEW NAME", "AIM 5-4-7": "AIM 5-4-8",
+                                                      "AIM 5-4-12": null}}]}
+```
+
+- Only confident changes are listed; anything uncertain has no entry (the app shows "Not in this edition"). `null`
+  means the key still exists but now names a different unit.
+- `steps` accumulate from pack to pack. Each step is one simultaneous lookup (entries in one step never chain).
+- `baseline` is the pack this one was diffed against; `publish` refuses a prod pack whose baseline isn't the
+  channel's current pack.
+- The field is additive: app builds that don't know it ignore it.
+- `pipeline/saved_keys.py` gates every build: it lists where builds 1.0.0 (1)-(5) (which don't read the map) would
+  send saved items differently. Each finding needs a reviewed entry in `pipeline/saved_keys_reviewed.json`.
