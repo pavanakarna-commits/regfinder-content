@@ -482,6 +482,11 @@
       "node": "R1",
       "kind": "interpretation",
       "note": "Ground instructor certificates are separate and not covered here."
+    },
+    {
+      "node": "D1",
+      "kind": "interpretation",
+      "note": "Whether an older certificate that is renewed or reinstated keeps an expiration date, or is reissued without one, isn't plain from the text; see the renewal step."
     }
   ],
   "authoring": {
