@@ -414,7 +414,7 @@
       "id": "S13",
       "kind": "requirement",
       "label": "Class B airport: own endorsement; some are off-limits",
-      "summary": "Training there and a 90-day endorsement; at the listed busiest airports only private pilots or higher may take off or land.",
+      "summary": "Training there and a 90-day endorsement; at certain listed airports only private pilots or higher may take off or land.",
       "cites": [
         {
           "key": "14 CFR 61.95",
