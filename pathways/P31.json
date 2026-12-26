@@ -1,6 +1,6 @@
 {
   "id": "P31",
-  "version": 1,
+  "version": 2,
   "kind": "journey",
   "title": "Foreign pilot license to a U.S. private pilot certificate",
   "questions": [
@@ -194,7 +194,7 @@
       "id": "L2",
       "kind": "limit",
       "label": "Carry the foreign license; its limits apply too",
-      "summary": "Fly only with the foreign license in your possession or readily accessible in the aircraft, within the limits of both licenses.",
+      "summary": "Fly only with the foreign license in your possession or readily accessible in the aircraft, within the limits on both your U.S. certificate and the foreign license.",
       "cites": [
         {
           "key": "14 CFR 61.75",
@@ -223,7 +223,7 @@
       "id": "L3",
       "kind": "limit",
       "label": "Acting as PIC: a flight review is required",
-      "summary": "Like any pilot in command, you need a flight review (or one of the listed substitutes) since the beginning of the 24th calendar month before the flight.",
+      "summary": "Like any pilot in command, you need a flight review (or one of the listed substitutes) since the beginning of the 24th calendar month before the month of the flight.",
       "cites": [
         {
           "key": "14 CFR 61.56",
@@ -388,7 +388,8 @@
     "by": "studio (Claude, product-manager agent)",
     "at": "2026-12-26",
     "packVersion": 18,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
+    "review": "independently reviewed (Claude, qa-engineer agent), M2c batch C, 2026-12-26; v2 applies the review fixes: L3 'before the month of the flight'; L2 limits on the U.S. certificate and the foreign license"
   },
   "check": {
     "packVersion": 18,
