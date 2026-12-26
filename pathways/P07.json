@@ -123,7 +123,7 @@
       "id": "F3",
       "kind": "requirement",
       "label": "Instructors being reviewed may skip the ground hour",
-      "summary": "Allowed if, in the same period, the instructor met the instructor recent experience rules or reinstated through a refresher course.",
+      "summary": "If, in the same period, they met the instructor recent experience rules or reinstated through a refresher course.",
       "cites": [
         {
           "key": "14 CFR 61.56",
@@ -272,7 +272,7 @@
       "id": "LP",
       "kind": "limit",
       "label": "Instructor acting as PIC: medical needed",
-      "summary": "The instructor needs a medical certificate only when acting as PIC or as a required crewmember.",
+      "summary": "A medical certificate is needed only when acting as PIC or required crew.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -361,7 +361,7 @@
       "id": "I3",
       "kind": "requirement",
       "label": "IPC in an aircraft, simulator or FTD",
-      "summary": "In an aircraft of the category or, except for gliders, a representative simulator or training device.",
+      "summary": "In an aircraft of the category (gliders: also a single-engine airplane) or, except for gliders, a representative simulator or training device.",
       "cites": [
         {
           "key": "14 CFR 61.57",
@@ -378,6 +378,15 @@
           "spans": [
             {
               "text": "in a full flight simulator or flight training device that is representative of the aircraft category"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(2)(iii)",
+          "spans": [
+            {
+              "text": "For a glider, in a single-engine airplane or a glider."
             }
           ]
         }
