@@ -1,6 +1,6 @@
 {
   "id": "P23",
-  "version": 1,
+  "version": 2,
   "kind": "topic",
   "title": "IFR equipment and checks",
   "questions": [
@@ -26,6 +26,15 @@
       "label": "IFR instruments and equipment",
       "summary": "IFR needs the day VFR list (and the night list at night), plus radios suitable for the route, a turn indicator (unless a qualifying third attitude system is installed), slip-skid indicator, sensitive altimeter, clock with seconds, adequate generator or alternator, attitude indicator and heading indicator.",
       "cites": [
+        {
+          "key": "14 CFR 91.205",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "operate a powered civil aircraft with a standard U.S. airworthiness certificate"
+            }
+          ]
+        },
         {
           "key": "14 CFR 91.205",
           "path": "(d)",
@@ -135,7 +144,7 @@
       "id": "Q2",
       "kind": "requirement",
       "label": "VOR check within 30 days for IFR",
-      "summary": "To fly IFR using VORs, check the VOR equipment within the preceding 30 days unless it is maintained under an approved procedure. Allowed error: plus or minus 4 degrees with a test signal or ground checkpoint, 6 with an airborne checkpoint or airway check, 4 between dual receivers.",
+      "summary": "To fly IFR using VORs, check the VOR equipment within the preceding 30 days unless it is maintained under an approved procedure. Allowed error: plus or minus 4 degrees with a test signal or ground checkpoint at the departure airport, 6 with an airborne checkpoint or airway check, 4 between dual receivers.",
       "cites": [
         {
           "key": "14 CFR 91.171",
@@ -168,6 +177,9 @@
           "key": "14 CFR 91.171",
           "path": "(b)(1)",
           "spans": [
+            {
+              "text": "at the airport of intended departure"
+            },
             {
               "text": "plus or minus 4 degrees"
             }
@@ -360,7 +372,8 @@
     "by": "studio (Claude, product-manager agent)",
     "at": "2026-12-26",
     "packVersion": 18,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
+    "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchB.md)"
   },
   "check": {
     "by": "qa-engineer agent",
