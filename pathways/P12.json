@@ -1,6 +1,6 @@
 {
   "id": "P12",
-  "version": 5,
+  "version": 6,
   "kind": "topic",
   "title": "Which medical? Class, duration, BasicMed, deficiency",
   "questions": [
@@ -578,7 +578,7 @@
     {
       "node": "D4",
       "kind": "interpretation",
-      "note": "If the person receiving instruction can't act as pilot in command (for example a student pilot not endorsed for that flight, or a pilot not rated or not current for it), the instructor is pilot in command and needs a medical certificate or BasicMed. Ask an examiner or FSDO for a specific case."
+      "note": "If the person receiving instruction can't act as pilot in command (for example a student pilot not endorsed for that flight, or a pilot not rated or not current for it), the instructor is pilot in command and needs a medical certificate or BasicMed."
     }
   ],
   "authoring": {
@@ -587,7 +587,8 @@
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v4: QA re-sign RS-B fix (D8 U.S. driver's license); D11 treatment (RS-B rec 1); v5: QA re-sign 2 fix (D9 State-licensed physician)",
-    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
+    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v6: D4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)"
   },
   "check": {
     "by": "studio QA",

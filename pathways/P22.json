@@ -1,6 +1,6 @@
 {
   "id": "P22",
-  "version": 1,
+  "version": 2,
   "kind": "topic",
   "title": "Lost communications under IFR",
   "questions": [
@@ -217,7 +217,7 @@
     {
       "node": "C1",
       "kind": "interpretation",
-      "note": "\"As soon as practicable\" isn't defined in the rule, and it isn't the same as \"as soon as possible\". Ask an examiner or FSDO for a specific case. Transponder codes and other radio-failure procedures are FAA guidance (AIM), not part of this rule, and aren't charted here."
+      "note": "\"As soon as practicable\" isn't defined in the rule, and it isn't the same as \"as soon as possible\". Transponder codes and other radio-failure procedures are FAA guidance (AIM), not part of this rule, and aren't charted here."
     },
     {
       "node": "C3",
@@ -229,7 +229,8 @@
     "by": "studio (Claude, product-manager agent)",
     "at": "2026-12-26",
     "packVersion": 18,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
+    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v2: C1 flag: removed the 'ask an examiner or FSDO' line (the app appends it)"
   },
   "check": {
     "by": "qa-engineer agent",

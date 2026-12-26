@@ -1,6 +1,6 @@
 {
   "id": "P20",
-  "version": 1,
+  "version": 2,
   "kind": "topic",
   "title": "IFR fuel, alternate and flight plan rules",
   "questions": [
@@ -258,19 +258,20 @@
     {
       "node": "R2a",
       "kind": "interpretation",
-      "note": "Both the ceiling and the visibility must hold for the whole period, from 1 hour before to 1 hour after the estimated time of arrival. Ceiling means the lowest broken, overcast or obscuration layer (14 CFR 1.1). The rule doesn't name the forecast products; ask an examiner or FSDO if the only forecast is an area product."
+      "note": "Both the ceiling and the visibility must hold for the whole period, from 1 hour before to 1 hour after the estimated time of arrival. Ceiling means the lowest broken, overcast or obscuration layer (14 CFR 1.1). The rule doesn't name the forecast products, for example when the only forecast is an area product."
     },
     {
       "node": "R3",
       "kind": "interpretation",
-      "note": "Approach charts can set higher alternate minimums or say the approach can't be used for alternate minimums; check the chart. Whether a GPS-only approach can be used at the alternate depends on the aircraft's navigation equipment (FAA guidance in the AIM). Ask an examiner or FSDO for a specific case."
+      "note": "Approach charts can set higher alternate minimums or say the approach can't be used for alternate minimums; check the chart. Whether a GPS-only approach can be used at the alternate depends on the aircraft's navigation equipment (FAA guidance in the AIM)."
     }
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
     "at": "2026-12-26",
     "packVersion": 18,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
+    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v2: R2a flag: removed the 'ask an examiner or FSDO' line (the app appends it); R3 flag: removed the 'ask an examiner or FSDO' line (the app appends it)"
   },
   "check": {
     "by": "qa-engineer agent",
