@@ -1,0 +1,714 @@
+{
+  "id": "P14",
+  "version": 1,
+  "kind": "topic",
+  "title": "VFR weather minimums and airspace entry",
+  "questions": [
+    "what are the VFR weather minimums",
+    "basic VFR visibility and cloud clearance by airspace class",
+    "VFR minimums in class E airspace",
+    "3 statute miles 500 below 1000 above 2000 horizontal, which airspace",
+    "class G VFR weather minimums day and night",
+    "VFR cloud clearance above 10,000 feet MSL",
+    "what do I need to enter class B airspace",
+    "can a student pilot fly into class B",
+    "do I need to talk to ATC before entering class C",
+    "class D airspace entry requirements",
+    "what are the special VFR requirements",
+    "can I fly special VFR at night",
+    "what ceiling do I need to take off VFR from an airport with controlled airspace to the surface",
+    "can I fly VFR in class A airspace",
+    "class G night traffic pattern clear of clouds 1 mile",
+    "VFR weather minimums for the private pilot checkride"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "W",
+      "kind": "decision",
+      "label": "VFR minimums: which airspace and altitude",
+      "anyOf": [
+        "WA",
+        "WB",
+        "WC",
+        "WE",
+        "WG1",
+        "WG2",
+        "WH"
+      ]
+    },
+    {
+      "id": "WA",
+      "kind": "requirement",
+      "label": "Class A: IFR only",
+      "summary": "Class A: IFR only, unless ATC authorizes otherwise.",
+      "cites": [
+        {
+          "key": "14 CFR 91.135",
+          "path": "",
+          "spans": [
+            {
+              "text": "must conduct that operation under instrument flight rules (IFR)"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.135",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "An operator may deviate from any provision of this section under the provisions of an ATC authorization"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WB",
+      "kind": "requirement",
+      "label": "Class B: 3 miles, clear of clouds",
+      "summary": "Class B: 3 miles, clear of clouds.",
+      "cites": [
+        {
+          "key": "14 CFR 91.155",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "3 statute miles",
+              "occurrence": 1
+            },
+            {
+              "text": "Clear of Clouds."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WC",
+      "kind": "requirement",
+      "label": "Class C or D: 3 mi; 500 below, 1,000 above, 2,000 side",
+      "summary": "Class C or D: 3 miles; 500 below, 1,000 above, 2,000 horizontal.",
+      "cites": [
+        {
+          "key": "14 CFR 91.155",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "3 statute miles",
+              "occurrence": 2
+            },
+            {
+              "text": "500 feet below.",
+              "occurrence": 1
+            },
+            {
+              "text": "1,000 feet above.",
+              "occurrence": 1
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.155",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "2,000 feet horizontal.",
+              "occurrence": 1
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.155",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "3 statute miles",
+              "occurrence": 3
+            },
+            {
+              "text": "500 feet below.",
+              "occurrence": 2
+            },
+            {
+              "text": "1,000 feet above.",
+              "occurrence": 2
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.155",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "2,000 feet horizontal.",
+              "occurrence": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WE",
+      "kind": "requirement",
+      "label": "Class E below 10,000 MSL: 3 mi; 500, 1,000, 2,000",
+      "summary": "Class E below 10,000 feet MSL: 3 miles; 500 below, 1,000 above, 2,000 horizontal.",
+      "cites": [
+        {
+          "key": "14 CFR 91.155",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "Less than 10,000 feet MSL"
+            },
+            {
+              "text": "3 statute miles",
+              "occurrence": 4
+            },
+            {
+              "text": "500 feet below.",
+              "occurrence": 3
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.155",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "1,000 feet above.",
+              "occurrence": 3
+            },
+            {
+              "text": "2,000 feet horizontal.",
+              "occurrence": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WG1",
+      "kind": "requirement",
+      "label": "Class G, 1,200 ft AGL or less: day and night differ",
+      "summary": "Class G at 1,200 feet AGL or less, except helicopters: day 1 mile, clear of clouds; night 3 miles, 500 below, 1,000 above, 2,000 horizontal.",
+      "cites": [
+        {
+          "key": "14 CFR 91.155",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "1,200 feet or less above the surface (regardless of MSL altitude)"
+            },
+            {
+              "text": "For aircraft other than helicopters:"
+            },
+            {
+              "text": "1 statute mile",
+              "occurrence": 2
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.155",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "Clear of clouds.",
+              "occurrence": 1
+            },
+            {
+              "text": "Night, except as provided in § 91.155(b)",
+              "occurrence": 1
+            },
+            {
+              "text": "3 statute miles",
+              "occurrence": 5
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.155",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "500 feet below.",
+              "occurrence": 4
+            },
+            {
+              "text": "1,000 feet above.",
+              "occurrence": 5
+            },
+            {
+              "text": "2,000 feet horizontal.",
+              "occurrence": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WG2",
+      "kind": "requirement",
+      "label": "Class G above 1,200 AGL, below 10,000 MSL",
+      "summary": "Class G above 1,200 AGL, below 10,000 MSL: day 1 mile, night 3 miles; 500 below, 1,000 above, 2,000 horizontal.",
+      "cites": [
+        {
+          "key": "14 CFR 91.155",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "More than 1,200 feet above the surface but less than 10,000 feet MSL"
+            },
+            {
+              "text": "1 statute mile",
+              "occurrence": 4
+            },
+            {
+              "text": "500 feet below.",
+              "occurrence": 5
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.155",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "1,000 feet above.",
+              "occurrence": 6
+            },
+            {
+              "text": "2,000 feet horizontal.",
+              "occurrence": 5
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.155",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "3 statute miles",
+              "occurrence": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WH",
+      "kind": "requirement",
+      "label": "At or above 10,000 MSL: 5 mi; 1,000 above/below, 1 mi side",
+      "summary": "At or above 10,000 feet MSL (Class E, or Class G above 1,200 AGL): 5 miles; 1,000 below and above, 1 mile horizontal.",
+      "cites": [
+        {
+          "key": "14 CFR 91.155",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "At or above 10,000 feet MSL"
+            },
+            {
+              "text": "5 statute miles",
+              "occurrence": 1
+            },
+            {
+              "text": "1,000 feet below.",
+              "occurrence": 1
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.155",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "1,000 feet above.",
+              "occurrence": 4
+            },
+            {
+              "text": "1 statute mile horizontal.",
+              "occurrence": 1
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.155",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "More than 1,200 feet above the surface and at or above 10,000 feet MSL"
+            },
+            {
+              "text": "5 statute miles",
+              "occurrence": 2
+            },
+            {
+              "text": "1 statute mile horizontal.",
+              "occurrence": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WX1",
+      "kind": "requirement",
+      "label": "Class G night pattern exception: 1 mile, clear of clouds",
+      "cites": [
+        {
+          "key": "14 CFR 91.155",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "in Class G airspace below 1,200 feet above the surface"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.155",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "not less than 1 statute mile during night hours"
+            },
+            {
+              "text": "within 1/2 mile of the runway"
+            },
+            {
+              "text": "clear of clouds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WX2",
+      "kind": "requirement",
+      "label": "Controlled airport surface area: 1,000 ft ceiling, 3 mi",
+      "summary": "Where controlled airspace reaches the surface at an airport: no VFR beneath a ceiling under 1,000 feet; takeoff, landing or pattern entry needs 3 miles ground visibility (flight visibility if none is reported).",
+      "cites": [
+        {
+          "key": "14 CFR 91.155",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "operate an aircraft beneath the ceiling under VFR"
+            },
+            {
+              "text": "when the ceiling is less than 1,000 feet"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.155",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "take off or land an aircraft, or enter the traffic pattern of an airport, under VFR"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.155",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "Unless ground visibility at that airport is at least 3 statute miles"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.155",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "If ground visibility is not reported at that airport, unless flight visibility"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "WX3",
+      "kind": "requirement",
+      "label": "Special VFR: clearance, clear of clouds, 1 mile",
+      "summary": "Special VFR there, below 10,000 feet MSL: an ATC clearance, clear of clouds, 1 mile visibility, and sunrise to sunset unless the pilot meets the instrument flight rules and the aircraft is IFR-equipped. Helicopters differ.",
+      "cites": [
+        {
+          "key": "14 CFR 91.157",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "below 10,000 feet MSL within the airspace contained by the upward extension of the lateral boundaries"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.157",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "With an ATC clearance;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.157",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "Clear of clouds;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.157",
+          "path": "(b)(3)",
+          "spans": [
+            {
+              "text": "Except for helicopters, when flight visibility is at least 1 statute mile"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.157",
+          "path": "(b)(4)",
+          "spans": [
+            {
+              "text": "Except for helicopters, between sunrise and sunset"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.157",
+          "path": "(b)(4)(i)",
+          "spans": [
+            {
+              "text": "meets the applicable requirements for instrument flight under part 61 of this chapter"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.157",
+          "path": "(b)(4)(ii)",
+          "spans": [
+            {
+              "text": "The aircraft is equipped as required in § 91.205(d)."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.157",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "Unless ground visibility is at least 1 statute mile"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NE",
+      "kind": "decision",
+      "label": "Entering the airspace: what each class requires",
+      "summary": "To enter, Class A needs IFR and a clearance, Class B a clearance, and Class C and D two-way radio contact first.",
+      "anyOf": [
+        "NA",
+        "NB",
+        "NC",
+        "ND"
+      ]
+    },
+    {
+      "id": "NA",
+      "kind": "requirement",
+      "label": "Class A: IFR clearance, radio, transponder, ADS-B Out",
+      "cites": [
+        {
+          "key": "14 CFR 91.135",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "Operations may be conducted only under an ATC clearance received prior to entering the airspace."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.135",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "equipped with a two-way radio capable of communicating with ATC"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.135",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "equipped with the applicable equipment specified in § 91.215, and after January 1, 2020, § 91.225"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NB",
+      "kind": "requirement",
+      "label": "Class B: clearance; private or endorsed pilot; transponder",
+      "cites": [
+        {
+          "key": "14 CFR 91.131",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "must receive an ATC clearance from the ATC facility having jurisdiction for that area before operating an aircraft in that area"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.131",
+          "path": "(b)(1)(i)",
+          "spans": [
+            {
+              "text": "The pilot in command holds at least a private pilot certificate;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.131",
+          "path": "(b)(1)(iv)",
+          "spans": [
+            {
+              "text": "operated by a student pilot who has met the requirements of § 61.94 or § 61.95"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.131",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "An operable two-way radio capable of communications with ATC"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.131",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "operating transponder and automatic altitude reporting equipment"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.131",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "Automatic Dependent Surveillance-Broadcast Out equipment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "NC",
+      "kind": "requirement",
+      "label": "Class C: two-way radio contact first; transponder, ADS-B",
+      "cites": [
+        {
+          "key": "14 CFR 91.130",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "must establish two-way radio communications with the ATC facility"
+            },
+            {
+              "text": "prior to entering that airspace and thereafter maintain those communications"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.130",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "equipped with the applicable equipment specified in § 91.215, and after January 1, 2020, § 91.225"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ND",
+      "kind": "requirement",
+      "label": "Class D: two-way radio contact before entering",
+      "cites": [
+        {
+          "key": "14 CFR 91.129",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "must establish two-way radio communications with the ATC facility"
+            },
+            {
+              "text": "prior to entering that airspace and thereafter maintain those communications"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "W",
+      "WX1"
+    ],
+    [
+      "W",
+      "WX2"
+    ],
+    [
+      "WX2",
+      "WX3"
+    ],
+    [
+      "W",
+      "NE"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "NB",
+      "kind": "interpretation",
+      "note": "Student, sport and recreational pilots may operate in Class B only after the specific training and logbook endorsements their rules require, and none of them may take off or land at the busiest primary airports the rule lists (appendix D, section 4). Ask an examiner or FSDO for a specific case."
+    },
+    {
+      "node": "ND",
+      "kind": "interpretation",
+      "note": "The rule doesn't say what counts as establishing two-way radio communications. FAA guidance (AIM) treats a controller's reply using your call sign as established; \"stand by\" with your call sign counts, while \"aircraft calling, stand by\" doesn't. The same applies to Class C."
+    },
+    {
+      "node": "W",
+      "kind": "interpretation",
+      "note": "Night in the table is not defined here; 14 CFR 1.1 defines night as the time between the end of evening civil twilight and the beginning of morning civil twilight. Transponder and ADS-B Out are also required in other places (for example above 10,000 feet MSL and near Class B airports), which this chart doesn't cover."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-26",
+    "packVersion": 18,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+  },
+  "check": {
+    "by": "qa-engineer agent",
+    "packVersion": 18,
+    "cfiReviewed": false
+  }
+}

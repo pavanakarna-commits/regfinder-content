@@ -1,0 +1,681 @@
+{
+  "id": "P15",
+  "version": 1,
+  "kind": "topic",
+  "title": "Airworthiness: equipment, inoperative items, inspections, records",
+  "questions": [
+    "what documents need to be on board the aircraft",
+    "what instruments are required for day VFR",
+    "what equipment do I need to fly VFR at night",
+    "can I fly with an inoperative instrument without an MEL",
+    "how do I handle inoperative equipment under 91.213(d)",
+    "how often does an aircraft need an annual inspection",
+    "when is a 100 hour inspection required",
+    "does a rental used for flight instruction need a 100 hour inspection",
+    "can I go over the 100 hour inspection to get to a mechanic",
+    "how often must the transponder and altimeter be checked",
+    "ELT inspection and battery replacement requirements",
+    "who is responsible for airworthiness directives on my airplane",
+    "what maintenance records does an aircraft owner have to keep",
+    "who decides if the airplane is airworthy before a flight",
+    "is my plane legal to fly with a broken landing light",
+    "airworthiness requirements for the private pilot checkride"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "A1",
+      "kind": "requirement",
+      "label": "Airworthy, and the PIC decides it's safe to fly",
+      "summary": "It must be airworthy; the PIC decides if it is safe to fly and ends a flight when it becomes unairworthy.",
+      "cites": [
+        {
+          "key": "14 CFR 91.7",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "No person may operate a civil aircraft unless it is in an airworthy condition."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.7",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "is in condition for safe flight"
+            },
+            {
+              "text": "shall discontinue the flight when unairworthy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "kind": "requirement",
+      "label": "Aboard: airworthiness and registration certificates",
+      "summary": "It must carry a current, displayed airworthiness certificate and its registration certificate.",
+      "cites": [
+        {
+          "key": "14 CFR 91.203",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "An appropriate and current airworthiness certificate."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.203",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "An effective U.S. registration certificate issued to its owner"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.203",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "displayed at the cabin or cockpit entrance so that it is legible to passengers or crew"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2b",
+      "kind": "requirement",
+      "label": "Aboard: flight manual or limitations; follow them",
+      "cites": [
+        {
+          "key": "14 CFR 91.9",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "complying with the operating limitations specified in the approved Airplane or Rotorcraft Flight Manual, markings, and placards"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.9",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "unless there is available in the aircraft a current, approved Airplane or Rotorcraft Flight Manual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "kind": "decision",
+      "label": "Required instruments: day VFR, night VFR or IFR",
+      "anyOf": [
+        "A3d",
+        "A3n",
+        "A3i"
+      ]
+    },
+    {
+      "id": "A3d",
+      "kind": "requirement",
+      "label": "Day VFR: the listed instruments, all working",
+      "cites": [
+        {
+          "key": "14 CFR 91.205",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "and those instruments and items of equipment are in operable condition"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "For VFR flight during the day, the following instruments and equipment are required"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(b)(9)",
+          "spans": [
+            {
+              "text": "Fuel gauge indicating the quantity of fuel in each tank."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(b)(15)",
+          "spans": [
+            {
+              "text": "An emergency locator transmitter, if required by § 91.207."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A3n",
+      "kind": "requirement",
+      "label": "Night VFR: day list plus lights, power, fuses",
+      "cites": [
+        {
+          "key": "14 CFR 91.205",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "For VFR flight at night, the following instruments and equipment are required"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "Instruments and equipment specified in paragraph (b) of this section."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "Approved position lights."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(c)(3)",
+          "spans": [
+            {
+              "text": "An approved aviation red or aviation white anticollision light system"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(c)(4)",
+          "spans": [
+            {
+              "text": "If the aircraft is operated for hire, one electric landing light."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(c)(5)",
+          "spans": [
+            {
+              "text": "An adequate source of electrical energy for all installed electrical and radio equipment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A3i",
+      "kind": "requirement",
+      "label": "IFR: day list, night list at night, plus IFR items",
+      "cites": [
+        {
+          "key": "14 CFR 91.205",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "For IFR flight, the following instruments and equipment are required"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "for night flight, instruments and equipment specified in paragraph (c) of this section"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "Two-way radio communication and navigation equipment suitable for the route to be flown."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "kind": "decision",
+      "label": "Inoperative equipment: with or without an MEL",
+      "anyOf": [
+        "A4m",
+        "A4n"
+      ]
+    },
+    {
+      "id": "A4m",
+      "kind": "requirement",
+      "label": "With an approved MEL: fly under its conditions",
+      "cites": [
+        {
+          "key": "14 CFR 91.213",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "An approved Minimum Equipment List exists for that aircraft."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.213",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "The aircraft has within it a letter of authorization"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.213",
+          "path": "(a)(5)",
+          "spans": [
+            {
+              "text": "operated under all applicable conditions and limitations contained in the Minimum Equipment List"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A4n",
+      "kind": "requirement",
+      "label": "No MEL, non-turbine aircraft: not required, placarded",
+      "summary": "Without an MEL, an item may be inoperative only if nothing (type certification, equipment lists, operating rules, ADs) requires it, it is removed or deactivated and placarded, and a pilot or mechanic judges it no hazard.",
+      "cites": [
+        {
+          "key": "14 CFR 91.213",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "with inoperative instruments and equipment without an approved Minimum Equipment List provided"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.213",
+          "path": "(d)(1)(i)",
+          "spans": [
+            {
+              "text": "Rotorcraft, non-turbine-powered airplane, glider, lighter-than-air aircraft"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.213",
+          "path": "(d)(2)(i)",
+          "spans": [
+            {
+              "text": "Part of the VFR-day type certification instruments and equipment"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.213",
+          "path": "(d)(2)(ii)",
+          "spans": [
+            {
+              "text": "Indicated as required on the aircraft's equipment list"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.213",
+          "path": "(d)(2)(iii)",
+          "spans": [
+            {
+              "text": "Required by § 91.205 or any other rule of this part"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.213",
+          "path": "(d)(2)(iv)",
+          "spans": [
+            {
+              "text": "Required to be operational by an airworthiness directive;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.213",
+          "path": "(d)(3)(i)",
+          "spans": [
+            {
+              "text": "Removed from the aircraft, the cockpit control placarded"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.213",
+          "path": "(d)(3)(ii)",
+          "spans": [
+            {
+              "text": "Deactivated and placarded"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.213",
+          "path": "(d)(4)",
+          "spans": [
+            {
+              "text": "that the inoperative instrument or equipment does not constitute a hazard to the aircraft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A4e",
+      "kind": "requirement",
+      "label": "Otherwise: a special flight permit",
+      "cites": [
+        {
+          "key": "14 CFR 91.213",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "may be operated under a special flight permit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "kind": "requirement",
+      "label": "Owner keeps it airworthy, including ADs",
+      "summary": "The owner or operator is primarily responsible for keeping it airworthy, including airworthiness directives.",
+      "cites": [
+        {
+          "key": "14 CFR 91.403",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "is primarily responsible for maintaining"
+            },
+            {
+              "text": "including compliance with part 39"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "kind": "requirement",
+      "label": "Annual inspection within 12 calendar months",
+      "summary": "Unless an exception applies, it needs an annual inspection within the preceding 12 calendar months.",
+      "cites": [
+        {
+          "key": "14 CFR 91.409",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "Except as provided in paragraph (c) of this section"
+            },
+            {
+              "text": "within the preceding 12 calendar months, it has had"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.409",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "An annual inspection in accordance with part 43 of this chapter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "kind": "requirement",
+      "label": "Passengers or instruction for hire: 100-hour too",
+      "summary": "Carrying passengers for hire, or instructing for hire in an aircraft the instructor provides, also needs a 100-hour or annual inspection within the preceding 100 hours (10 over allowed to reach one).",
+      "cites": [
+        {
+          "key": "14 CFR 91.409",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "no person may operate an aircraft carrying any person (other than a crewmember) for hire"
+            },
+            {
+              "text": "no person may give flight instruction for hire in an aircraft which that person provides"
+            },
+            {
+              "text": "within the preceding 100 hours of time in service the aircraft has received an annual or 100-hour inspection"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.409",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "The 100-hour limitation may be exceeded by not more than 10 hours while en route to reach a place where the inspection can be done."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "kind": "requirement",
+      "label": "Altimeter/static and transponder: 24 calendar months",
+      "summary": "IFR in controlled airspace needs altimeter, static and altitude reporting tests within 24 calendar months; using a transponder needs a transponder test within 24.",
+      "cites": [
+        {
+          "key": "14 CFR 91.411",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "No person may operate an airplane, or helicopter, in controlled airspace under IFR unless"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.411",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "Within the preceding 24 calendar months, each static pressure system, each altimeter instrument"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.413",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "within the preceding 24 calendar months, the ATC transponder has been tested and inspected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "kind": "requirement",
+      "label": "ELT: 12-month inspection, battery rules, exceptions",
+      "summary": "ELT, where required: inspected within 12 calendar months; battery replaced after over 1 cumulative hour of use or at 50 percent of useful life.",
+      "cites": [
+        {
+          "key": "14 CFR 91.207",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "must be inspected within 12 calendar months after the last inspection"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.207",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "When the transmitter has been in use for more than 1 cumulative hour"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.207",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "When 50 percent of their useful life"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.207",
+          "path": "(f)(3)",
+          "spans": [
+            {
+              "text": "training operations conducted entirely within a 50-nautical mile radius of the airport"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "kind": "requirement",
+      "label": "Maintenance records the owner keeps",
+      "summary": "The owner keeps work records for 1 year or until superseded; status records go with the aircraft when sold.",
+      "cites": [
+        {
+          "key": "14 CFR 91.417",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "until the work is repeated or superseded by other work or for 1 year"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.417",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "shall be retained and transferred with the aircraft at the time the aircraft is sold"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.417",
+          "path": "(a)(2)(v)",
+          "spans": [
+            {
+              "text": "The current status of applicable airworthiness directives (AD)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "A1",
+      "A2"
+    ],
+    [
+      "A2",
+      "A2b"
+    ],
+    [
+      "A1",
+      "A3"
+    ],
+    [
+      "A3",
+      "A4"
+    ],
+    [
+      "A4",
+      "A4e"
+    ],
+    [
+      "A1",
+      "A5"
+    ],
+    [
+      "A5",
+      "A6"
+    ],
+    [
+      "A6",
+      "A7"
+    ],
+    [
+      "A5",
+      "A8"
+    ],
+    [
+      "A5",
+      "A9"
+    ],
+    [
+      "A5",
+      "A10"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "A2",
+      "kind": "interpretation",
+      "note": "These are the aircraft's documents. The pilot's own documents (pilot certificate, medical certificate or BasicMed, photo ID) come from the pilot rules in Part 61 and aren't shown here."
+    },
+    {
+      "node": "A4n",
+      "kind": "interpretation",
+      "note": "Whether an item is required depends on the aircraft's type certificate data, equipment list and kinds of operations list. Ask a mechanic, examiner or FSDO for a specific aircraft."
+    },
+    {
+      "node": "A6",
+      "kind": "interpretation",
+      "note": "Progressive inspections and approved inspection programs replace the annual and 100-hour inspections, and experimental, light-sport and special-flight-permit aircraft are excluded; those aircraft usually have their own inspection terms in their operating limitations. A final rule effective 2027-01-11 rewrites these exceptions and adds agricultural flights over congested areas to the 100-hour rule; this chart will be rechecked then."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-26",
+    "packVersion": 18,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+  },
+  "check": {
+    "by": "qa-engineer agent",
+    "packVersion": 18,
+    "cfiReviewed": false
+  }
+}
