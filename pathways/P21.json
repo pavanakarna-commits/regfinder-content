@@ -1,0 +1,418 @@
+{
+  "id": "P21",
+  "version": 2,
+  "kind": "topic",
+  "title": "IFR takeoff and landing minimums",
+  "questions": [
+    "when can I descend below DA or MDA",
+    "what do I need to see to go below minimums on an approach",
+    "what visual references allow descent below decision altitude",
+    "approach lights 100 feet rule red bars",
+    "can I land if the flight visibility is below the approach minimums",
+    "can a part 91 pilot take off IFR in zero zero weather",
+    "are there IFR takeoff minimums for part 91",
+    "standard takeoff minimums 1 mile and half mile",
+    "when must I execute a missed approach",
+    "which minimums apply, the chart's or my own",
+    "RVR not reported, how do I convert it to visibility",
+    "can I start an approach if the reported visibility is below minimums",
+    "losing sight of the airport while circling",
+    "IFR landing minimums rules for the instrument checkride"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "T1",
+      "kind": "requirement",
+      "label": "Use the published instrument approach",
+      "cites": [
+        {
+          "key": "14 CFR 91.175",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must use a standard instrument approach procedure prescribed in part 97 of this chapter for that airport"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "kind": "requirement",
+      "label": "Your minimums: the highest that applies",
+      "summary": "The authorized DA/DH or MDA is the highest of the procedure's, the PIC's, and the one for the equipment used.",
+      "cites": [
+        {
+          "key": "14 CFR 91.175",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "the authorized DA/DH or MDA is the highest of the following"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "The DA/DH or MDA prescribed for the pilot in command."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(b)(3)",
+          "spans": [
+            {
+              "text": "appropriate for the aircraft equipment available and used during the approach"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "kind": "requirement",
+      "label": "Below DA/DH or MDA: position, visibility, runway in sight",
+      "summary": "Going below the DA/DH or MDA needs all of these: continuously in position to land on the intended runway at a normal descent rate with normal maneuvers, flight visibility at least the approach's, and at least one listed visual reference for that runway distinctly visible and identifiable.",
+      "cites": [
+        {
+          "key": "14 CFR 91.175",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "below the authorized MDA or continue an approach below the authorized DA/DH unless"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "continuously in a position from which a descent to a landing on the intended runway can be made at a normal rate of descent using normal maneuvers"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "The flight visibility is not less than the visibility prescribed in the standard instrument approach being used"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(c)(3)",
+          "spans": [
+            {
+              "text": "at least one of the following visual references for the intended runway is distinctly visible and identifiable to the pilot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T3v",
+      "kind": "requirement",
+      "label": "Visual references that count: threshold, runway, lights",
+      "cites": [
+        {
+          "key": "14 CFR 91.175",
+          "path": "(c)(3)(iii)",
+          "spans": [
+            {
+              "text": "The threshold markings."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(c)(3)(iv)",
+          "spans": [
+            {
+              "text": "The threshold lights."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(c)(3)(v)",
+          "spans": [
+            {
+              "text": "The runway end identifier lights."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(c)(3)(vi)",
+          "spans": [
+            {
+              "text": "The visual glideslope indicator."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(c)(3)(vii)",
+          "spans": [
+            {
+              "text": "The touchdown zone or touchdown zone markings."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(c)(3)(viii)",
+          "spans": [
+            {
+              "text": "The touchdown zone lights."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(c)(3)(ix)",
+          "spans": [
+            {
+              "text": "The runway or runway markings."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(c)(3)(x)",
+          "spans": [
+            {
+              "text": "The runway lights."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T4",
+      "kind": "requirement",
+      "label": "Approach lights alone: not below 100 ft above TDZE",
+      "summary": "With only the approach lights in sight, don't descend below 100 feet above touchdown zone elevation unless the red terminating bars or red side row bars are also visible.",
+      "cites": [
+        {
+          "key": "14 CFR 91.175",
+          "path": "(c)(3)(i)",
+          "spans": [
+            {
+              "text": "may not descend below 100 feet above the touchdown zone elevation"
+            },
+            {
+              "text": "red terminating bars or the red side row bars"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T5",
+      "kind": "limit",
+      "label": "Landing: flight visibility at least the approach's",
+      "summary": "To land, flight visibility must be at least that prescribed by the approach.",
+      "cites": [
+        {
+          "key": "14 CFR 91.175",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "the flight visibility is less than the visibility prescribed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T6",
+      "kind": "requirement",
+      "label": "Missed approach when the conditions aren't met",
+      "summary": "Go missed immediately if the conditions aren't met below the MDA or at or after the missed approach point or DA/DH, or if an identifiable part of the airport goes out of sight while circling, unless only because of a normal bank.",
+      "cites": [
+        {
+          "key": "14 CFR 91.175",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "shall immediately execute an appropriate missed approach procedure"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(e)(1)(i)",
+          "spans": [
+            {
+              "text": "When the aircraft is being operated below MDA;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(e)(1)(ii)",
+          "spans": [
+            {
+              "text": "Upon arrival at the missed approach point, including a DA/DH"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(e)(2)",
+          "spans": [
+            {
+              "text": "Whenever an identifiable part of the airport is not distinctly visible to the pilot during a circling maneuver"
+            },
+            {
+              "text": "results only from a normal bank of the aircraft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T7",
+      "kind": "requirement",
+      "label": "Takeoff minimums: only for the operators listed",
+      "summary": "These takeoff minimums bind only operators under the parts named (air carrier, charter, large-airplane and foreign carrier operations): the airport's published minimums, or else 1 mile with two engines or fewer, 1/2 mile with more than two or for helicopters. Other Part 91 flights aren't bound by them.",
+      "cites": [
+        {
+          "key": "14 CFR 91.175",
+          "path": "(f)",
+          "spans": [
+            {
+              "text": "This paragraph applies to persons operating an aircraft under part 121, 125, 129, or 135 of this chapter."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(f)(1)",
+          "spans": [
+            {
+              "text": "at or above the weather minimums for IFR takeoff prescribed for that airport under part 97"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(f)(2)(i)",
+          "spans": [
+            {
+              "text": "For aircraft, other than helicopters, having two engines or less—1 statute mile visibility."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(f)(2)(ii)",
+          "spans": [
+            {
+              "text": "For aircraft having more than two engines— 1/2 statute mile visibility."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(f)(2)(iii)",
+          "spans": [
+            {
+              "text": "For helicopters— 1/2 statute mile visibility."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T8",
+      "kind": "requirement",
+      "label": "RVR not reported: convert it to visibility",
+      "cites": [
+        {
+          "key": "14 CFR 91.175",
+          "path": "(h)(1)",
+          "spans": [
+            {
+              "text": "but RVR is not reported for the runway of intended operation"
+            },
+            {
+              "text": "converted to ground visibility in accordance with the table"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "T1",
+      "T2"
+    ],
+    [
+      "T2",
+      "T3"
+    ],
+    [
+      "T3",
+      "T3v"
+    ],
+    [
+      "T3",
+      "T4"
+    ],
+    [
+      "T3",
+      "T5"
+    ],
+    [
+      "T3",
+      "T6"
+    ],
+    [
+      "T1",
+      "T7"
+    ],
+    [
+      "T1",
+      "T8"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "T7",
+      "kind": "interpretation",
+      "note": "This section sets no takeoff minimums, and doesn't require obstacle departure procedures, for Part 91 flights outside those parts. A departure procedure assigned in an ATC clearance must still be flown, and FAA guidance recommends the published obstacle departure procedure. Ask an examiner or FSDO for a specific case."
+    },
+    {
+      "node": "T5",
+      "kind": "interpretation",
+      "note": "Flight visibility is what the pilot sees from the cockpit (14 CFR 1.1). Under Part 91 a reported visibility below minimums doesn't by itself prohibit the approach, but descending below minimums and landing need the required flight visibility. Ask an examiner or FSDO for a specific case."
+    },
+    {
+      "node": "T3",
+      "kind": "interpretation",
+      "note": "Approaches using an enhanced flight vision system follow a different section, and Category II and III approaches have their own visual reference rules; neither is charted here."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-26",
+    "packVersion": 18,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
+    "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchB.md)"
+  },
+  "check": {
+    "by": "qa-engineer agent",
+    "packVersion": 18,
+    "cfiReviewed": false
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "id": "P16",
+  "version": 2,
+  "kind": "topic",
+  "title": "Preflight action, VFR fuel, alcohol and drugs",
+  "questions": [
+    "what does preflight action require under the regulations",
+    "what information must a pilot get before a flight",
+    "do I need a weather briefing for a local VFR flight",
+    "what are the VFR fuel requirements",
+    "how much fuel reserve do I need for a VFR flight at night",
+    "VFR fuel reserve day 30 minutes night 45 minutes",
+    "helicopter VFR fuel reserve",
+    "how many hours after drinking can I fly",
+    "bottle to throttle rule and blood alcohol limit",
+    "can I fly after drinking if it's been more than 8 hours",
+    "can I fly while taking medication",
+    "can I carry a drunk passenger",
+    "do I have to take a breathalyzer test if police ask",
+    "do I need runway length and takeoff distance for every flight",
+    "preflight action, fuel and alcohol rules for the private checkride"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "F1",
+      "kind": "requirement",
+      "label": "Before every flight: all available information",
+      "summary": "Before each flight, the PIC must become familiar with all available information about it.",
+      "cites": [
+        {
+          "key": "14 CFR 91.103",
+          "path": "",
+          "spans": [
+            {
+              "text": "before beginning a flight, become familiar with all available information concerning that flight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "requirement",
+      "label": "IFR or away from the airport: weather, fuel, options",
+      "summary": "For IFR or a flight not in the vicinity of an airport, that includes weather reports and forecasts, fuel requirements, alternatives if the flight can't be completed, and known ATC delays.",
+      "cites": [
+        {
+          "key": "14 CFR 91.103",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "a flight not in the vicinity of an airport"
+            },
+            {
+              "text": "weather reports and forecasts, fuel requirements, alternatives available"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "requirement",
+      "label": "Every flight: runway lengths, takeoff and landing data",
+      "summary": "For every flight: runway lengths at airports of intended use, and takeoff and landing distance data from the flight manual or other reliable performance information.",
+      "cites": [
+        {
+          "key": "14 CFR 91.103",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "For any flight, runway lengths at airports of intended use"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.103",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "the takeoff and landing distance data contained therein"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.103",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "other reliable information appropriate to the aircraft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "FD",
+      "kind": "decision",
+      "label": "VFR fuel reserve: airplane or rotorcraft",
+      "anyOf": [
+        "F4a",
+        "F4r"
+      ]
+    },
+    {
+      "id": "F4a",
+      "kind": "requirement",
+      "label": "Airplane, VFR: 30 minutes by day, 45 at night",
+      "summary": "A VFR airplane flight starts with fuel, considering wind and forecast weather, to reach the first point of intended landing plus 30 minutes by day or 45 at night at normal cruising speed.",
+      "cites": [
+        {
+          "key": "14 CFR 91.151",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "(considering wind and forecast weather conditions)"
+            },
+            {
+              "text": "to the first point of intended landing"
+            },
+            {
+              "text": "assuming normal cruising speed"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.151",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "During the day, to fly after that for at least 30 minutes"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.151",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "At night, to fly after that for at least 45 minutes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F4r",
+      "kind": "requirement",
+      "label": "Rotorcraft, VFR: 20 minutes",
+      "summary": "Rotorcraft: the first point of intended landing plus 20 minutes.",
+      "cites": [
+        {
+          "key": "14 CFR 91.151",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "enough fuel to fly to the first point of intended landing"
+            },
+            {
+              "text": "to fly after that for at least 20 minutes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "limit",
+      "label": "Alcohol: 8 hours, not under the influence, alcohol limit",
+      "summary": "No acting as a crewmember within 8 hours after any alcohol, while under its influence, or at or above the alcohol concentration limit in the rule; each applies on its own.",
+      "cites": [
+        {
+          "key": "14 CFR 91.17",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "No person may act or attempt to act as a crewmember of a civil aircraft"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.17",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "Within 8 hours after the consumption of any alcoholic beverage;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.17",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "While under the influence of alcohol;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.17",
+          "path": "(a)(4)",
+          "spans": [
+            {
+              "text": "While having an alcohol concentration of 0.04 or greater in a blood or breath specimen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "limit",
+      "label": "Drugs that affect your faculties",
+      "summary": "Nor while using any drug that affects your faculties contrary to safety.",
+      "cites": [
+        {
+          "key": "14 CFR 91.17",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "While using any drug that affects the person's faculties in any way contrary to safety;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F7",
+      "kind": "limit",
+      "label": "No passengers who appear intoxicated",
+      "summary": "Except in an emergency, don't carry anyone who appears intoxicated or under the influence of drugs, other than a medical patient under proper care.",
+      "cites": [
+        {
+          "key": "14 CFR 91.17",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "Except in an emergency"
+            },
+            {
+              "text": "may allow a person who appears to be intoxicated"
+            },
+            {
+              "text": "(except a medical patient under proper care)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F8",
+      "kind": "requirement",
+      "label": "Alcohol tests and test results on request",
+      "cites": [
+        {
+          "key": "14 CFR 91.17",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "On request of a law enforcement officer, submit to a test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.17",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "the results of each test taken within 4 hours after acting or attempting to act as a crewmember"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "F1",
+      "F2"
+    ],
+    [
+      "F1",
+      "F3"
+    ],
+    [
+      "F2",
+      "FD"
+    ],
+    [
+      "F1",
+      "F5"
+    ],
+    [
+      "F5",
+      "F6"
+    ],
+    [
+      "F5",
+      "F7"
+    ],
+    [
+      "F5",
+      "F8"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "F2",
+      "kind": "interpretation",
+      "note": "The rule doesn't define \"in the vicinity of an airport\". For any flight that leaves the local area, examiners generally expect the full list. Ask an examiner or FSDO for a specific case."
+    },
+    {
+      "node": "F5",
+      "kind": "interpretation",
+      "note": "Eight hours is the legal minimum, not a safe interval: a pilot can still be under the influence after 8 hours. FAA guidance (AIM 8-1-1) suggests 12 to 24 hours between drinking and flying, depending on the amount."
+    },
+    {
+      "node": "F6",
+      "kind": "interpretation",
+      "note": "The rule doesn't list drugs. Whether a medication is acceptable is a medical question (see also the medical deficiency rule); ask an aviation medical examiner."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-26",
+    "packVersion": 18,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
+    "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchB.md)"
+  },
+  "check": {
+    "by": "qa-engineer agent",
+    "packVersion": 18,
+    "cfiReviewed": false
+  }
+}

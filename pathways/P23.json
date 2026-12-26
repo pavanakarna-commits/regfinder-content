@@ -1,0 +1,386 @@
+{
+  "id": "P23",
+  "version": 2,
+  "kind": "topic",
+  "title": "IFR equipment and checks",
+  "questions": [
+    "what instruments are required for IFR flight",
+    "IFR required equipment list",
+    "how often do I need a VOR check for IFR",
+    "VOR check tolerances, VOT, ground and airborne checkpoints",
+    "what do I write in the logbook for a VOR check",
+    "how often must the altimeter and static system be checked for IFR",
+    "when is a transponder check due",
+    "what equipment malfunctions do I have to report to ATC",
+    "is a pitot static check required to fly IFR",
+    "dual VOR check 4 degrees",
+    "do I need DME above FL240",
+    "IFR equipment and inspections for the instrument checkride",
+    "24 month altimeter and transponder inspection"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "Q1",
+      "kind": "requirement",
+      "label": "IFR instruments and equipment",
+      "summary": "IFR needs the day VFR list (and the night list at night), plus radios suitable for the route, a turn indicator (unless a qualifying third attitude system is installed), slip-skid indicator, sensitive altimeter, clock with seconds, adequate generator or alternator, attitude indicator and heading indicator.",
+      "cites": [
+        {
+          "key": "14 CFR 91.205",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "operate a powered civil aircraft with a standard U.S. airworthiness certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "For IFR flight, the following instruments and equipment are required"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "Instruments and equipment specified in paragraph (b) of this section"
+            },
+            {
+              "text": "for night flight, instruments and equipment specified in paragraph (c) of this section"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "Two-way radio communication and navigation equipment suitable for the route to be flown."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(d)(3)",
+          "spans": [
+            {
+              "text": "Gyroscopic rate-of-turn indicator, except on the following aircraft:"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(d)(5)",
+          "spans": [
+            {
+              "text": "Sensitive altimeter adjustable for barometric pressure."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(d)(6)",
+          "spans": [
+            {
+              "text": "A clock displaying hours, minutes, and seconds"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(d)(7)",
+          "spans": [
+            {
+              "text": "Generator or alternator of adequate capacity."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(d)(8)",
+          "spans": [
+            {
+              "text": "Gyroscopic pitch and bank indicator (artificial horizon)."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(d)(9)",
+          "spans": [
+            {
+              "text": "Gyroscopic direction indicator (directional gyro or equivalent)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q1b",
+      "kind": "requirement",
+      "label": "At or above FL 240: DME or RNAV if VOR is required",
+      "cites": [
+        {
+          "key": "14 CFR 91.205",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "If VOR navigation equipment is required under paragraph (d)(2)"
+            },
+            {
+              "text": "equipped with approved DME or a suitable RNAV system"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "kind": "requirement",
+      "label": "VOR check within 30 days for IFR",
+      "summary": "To fly IFR using VORs, check the VOR equipment within the preceding 30 days unless it is maintained under an approved procedure. Allowed error: plus or minus 4 degrees with a test signal or ground checkpoint at the departure airport, 6 with an airborne checkpoint or airway check if neither is available, 4 between dual receivers.",
+      "cites": [
+        {
+          "key": "14 CFR 91.171",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "under IFR using the VOR system of radio navigation"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.171",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "Is maintained, checked, and inspected under an approved procedure;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.171",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "operationally checked within the preceding 30 days"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.171",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "at the airport of intended departure"
+            },
+            {
+              "text": "plus or minus 4 degrees"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.171",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "plus or minus 4 degrees"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.171",
+          "path": "(b)(3)",
+          "spans": [
+            {
+              "text": "If neither a test signal nor a designated checkpoint on the surface is available"
+            },
+            {
+              "text": "use an airborne checkpoint"
+            },
+            {
+              "text": "plus or minus 6 degrees"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.171",
+          "path": "(b)(4)(iii)",
+          "spans": [
+            {
+              "text": "the maximum permissible variation between the published radial and the indicated bearing is 6 degrees"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.171",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "The maximum permissible variation between the two indicated bearings is 4 degrees."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "kind": "requirement",
+      "label": "Log the VOR check: date, place, error, signature",
+      "cites": [
+        {
+          "key": "14 CFR 91.171",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "enter the date, place, bearing error, and sign the aircraft log or other record"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "kind": "requirement",
+      "label": "Altimeter, static, altitude reporting: 24 months",
+      "summary": "IFR in controlled airspace needs the static system, altimeters and altitude reporting tested within 24 calendar months, and no flight above the altitude they were tested to.",
+      "cites": [
+        {
+          "key": "14 CFR 91.411",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "No person may operate an airplane, or helicopter, in controlled airspace under IFR unless"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.411",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "Within the preceding 24 calendar months, each static pressure system, each altimeter instrument"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.411",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "at an altitude above the maximum altitude at which all altimeters and the automatic altitude reporting system"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "kind": "requirement",
+      "label": "Transponder: tested within 24 calendar months",
+      "summary": "Any transponder use needs a transponder test within 24 calendar months.",
+      "cites": [
+        {
+          "key": "14 CFR 91.413",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "within the preceding 24 calendar months, the ATC transponder has been tested and inspected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q6",
+      "kind": "requirement",
+      "label": "Report equipment malfunctions to ATC",
+      "summary": "Under IFR in controlled airspace, report in-flight malfunctions of navigation, approach or communication equipment to ATC as soon as practical: aircraft identification, equipment affected, how IFR capability is impaired, and help wanted.",
+      "cites": [
+        {
+          "key": "14 CFR 91.187",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "any malfunctions of navigational, approach, or communication equipment occurring in flight"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.187",
+          "path": "(b)(3)",
+          "spans": [
+            {
+              "text": "Degree to which the capability of the pilot to operate under IFR in the ATC system is impaired"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.187",
+          "path": "(b)(4)",
+          "spans": [
+            {
+              "text": "Nature and extent of assistance desired from ATC."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "Q1",
+      "Q1b"
+    ],
+    [
+      "Q1",
+      "Q2"
+    ],
+    [
+      "Q2",
+      "Q3"
+    ],
+    [
+      "Q1",
+      "Q4"
+    ],
+    [
+      "Q1",
+      "Q5"
+    ],
+    [
+      "Q1",
+      "Q6"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "Q2",
+      "kind": "interpretation",
+      "note": "The check is required only when VORs are used for IFR navigation. GPS and other RNAV equipment have their own approval and database rules in the aircraft's flight manual and FAA guidance, not charted here."
+    },
+    {
+      "node": "Q1",
+      "kind": "interpretation",
+      "note": "Required equipment must also be working, and the inoperative-equipment rules apply to the rest. Approval of GPS or other RNAV for IFR comes from the aircraft's flight manual or supplement, not from this list."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-26",
+    "packVersion": 18,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
+    "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchB.md)"
+  },
+  "check": {
+    "by": "qa-engineer agent",
+    "packVersion": 18,
+    "cfiReviewed": false
+  }
+}

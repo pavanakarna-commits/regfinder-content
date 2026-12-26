@@ -1,0 +1,239 @@
+{
+  "id": "P22",
+  "version": 1,
+  "kind": "topic",
+  "title": "Lost communications under IFR",
+  "questions": [
+    "what do I do if I lose radio communications under IFR",
+    "IFR lost comms procedures",
+    "lost comms route: assigned, vectored, expected, filed",
+    "what altitude do I fly after a radio failure in IFR",
+    "lost communications in VFR conditions while on an IFR flight plan",
+    "when do I leave the clearance limit after losing comms",
+    "lost comms, when do I start the approach",
+    "radio failure on an IFR flight in the clouds, what route do I fly",
+    "highest of assigned, MEA or expected altitude after comms failure",
+    "lost comms while being radar vectored",
+    "EFC time and lost communications",
+    "two-way radio failure rules for the instrument checkride"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "C0",
+      "kind": "requirement",
+      "label": "Radio failure under IFR: these rules apply",
+      "summary": "Unless ATC has authorized otherwise, a pilot who loses two-way radio communications under IFR follows these rules.",
+      "cites": [
+        {
+          "key": "14 CFR 91.185",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "Unless otherwise authorized by ATC"
+            },
+            {
+              "text": "two-way radio communications failure when operating under IFR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "kind": "requirement",
+      "label": "VFR conditions: stay VFR, land as soon as practicable",
+      "summary": "If in VFR conditions, or once they're encountered, continue VFR and land as soon as practicable.",
+      "cites": [
+        {
+          "key": "14 CFR 91.185",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "VFR conditions are encountered after the failure"
+            },
+            {
+              "text": "land as soon as practicable"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "requirement",
+      "label": "IFR conditions, route: assigned, vectored, expected, filed",
+      "summary": "In IFR conditions, or if VFR isn't possible, fly the route last assigned; if being vectored, direct to the fix, route or airway in the vector clearance; with no assigned route, the route ATC said to expect; otherwise the filed route.",
+      "cites": [
+        {
+          "key": "14 CFR 91.185",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "If the failure occurs in IFR conditions, or if paragraph (b) of this section cannot be complied with"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.185",
+          "path": "(c)(1)(i)",
+          "spans": [
+            {
+              "text": "By the route assigned in the last ATC clearance received;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.185",
+          "path": "(c)(1)(ii)",
+          "spans": [
+            {
+              "text": "by the direct route from the point of radio failure to the fix, route, or airway specified in the vector clearance"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.185",
+          "path": "(c)(1)(iii)",
+          "spans": [
+            {
+              "text": "by the route that ATC has advised may be expected in a further clearance"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.185",
+          "path": "(c)(1)(iv)",
+          "spans": [
+            {
+              "text": "by the route filed in the flight plan"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "requirement",
+      "label": "Altitude: highest of assigned, minimum IFR, expected",
+      "summary": "For each route segment, fly the highest of the last assigned altitude, the minimum IFR altitude, and the altitude ATC said to expect.",
+      "cites": [
+        {
+          "key": "14 CFR 91.185",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "At the highest of the following altitudes or flight levels for the route segment being flown"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.185",
+          "path": "(c)(2)(i)",
+          "spans": [
+            {
+              "text": "The altitude or flight level assigned in the last ATC clearance received;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.185",
+          "path": "(c)(2)(ii)",
+          "spans": [
+            {
+              "text": "The minimum altitude (converted, if appropriate, to minimum flight level as prescribed in § 91.121(c)) for IFR operations"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.185",
+          "path": "(c)(2)(iii)",
+          "spans": [
+            {
+              "text": "The altitude or flight level ATC has advised may be expected in a further clearance."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "kind": "requirement",
+      "label": "Leaving the clearance limit: EFC time or ETA",
+      "summary": "If the clearance limit is where an approach begins, start descent or the approach as close as possible to the expect-further-clearance (EFC) time, or if none, the ETA based on the filed or amended time en route. If not, leave the limit at the EFC time (or on arrival if none), go to an approach fix and start down as close as possible to that ETA.",
+      "cites": [
+        {
+          "key": "14 CFR 91.185",
+          "path": "(c)(3)(i)",
+          "spans": [
+            {
+              "text": "When the clearance limit is a fix from which an approach begins"
+            },
+            {
+              "text": "commence descent or descent and approach as close as possible to the expect-further-clearance time"
+            },
+            {
+              "text": "as close as possible to the estimated time of arrival"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.185",
+          "path": "(c)(3)(ii)",
+          "spans": [
+            {
+              "text": "leave the clearance limit at the expect-further-clearance time if one has been received"
+            },
+            {
+              "text": "upon arrival over the clearance limit"
+            },
+            {
+              "text": "proceed to a fix from which an approach begins"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "C0",
+      "C1"
+    ],
+    [
+      "C0",
+      "C2"
+    ],
+    [
+      "C2",
+      "C3"
+    ],
+    [
+      "C3",
+      "C4"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "C1",
+      "kind": "interpretation",
+      "note": "\"As soon as practicable\" isn't defined in the rule, and it isn't the same as \"as soon as possible\". Ask an examiner or FSDO for a specific case. Transponder codes and other radio-failure procedures are FAA guidance (AIM), not part of this rule, and aren't charted here."
+    },
+    {
+      "node": "C3",
+      "kind": "interpretation",
+      "note": "The altitude is chosen segment by segment, so it can change along the route, for example climbing when a later segment has a higher minimum IFR altitude or descending back to the assigned altitude after it."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-26",
+    "packVersion": 18,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+  },
+  "check": {
+    "by": "qa-engineer agent",
+    "packVersion": 18,
+    "cfiReviewed": false
+  }
+}
