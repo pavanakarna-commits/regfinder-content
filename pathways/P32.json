@@ -1,0 +1,373 @@
+{
+  "id": "P32",
+  "version": 2,
+  "kind": "topic",
+  "title": "Part 135 pilot in command minimums",
+  "questions": [
+    "what are the part 135 PIC minimums",
+    "how many hours do I need to fly charter as pilot in command",
+    "135 VFR PIC requirements 500 hours",
+    "135 IFR pilot in command 1200 hours requirements",
+    "do I need an ATP to fly part 135 as captain",
+    "what certificate do I need to be PIC of a charter jet",
+    "part 135 pilot in command cross country and night time requirements",
+    "can I fly 135 VFR without an instrument rating",
+    "operating experience requirements for a commuter PIC",
+    "can a restricted ATP be PIC in a part 135 operation",
+    "on demand charter captain minimums for a King Air",
+    "helicopter part 135 PIC requirements",
+    "how much actual instrument time for 135 IFR PIC",
+    "what is IOE for part 135 commuter captains and how many hours",
+    "minimum hours to be a part 135 air taxi pilot"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "G",
+      "kind": "decision",
+      "label": "Which Part 135 PIC minimum applies",
+      "anyOf": [
+        "A1",
+        "A2",
+        "A3"
+      ]
+    },
+    {
+      "id": "A1",
+      "kind": "requirement",
+      "label": "Passenger flights: ATP for jets, 10+ seats, commuter",
+      "summary": "In passenger-carrying operations, turbojets, airplanes with 10 or more passenger seats and multiengine commuter airplanes need an ATP and any required type rating; so do scheduled interstate helicopter flights in the 48 contiguous states, plus an instrument rating.",
+      "cites": [
+        {
+          "key": "14 CFR 135.243",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "in passenger-carrying operations"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 135.243",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "Of a turbojet airplane, of an airplane having a passenger-seat configuration"
+            },
+            {
+              "text": "of 10 seats or more, or of a multiengine airplane in a commuter operation"
+            },
+            {
+              "text": "unless that person holds an airline transport pilot certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 135.243",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "Of a helicopter in a scheduled interstate air transportation operation"
+            },
+            {
+              "text": "within the 48 contiguous states"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "kind": "requirement",
+      "label": "VFR: commercial, 500 h; instrument rating for airplanes",
+      "summary": "Outside those cases, under VFR: at least a commercial certificate and 500 hours, including 100 cross-country and 25 at night (whether the night hours must be cross-country is unsettled). Airplanes also need an instrument rating or an ATP; helicopters need one only for VFR over-the-top.",
+      "cites": [
+        {
+          "key": "14 CFR 135.243",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "Holds at least a commercial pilot certificate with appropriate category and class ratings"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 135.243",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "500 hours' time as a pilot"
+            },
+            {
+              "text": "100 hours of cross-country"
+            },
+            {
+              "text": "25 hours of which were at night"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 135.243",
+          "path": "(b)(3)",
+          "spans": [
+            {
+              "text": "For an airplane, holds an instrument rating or an airline transport pilot certificate with an airplane category rating; or"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 135.243",
+          "path": "(b)(4)",
+          "spans": [
+            {
+              "text": "For helicopter operations conducted VFR over-the-top, holds a helicopter instrument rating"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "kind": "requirement",
+      "label": "IFR: commercial, 1,200 h, instrument rating",
+      "summary": "Outside those cases, under IFR: at least a commercial certificate and 1,200 hours, including 500 cross-country, 100 night and 75 instrument (50 in actual flight), plus an instrument rating or an ATP.",
+      "cites": [
+        {
+          "key": "14 CFR 135.243",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "Holds at least a commercial pilot certificate with appropriate category and class ratings"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 135.243",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "1,200 hours of flight"
+            },
+            {
+              "text": "500 hours of cross country flight time, 100 hours of night"
+            },
+            {
+              "text": "75 hours of actual or simulated instrument time at least 50 hours"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 135.243",
+          "path": "(c)(3)",
+          "spans": [
+            {
+              "text": "For an airplane, holds an instrument rating or an airline transport pilot certificate with an airplane category rating; or"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 135.243",
+          "path": "(c)(4)",
+          "spans": [
+            {
+              "text": "For a helicopter, holds a helicopter instrument rating"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L1",
+      "kind": "limit",
+      "label": "VFR airplane: narrow exception to the instrument rating",
+      "summary": "The exception needs every listed condition, for example a single piston engine, an isolated area, and day VFR with a 1,000-foot ceiling and 3 statute miles visibility.",
+      "cites": [
+        {
+          "key": "14 CFR 135.243",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "Paragraph (b)(3) of this section does not apply when—"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 135.243",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "The aircraft used is a single reciprocating-engine-powered airplane;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 135.243",
+          "path": "(d)(3)",
+          "spans": [
+            {
+              "text": "is an isolated area, as determined by the Flight Standards office"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 135.243",
+          "path": "(d)(4)",
+          "spans": [
+            {
+              "text": "Each flight is conducted under day VFR with a ceiling of not less than 1,000 feet and visibility not less than 3 statute miles;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "kind": "limit",
+      "label": "Restricted ATP: not PIC on the ATP-required airplanes",
+      "summary": "A restricted ATP doesn't qualify as PIC on these airplanes until its holder meets the full ATP age and experience requirements.",
+      "cites": [
+        {
+          "key": "14 CFR 61.167",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "has not satisfied the age requirement"
+            },
+            {
+              "text": "and the aeronautical experience requirements"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.167",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "Act as pilot in command in operations conducted under part 121, § 91.1053(a)(2)(i), or § 135.243(a)(1) of this chapter, or"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "kind": "requirement",
+      "label": "Commuter PIC: supervised operating experience",
+      "summary": "Before commuter PIC duty, fly operating experience in each make and basic model: 10 hours single-engine, 15 multiengine piston, 20 multiengine turbine, 25 turbojet.",
+      "cites": [
+        {
+          "key": "14 CFR 135.244",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "in a commuter operation"
+            },
+            {
+              "text": "prior to designation as pilot in command"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 135.244",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "Aircraft, single engine—10 hours."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 135.244",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "Aircraft multiengine, reciprocating engine-powered—15 hours."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 135.244",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "Aircraft multiengine, turbine engine-powered—20 hours."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 135.244",
+          "path": "(a)(4)",
+          "spans": [
+            {
+              "text": "Airplane, turbojet-powered—25 hours."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "requirement",
+      "label": "Operating experience: check pilot; landings cut up to half",
+      "cites": [
+        {
+          "key": "14 CFR 135.244",
+          "path": "(b)(3)",
+          "spans": [
+            {
+              "text": "while performing the duties of a pilot in command under the supervision of a qualified check pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 135.244",
+          "path": "(b)(4)",
+          "spans": [
+            {
+              "text": "may be reduced to not less than 50 percent"
+            },
+            {
+              "text": "one additional takeoff and landing for each hour of flight"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "G",
+      "L1"
+    ],
+    [
+      "G",
+      "L2"
+    ],
+    [
+      "G",
+      "R1"
+    ],
+    [
+      "R1",
+      "R2"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "A2",
+      "kind": "interpretation",
+      "note": "\"At least 25 hours of which were at night\" can be read as 25 night hours within the 100 cross-country hours, or as 25 night hours of the 500. Logging 25 hours of night cross-country meets both readings. Ask an examiner, FSDO or your operator's principal operations inspector."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-26",
+    "packVersion": 18,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
+    "review": "independently reviewed (Claude, qa-engineer agent), M2c batch C, 2026-12-26; v2 applies the review fixes: A1 label names passenger flights; A2 label limits the instrument rating to airplanes; A2 summary no longer implies the night hours sit inside the cross-country hours; A2 flag notes the reading that meets both; L1 statute miles; R2 label names the landing substitution"
+  },
+  "check": {
+    "packVersion": 18,
+    "cfiReviewed": false
+  }
+}

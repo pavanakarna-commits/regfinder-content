@@ -1,0 +1,356 @@
+{
+  "id": "P34",
+  "version": 2,
+  "kind": "journey",
+  "title": "Part 107 remote pilot certificate and recency",
+  "questions": [
+    "how do I get a part 107 drone license",
+    "remote pilot certificate requirements",
+    "how old do you have to be to get a part 107 certificate",
+    "I'm already a private pilot, how do I get my part 107",
+    "how often do I have to renew my part 107",
+    "part 107 recurrent training every 24 months",
+    "do I need a remote pilot certificate to fly a drone for my business",
+    "can someone without a part 107 fly my drone under my supervision",
+    "steps to become a commercial drone pilot",
+    "does a DUI or drug conviction stop me getting a part 107",
+    "how long is the temporary remote pilot certificate good for",
+    "part 107 knowledge test or online training, which do I need",
+    "do I need a part 107 to fly a drone just for fun",
+    "remote pilot in command currency requirements"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "A0",
+      "kind": "requirement",
+      "label": "Who needs this: civil small drones",
+      "summary": "This part covers civil small drones in the United States, except aircraft under the federal recreational flying exception, among others.",
+      "cites": [
+        {
+          "key": "14 CFR 107.1",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "applies to the registration, airman certification, and operation of civil small unmanned aircraft systems within the United States"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 107.1",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "Any aircraft subject to the provisions of 49 U.S.C. 44809;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X1",
+      "kind": "outOfScope",
+      "label": "The recreational flying exception's conditions",
+      "fixedText": "notInCorpus"
+    },
+    {
+      "id": "R1",
+      "kind": "requirement",
+      "label": "Age 16, English, no known unsafe condition",
+      "cites": [
+        {
+          "key": "14 CFR 107.61",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "Be at least 16 years of age;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 107.61",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "Be able to read, speak, write, and understand the English language"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 107.61",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "Not know or have reason to know that he or she has a physical or mental condition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "requirement",
+      "label": "Drug or alcohol offenses: possible denial",
+      "summary": "A drug conviction, certain alcohol or drug acts, or refusing an alcohol test can get an application denied for up to 1 year.",
+      "cites": [
+        {
+          "key": "14 CFR 107.61",
+          "path": "",
+          "spans": [
+            {
+              "text": "Subject to the provisions of §§ 107.57 and 107.59"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 107.57",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "for a period of up to 1 year after the date of final conviction"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 107.57",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "Committing an act prohibited by § 91.17(a) or § 91.19(a) of this chapter"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 107.59",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "for a period of up to 1 year after the date of that refusal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G",
+      "kind": "decision",
+      "label": "Initial knowledge test, or the pilot route",
+      "anyOf": [
+        "K1",
+        "K2"
+      ]
+    },
+    {
+      "id": "K1",
+      "kind": "requirement",
+      "label": "Pass the initial knowledge test",
+      "cites": [
+        {
+          "key": "14 CFR 107.61",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "Pass an initial aeronautical knowledge test covering the areas of knowledge specified in § 107.73; or"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 107.63",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "Evidence showing that the applicant passed an initial aeronautical knowledge test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K2",
+      "kind": "requirement",
+      "label": "Pilots with a current flight review: training",
+      "summary": "Holders of an FAA pilot certificate other than student pilot, with a current flight review, can complete the training course instead and apply through an examiner, a flight instructor or another listed person.",
+      "cites": [
+        {
+          "key": "14 CFR 107.61",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "other than a student pilot certificate"
+            },
+            {
+              "text": "meets the flight review requirements"
+            },
+            {
+              "text": "complete training covering the areas of knowledge"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 107.63",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "a designated pilot examiner, an airman certification representative for a pilot school, a certificated flight instructor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "kind": "milestone",
+      "label": "Remote pilot certificate, small UAS rating",
+      "summary": "Apply for the remote pilot certificate with a small UAS rating; you need it to act as remote pilot in command.",
+      "cites": [
+        {
+          "key": "14 CFR 107.12",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "no person may act as a remote pilot in command unless that person has a remote pilot certificate with a small UAS rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 107.63",
+          "path": "",
+          "spans": [
+            {
+              "text": "must make the application in a form and manner acceptable to the Administrator"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L1",
+      "kind": "limit",
+      "label": "Temporary certificate: up to 120 days",
+      "cites": [
+        {
+          "key": "14 CFR 107.64",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "issued for up to 120 calendar days"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "kind": "limit",
+      "label": "Stay current: every 24 calendar months",
+      "summary": "To act as remote pilot in command, within the previous 24 calendar months pass the initial test or complete recurrent training (or the pilot training course, for pilots with a current flight review).",
+      "cites": [
+        {
+          "key": "14 CFR 107.65",
+          "path": "",
+          "spans": [
+            {
+              "text": "may not exercise the privileges of a remote pilot in command"
+            },
+            {
+              "text": "within the previous 24 calendar months"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 107.65",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "Passed an initial aeronautical knowledge test covering the areas of knowledge specified in § 107.73;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 107.65",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "Completed recurrent training covering the areas of knowledge specified in § 107.73; or"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 107.65",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "completed training covering the areas of knowledge specified in § 107.74"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "kind": "limit",
+      "label": "Others at the controls only under your supervision",
+      "summary": "Someone without the certificate may fly the controls only under the direct supervision of a remote pilot in command who can immediately take control.",
+      "cites": [
+        {
+          "key": "14 CFR 107.12",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "under the direct supervision of a remote pilot in command"
+            },
+            {
+              "text": "has the ability to immediately take direct control"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "A0",
+      "X1"
+    ],
+    [
+      "A0",
+      "M1"
+    ],
+    [
+      "R1",
+      "M1"
+    ],
+    [
+      "R2",
+      "M1"
+    ],
+    [
+      "G",
+      "M1"
+    ],
+    [
+      "M1",
+      "L1"
+    ],
+    [
+      "M1",
+      "L2"
+    ],
+    [
+      "M1",
+      "L3"
+    ]
+  ],
+  "flags": [],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-26",
+    "packVersion": 18,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
+    "review": "independently reviewed (Claude, qa-engineer agent), M2c batch C, 2026-12-26; v2 applies the review fixes: R2 cites 107.57(b) for the alcohol and drug acts its summary names"
+  },
+  "check": {
+    "packVersion": 18,
+    "cfiReviewed": false
+  }
+}
