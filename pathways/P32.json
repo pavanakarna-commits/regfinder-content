@@ -36,7 +36,7 @@
       "id": "A1",
       "kind": "requirement",
       "label": "ATP: jets, 10+ passenger seats, commuter",
-      "summary": "Passenger-carrying flights in a turbojet airplane, an airplane with 10 or more passenger seats, a multiengine commuter airplane, or a scheduled interstate helicopter flight in the 48 contiguous states need an ATP and any required type rating (the helicopter also needs an instrument rating).",
+      "summary": "Passenger flights in turbojets, airplanes with 10 or more passenger seats, or multiengine commuter airplanes need an ATP and any required type rating; so do scheduled interstate helicopter flights in the 48 contiguous states, plus an instrument rating.",
       "cites": [
         {
           "key": "14 CFR 135.243",
@@ -80,7 +80,7 @@
       "id": "A2",
       "kind": "requirement",
       "label": "VFR: commercial, 500 h, instrument rating",
-      "summary": "Outside those cases, under VFR: at least a commercial certificate and 500 hours as a pilot, including 100 hours cross-country, 25 of which at night. Airplanes also need an instrument rating or an ATP; helicopters flying VFR over-the-top need a helicopter instrument rating or an ATP.",
+      "summary": "Outside those cases, under VFR: a commercial certificate and 500 hours, including 100 cross-country, 25 of which at night. Airplanes also need an instrument rating or an ATP; helicopters need one only for VFR over-the-top.",
       "cites": [
         {
           "key": "14 CFR 135.243",
@@ -130,7 +130,7 @@
       "id": "A3",
       "kind": "requirement",
       "label": "IFR: commercial, 1,200 h, instrument rating",
-      "summary": "Outside those cases, under IFR: at least a commercial certificate and 1,200 hours as a pilot, including 500 cross-country, 100 night and 75 instrument (at least 50 in actual flight), plus an instrument rating or an ATP for the category.",
+      "summary": "Outside those cases, under IFR: a commercial certificate and 1,200 hours, including 500 cross-country, 100 night and 75 instrument (50 in actual flight), plus an instrument rating or an ATP.",
       "cites": [
         {
           "key": "14 CFR 135.243",
@@ -180,7 +180,7 @@
       "id": "L1",
       "kind": "limit",
       "label": "VFR airplane: narrow exception to the instrument rating",
-      "summary": "The VFR airplane instrument-rating requirement drops only when every listed condition is met, such as a single piston-engine airplane, an isolated area and day VFR with a 1,000-foot ceiling and 3 miles visibility.",
+      "summary": "The exception needs every listed condition, for example a single piston engine, an isolated area, and day VFR with a 1,000-foot ceiling and 3 miles visibility.",
       "cites": [
         {
           "key": "14 CFR 135.243",
@@ -224,7 +224,7 @@
       "id": "L2",
       "kind": "limit",
       "label": "Restricted ATP: not PIC on the ATP-required airplanes",
-      "summary": "A restricted ATP doesn't qualify you as PIC on the ATP-required airplanes until you meet the full ATP age and experience requirements.",
+      "summary": "A restricted ATP doesn't qualify as PIC on these airplanes until its holder meets the full ATP age and experience requirements.",
       "cites": [
         {
           "key": "14 CFR 61.167",
@@ -253,7 +253,7 @@
       "id": "R1",
       "kind": "requirement",
       "label": "Commuter PIC: supervised operating experience",
-      "summary": "Before being designated PIC in a commuter operation, fly operating experience in each make and basic model: 10 hours single-engine, 15 multiengine piston, 20 multiengine turbine, 25 turbojet.",
+      "summary": "Before commuter PIC duty, fly operating experience in each make and basic model: 10 hours single-engine, 15 multiengine piston, 20 multiengine turbine, 25 turbojet.",
       "cites": [
         {
           "key": "14 CFR 135.244",
@@ -309,7 +309,6 @@
       "id": "R2",
       "kind": "requirement",
       "label": "Operating experience: check pilot, can be halved",
-      "summary": "Fly it performing PIC duties under a qualified check pilot; up to half the hours can be replaced, one extra takeoff and landing per hour.",
       "cites": [
         {
           "key": "14 CFR 135.244",
