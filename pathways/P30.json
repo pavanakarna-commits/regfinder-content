@@ -1,0 +1,477 @@
+{
+  "id": "P30",
+  "version": 1,
+  "kind": "journey",
+  "title": "Military pilot to FAA commercial, instrument, type and CFI",
+  "questions": [
+    "how does a military pilot get FAA civilian pilot certificates",
+    "I'm a military pilot, can I get an FAA commercial certificate without a checkride",
+    "military competency knowledge test for an FAA commercial certificate",
+    "converting military flight ratings to an FAA commercial and instrument rating",
+    "Air Force pilot leaving the service, what FAA certificates can I get from my military flying",
+    "can a military instructor pilot get an FAA CFI certificate",
+    "former military pilot, how do I get an FAA type rating for the jet I flew",
+    "what documents does a military pilot need for an FAA certificate",
+    "Navy pilot getting out, how do I get a civilian commercial pilot certificate",
+    "military pilot instrument rating on an FAA certificate",
+    "military IP to civilian flight instructor, what do I need",
+    "does a former military pilot need a recent military check ride to get an FAA certificate",
+    "special rules for military pilots applying for FAA pilot certificates",
+    "Army aviator wants FAA commercial and CFI ratings based on military qualifications",
+    "military pilot removed from flying status, can he still get an FAA certificate on military experience"
+  ],
+  "startAt": [
+    {
+      "id": "M0",
+      "label": "Military pilot",
+      "holds": "none"
+    },
+    {
+      "id": "M1",
+      "label": "FAA commercial (military rules)",
+      "holds": "commercial"
+    },
+    {
+      "id": "M2",
+      "label": "FAA commercial + instrument",
+      "holds": "instrument"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "M0",
+      "kind": "milestone",
+      "label": "U.S. military pilot or former military pilot",
+      "cites": [
+        {
+          "key": "14 CFR 61.73",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "a U.S. military pilot or former military pilot who meets the requirements of this section may apply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "kind": "requirement",
+      "label": "Not removed from flying status for proficiency or discipline",
+      "summary": "Not open to anyone removed from flying status for lack of proficiency or for a disciplinary action involving aircraft operations.",
+      "cites": [
+        {
+          "key": "14 CFR 61.73",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "Except for a person who has been removed from flying status for lack of proficiency or because of a disciplinary action involving aircraft operations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "requirement",
+      "label": "Military records: pilot, pilot training, checks",
+      "summary": "Bring U.S. Armed Forces records: military pilot status, pilot training graduation with a rating qualification, and pilot and instrument proficiency checks.",
+      "cites": [
+        {
+          "key": "14 CFR 61.73",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "Presents evidentiary documents"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.73",
+          "path": "(h)(1)",
+          "spans": [
+            {
+              "text": "shows the person is or was a military pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.73",
+          "path": "(h)(2)",
+          "spans": [
+            {
+              "text": "undergraduate pilot training school"
+            },
+            {
+              "text": "received a rating qualification as a military pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.73",
+          "path": "(h)(3)",
+          "spans": [
+            {
+              "text": "passed a pilot proficiency check and instrument proficiency check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "kind": "requirement",
+      "label": "Military competency knowledge test",
+      "summary": "Pass the military competency knowledge test on commercial privileges and limits, operating rules and accident reporting.",
+      "cites": [
+        {
+          "key": "14 CFR 61.73",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "Has passed the military competency aeronautical knowledge test"
+            },
+            {
+              "text": "air traffic and general operating rules, and accident reporting rules"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "kind": "decision",
+      "label": "Military check in that aircraft, or 10 hours in it",
+      "anyOf": [
+        "R4a",
+        "R4b"
+      ]
+    },
+    {
+      "id": "R4a",
+      "kind": "requirement",
+      "label": "Military pilot and instrument check in that aircraft",
+      "cites": [
+        {
+          "key": "14 CFR 61.73",
+          "path": "(b)(3)(i)",
+          "spans": [
+            {
+              "text": "passing an official U.S. military pilot and instrument proficiency check in a military aircraft of the kind of aircraft category, class, and type"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R4b",
+      "kind": "requirement",
+      "label": "Or 10 hours as a military pilot in that aircraft",
+      "cites": [
+        {
+          "key": "14 CFR 61.73",
+          "path": "(b)(3)(ii)",
+          "spans": [
+            {
+              "text": "logging 10 hours of pilot time as a military pilot in a U.S. military aircraft in the kind of aircraft category"
+            },
+            {
+              "text": "for the aircraft rating sought"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M1",
+      "kind": "milestone",
+      "label": "FAA commercial certificate on military qualifications",
+      "summary": "An FAA commercial certificate on the basis of your military qualifications, for the category and class your records support.",
+      "cites": [
+        {
+          "key": "14 CFR 61.73",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "on the basis of his or her military pilot qualifications"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.73",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "A commercial pilot certificate with the appropriate aircraft category and class rating."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L1",
+      "kind": "limit",
+      "label": "Flying for pay: second-class medical",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "Must hold at least a second class medical certificate when exercising:"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(2)(ii)",
+          "spans": [
+            {
+              "text": "Privileges of a commercial pilot certificate in an aircraft other than a balloon or glider; or"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "kind": "milestone",
+      "label": "Instrument rating on military qualifications",
+      "summary": "Add the instrument rating for that category with a military instrument proficiency check and a record that you're qualified to fly instruments on Federal airways.",
+      "cites": [
+        {
+          "key": "14 CFR 61.73",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "An instrument rating with the appropriate aircraft rating."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.73",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "Has passed an instrument proficiency check in the U.S. Armed Forces in the aircraft category for the instrument rating sought"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.73",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "instrument pilot qualified by the U.S. Armed Forces to conduct instrument flying on Federal airways"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M3",
+      "kind": "milestone",
+      "label": "Type rating for a comparable civilian type",
+      "summary": "A type rating is possible only for a military type that has a comparable civilian type designation.",
+      "optional": true,
+      "cites": [
+        {
+          "key": "14 CFR 61.73",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "A type rating."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.73",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "comparable civilian type designation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M4",
+      "kind": "milestone",
+      "label": "Flight instructor on military instructor status",
+      "summary": "Military instructor pilots and pilot examiners who hold a commercial (or ATP) and an instrument rating for that category can get a flight instructor certificate.",
+      "cites": [
+        {
+          "key": "14 CFR 61.73",
+          "path": "(g)",
+          "spans": [
+            {
+              "text": "U.S. military instructor pilot or U.S. military pilot examiner"
+            },
+            {
+              "text": "may apply for and be issued a flight instructor certificate with the appropriate ratings"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.73",
+          "path": "(g)(1)",
+          "spans": [
+            {
+              "text": "Holds a commercial or airline transport pilot certificate with the appropriate aircraft category and class rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.73",
+          "path": "(g)(2)",
+          "spans": [
+            {
+              "text": "Holds an instrument rating, or has instrument privileges"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "kind": "requirement",
+      "label": "Instructor knowledge test within 24 months",
+      "summary": "Pass the instructor knowledge test within the 24 calendar months before the month you apply; if you already hold a flight instructor certificate, that suffices.",
+      "cites": [
+        {
+          "key": "14 CFR 61.73",
+          "path": "(g)(3)(i)",
+          "spans": [
+            {
+              "text": "passed a knowledge test on the aeronautical knowledge areas listed under § 61.185(a)"
+            },
+            {
+              "text": "within the preceding 24 calendar months prior to the month of application"
+            },
+            {
+              "text": "holding of a flight instructor certificate suffices for the knowledge test report"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "kind": "requirement",
+      "label": "Military instructor records: status, course, check",
+      "cites": [
+        {
+          "key": "14 CFR 61.73",
+          "path": "(g)(3)(ii)",
+          "spans": [
+            {
+              "text": "is or was qualified as a U.S. Armed Forces military instructor pilot or pilot examiner"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.73",
+          "path": "(g)(3)(iii)",
+          "spans": [
+            {
+              "text": "completed a U.S. Armed Forces' instructor pilot or pilot examiner training course"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.73",
+          "path": "(g)(3)(iv)",
+          "spans": [
+            {
+              "text": "passed a U.S. Armed Forces instructor pilot or pilot examiner proficiency check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "M0",
+      "R1"
+    ],
+    [
+      "R1",
+      "M1"
+    ],
+    [
+      "M0",
+      "R2"
+    ],
+    [
+      "R2",
+      "M1"
+    ],
+    [
+      "M0",
+      "R3"
+    ],
+    [
+      "R3",
+      "M1"
+    ],
+    [
+      "M0",
+      "G1"
+    ],
+    [
+      "G1",
+      "M1"
+    ],
+    [
+      "M1",
+      "L1"
+    ],
+    [
+      "M1",
+      "M2"
+    ],
+    [
+      "M2",
+      "M3"
+    ],
+    [
+      "M2",
+      "M4"
+    ],
+    [
+      "M2",
+      "R5"
+    ],
+    [
+      "R5",
+      "M4"
+    ],
+    [
+      "M2",
+      "R6"
+    ],
+    [
+      "R6",
+      "M4"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "R5",
+      "kind": "interpretation",
+      "note": "The rule names the instructor knowledge areas, not the test titles. Confirm which knowledge test or tests you need with an examiner or FSDO."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-26",
+    "packVersion": 18,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+  },
+  "check": {
+    "packVersion": 18,
+    "cfiReviewed": false
+  }
+}
