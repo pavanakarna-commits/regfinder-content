@@ -1,6 +1,6 @@
 {
   "id": "P30",
-  "version": 1,
+  "version": 2,
   "kind": "journey",
   "title": "Military pilot to FAA commercial, instrument, type and CFI",
   "questions": [
@@ -27,14 +27,9 @@
       "holds": "none"
     },
     {
-      "id": "M1",
+      "id": "M2",
       "label": "FAA commercial (military rules)",
       "holds": "commercial"
-    },
-    {
-      "id": "M2",
-      "label": "FAA commercial + instrument",
-      "holds": "instrument"
     }
   ],
   "nodes": [
@@ -173,7 +168,10 @@
           "path": "(b)(3)(ii)",
           "spans": [
             {
-              "text": "logging 10 hours of pilot time as a military pilot in a U.S. military aircraft in the kind of aircraft category"
+              "text": "logging 10 hours of pilot time as a military pilot"
+            },
+            {
+              "text": "in the kind of aircraft category, class, and type"
             },
             {
               "text": "for the aircraft rating sought"
@@ -299,7 +297,7 @@
       "id": "M4",
       "kind": "milestone",
       "label": "Flight instructor on military instructor status",
-      "summary": "Current or former military instructor pilots and pilot examiners who hold a commercial (or ATP) and an instrument rating for that category can get a flight instructor certificate.",
+      "summary": "Current or former military instructor pilots and pilot examiners who hold a commercial (or ATP) and an instrument rating for that category can apply for a flight instructor certificate.",
       "cites": [
         {
           "key": "14 CFR 61.73",
@@ -337,7 +335,7 @@
       "id": "R5",
       "kind": "requirement",
       "label": "Instructor knowledge test within 24 months",
-      "summary": "Pass a knowledge test on the instructor knowledge areas within the 24 calendar months before the month you apply; if you already hold a flight instructor certificate, that suffices.",
+      "summary": "Pass a knowledge test on the flight instructor knowledge areas for the rating sought within the 24 calendar months before the month you apply; if you already hold a flight instructor certificate, that suffices.",
       "cites": [
         {
           "key": "14 CFR 61.73",
@@ -468,7 +466,8 @@
     "by": "studio (Claude, product-manager agent)",
     "at": "2026-12-26",
     "packVersion": 18,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
+    "review": "independently reviewed (Claude, qa-engineer agent), M2c batch C, 2026-12-26; v2 applies the review fixes: start chips follow the next-goal convention (commercial chip on M2, the commercial+instrument chip removed); R4b highlights class and type; R5 rating-sought qualifier; M4 'can apply for'"
   },
   "check": {
     "packVersion": 18,
