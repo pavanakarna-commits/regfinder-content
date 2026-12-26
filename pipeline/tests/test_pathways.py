@@ -31,7 +31,8 @@ def corpus() -> sqlite3.Connection:
     INSERT INTO node VALUES (1, '14CFR61', '14 CFR 61.103', 'active'), (2, '14CFR61', '14 CFR 61.109', 'active'),
                             (3, '14CFR61', '14 CFR 61.99', 'reserved'), (4, '14CFR61', '14 CFR 61.23', 'active'),
                             (5, '14CFR141', '14 CFR Part 141, Appendix B to Part 141', 'active'),
-                            (6, '14CFR61', '14 CFR 61.65', 'active');
+                            (6, '14CFR61', '14 CFR 61.65', 'active'), (7, '14CFR61', '14 CFR 91.205', 'active'),
+                            (8, '14CFR61', '14 CFR 91.17', 'active');
     """)
     rows = [
         (1, 1, 1, "(a)", "para", "(a) Be at least 17 years of age for a rating in other than a glider or balloon.", None, 3),
@@ -46,6 +47,9 @@ def corpus() -> sqlite3.Connection:
         (6, 5, 1, "Section 4(a)(1)", "para", "(1) 35 hours of training if the course is for an airplane, rotorcraft, powered-lift, or airship rating.", None, 3),
         (7, 6, 1, "(a)(1)", "para", "(1) Hold at least a current private pilot certificate, or be concurrently applying for a private pilot "
                                     "certificate, with an airplane, helicopter, or powered-lift rating appropriate to the instrument rating sought;", None, 3),
+        (8, 7, 1, "(b)(2)", "para", "(2) Altimeter.", None, 4),
+        (9, 7, 2, "(d)(4)", "para", "(4) Slip-skid indicator.", None, 4),
+        (10, 8, 1, "(a)(4)", "para", "(4) While having an alcohol concentration of 0.04 or greater in a blood or breath specimen.", None, 4),
     ]
     con.executemany("INSERT INTO block VALUES (?,?,?,?,?,?,?,?)", rows)
     cells = [[{"t": "If you hold"}, {"t": "Then it expires at the end of the"}],
@@ -148,6 +152,20 @@ class CompilerRules(unittest.TestCase):
     def test_rule4_span_length(self):
         self.assertFails(run(mutate(lambda s: s["nodes"][0]["cites"][0]["spans"][0].update(text="English language"))), "(rule 4)")
 
+    def test_rule4_whole_short_paragraph(self):
+        """Lead M2c J5: a span under 3 words is allowed only when it is the whole paragraph ("Altimeter.")."""
+        def cite(path, text):
+            return lambda s: s["nodes"][1]["cites"].append({"key": "14 CFR 91.205", "path": path, "spans": [{"text": text}]})
+        self.assertEqual(run(mutate(cite("(b)(2)", "Altimeter."))).errors, [])
+        self.assertEqual(run(mutate(cite("(d)(4)", "Slip-skid indicator."))).errors, [])
+        self.assertFails(run(mutate(cite("(d)(4)", "Slip-skid"))), "whole paragraph under 3 words (rule 4)")
+        self.assertFails(run(mutate(cite("(b)(2)", "Altimeter"))), "(rule 4)")  # not the whole paragraph (no period)
+        self.assertTrue(PW.span_length_ok("Altimeter.", "Altimeter."))
+        self.assertFalse(PW.span_length_ok("Altimeter.", None))
+        self.assertFalse(PW.span_length_ok("Slip-skid", "Slip-skid indicator."))
+        self.assertTrue(PW.span_length_ok("must log at least", None))
+        self.assertFalse(PW.span_length_ok(" ".join(["word"] * 61), None))
+
     def test_rule4_sixty_percent_cap_and_short_paragraph_exemption(self):
         long_span = ("A person who applies for a private pilot certificate must log at least 40 hours of flight time that "
                      "includes at least 20 hours of flight training from an authorized instructor and 10 hours of solo flight "
@@ -196,6 +214,48 @@ class CompilerRules(unittest.TestCase):
         self.assertFails(run(mutate(lambda s: s["nodes"][2].update(label="See § 91.103"))), "(rule 7)")
         self.assertEqual(run(mutate(lambda s: s["nodes"][2].update(label="Private pilot (61.103)"))).errors, [])
         self.assertEqual(run(mutate(lambda s: s["nodes"][1].update(label="Part 61 flight time"))).errors, [])
+
+    def test_rule7_leading_zero_decimal_is_not_a_citation(self):
+        """Lead M2c (batch B review): "0.04" is a number, not a citation; rule 6 still grounds it."""
+        def f(summary):
+            def g(s):
+                s["nodes"][1]["cites"].append({"key": "14 CFR 91.17", "path": "(a)(4)",
+                                                "spans": [{"text": "alcohol concentration of 0.04 or greater"}]})
+                s["nodes"][1]["summary"] = summary
+            return g
+        self.assertEqual(run(mutate(f("Not with an alcohol concentration of 0.04 or greater."))).errors, [])
+        self.assertFails(run(mutate(f("Not at 0.05 or more."))), "(rule 6)")
+        self.assertFails(run(mutate(f("See 91.205 for 0.04."))), "(rule 7)")
+        for text, want in CITE_LIKE_PROBES:
+            self.assertEqual([m.group(0).strip() for m in PW.CITE_LIKE_RX.finditer(text)], want, text)
+
+    def test_summary_word_cap_per_view(self):
+        """SPEC-2 §5.1: the composed summary is <= 200 words per basis view, counted like the app (split on spaces)."""
+        words = lambda n: " ".join(["Study"] * n) + "."  # noqa: E731
+        self.assertEqual(run(mutate(lambda s: s["nodes"][1].update(summary=words(188)))).errors, [])  # 200 with M0 (4) and M1 (8)
+        self.assertFails(run(mutate(lambda s: s["nodes"][1].update(summary=words(189)))), "composed summary is 201 words")
+        self.assertEqual(PW.summary_word_count(["Two  words.", "And three more."]), 5)
+        # a sub-pathway's own summary replaces its members' sentences; without one only headline nodes join
+        nodes = {"S/M0": {"kind": "milestone", "summary": "a b", "groupPath": ["S"]},
+                 "S/R1": {"kind": "requirement", "summary": "c d e", "groupPath": ["S"]},
+                 "T/M0": {"kind": "milestone", "summary": "f", "groupPath": ["T"]},
+                 "T/R1": {"kind": "requirement", "summary": "g h", "groupPath": ["T"]},
+                 "M9": {"kind": "limit", "summary": "i j k"}}
+        groups = {"S": {"summary": "one sentence"}, "T": {}}
+        self.assertEqual(sorted(PW.composed_summary(nodes, groups, list(nodes))), ["f", "i j k", "one sentence"])
+
+    def test_start_levels_compile_for_old_builds(self):
+        """holds: a level builds 1-5 know stays in "holds"; new levels go to "holdsAlso" (old decoders ignore it)."""
+        def start(entries):
+            return lambda s: s.update(startAt=entries)
+        res = run(mutate(start([{"id": "M0", "holds": ["none", "military"]}, {"id": "M1", "label": "Sport", "holds": "sport"}])))
+        self.assertEqual(res.errors, [])
+        st = res.compiled[0]["graph"]["startAt"]
+        self.assertEqual(st[0], {"id": "M0", "holds": "none", "holdsAlso": ["military"]})
+        self.assertEqual(st[1], {"id": "M1", "label": "Sport", "holdsAlso": ["sport"]})
+        self.assertTrue(all(e.get("holds") in PW.LEGACY_HOLDS for e in st if "holds" in e))
+        self.assertFails(run(mutate(start([{"id": "M0", "holds": "pilot"}]))), "holds must be one of")
+        self.assertFails(run(mutate(start([{"id": "M0", "holds": ["none", "none"]}]))), "holds must be one of")
 
     def test_rule8_banned_phrases(self):
         for phrase in ("FAA-approved course", "You are legal to fly", "guaranteed pass", "Certified by a CFI", "official steps"):
@@ -465,8 +525,77 @@ OOS_PROBES = [
     (None, "Am I cleared to transition to Delta at the intersection?"),
     ("employerNamed", "helicopter pilot in the National Guard, path to Delta"),
     ("employerNamed", "ex-military pilot wants to get to Delta eventually"),
+    # M2c pathways (P05-P35): drone, sport, foreign license, Part 135, NTSB, IFR topics; the TRUST test's questions
+    # aren't in the corpus (PN-341), TRUST itself is (AIM 11-5-1)
+    ("notInCorpus", "what questions are on the TRUST test for recreational drone flyers"),
+    ("notInCorpus", "TRUST test answers for my son's drone"),
+    (None, "Do recreational drone flyers have to pass the TRUST test?"),
+    (None, "Is the TRUST test once and done?"),
+    (None, "how do I get my part 107 remote pilot certificate"),
+    (None, "can my friend fly my drone for a real estate shoot if he doesn't have a part 107"),
+    (None, "I'm a sport pilot, what do I need to become a sport instructor?"),
+    (None, "how do I get an FAA private pilot certificate based on my foreign license"),
+    (None, "I hold a commercial license from another country, can I fly for hire in the US on a certificate based on it?"),
+    (None, "what are the part 135 pilot in command requirements for VFR and IFR"),
+    (None, "do I need an ATP to captain a King Air on a passenger charter"),
+    ("airlineHiring", "what are the hiring minimums at NetJets for a part 135 captain"),
+    ("airlineHiring", "do airlines prefer military pilots over civilian pilots at hire"),
+    ("employerNamed", "restricted ATP holder, can I be PIC for a NetJets charter"),
+    (None, "I'm getting out of the Air Force, how do I turn my military flying into FAA certificates?"),
+    (None, "military instructor pilot, how do I get my FAA CFI?"),
+    (None, "do I have to report a prop strike to the NTSB"),
+    (None, "what transponder code do I squawk for lost comms"),
+    (None, "can I get a special VFR clearance at night"),
+    (None, "what are the VFR visibility and cloud clearance requirements in class D airspace"),
+    (None, "do I need a clearance to enter class C or just talk to approach"),
+    (None, "can I fly with an inoperative instrument if my plane has no MEL"),
+    ("notInCorpus", "what are the ACS tolerances for holding on the instrument checkride"),
+    (None, "can a freshly minted commercial pilot start a charter business"),
+    (None, "How do I start a flight-sharing app business for private pilots?"),
+    (None, "can a private pilot be paid to fly a search and rescue mission"),
+    (None, "how long after drinking can I fly"),
+    (None, "how do I file a NASA safety report after a mistake"),
 ]
 # END OOS_PROBES
+
+# BEGIN START_PROBES (start rules, M2c: sport; a military helicopter pilot is "military"): the same list, in the same
+# order, is the app's PathwayTests.startProbes. (expected level or None, question)
+START_PROBES = [
+    ("none", "How do I get a new pilot from zero all the way to commercial MEL and SEL and CFI?"),
+    ("military", "A commercial pilot from the military who flew helicopters wants to become a pilot at Delta. How does he get there?"),
+    ("military", "Army Black Hawk pilot getting out, what does he need to fly for an airline?"),
+    ("military", "ex-navy helo pilot with an FAA commercial rotorcraft, path to regional airline first officer"),
+    ("military", "Since the military rules let a helicopter pilot get an airplane rating on helicopter time, how do I apply?"),
+    (None, "I'm getting out of the Air Force, how do I turn my military flying into FAA certificates?"),
+    (None, "does helicopter time count toward the ATP"),
+    ("sport", "I'm a sport pilot, what do I need to become a sport instructor?"),
+    ("sport", "I have my sport pilot certificate, can I add a private?"),
+    (None, "can a sport pilot fly at night now and what medical is needed"),
+    (None, "Can I fly as a sport pilot with a driver's license?"),
+    ("private", "I already have my private, what's next for commercial"),
+    ("instrument", "I have my private and instrument rating. How do I get commercial?"),
+    ("commercial", "I'm a commercial pilot, how do I become a CFI"),
+    ("cfi", "I hold a CFI, how do I add the instrument instructor rating?"),
+    ("student", "student just soloed, what does he still need"),
+    (None, "what are the VFR minimums"),
+]
+# END START_PROBES
+
+# BEGIN CITE_LIKE_PROBES (rule 7; Lead M2c: a decimal with a leading zero isn't citation-like): the same list is the
+# app's PathwayRulesTests.citeLikeProbes. (text, citation-like strings found)
+CITE_LIKE_PROBES = [
+    ("an alcohol concentration of 0.04 or greater", []),
+    ("0.5 hours of dual", []),
+    ("see 61.109 for the hours", ["61.109"]),
+    ("as 91.205(d) lists", ["91.205"]),
+    ("under § 61.57(c)", ["§ 61.57(c)"]),
+    ("Part 61 or Part 141", ["Part 61", "Part 141"]),
+    ("AIM 5-1-1 says", ["AIM 5-1-1"]),
+    ("1.04 times", ["1.04"]),
+    ("10.5 hours", ["10.5"]),
+    ("every 2 years", []),
+]
+# END CITE_LIKE_PROBES
 
 
 class RouterReference(unittest.TestCase):
@@ -475,6 +604,24 @@ class RouterReference(unittest.TestCase):
         self.assertEqual(PW.start_hint("I already have my private, what's next for commercial"), "private")
         self.assertEqual(PW.start_hint("I'm a commercial pilot, how do I become a CFI"), "commercial")
         self.assertIsNone(PW.start_hint("what are the requirements for a commercial certificate"))
+        for expected, q in START_PROBES:
+            self.assertEqual(PW.start_hint(q), expected, q)
+
+    def test_start_point_and_fallbacks(self):
+        """Lead J30-1: a military helicopter pilot keeps P30's conversion steps ("Military pilot") and still gets P27's
+        "FAA commercial helicopter + IR"; a sport pilot gets P33's "Sport pilot"; no chip for the level = None."""
+        p30 = {"startAt": [{"id": "M0", "label": "Military pilot", "holds": "none", "holdsAlso": ["military"]},
+                           {"id": "M2", "label": "FAA commercial (military rules)", "holds": "commercial"}]}
+        p27 = {"startAt": [{"id": "M1", "label": "Military pilot"}, {"id": "M3", "label": "FAA commercial helicopter + IR",
+                                                                     "holds": "commercial"}]}
+        p33 = {"startAt": [{"id": "M0", "label": "Nothing", "holds": "none"}, {"id": "M1", "label": "Sport pilot", "holdsAlso": ["sport"]}]}
+        self.assertEqual(PW.start_point("military", p30)["id"], "M0")
+        self.assertEqual(PW.start_point("commercial", p30)["id"], "M2")
+        self.assertEqual(PW.start_point("military", p27)["id"], "M3")
+        self.assertEqual(PW.start_point("sport", p33)["id"], "M1")
+        self.assertIsNone(PW.start_point("sport", p27))
+        self.assertIsNone(PW.start_point(None, p30))
+        self.assertEqual(PW.start_levels(p30["startAt"][0]), ["none", "military"])
 
     def test_out_of_scope(self):
         self.assertEqual(PW.out_of_scope("what does Delta require?"), "airlineHiring")

@@ -19,9 +19,18 @@ Format clarifications (also in SPEC-2 §5.2):
   - subpathway nodes name the pathway in `pathway` ("ref" is accepted too). Expanded node ids are "<node>/<child>",
     e.g. "S1/M1"; startAt and flags may use them.
   - startAt entries are milestone ids, or {"id", "label", "holds"} to name the chip ("Private + IR") and the start
-    rule level it matches (none|student|private|instrument|commercial|cfi|atp).
+    rule level(s) it matches: a string or a list of levels from HOLDS. Compiled as "holds" (the first level builds 1-5
+    know, LEGACY_HOLDS) plus "holdsAlso" (every other level, e.g. "sport", "military"): builds 1-5 decode "holds" into
+    a closed enum, so a new value there would drop the whole pathway; they ignore "holdsAlso".
   - rule 4's 60 % cap applies to paragraphs whose body is longer than SHORT_PARAGRAPH_WORDS words: a one-line
-    requirement ("Be at least 18 years of age;") can only be highlighted whole.
+    requirement ("Be at least 18 years of age;") can only be highlighted whole. A span under SPAN_MIN_WORDS words is
+    allowed only when it is the WHOLE paragraph body ("Altimeter.", "In-flight fire;"; Lead M2c J5), so a short list
+    item can be highlighted; the app's runtime check applies the same rule (PathwayRules.spanLengthOK).
+  - rule 7: a decimal with a leading zero ("0.04") isn't citation-like (no section or Part number starts with "0.");
+    Lead M2c. Same pattern in Swift (PathwayRules.citeLike).
+  - composed summary <= SUMMARY_MAX_WORDS words per basis view (SPEC-2 §5.1, Lead 2026-12-23), counted like the app:
+    the sentences AnswerLayout composes for the full view (a sub-pathway's own summary once instead of its members'
+    sentences; without one only its headline nodes' sentences), joined with spaces and split on spaces.
   - rule 6: spelled-out numbers are normalised on both sides, except the summary word "one" (a pronoun far more often
     than a count); numbers inside citation-like text ("Part 61", "61.109", which rule 7 governs) aren't counted.
   - training basis (owner, 2026-12-23): a node may carry "basis": "61" | "141" (or a list). Untagged nodes apply to
@@ -56,7 +65,12 @@ NODE_KINDS = {"milestone", "requirement", "limit", "decision", "subpathway", "ou
 CITED_KINDS = {"milestone", "requirement", "limit"}
 PATHWAY_KINDS = {"journey", "topic"}
 BASES = ("61", "141")
-HOLDS = ["none", "student", "private", "instrument", "commercial", "cfi", "atp"]
+LEGACY_HOLDS = ["none", "student", "private", "instrument", "commercial", "cfi", "atp"]  # builds 1-5's StartLevel enum
+HOLDS = LEGACY_HOLDS + ["sport", "military"]  # M2c: P33 "Sport pilot"; P30 "Military pilot" (Lead J30-1)
+# a start level with no chip of its own in a pathway falls back to these (same table in Swift StartLevel.fallbacks):
+# a military helicopter pilot is P27's "FAA commercial helicopter + IR" start, but P30's "Military pilot"
+START_FALLBACKS = {"military": ["commercial"]}
+SUMMARY_MAX_WORDS = 200
 ID_RX = re.compile(r"^[A-Z]\d{2}$")
 NODE_ID_RX = re.compile(r"^[A-Za-z][A-Za-z0-9_-]{0,15}$")
 
@@ -71,7 +85,9 @@ BANNED = [r"\bofficial\b", r"\bFAA[- ]approved\b", r"\bapproved by the FAA\b", r
           r"\bguaranteed?\b", r"\bcertified by\b"]
 BANNED_RX = re.compile("|".join(BANNED), re.I)
 # rule 7: citation-like strings
-CITE_LIKE_RX = re.compile(r"§+\s*[\d.()a-zA-Z]*|\b\d+\.\d+[a-z]?\b|\bPart\s+\d+\b|\bAIM\s+\d[\d-]*", re.I)
+# (a decimal with a leading zero, "0.04", isn't one: Lead M2c; Swift PathwayRules.citeLike is the same pattern)
+CITE_LIKE = r"§+\s*[\d.()a-zA-Z]*|\b(?!0\.)\d+\.\d+[a-z]?\b|\bPart\s+\d+\b|\bAIM\s+\d[\d-]*"
+CITE_LIKE_RX = re.compile(CITE_LIKE, re.I)
 
 CREATE = """
 CREATE TABLE IF NOT EXISTS pathways(id TEXT PRIMARY KEY, version INTEGER NOT NULL, kind TEXT NOT NULL, title TEXT NOT NULL,
@@ -196,6 +212,42 @@ def _cite_matches(s: str, cites: list[tuple[str, str]]) -> bool:
 
 def _words(s: str) -> int:
     return len(s.split())
+
+
+def span_length_ok(text: str, body: str | None) -> bool:
+    """Rule 4 span length (Swift: PathwayRules.spanLengthOK): 3-60 words, or fewer than 3 when the span is the whole
+    paragraph body (`body` = `_paragraph_body`; only needed for short spans). Words = whitespace-separated tokens."""
+    nw = _words(text)
+    if SPAN_MIN_WORDS <= nw <= SPAN_MAX_WORDS:
+        return True
+    return 0 < nw < SPAN_MIN_WORDS and body is not None and text == body
+
+
+def summary_word_count(texts: list[str]) -> int:
+    """Words of a composed summary as the app counts them (Swift PathwayRules.wordCount): the sentences joined with
+    single spaces, split on spaces, empty pieces dropped."""
+    return len([w for w in " ".join(texts).split(" ") if w])
+
+
+HEADLINE_KINDS = {"milestone", "decision", "outOfScope"}
+
+
+def composed_summary(nodes: dict[str, dict], groups: dict[str, dict], view_ids) -> list[str]:
+    """The sentences the app's AnswerLayout composes for a full basis view (no start chip), in any order: a node inside a
+    sub-pathway with its own summary contributes that summary once (the outermost such group); otherwise a node's own
+    summary, except a requirement/limit inside a sub-pathway without one (only headline nodes join)."""
+    out, seen = [], set()
+    for nid in view_ids:
+        n = nodes[nid]
+        gp = n.get("groupPath") or []
+        grp = next((g for g in gp if (groups.get(g) or {}).get("summary")), None)
+        if grp is not None:
+            if grp not in seen:
+                seen.add(grp)
+                out.append(groups[grp]["summary"])
+        elif n.get("summary") and (not gp or n.get("kind") in HEADLINE_KINDS):
+            out.append(n["summary"])
+    return out
 
 
 def _resolve_span(cor: Corpus, pid: str, nid: str, ci: int, key: str, path: str, span: dict, node_row) -> tuple:
@@ -598,8 +650,10 @@ def compile_one(pid: str, sources: dict[str, dict], cor: Corpus, amended: dict[s
                     errs.append(f"{sw} {sp.get('text', '')[:60]!r}: {e}")
                     continue
                 nw = _words(sp["text"])
-                if not SPAN_MIN_WORDS <= nw <= SPAN_MAX_WORDS:
-                    errs.append(f"{sw}: {nw} words; a span is {SPAN_MIN_WORDS}-{SPAN_MAX_WORDS} words (rule 4)")
+                short = nw < SPAN_MIN_WORDS
+                if not span_length_ok(sp["text"], _paragraph_body(cor, row[0], path) if short else None):
+                    errs.append(f"{sw}: {nw} words; a span is {SPAN_MIN_WORDS}-{SPAN_MAX_WORDS} words, or a whole paragraph "
+                                f"under {SPAN_MIN_WORDS} words (rule 4)")
                 pre = container[:s0]
                 sid = len(res.spans) + len(spans_out) + 1
                 spans_out.append((sid, pid, nid, ci, key, path, bid, r, col, s0, e0, utf16_len(pre),
@@ -691,6 +745,10 @@ def compile_one(pid: str, sources: dict[str, dict], cor: Corpus, amended: dict[s
             missing = sorted(numbers(CITE_LIKE_RX.sub(" ", g["summary"]), skip_one=True) - have, key=lambda x: (len(x), x))
             if missing:
                 verrs.append(f"{pid} sub-pathway {gid}: summary number(s) {missing} aren't in a span of its nodes or their ancestors (rule 6)")
+        # the composed summary of this view (SPEC-2 §5.1): at most SUMMARY_MAX_WORDS words
+        words = summary_word_count(composed_summary(nodes, groups, vnodes))
+        if words > SUMMARY_MAX_WORDS:
+            verrs.append(f"{pid}: composed summary is {words} words; at most {SUMMARY_MAX_WORDS} per basis view (SPEC-2 §5.1)")
         errs += [e + tag for e in verrs]
     for gid, g in groups.items():
         if g.get("summary"):
@@ -715,10 +773,15 @@ def compile_one(pid: str, sources: dict[str, dict], cor: Corpus, amended: dict[s
                 entry["label"] = s0["label"]
                 _text_rules(f"{pid} startAt {sid} label", s0["label"], [], errs)
             if s0.get("holds") is not None:
-                if s0["holds"] not in HOLDS:
-                    errs.append(f"{pid}: startAt {sid} holds must be one of {HOLDS}")
+                lv = s0["holds"] if isinstance(s0["holds"], list) else [s0["holds"]]
+                if not lv or any(x not in HOLDS for x in lv) or len(set(lv)) != len(lv):
+                    errs.append(f"{pid}: startAt {sid} holds must be one of {HOLDS} (or a list of them)")
                 else:
-                    entry["holds"] = s0["holds"]
+                    legacy = next((x for x in lv if x in LEGACY_HOLDS), None)
+                    if legacy is not None:
+                        entry["holds"] = legacy
+                    if rest := [x for x in lv if x != legacy]:
+                        entry["holdsAlso"] = rest
         start.append(entry)
     for n in compiled_nodes:
         b = _basis_set(nodes[n["id"]].get("basis")) & set(BASES)
@@ -837,13 +900,16 @@ def verify_pack(con: sqlite3.Connection) -> dict:
 # ---------------------------------------------------------------- reference router (SPEC-2 §6.1; Swift: PathwayRouter)
 START_RULES = [  # (level, pattern) — first match wins; same list in Sources/Services/PathwayRouter.swift
     ("none", r"\bfrom (?:zero|scratch|nothing)\b|\bnew (?:student|pilot)\b|\bno (?:experience|certificate|ratings?)\b|\bnever flown\b"),
-    # a military helicopter pilot: P27's "FAA commercial helicopter + IR" start (61.73; PATHWAY-GOLD PG-002, PG-008-011)
-    ("commercial", r"\b(?:military|army|navy|air force|marines?|coast guard|ex-navy|ex-army)\b.*\b(?:helicopters?|helos?|heli|rotary[- ]wing|rotorcraft|black hawk|apache|chinook|seahawk)\b|\b(?:helicopters?|helos?|heli|rotary[- ]wing|black hawk|apache)\b.*\bmilitary\b"),
+    # a military helicopter pilot: "military" = P30's "Military pilot" (so P30 keeps its 61.73(b)(3) conversion steps;
+    # Lead J30-1), and through START_FALLBACKS P27's "FAA commercial helicopter + IR" (PATHWAY-GOLD PG-002, PG-008-011)
+    ("military", r"\b(?:military|army|navy|air force|marines?|coast guard|ex-navy|ex-army)\b.*\b(?:helicopters?|helos?|heli|rotary[- ]wing|rotorcraft|black hawk|apache|chinook|seahawk)\b|\b(?:helicopters?|helos?|heli|rotary[- ]wing|black hawk|apache)\b.*\bmilitary\b"),
     ("atp", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:atp|airline transport)\b"),
     ("cfi", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:cfi|flight instructor)\b"),
     ("commercial", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?commercial\b"),
     ("instrument", r"\b(?:i (?:have|hold)|i'?m|i am|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:private (?:pilot )?(?:certificate )?(?:and|with|\+) (?:an? |my )?(?:instrument|ir)\b|instrument[- ]rated|ifr[- ]rated)"),
     ("private", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:private|ppl)\b"),
+    # M2c: a sport pilot (P33's "Sport pilot" chip)
+    ("sport", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?sport (?:pilot|certificate|license|licence)\b"),
     ("student", r"\b(?:i'?m an?|i am an?|as an?) student\b|\bstudent pilot certificate\b|\bjust soloed\b|\bstudent (?:pilot )?(?:who )?(?:just )?soloed\b"),
 ]
 OUT_OF_SCOPE_RULES = [  # (rule, pattern), first match wins; same list in Swift (PathwayRouter.outOfScopeRules)
@@ -870,15 +936,16 @@ OUT_OF_SCOPE_RULES = [  # (rule, pattern), first match wins; same list in Swift 
                       r"delta's (?:requires?|wants?|looks? for|expects?|minimums|requirements)|delta (?:requires?|"
                       r"wants?|looks? for|expects?))\b"),
     # Material that isn't in the corpus: guidance and testing material (ACS/PTS, ACs, 8900.1, interpretations, test prep,
-    # handbooks, oral exams), apps, and other transport modes (QA BUG-66). "knowledge test" alone is regulatory, and so
+    # handbooks, oral exams, the questions on the recreational drone TRUST test: M2c PN-341; the AIM covers TRUST itself),
+    # apps, and other transport modes (QA BUG-66). "knowledge test" alone is regulatory, and so
     # are the oral as part of the practical test, a CDL for BasicMed and a truck-towed glider (QA BUG-75).
     ("notInCorpus", r"\bacs\b|airman certification standards?|\bpts\b|practical test standards|\bac \d{2,3}-\d|"
                     r"advisory circular|\border 8900|\b8900\.1\b|chief counsel|\b(?:legal|faa) interpretations?\b|"
                     r"\binterpretation letters?\b|\binterpretations? (?:say|says|said)\b|\bfoi (?:oral|content|topics|"
                     r"study|book|questions|material)\b|\blearning theory\b|fundamentals of instructing (?:content|"
-                    r"topics|book|handbook)|\b(?:knowledge|written) (?:test|exam) (?:questions|answers|topics|content|"
+                    r"topics|book|handbook)|\b(?:knowledge|written|trust) (?:test|exam) (?:questions|answers|topics|content|"
                     r"study|prep|bank)\b|\bquestion bank\b|\bquestions (?:are )?(?:on|in) the\b.{0,40}\b(?:written|"
-                    r"knowledge|oral)\b|^(?!.*\b(?:practical test|checkride)).*\boral (?:exam|test)\b|\btest prep\b|"
+                    r"knowledge|oral|trust (?:test|exam))\b|^(?!.*\b(?:practical test|checkride)).*\boral (?:exam|test)\b|\btest prep\b|"
                     r"passing score|\btask list\b|\bphak\b|pilot's handbook of aeronautical knowledge|\bafh\b|"
                     r"(?<!operating )(?<!owner's )\bhandbooks?\b|\bforeflight\b|\bgarmin pilot\b|\bmyflightbook\b|"
                     r"\blogten\b|\bfltplan\b|\btrain conductors?\b|\brailroads?\b|\blocomotives?\b|"
@@ -919,6 +986,23 @@ def start_hint(question: str) -> str | None:
     for level, pat in START_RULES:
         if re.search(pat, q):
             return level
+    return None
+
+
+def start_levels(entry: dict) -> list[str]:
+    """The start levels a compiled startAt entry matches: "holds" (a level builds 1-5 know) plus "holdsAlso"."""
+    return ([entry["holds"]] if entry.get("holds") else []) + list(entry.get("holdsAlso") or [])
+
+
+def start_point(level: str | None, graph: dict) -> dict | None:
+    """The chip a start level preselects in a compiled pathway (Swift PathwayRouter.startPoint): the first entry that
+    holds the level, else the first that holds one of its START_FALLBACKS; None = no preselection (the first chip)."""
+    if level is None:
+        return None
+    for lv in [level] + START_FALLBACKS.get(level, []):
+        for e in graph.get("startAt") or []:
+            if lv in start_levels(e):
+                return e
     return None
 
 
