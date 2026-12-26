@@ -471,12 +471,12 @@
     {
       "node": "D2",
       "kind": "interpretation",
-      "note": "The text doesn't say plainly whether renewing a certificate issued before December 1, 2024 produces a new certificate without an expiration date: one paragraph covers certificates issued on or after that date, the other counts expiry from renewal. Ask an examiner or FSDO."
+      "note": "The text doesn't say plainly whether renewing a certificate issued before December 1, 2024 produces a new certificate without an expiration date: one paragraph covers certificates issued on or after that date, the other counts expiry from renewal."
     },
     {
       "node": "L1",
       "kind": "interpretation",
-      "note": "Civilian and military personnel serving outside the United States in support of U.S. Armed Forces operations have separate relief (expired-document provisions). Ask an examiner or FSDO."
+      "note": "Civilian and military personnel serving outside the United States in support of U.S. Armed Forces operations have separate relief (expired-document provisions)."
     },
     {
       "node": "R1",

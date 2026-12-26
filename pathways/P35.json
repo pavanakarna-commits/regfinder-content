@@ -515,12 +515,12 @@
     {
       "node": "G13",
       "kind": "interpretation",
-      "note": "For the ATP and for military pilots qualifying for a commercial certificate, the definition is a flight more than 50 nm straight-line from the departure point and doesn't mention a landing; rotorcraft and sport pilot experience use 25 nm. Ask an examiner or FSDO."
+      "note": "For the ATP and for military pilots qualifying for a commercial certificate, the definition is a flight more than 50 nm straight-line from the departure point and doesn't mention a landing; rotorcraft and sport pilot experience use 25 nm."
     },
     {
       "node": "G8",
       "kind": "interpretation",
-      "note": "A safety pilot required by the operating rules for simulated instrument flight is a required pilot crewmember, so FAA legal interpretations let a rated safety pilot log SIC time, or PIC time when acting as PIC. Ask an examiner or FSDO."
+      "note": "A safety pilot required by the operating rules for simulated instrument flight is a required pilot crewmember, so FAA legal interpretations let a rated safety pilot log SIC time, or PIC time when acting as PIC."
     },
     {
       "node": "G0",

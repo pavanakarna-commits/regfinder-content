@@ -294,12 +294,12 @@
     {
       "node": "P0",
       "kind": "interpretation",
-      "note": "FAA legal interpretations read compensation broadly: logged flight time, free aircraft use or reimbursed expenses can count. Ask an examiner or FSDO before accepting anything for a flight."
+      "note": "FAA legal interpretations read compensation broadly: logged flight time, free aircraft use or reimbursed expenses can count. Check before accepting anything for a flight."
     },
     {
       "node": "P2",
       "kind": "interpretation",
-      "note": "FAA legal interpretations add that the pilot must share a common purpose with the passengers (a reason to go there anyway) and must not hold out to the public. Ask an examiner or FSDO."
+      "note": "FAA legal interpretations add that the pilot must share a common purpose with the passengers (a reason to go there anyway) and must not hold out to the public."
     },
     {
       "node": "P8",

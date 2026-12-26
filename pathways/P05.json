@@ -665,27 +665,27 @@
     {
       "node": "M0",
       "kind": "interpretation",
-      "note": "This assumes an airplane flight instructor certificate. If your first instructor rating is in another category, the airplane spin training endorsement and the airplane knowledge areas also apply. Ask an examiner or FSDO."
+      "note": "This assumes an airplane flight instructor certificate. If your first instructor rating is in another category, the airplane spin training endorsement and the airplane knowledge areas also apply."
     },
     {
       "node": "B1",
       "kind": "interpretation",
-      "note": "The instructor knowledge areas are set per aircraft category, so a CFI who passed the airplane instructor knowledge test is not normally retested for a multiengine class rating. Ask an examiner or FSDO."
+      "note": "The instructor knowledge areas are set per aircraft category, so a CFI who passed the airplane instructor knowledge test is not normally retested for a multiengine class rating."
     },
     {
       "node": "A5",
       "kind": "interpretation",
-      "note": "The text doesn't say which category and class the 15 hours must be in for an instrument instructor rating, which has no class of its own. Ask an examiner or FSDO."
+      "note": "The text doesn't say which category and class the 15 hours must be in for an instrument instructor rating, which has no class of its own."
     },
     {
       "node": "M2",
       "kind": "interpretation",
-      "note": "A multiengine class rating limited to VFR may not give instrument privileges appropriate to a multiengine instructor rating. Ask an examiner or FSDO."
+      "note": "A multiengine class rating limited to VFR may not give instrument privileges appropriate to a multiengine instructor rating."
     },
     {
       "node": "A6",
       "kind": "interpretation",
-      "note": "At least a third-class medical (or BasicMed) is needed for a flight instructor practical test in an aircraft; the text doesn't say plainly whether that covers an additional instructor rating. Ask the examiner."
+      "note": "At least a third-class medical (or BasicMed) is needed for a flight instructor practical test in an aircraft; the text doesn't say plainly whether that covers an additional instructor rating."
     }
   ],
   "authoring": {

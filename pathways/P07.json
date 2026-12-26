@@ -466,7 +466,7 @@
     {
       "node": "I1",
       "kind": "interpretation",
-      "note": "Whether giving an IPC needs an instrument instructor rating isn't settled by the rule text. FAA guidance (AC 61-98E) says the instructor must hold an instrument rating on both the pilot and flight instructor certificates for the category and class used. Ask an examiner or FSDO."
+      "note": "Whether giving an IPC needs an instrument instructor rating isn't settled by the rule text. FAA guidance (AC 61-98E) says the instructor must hold an instrument rating on both the pilot and flight instructor certificates for the category and class used."
     },
     {
       "node": "F4",
@@ -481,7 +481,7 @@
     {
       "node": "LP",
       "kind": "interpretation",
-      "note": "BasicMed holders may use the BasicMed exception when acting as pilot in command. A pilot whose flight review has lapsed may not act as pilot in command, so on that review the instructor normally does. Ask an examiner or FSDO."
+      "note": "BasicMed holders may use the BasicMed exception when acting as pilot in command. A pilot whose flight review has lapsed may not act as pilot in command, so on that review the instructor normally does."
     }
   ],
   "authoring": {

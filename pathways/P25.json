@@ -227,12 +227,12 @@
     {
       "node": "K3",
       "kind": "interpretation",
-      "note": "Whether a job needs an operator certificate depends on the facts, such as who has operational control, whether persons or property are carried for compensation, and holding out to the public (FAA guidance, AC 120-12A). Private carriage for compensation can still need one. Ask an FSDO."
+      "note": "Whether a job needs an operator certificate depends on the facts, such as who has operational control, whether persons or property are carried for compensation, and holding out to the public (FAA guidance, AC 120-12A). Private carriage for compensation can still need one."
     },
     {
       "node": "K4",
       "kind": "interpretation",
-      "note": "Commercial air tours within 25 statute miles of the departure airport also need a Letter of Authorization, and drug and alcohol testing rules may apply. Ask an FSDO."
+      "note": "Commercial air tours within 25 statute miles of the departure airport also need a Letter of Authorization, and drug and alcohol testing rules may apply."
     },
     {
       "node": "K2",
