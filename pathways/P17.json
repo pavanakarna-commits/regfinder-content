@@ -1,6 +1,6 @@
 {
   "id": "P17",
-  "version": 1,
+  "version": 2,
   "kind": "topic",
   "title": "Accident or incident: what to report to the NTSB",
   "questions": [
@@ -52,7 +52,7 @@
       "id": "K2",
       "kind": "requirement",
       "label": "An accident: death, serious injury or substantial damage",
-      "summary": "An accident: between boarding for flight and disembarking, someone dies or is seriously injured (for example hospitalized over 48 hours within 7 days, or a broken bone), or the aircraft is substantially damaged.",
+      "summary": "An accident: between boarding for flight and disembarking, someone dies or is seriously injured (for example hospitalized over 48 hours within 7 days, or a fracture other than a simple one of a finger, toe or nose), or the aircraft is substantially damaged.",
       "cites": [
         {
           "key": "49 CFR 830.5",
@@ -102,7 +102,7 @@
       "id": "K4",
       "kind": "requirement",
       "label": "A listed serious incident",
-      "summary": "Listed serious incidents include a flight control failure, a required crewmember unable to perform duties, in-flight fire, collision in flight, damage to other property over $25,000, a released propeller blade, helicopter rotor blade damage needing major repair, and the other events listed.",
+      "summary": "Listed serious incidents include a flight control failure, a required crewmember unable to perform duties through injury or illness, in-flight fire, collision in flight, damage to other property over $25,000, a propeller blade released other than solely by ground contact, helicopter rotor blade damage needing major repair, and the other events listed.",
       "cites": [
         {
           "key": "49 CFR 830.5",
@@ -127,7 +127,7 @@
           "path": "(a)(2)",
           "spans": [
             {
-              "text": "Inability of any required flight crewmember to perform normal flight duties"
+              "text": "Inability of any required flight crewmember to perform normal flight duties as a result of injury or illness;"
             }
           ]
         },
@@ -154,7 +154,7 @@
           "path": "(a)(8)",
           "spans": [
             {
-              "text": "Release of all or a portion of a propeller blade from an aircraft"
+              "text": "Release of all or a portion of a propeller blade from an aircraft, excluding release caused solely by ground contact;"
             }
           ]
         },
@@ -163,7 +163,7 @@
           "path": "(a)(11)",
           "spans": [
             {
-              "text": "Damage to helicopter tail or main rotor blades, including ground damage"
+              "text": "Damage to helicopter tail or main rotor blades, including ground damage, that requires major repair or replacement of the blade(s);"
             }
           ]
         }
@@ -332,7 +332,8 @@
     "by": "studio (Claude, product-manager agent)",
     "at": "2026-12-26",
     "packVersion": 18,
-    "sourceEdition": "eCFR Title 49, up to date as of 12/22/2026"
+    "sourceEdition": "eCFR Title 49, up to date as of 12/22/2026",
+    "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchB.md)"
   },
   "check": {
     "by": "qa-engineer agent",
