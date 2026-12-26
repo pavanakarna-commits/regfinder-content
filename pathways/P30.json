@@ -211,7 +211,7 @@
     {
       "id": "L1",
       "kind": "limit",
-      "label": "Flying for pay: second-class medical",
+      "label": "Flying for pay: at least a second-class medical",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -299,7 +299,7 @@
       "id": "M4",
       "kind": "milestone",
       "label": "Flight instructor on military instructor status",
-      "summary": "Military instructor pilots and pilot examiners who hold a commercial (or ATP) and an instrument rating for that category can get a flight instructor certificate.",
+      "summary": "Current or former military instructor pilots and pilot examiners who hold a commercial (or ATP) and an instrument rating for that category can get a flight instructor certificate.",
       "cites": [
         {
           "key": "14 CFR 61.73",
@@ -337,7 +337,7 @@
       "id": "R5",
       "kind": "requirement",
       "label": "Instructor knowledge test within 24 months",
-      "summary": "Pass the instructor knowledge test within the 24 calendar months before the month you apply; if you already hold a flight instructor certificate, that suffices.",
+      "summary": "Pass a knowledge test on the instructor knowledge areas within the 24 calendar months before the month you apply; if you already hold a flight instructor certificate, that suffices.",
       "cites": [
         {
           "key": "14 CFR 61.73",

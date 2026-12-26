@@ -253,7 +253,7 @@
       "id": "L4",
       "kind": "limit",
       "label": "Flying: FAA medical or the license country's, carried",
-      "summary": "When you fly on it, carry either an FAA medical certificate or the medical certificate from the country that issued your foreign license.",
+      "summary": "When you fly on it, carry an FAA medical certificate or the medical certificate from the country that issued your foreign license, unless another listed exception applies.",
       "cites": [
         {
           "key": "14 CFR 61.3",
