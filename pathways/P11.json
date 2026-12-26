@@ -100,7 +100,7 @@
       "id": "P3",
       "kind": "limit",
       "label": "Charitable, nonprofit or community event flights",
-      "summary": "When the sponsor and pilot meet that rule.",
+      "summary": "When the sponsor and pilot meet that rule; a private pilot needs at least 500 hours of flight time.",
       "cites": [
         {
           "key": "14 CFR 61.113",
@@ -108,6 +108,15 @@
           "spans": [
             {
               "text": "charitable, nonprofit, or community event flight described in § 91.146"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.146",
+          "path": "(b)(9)",
+          "spans": [
+            {
+              "text": "A private pilot acting as pilot in command has at least 500 hours of flight time"
             }
           ]
         }
