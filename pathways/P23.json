@@ -16,7 +16,21 @@
     "dual VOR check 4 degrees",
     "do I need DME above FL240",
     "IFR equipment and inspections for the instrument checkride",
-    "24 month altimeter and transponder inspection"
+    "GRABCARD IFR equipment",
+    "VOR check every 30 days for IFR",
+    "VOT check tolerance plus or minus 4 degrees",
+    "airborne VOR check plus or minus 6 degrees",
+    "do I need a VOR check if I'm flying IFR with GPS only",
+    "IFR in class E, pitot static and altimeter check within 24 months",
+    "lost my VOR receiver in IMC, do I report it to ATC",
+    "IFR equipment 91.205(d)",
+    "is a slip skid indicator required for IFR",
+    "do I need a clock with a sweep second hand for IFR",
+    "is a generator or alternator required for IFR",
+    "altimeter check, what altitude does it certify the airplane to",
+    "flying IFR with an expired pitot static check",
+    "instrument student: what do I check in the airplane before filing IFR",
+    "third attitude indicator instead of a turn coordinator for IFR"
   ],
   "startAt": [],
   "nodes": [
