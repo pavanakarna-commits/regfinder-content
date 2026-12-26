@@ -1,6 +1,6 @@
 {
   "id": "P14",
-  "version": 1,
+  "version": 2,
   "kind": "topic",
   "title": "VFR weather minimums and airspace entry",
   "questions": [
@@ -41,7 +41,6 @@
       "id": "WA",
       "kind": "requirement",
       "label": "Class A: IFR only",
-      "summary": "Class A: IFR only, unless ATC authorizes otherwise.",
       "cites": [
         {
           "key": "14 CFR 91.135",
@@ -355,7 +354,7 @@
     {
       "id": "WX1",
       "kind": "requirement",
-      "label": "Class G night pattern exception: 1 mile, clear of clouds",
+      "label": "Class G night pattern within 1/2 mi of runway: 1 mi, clear",
       "cites": [
         {
           "key": "14 CFR 91.155",
@@ -514,7 +513,7 @@
       "id": "NE",
       "kind": "decision",
       "label": "Entering the airspace: what each class requires",
-      "summary": "To enter, Class A needs IFR and a clearance, Class B a clearance, and Class C and D two-way radio contact first.",
+      "summary": "To enter, Class A needs IFR and a clearance; Class B a clearance and a private certificate or the required endorsements; Class C and D two-way radio contact first.",
       "anyOf": [
         "NA",
         "NB",
@@ -697,7 +696,7 @@
     {
       "node": "WX3",
       "kind": "interpretation",
-      "note": "Special VFR isn't available to airplanes at the airports listed in appendix D, section 3 of Part 91, and at night the pilot must meet the instrument rating and recency rules. Ask an examiner or FSDO for a specific case."
+      "note": "Special VFR isn't available to fixed-wing aircraft at the airports listed in appendix D, section 3 of Part 91, and at night the pilot must meet the instrument rating and recency rules. Ask an examiner or FSDO for a specific case."
     },
     {
       "node": "W",
@@ -709,7 +708,8 @@
     "by": "studio (Claude, product-manager agent)",
     "at": "2026-12-26",
     "packVersion": 18,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
+    "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchB.md)"
   },
   "check": {
     "by": "qa-engineer agent",
