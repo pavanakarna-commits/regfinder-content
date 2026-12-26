@@ -1,0 +1,429 @@
+{
+  "id": "P08",
+  "version": 1,
+  "kind": "topic",
+  "title": "Complex, high-performance, high-altitude and tailwheel endorsements",
+  "questions": [
+    "what endorsements do I need to fly a complex airplane",
+    "high performance endorsement requirements",
+    "what's required for a tailwheel endorsement",
+    "high altitude endorsement for pressurized aircraft",
+    "do I need a complex endorsement for a retractable gear airplane",
+    "is a 200 horsepower airplane high performance",
+    "what is a complex airplane under the regulations",
+    "can I get my complex and high performance endorsements on the same flight",
+    "does a twin with two 180 hp engines need a high performance endorsement",
+    "does the complex endorsement expire",
+    "what has to be covered in tailwheel training",
+    "I logged complex time before 1997, do I need the endorsement",
+    "endorsements needed for a pressurized airplane above 25,000 feet",
+    "additional training endorsements a CFI gives"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "R0",
+      "kind": "requirement",
+      "label": "First: rated for the aircraft",
+      "summary": "To act as PIC you need the aircraft's category and class ratings (and type, if required); the airplanes below add training and an endorsement.",
+      "cites": [
+        {
+          "key": "14 CFR 61.31",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "To serve as the pilot in command of an aircraft, a person must"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "Hold the appropriate category, class, and type rating (if a class or type rating is required) for the aircraft to be flown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "kind": "requirement",
+      "label": "Complex: training and a one-time endorsement",
+      "summary": "To act as PIC of a complex airplane: logged ground and flight training from an authorized instructor (in one, or a representative simulator or training device) and a one-time logbook endorsement of proficiency.",
+      "cites": [
+        {
+          "key": "14 CFR 61.31",
+          "path": "(e)(1)",
+          "spans": [
+            {
+              "text": "no person may act as pilot in command of a complex airplane"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(e)(1)(i)",
+          "spans": [
+            {
+              "text": "Received and logged ground and flight training from an authorized instructor in a complex airplane, or in a full flight simulator or flight training device"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(e)(1)(ii)",
+          "spans": [
+            {
+              "text": "Received a one-time endorsement in the pilot's logbook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "kind": "requirement",
+      "label": "What counts as a complex airplane",
+      "summary": "Complex means retractable landing gear, flaps and a controllable-pitch propeller (including engine control by a full authority digital engine control); for a seaplane, flaps and a controllable-pitch propeller.",
+      "cites": [
+        {
+          "key": "14 CFR 61.1",
+          "path": "(b)[Complex airplane]",
+          "spans": [
+            {
+              "text": "retractable landing gear, flaps, and a controllable pitch propeller"
+            },
+            {
+              "text": "full authority digital engine control",
+              "occurrence": 1
+            },
+            {
+              "text": "in the case of a seaplane, flaps and a controllable pitch propeller"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "kind": "requirement",
+      "label": "High-performance: training and a one-time endorsement",
+      "summary": "High-performance (an airplane with an engine of more than 200 horsepower): the same logged ground and flight training and a one-time endorsement.",
+      "cites": [
+        {
+          "key": "14 CFR 61.31",
+          "path": "(f)(1)",
+          "spans": [
+            {
+              "text": "a high-performance airplane (an airplane with an engine of more than 200 horsepower)"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(f)(1)(i)",
+          "spans": [
+            {
+              "text": "Received and logged ground and flight training from an authorized instructor in a high-performance airplane"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(f)(1)(ii)",
+          "spans": [
+            {
+              "text": "Received a one-time endorsement in the pilot's logbook"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X1",
+      "kind": "requirement",
+      "label": "Complex/high-performance: who is exempt",
+      "summary": "Not needed if you logged PIC time in that kind of airplane (or a representative device) before August 4, 1997, or completed approved training and an operator competency check in one, documented in your records.",
+      "cites": [
+        {
+          "key": "14 CFR 61.31",
+          "path": "(e)(2)(i)",
+          "spans": [
+            {
+              "text": "prior to August 4, 1997"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(f)(2)(i)",
+          "spans": [
+            {
+              "text": "prior to August 4, 1997"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(e)(2)(ii)",
+          "spans": [
+            {
+              "text": "satisfactorily completed a competency check under § 135.293"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "kind": "requirement",
+      "label": "Pressurized high-altitude: ground training",
+      "summary": "Pressurized aircraft with a service ceiling or maximum operating altitude, whichever is lower, above 25,000 feet MSL: logged ground training on high-altitude subjects such as hypoxia, with an endorsement.",
+      "cites": [
+        {
+          "key": "14 CFR 61.31",
+          "path": "(g)(1)",
+          "spans": [
+            {
+              "text": "a pressurized aircraft (an aircraft that has a service ceiling or maximum operating altitude, whichever is lower, above 25,000 feet MSL)"
+            },
+            {
+              "text": "received and logged ground training from an authorized instructor"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(g)(1)(iii)",
+          "spans": [
+            {
+              "text": "Effects, symptoms, and causes of hypoxia and any other high-altitude sickness"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "kind": "requirement",
+      "label": "Pressurized high-altitude: flight training",
+      "summary": "Plus logged training in a pressurized aircraft (or a representative device), including cruise above 25,000 feet MSL, simulated rapid decompression and emergency descent, with a proficiency endorsement.",
+      "cites": [
+        {
+          "key": "14 CFR 61.31",
+          "path": "(g)(2)",
+          "spans": [
+            {
+              "text": "received and logged training from an authorized instructor in a pressurized aircraft"
+            },
+            {
+              "text": "found the person proficient in the operation of a pressurized aircraft"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(g)(2)(ii)",
+          "spans": [
+            {
+              "text": "simulated rapid decompression without actually depressurizing the aircraft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "kind": "requirement",
+      "label": "Pressurized: who is exempt",
+      "summary": "Not needed with documented pressurized PIC time or a proficiency check before April 15, 1991, a U.S. military PIC check, or an operator PIC proficiency check by the FAA or an approved check airman.",
+      "cites": [
+        {
+          "key": "14 CFR 61.31",
+          "path": "(g)(3)(i)",
+          "spans": [
+            {
+              "text": "Serving as pilot in command before April 15, 1991;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(g)(3)(iii)",
+          "spans": [
+            {
+              "text": "Completing an official pilot-in-command check conducted by the military services of the United States"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(g)(3)(iv)",
+          "spans": [
+            {
+              "text": "Completing a pilot-in-command proficiency check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "kind": "requirement",
+      "label": "Tailwheel: training and an endorsement",
+      "summary": "Tailwheel: logged flight training including normal and crosswind takeoffs and landings, wheel landings (unless the manufacturer recommends against them) and go-arounds, and a proficiency endorsement.",
+      "cites": [
+        {
+          "key": "14 CFR 61.31",
+          "path": "(i)(1)",
+          "spans": [
+            {
+              "text": "received and logged flight training from an authorized instructor in a tailwheel airplane and received an endorsement"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(i)(1)(i)",
+          "spans": [
+            {
+              "text": "Normal and crosswind takeoffs and landings;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(i)(1)(ii)",
+          "spans": [
+            {
+              "text": "unless the manufacturer has recommended against such landings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "requirement",
+      "label": "Tailwheel: who is exempt",
+      "summary": "Not needed if you logged tailwheel PIC time before April 15, 1991.",
+      "cites": [
+        {
+          "key": "14 CFR 61.31",
+          "path": "(i)(2)",
+          "spans": [
+            {
+              "text": "logged pilot-in-command time in a tailwheel airplane before April 15, 1991"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E1",
+      "kind": "requirement",
+      "label": "Aircraft needing type-specific training",
+      "summary": "Aircraft the FAA has determined need type-specific training: logged training in that type (or a representative device) and a proficiency endorsement.",
+      "cites": [
+        {
+          "key": "14 CFR 61.31",
+          "path": "(h)",
+          "spans": [
+            {
+              "text": "the Administrator has determined requires aircraft type-specific training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(h)(2)",
+          "spans": [
+            {
+              "text": "Received a logbook endorsement from an authorized instructor"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "R0",
+      "A1"
+    ],
+    [
+      "A1",
+      "A2"
+    ],
+    [
+      "R0",
+      "B1"
+    ],
+    [
+      "A1",
+      "X1"
+    ],
+    [
+      "B1",
+      "X1"
+    ],
+    [
+      "R0",
+      "C1"
+    ],
+    [
+      "C1",
+      "C2"
+    ],
+    [
+      "C1",
+      "C3"
+    ],
+    [
+      "C2",
+      "C3"
+    ],
+    [
+      "R0",
+      "D1"
+    ],
+    [
+      "D1",
+      "D2"
+    ],
+    [
+      "R0",
+      "E1"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "B1",
+      "kind": "interpretation",
+      "note": "The 200 horsepower test is per engine: two engines that are each 200 horsepower or less don't make an airplane high-performance (FAA legal interpretations). Ask an examiner or FSDO if unsure."
+    },
+    {
+      "node": "R0",
+      "kind": "interpretation",
+      "note": "The rating limitations of this section don't apply to student pilots, but the text doesn't say plainly whether that excuses a student from these endorsements; a student still flies solo only with a make-and-model solo endorsement. Ask an examiner or FSDO."
+    },
+    {
+      "node": "A1",
+      "kind": "interpretation",
+      "note": "These endorsements are needed to act as pilot in command. The training itself is flown with an authorized instructor."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-26",
+    "packVersion": 18,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+  },
+  "check": {
+    "by": "studio QA",
+    "packVersion": 18,
+    "cfiReviewed": false
+  }
+}
