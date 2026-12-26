@@ -1,6 +1,6 @@
 {
   "id": "P33",
-  "version": 1,
+  "version": 2,
   "kind": "journey",
   "title": "Sport pilot and sport flight instructor, airplane",
   "questions": [
@@ -240,6 +240,15 @@
       "cites": [
         {
           "key": "14 CFR 61.316",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "since its original certification"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.316",
           "path": "(a)(1)",
           "spans": [
             {
@@ -273,8 +282,8 @@
     {
       "id": "L2",
       "kind": "limit",
-      "label": "One passenger, no pay; share costs, pay at least half",
-      "summary": "At most one passenger, no flying for compensation or hire; when sharing fuel, oil, airport or rental costs, you pay at least half.",
+      "label": "One passenger; no pay or business; pay at least half",
+      "summary": "At most one passenger, no flying for compensation, hire or a business; when sharing fuel, oil, airport or rental costs, pay at least half.",
       "cites": [
         {
           "key": "14 CFR 61.315",
@@ -296,6 +305,15 @@
         },
         {
           "key": "14 CFR 61.315",
+          "path": "(c)(3)",
+          "spans": [
+            {
+              "text": "In furtherance of a business."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.315",
           "path": "(b)",
           "spans": [
             {
@@ -308,7 +326,7 @@
     {
       "id": "L3",
       "kind": "limit",
-      "label": "Day, below 10,000 MSL or 2,000 AGL, 3 miles visibility",
+      "label": "Night only if endorsed; 10,000 MSL/2,000 AGL; 3 miles",
       "summary": "Among the limits: no night without the endorsement, no Class A, nothing above 10,000 feet MSL or 2,000 feet AGL (whichever is higher), and 3 statute miles visibility.",
       "cites": [
         {
@@ -796,7 +814,8 @@
     "by": "studio (Claude, product-manager agent)",
     "at": "2026-12-26",
     "packVersion": 18,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
+    "review": "independently reviewed (Claude, qa-engineer agent), M2c batch C, 2026-12-26; v2 applies the review fixes: L3 label no longer says day-only (night with the 61.329 endorsement); L2 adds 'in furtherance of a business'; L1 highlights 'since its original certification'"
   },
   "check": {
     "packVersion": 18,
