@@ -244,7 +244,7 @@
       "id": "T7",
       "kind": "requirement",
       "label": "Takeoff minimums: only for the operators listed",
-      "summary": "The takeoff minimums here apply only to operators under the parts the paragraph names (airline, charter, large-aircraft and foreign carriers): the airport's published minimums, or else 1 mile with two engines or fewer, 1/2 mile with more than two or for helicopters. Other Part 91 flights aren't bound by them.",
+      "summary": "The takeoff minimums here apply only to operators under the parts the paragraph names (air carrier, charter, large-airplane and foreign carrier operations): the airport's published minimums, or else 1 mile with two engines or fewer, 1/2 mile with more than two or for helicopters. Other Part 91 flights aren't bound by them.",
       "cites": [
         {
           "key": "14 CFR 91.175",

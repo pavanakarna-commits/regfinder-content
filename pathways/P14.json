@@ -434,7 +434,7 @@
       "id": "WX3",
       "kind": "requirement",
       "label": "Special VFR: clearance, clear of clouds, 1 mile",
-      "summary": "Special VFR there, below 10,000 feet MSL: an ATC clearance, clear of clouds, 1 mile visibility, and sunrise to sunset unless the pilot meets the instrument flight rules and the aircraft is IFR-equipped. Helicopters differ.",
+      "summary": "Special VFR there, below 10,000 feet MSL: an ATC clearance, clear of clouds, 1 mile visibility, and sunrise to sunset unless the pilot is qualified for instrument flight and the aircraft is IFR-equipped. Helicopters differ.",
       "cites": [
         {
           "key": "14 CFR 91.157",
@@ -693,6 +693,11 @@
       "node": "ND",
       "kind": "interpretation",
       "note": "The rule doesn't say what counts as establishing two-way radio communications. FAA guidance (AIM) treats a controller's reply using your call sign as established; \"stand by\" with your call sign counts, while \"aircraft calling, stand by\" doesn't. The same applies to Class C."
+    },
+    {
+      "node": "WX3",
+      "kind": "interpretation",
+      "note": "Special VFR isn't available to airplanes at the airports listed in appendix D, section 3 of Part 91, and at night the pilot must meet the instrument rating and recency rules. Ask an examiner or FSDO for a specific case."
     },
     {
       "node": "W",

@@ -306,7 +306,7 @@
     {
       "id": "A4n",
       "kind": "requirement",
-      "label": "No MEL, non-turbine aircraft: not required, placarded",
+      "label": "No MEL (e.g. piston airplanes): not required, placarded",
       "summary": "Without an MEL, an item may be inoperative only if nothing (type certification, equipment lists, operating rules, ADs) requires it, it is removed or deactivated and placarded, and a pilot or mechanic judges it no hazard.",
       "cites": [
         {

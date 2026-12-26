@@ -148,7 +148,7 @@
       "id": "F4r",
       "kind": "requirement",
       "label": "Rotorcraft, VFR: 20 minutes",
-      "summary": "Rotorcraft: 20 minutes beyond it.",
+      "summary": "Rotorcraft: the first point of intended landing plus 20 minutes.",
       "cites": [
         {
           "key": "14 CFR 91.151",

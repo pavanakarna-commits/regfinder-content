@@ -142,7 +142,7 @@
       "id": "R3",
       "kind": "requirement",
       "label": "Choosing the alternate: its forecast at your ETA",
-      "summary": "An airport can be the alternate only if forecasts for your arrival there show its published alternate minimums or, if none, 600-2 for a precision approach or 800-2 for a nonprecision one; with no approach, enough to descend from the MEA and land under basic VFR. Helicopters differ.",
+      "summary": "An airport can be the alternate only if forecasts for your arrival there show its published alternate minimums or, if none, a 600-foot ceiling and 2 miles for a precision approach or 800 feet and 2 miles for a nonprecision approach; with no approach, enough to descend from the MEA and land under basic VFR. Helicopters differ.",
       "cites": [
         {
           "key": "14 CFR 91.169",
