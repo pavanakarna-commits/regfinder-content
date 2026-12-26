@@ -51,7 +51,6 @@
       "id": "A1",
       "kind": "requirement",
       "label": "Same eligibility; no fundamentals test again",
-      "summary": "Not the fundamentals of instructing test.",
       "cites": [
         {
           "key": "14 CFR 61.191",
@@ -112,7 +111,7 @@
       "id": "A4",
       "kind": "requirement",
       "label": "Instrument areas: training and endorsement",
-      "summary": "Logged training on the instrument instructor areas of operation and an endorsement for the practical test.",
+      "summary": "Logged training on the instrument instructor areas, and an endorsement (training within 2 calendar months) for the practical test.",
       "cites": [
         {
           "key": "14 CFR 61.187",
@@ -138,6 +137,15 @@
           "spans": [
             {
               "text": "Receive a logbook endorsement from an authorized instructor on the areas of operation"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(i)",
+          "spans": [
+            {
+              "text": "within 2 calendar months preceding the month of application"
             }
           ]
         }
@@ -291,7 +299,6 @@
       "id": "B1",
       "kind": "requirement",
       "label": "Same eligibility; no fundamentals test again",
-      "summary": "Not the fundamentals of instructing test.",
       "cites": [
         {
           "key": "14 CFR 61.191",
@@ -317,7 +324,7 @@
       "id": "B4",
       "kind": "requirement",
       "label": "Multiengine areas: training and endorsement",
-      "summary": "Logged training on the multiengine instructor areas of operation and an endorsement for the practical test.",
+      "summary": "Logged training on the multiengine instructor areas, and an endorsement (training within 2 calendar months) for the practical test.",
       "cites": [
         {
           "key": "14 CFR 61.187",
@@ -343,6 +350,15 @@
           "spans": [
             {
               "text": "Receive a logbook endorsement from an authorized instructor on the areas of operation"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(i)",
+          "spans": [
+            {
+              "text": "within 2 calendar months preceding the month of application"
             }
           ]
         }
@@ -421,7 +437,7 @@
       "id": "B8",
       "kind": "requirement",
       "label": "Course graduate: practical test within 60 days",
-      "summary": "Present the certificate and pass the practical test within 60 days of graduating; knowledge tests still apply.",
+      "summary": "Present the certificate and pass the practical test within 60 days of graduating; any knowledge test still applies.",
       "cites": [
         {
           "key": "14 CFR 61.71",
@@ -442,7 +458,7 @@
       "id": "M2",
       "kind": "milestone",
       "label": "Multiengine instructor rating (MEI)",
-      "summary": "Needs a commercial or ATP certificate with an airplane multiengine rating, plus an appropriate instrument rating.",
+      "summary": "Needs a commercial or ATP certificate with an airplane multiengine rating, and an instrument rating or privileges appropriate to it.",
       "cites": [
         {
           "key": "14 CFR 61.183",
@@ -468,6 +484,15 @@
           "spans": [
             {
               "text": "A flight instructor certificate with an airplane category and multiengine class rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.183",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "An instrument rating, or privileges on that person's pilot certificate"
             }
           ]
         }
