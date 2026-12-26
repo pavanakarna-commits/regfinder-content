@@ -470,6 +470,15 @@
         },
         {
           "key": "14 CFR 61.403",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "Be able to read, speak, write, and understand English."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.403",
           "path": "(c)",
           "spans": [
             {

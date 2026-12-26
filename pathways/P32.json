@@ -36,7 +36,7 @@
       "id": "A1",
       "kind": "requirement",
       "label": "ATP: jets, 10+ passenger seats, commuter",
-      "summary": "Passenger flights in turbojets, airplanes with 10 or more passenger seats, or multiengine commuter airplanes need an ATP and any required type rating; so do scheduled interstate helicopter flights in the 48 contiguous states, plus an instrument rating.",
+      "summary": "In passenger-carrying operations, turbojets, airplanes with 10 or more passenger seats and multiengine commuter airplanes need an ATP and any required type rating; so do scheduled interstate helicopter flights in the 48 contiguous states, plus an instrument rating.",
       "cites": [
         {
           "key": "14 CFR 135.243",
@@ -80,7 +80,7 @@
       "id": "A2",
       "kind": "requirement",
       "label": "VFR: commercial, 500 h, instrument rating",
-      "summary": "Outside those cases, under VFR: a commercial certificate and 500 hours, including 100 cross-country, 25 of which at night. Airplanes also need an instrument rating or an ATP; helicopters need one only for VFR over-the-top.",
+      "summary": "Outside those cases, under VFR: at least a commercial certificate and 500 hours, including 100 cross-country, 25 of which at night. Airplanes also need an instrument rating or an ATP; helicopters need one only for VFR over-the-top.",
       "cites": [
         {
           "key": "14 CFR 135.243",
@@ -130,7 +130,7 @@
       "id": "A3",
       "kind": "requirement",
       "label": "IFR: commercial, 1,200 h, instrument rating",
-      "summary": "Outside those cases, under IFR: a commercial certificate and 1,200 hours, including 500 cross-country, 100 night and 75 instrument (50 in actual flight), plus an instrument rating or an ATP.",
+      "summary": "Outside those cases, under IFR: at least a commercial certificate and 1,200 hours, including 500 cross-country, 100 night and 75 instrument (50 in actual flight), plus an instrument rating or an ATP.",
       "cites": [
         {
           "key": "14 CFR 135.243",
