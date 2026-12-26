@@ -288,6 +288,9 @@
    "pathway": "P01",
    "split": "dev",
    "start": "—",
+   "accepts": [
+    "P09"
+   ],
    "must_cite": [
     {
      "key": "14 CFR 61.93",
@@ -490,6 +493,9 @@
    "pathway": "P03",
    "split": "dev",
    "start": "—",
+   "accepts": [
+    "P35"
+   ],
    "must_cite": [
     {
      "key": "14 CFR 61.51",
@@ -1554,6 +1560,9 @@
    "pathway": "P07",
    "split": "dev",
    "start": "—",
+   "accepts": [
+    "P19"
+   ],
    "must_cite": [
     {
      "key": "14 CFR 61.57",
@@ -1782,6 +1791,9 @@
    "pathway": "P09",
    "split": "dev",
    "start": "—",
+   "accepts": [
+    "P01"
+   ],
    "must_cite": [
     {
      "key": "14 CFR 61.87",
@@ -1870,6 +1882,9 @@
    "pathway": "P11",
    "split": "dev",
    "start": "—",
+   "accepts": [
+    "P12"
+   ],
    "must_cite": [
     {
      "key": "14 CFR 61.113",
@@ -2500,6 +2515,9 @@
    "pathway": "P23",
    "split": "dev",
    "start": "—",
+   "accepts": [
+    "P15"
+   ],
    "must_cite": [
     {
      "key": "14 CFR 91.411",
@@ -3321,6 +3339,9 @@
    "pathway": "P01",
    "split": "holdout",
    "start": "—",
+   "accepts": [
+    "P09"
+   ],
    "must_cite": [
     {
      "key": "14 CFR 61.93",
@@ -3387,6 +3408,9 @@
    "pathway": "P03",
    "split": "holdout",
    "start": "—",
+   "accepts": [
+    "P35"
+   ],
    "must_cite": [
     {
      "key": "14 CFR 61.51",
@@ -3541,6 +3565,9 @@
    "pathway": "P12",
    "split": "holdout",
    "start": "—",
+   "accepts": [
+    "P29"
+   ],
    "must_cite": [
     {
      "key": "14 CFR 61.23",
@@ -3925,6 +3952,9 @@
    "pathway": "P07",
    "split": "holdout",
    "start": "—",
+   "accepts": [
+    "P19"
+   ],
    "must_cite": [
     {
      "key": "14 CFR 61.57",
@@ -4371,6 +4401,9 @@
    "pathway": "P23",
    "split": "holdout",
    "start": "—",
+   "accepts": [
+    "P15"
+   ],
    "must_cite": [
     {
      "key": "14 CFR 91.413",
@@ -4385,6 +4418,9 @@
    "pathway": "P25",
    "split": "holdout",
    "start": "—",
+   "accepts": [
+    "P12"
+   ],
    "must_cite": [
     {
      "key": "14 CFR 61.23",

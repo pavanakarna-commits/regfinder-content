@@ -769,6 +769,16 @@ class RouterReference(unittest.TestCase):
         self.assertLess(rel["threshold"], 0.93)
         self.assertEqual(rel["dev_routing"]["ok"], 3)
         self.assertEqual(rel["v1_dev"]["card_wrong"] + rel["v1_dev"]["open_wrong"], 0)
+        # accepts (PATHWAY-GOLD v4.2): a row two pathways genuinely answer counts either one as right, in the score
+        # and in the open tier's unsafe rows; strict, its P18 match is a wrong card
+        d4 = {"id": "d4", "q": q("both answer", 0.70, 0.99), "pathway": "P10", "split": "dev"}
+        (tmp / "g.json").write_text(json.dumps(dict(gold, positives=gold["positives"] + [d4])))
+        strict = PW.calibrate(con, lambda t: table[t], tmp / "g.json", tmp / "v.json")
+        self.assertIn("d4 -> P18", " ".join(strict["dev_routing"]["misses"]))
+        (tmp / "g.json").write_text(json.dumps(dict(gold, positives=gold["positives"] + [dict(d4, accepts=["P18"])])))
+        acc = PW.calibrate(con, lambda t: table[t], tmp / "g.json", tmp / "v.json")
+        self.assertNotIn("d4", " ".join(acc["dev_routing"]["misses"]))
+        self.assertEqual(acc["dev_routing"]["ok"], strict["dev_routing"]["ok"] + 1)
         con.close()
 
 

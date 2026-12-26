@@ -1156,7 +1156,7 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
     Card tier (threshold, margin >= 0.012): at most CARD_V1_MAX of the v1 search gold dev questions may match a pathway
     that cites none of their expected sections (unless the pathway gold's `v1_related` lists that pathway for the row: a
     pathway built to answer that very question, PATHWAY-GOLD v4); within that, route as many pathway dev positives as possible to their
-    pathway, then reject as many dev negatives as possible, then prefer the larger margin.
+    pathway (or one the row's `accepts` lists: two pathways genuinely answer it, PATHWAY-GOLD v4.2), then reject as many dev negatives as possible, then prefer the larger margin.
     Open tier (open_threshold >= threshold, open_margin >= 0.03): zero unrelated opens on the v1 dev questions, zero
     wrong opens on the pathway dev positives and zero opens on the dev negatives, with every such row at least
     OPEN_HEADROOM (0.01) away from opening (score below open_threshold or lead below open_margin by that much:
@@ -1194,6 +1194,9 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
         def tiers(rows, r):
             return [(g, *route_tier(g["q"], sc, r)[:2]) for g, sc in rows]
 
+        def right(g, m) -> bool:  # the row's pathway, or one its "accepts" lists (PATHWAY-GOLD v4.2)
+            return m is not None and (m == g["pathway"] or m in g.get("accepts", ()))
+
         # employer bar: just below the weakest dev positive the hiring rule fires on; none (the usual case since BUG-71
         # moved bare employer names to their own rule) -> hiring questions never get a chart
         emp = [sc.get(g["pathway"], 0) for g, sc in dev_p if out_of_scope(g["q"]) == "airlineHiring"]
@@ -1207,7 +1210,7 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
                     r = {"threshold": thr, "margin": mg, "employer_bar": max(bar, thr)}
                     if dev_v and sum(unrelated(g, m) for g, m, _ in tiers(dev_v, r)) > CARD_V1_MAX * len(dev_v):
                         continue
-                    ok_p = sum(m == g["pathway"] for g, m, _ in tiers(dev_p, r))
+                    ok_p = sum(right(g, m) for g, m, _ in tiers(dev_p, r))
                     ok_n = sum(m is None for g, m, _ in tiers(dev_n, r))
                     res.setdefault(mg, {})[thr] = (ok_p, ok_n)
             if res:
@@ -1217,7 +1220,7 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
                 if keep and keep.get("margin") == mg and "threshold" in keep:
                     k = {"threshold": keep["threshold"], "margin": mg, "employer_bar": max(bar, keep["threshold"])}
                     v1_ok = not dev_v or sum(unrelated(g, m) for g, m, _ in tiers(dev_v, k)) <= CARD_V1_MAX * len(dev_v)
-                    got = (sum(m == g["pathway"] for g, m, _ in tiers(dev_p, k)), sum(m is None for g, m, _ in tiers(dev_n, k)))
+                    got = (sum(right(g, m) for g, m, _ in tiers(dev_p, k)), sum(m is None for g, m, _ in tiers(dev_n, k)))
                     if v1_ok and got == want:
                         thr = keep["threshold"]
                 card = {"threshold": thr, "margin": mg, "employer_bar": max(bar, thr)}
@@ -1234,7 +1237,7 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
                     m = route_question(g["q"], sc, card)[0]
                     if m is None:
                         continue
-                    wrong = unrelated(g, m) if kind == "v" else (m != g["pathway"] if kind == "p" else True)
+                    wrong = unrelated(g, m) if kind == "v" else (not right(g, m) if kind == "p" else True)
                     if wrong:
                         unsafe.append(score_lead(sc, m))
                     elif kind == "p":
@@ -1255,7 +1258,7 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
             out = {"n": len(rows), "open": 0, "card": 0, "open_wrong": 0, "card_wrong": 0, "misses": []}
             for g, m, t in tiers(rows, cfg):
                 if kind == "pos":
-                    good = m == g["pathway"]
+                    good = right(g, m)
                     if m is not None:
                         out[t if good else t + "_wrong"] += 1
                     if not good:
