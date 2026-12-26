@@ -25,7 +25,7 @@
       "id": "R0",
       "kind": "requirement",
       "label": "First: rated for the aircraft",
-      "summary": "PIC needs the category and class (and type, if required) ratings; these airplanes add training and an endorsement.",
+      "summary": "PIC needs the category, class and type (if required) ratings, or training and a solo endorsement for that aircraft.",
       "cites": [
         {
           "key": "14 CFR 61.31",
@@ -44,6 +44,15 @@
               "text": "Hold the appropriate category, class, and type rating (if a class or type rating is required) for the aircraft to be flown"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "have received an endorsement for solo flight in that aircraft from an authorized instructor"
+            }
+          ]
         }
       ]
     },
@@ -51,7 +60,7 @@
       "id": "A1",
       "kind": "requirement",
       "label": "Complex: training and a one-time endorsement",
-      "summary": "Logged ground and flight training from an authorized instructor, in one or a representative simulator or training device, and a one-time endorsement.",
+      "summary": "Logged ground and flight training from an authorized instructor, in one or a representative simulator or device, and a one-time endorsement.",
       "cites": [
         {
           "key": "14 CFR 61.31",
@@ -86,7 +95,7 @@
       "id": "A2",
       "kind": "requirement",
       "label": "What counts as a complex airplane",
-      "summary": "Retractable gear, flaps and a controllable-pitch propeller (or full authority digital engine control); seaplanes: flaps and a controllable-pitch propeller.",
+      "summary": "Retractable gear, flaps and a controllable-pitch propeller, including where a FADEC controls it; seaplanes: flaps and a controllable-pitch propeller.",
       "cites": [
         {
           "key": "14 CFR 61.1",
@@ -110,7 +119,7 @@
       "id": "B1",
       "kind": "requirement",
       "label": "High-performance: training and a one-time endorsement",
-      "summary": "An engine of more than 200 horsepower: the same training and one-time endorsement.",
+      "summary": "An engine of more than 200 horsepower (each engine, not added together): the same training and one-time endorsement.",
       "cites": [
         {
           "key": "14 CFR 61.31",
@@ -399,11 +408,6 @@
     ]
   ],
   "flags": [
-    {
-      "node": "B1",
-      "kind": "interpretation",
-      "note": "The 200 horsepower test is per engine: two engines that are each 200 horsepower or less don't make an airplane high-performance (FAA legal interpretations). Ask an examiner or FSDO if unsure."
-    },
     {
       "node": "R0",
       "kind": "interpretation",
