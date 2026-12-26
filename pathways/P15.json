@@ -1,6 +1,6 @@
 {
   "id": "P15",
-  "version": 1,
+  "version": 2,
   "kind": "topic",
   "title": "Airworthiness: equipment, inoperative items, inspections, records",
   "questions": [
@@ -27,7 +27,7 @@
       "id": "A1",
       "kind": "requirement",
       "label": "Airworthy, and the PIC decides it's safe to fly",
-      "summary": "It must be airworthy; the PIC decides if it is safe to fly and ends a flight when it becomes unairworthy.",
+      "summary": "It must be airworthy; the PIC decides whether it's safe and ends the flight if it becomes unairworthy.",
       "cites": [
         {
           "key": "14 CFR 91.7",
@@ -132,6 +132,9 @@
           "path": "(a)",
           "spans": [
             {
+              "text": "operate a powered civil aircraft with a standard U.S. airworthiness certificate"
+            },
+            {
               "text": "and those instruments and items of equipment are in operable condition"
             }
           ]
@@ -223,6 +226,15 @@
               "text": "An adequate source of electrical energy for all installed electrical and radio equipment."
             }
           ]
+        },
+        {
+          "key": "14 CFR 91.205",
+          "path": "(c)(6)",
+          "spans": [
+            {
+              "text": "One spare set of fuses, or three spare fuses of each kind required"
+            }
+          ]
         }
       ]
     },
@@ -306,8 +318,8 @@
     {
       "id": "A4n",
       "kind": "requirement",
-      "label": "No MEL (e.g. piston airplanes): not required, placarded",
-      "summary": "Without an MEL, an item may be inoperative only if nothing (type certification, equipment lists, operating rules, ADs) requires it, it is removed or deactivated and placarded, and a pilot or mechanic judges it no hazard.",
+      "label": "No MEL (not turbine airplanes): not required, placarded",
+      "summary": "Without an MEL (not turbine airplanes), an inoperative item must be one that type certification, equipment lists, operating rules and ADs don't require, be removed or deactivated and placarded, and be judged no hazard by a pilot or mechanic.",
       "cites": [
         {
           "key": "14 CFR 91.213",
@@ -432,7 +444,7 @@
       "id": "A6",
       "kind": "requirement",
       "label": "Annual inspection within 12 calendar months",
-      "summary": "Unless an exception applies, it needs an annual inspection within the preceding 12 calendar months.",
+      "summary": "Unless excepted, it needs an annual inspection within the preceding 12 calendar months.",
       "cites": [
         {
           "key": "14 CFR 91.409",
@@ -461,7 +473,7 @@
       "id": "A7",
       "kind": "requirement",
       "label": "Passengers or instruction for hire: 100-hour too",
-      "summary": "Carrying passengers for hire, or instructing for hire in an aircraft the instructor provides, also needs a 100-hour or annual inspection within the preceding 100 hours (10 over allowed to reach one).",
+      "summary": "Carrying passengers for hire, or instruction for hire in an aircraft the instructor or school provides, also needs an annual or 100-hour inspection within the preceding 100 hours (up to 10 over to reach one, counted in the next 100).",
       "cites": [
         {
           "key": "14 CFR 91.409",
@@ -483,7 +495,10 @@
           "path": "(b)",
           "spans": [
             {
-              "text": "The 100-hour limitation may be exceeded by not more than 10 hours while en route to reach a place where the inspection can be done."
+              "text": "may be exceeded by not more than 10 hours while en route"
+            },
+            {
+              "text": "must be included in computing the next 100 hours of time in service"
             }
           ]
         }
@@ -493,7 +508,7 @@
       "id": "A8",
       "kind": "requirement",
       "label": "Altimeter/static and transponder: 24 calendar months",
-      "summary": "IFR in controlled airspace needs altimeter, static and altitude reporting tests within 24 calendar months; using a transponder needs a transponder test within 24.",
+      "summary": "IFR in controlled airspace needs altimeter, static and altitude reporting tests within 24 calendar months; a transponder needs its own test within 24.",
       "cites": [
         {
           "key": "14 CFR 91.411",
@@ -528,7 +543,7 @@
       "id": "A9",
       "kind": "requirement",
       "label": "ELT: 12-month inspection, battery rules, exceptions",
-      "summary": "ELT, where required: inspected within 12 calendar months; battery replaced after over 1 cumulative hour of use or at 50 percent of useful life.",
+      "summary": "ELT, where required: inspected within 12 calendar months; battery replaced after over 1 cumulative hour's use or at 50 percent of useful life.",
       "cites": [
         {
           "key": "14 CFR 91.207",
@@ -572,7 +587,7 @@
       "id": "A10",
       "kind": "requirement",
       "label": "Maintenance records the owner keeps",
-      "summary": "The owner keeps work records for 1 year or until superseded; status records go with the aircraft when sold.",
+      "summary": "The owner keeps work records for 1 year or until superseded, and status records transfer on sale.",
       "cites": [
         {
           "key": "14 CFR 91.417",
@@ -665,13 +680,19 @@
       "node": "A6",
       "kind": "interpretation",
       "note": "Progressive inspections and approved inspection programs replace the annual and 100-hour inspections, and experimental, light-sport and special-flight-permit aircraft are excluded; those aircraft usually have their own inspection terms in their operating limitations. A final rule effective 2027-01-11 rewrites these exceptions and adds agricultural flights over congested areas to the 100-hour rule; this chart will be rechecked then."
+    },
+    {
+      "node": "A7",
+      "kind": "interpretation",
+      "note": "The 100-hour rule for instruction turns on who provides the aircraft. An aircraft the student provides (for example the student's own) doesn't need it for instruction under this paragraph; a school's or instructor's aircraft does. For other arrangements (clubs, leasebacks, aircraft arranged through a third party), ask an examiner or FSDO."
     }
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
     "at": "2026-12-26",
     "packVersion": 18,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
+    "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchB.md)"
   },
   "check": {
     "by": "qa-engineer agent",
