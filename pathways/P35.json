@@ -25,7 +25,7 @@
       "id": "G0",
       "kind": "requirement",
       "label": "What you must log",
-      "summary": "Log training and experience used for a certificate, rating, flight review or recent flight experience.",
+      "summary": "Log training and experience used for a certificate, rating, flight review or recency.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -51,7 +51,7 @@
       "id": "G1",
       "kind": "requirement",
       "label": "What each entry contains",
-      "summary": "Date, total time, from and to, aircraft, safety pilot if required, kind of time and conditions (day, night, instrument).",
+      "summary": "Date, total time, from and to, aircraft, safety pilot if required, kind of time and conditions.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -190,7 +190,8 @@
             }
           ]
         }
-      ]
+      ],
+      "summary": "If rated for that aircraft."
     },
     {
       "id": "G6",
@@ -257,7 +258,7 @@
       "id": "G9",
       "kind": "requirement",
       "label": "Instrument time: solely by reference to instruments",
-      "summary": "Instructors log it only when instructing in actual conditions.",
+      "summary": "Authorized instructors may also log it when instructing in actual instrument conditions.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -360,7 +361,7 @@
       "id": "G13",
       "kind": "requirement",
       "label": "Cross-country: over 50 nm for most ratings",
-      "summary": "A landing elsewhere using navigation; for private, commercial and instrument experience, more than 50 nm straight-line from the departure point.",
+      "summary": "A landing elsewhere using navigation; for private, commercial and instrument experience, a landing point more than 50 nm straight-line from departure.",
       "cites": [
         {
           "key": "14 CFR 61.1",
