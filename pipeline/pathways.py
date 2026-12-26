@@ -901,8 +901,10 @@ def verify_pack(con: sqlite3.Connection) -> dict:
 START_RULES = [  # (level, pattern) — first match wins; same list in Sources/Services/PathwayRouter.swift
     ("none", r"\bfrom (?:zero|scratch|nothing)\b|\bnew (?:student|pilot)\b|\bno (?:experience|certificate|ratings?)\b|\bnever flown\b"),
     # a military helicopter pilot: "military" = P30's "Military pilot" (so P30 keeps its 61.73(b)(3) conversion steps;
-    # Lead J30-1), and through START_FALLBACKS P27's "FAA commercial helicopter + IR" (PATHWAY-GOLD PG-002, PG-008-011)
-    ("military", r"\b(?:military|army|navy|air force|marines?|coast guard|ex-navy|ex-army)\b.*\b(?:helicopters?|helos?|heli|rotary[- ]wing|rotorcraft|black hawk|apache|chinook|seahawk)\b|\b(?:helicopters?|helos?|heli|rotary[- ]wing|black hawk|apache)\b.*\bmilitary\b"),
+    # Lead J30-1), and through START_FALLBACKS P27's "FAA commercial helicopter + IR" (PATHWAY-GOLD PG-002, PG-008-012).
+    # A military-only helicopter type on its own says it too (round 2, PG-012 "transitioning from Apache"); a Piper Apache
+    # is an airplane.
+    ("military", r"\b(?:military|army|navy|air force|marines?|coast guard|ex-navy|ex-army)\b.*\b(?:helicopters?|helos?|heli|rotary[- ]wing|rotorcraft|black hawk|apache|chinook|seahawk)\b|\b(?:helicopters?|helos?|heli|rotary[- ]wing|black hawk|apache)\b.*\bmilitary\b|\b(?:black ?hawks?|chinooks?|seahawks?)\b|(?<!piper )\bapaches?\b"),
     ("atp", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:atp|airline transport)\b"),
     ("cfi", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:cfi|flight instructor)\b"),
     ("commercial", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?commercial\b"),
@@ -1092,6 +1094,35 @@ DEFAULT_ROUTING = {"employer_bar": 0.95, "threshold": 0.92, "margin": 0.012, "op
 CARD_V1_MAX = 0.05            # share of v1 search gold (dev) questions allowed an unrelated match (card or open)
 CARD_MARGINS = (0.012, 0.016, 0.02, 0.025, 0.03)  # never 0: at margin 0 the held-out wrong cards doubled (PM, 18/88)
 OPEN_MARGINS = (0.03, 0.04, 0.05, 0.06, 0.08, 0.10)  # open: zero unrelated opens on any dev set, lead >= 0.03
+OPEN_HEADROOM = 0.01  # conservative open tier (Lead, M2c round 2): every dev row that must not open stays this far away
+
+
+def _headroom(unsafe: list[tuple[float, float]], ot: float, om: float) -> float:
+    """How far the open tier (open_threshold ot, open_margin om) is from opening the nearest unsafe dev row (score,
+    lead): a row opens iff score >= ot and lead >= om, so its distance is max(ot - score, om - lead); negative = it opens.
+    No unsafe rows -> 1.0."""
+    return min((max(ot - t, om - lead) for t, lead in unsafe), default=1.0)
+
+
+def _pick_open(unsafe: list[tuple[float, float]], good: list[tuple[float, float]], thresholds: list[float],
+               margins) -> tuple[int, float, float, float]:
+    """(dev opens, open margin, open threshold, headroom). Per margin: the thresholds whose headroom >= OPEN_HEADROOM
+    (an upper range: headroom only grows with the threshold), the most `good` rows (score, lead) they open, and the
+    middle of the thresholds that open that many. Across margins: the most opens, then the larger headroom at that
+    middle, then the larger margin. 1.01 is always a candidate, so something is always picked."""
+    best = None
+    for om in margins:
+        ok = [t for t in thresholds if _headroom(unsafe, t, om) >= OPEN_HEADROOM - 1e-9]  # fp: 0.94 - 0.93
+        if not ok:
+            continue
+        opens = {t: sum(s >= t and lead >= om for s, lead in good) for t in ok}
+        n = max(opens.values())
+        ot = _midpoint([t for t, v in opens.items() if v == n])
+        cand = (n, round(_headroom(unsafe, ot, om), 5), om, ot)
+        best = cand if best is None or cand[:3] > best[:3] else best
+    assert best is not None, "pass 1.01 among the thresholds"
+    n, hr, om, ot = best
+    return n, om, ot, hr
 
 
 def _midpoint(feasible: list[float]) -> float:
@@ -1127,8 +1158,10 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
     pathway built to answer that very question, PATHWAY-GOLD v4); within that, route as many pathway dev positives as possible to their
     pathway, then reject as many dev negatives as possible, then prefer the larger margin.
     Open tier (open_threshold >= threshold, open_margin >= 0.03): zero unrelated opens on the v1 dev questions, zero
-    wrong opens on the pathway dev positives and zero opens on the dev negatives; within that, open as many dev
-    positives as possible, then prefer the larger margin.
+    wrong opens on the pathway dev positives and zero opens on the dev negatives, with every such row at least
+    OPEN_HEADROOM (0.01) away from opening (score below open_threshold or lead below open_margin by that much:
+    conservative, Lead round 2); within that, open as many dev positives as possible, then the larger headroom, then
+    the larger margin.
     Both thresholds are the middle of the range that achieves the best result, unless `keep` (the routing of the pack
     being rebuilt) still achieves that best result and every gate: then its tier stays put, so a re-calibration that
     doesn't need to move a threshold doesn't. Held-out rows are scored and reported, never used to choose.
@@ -1191,31 +1224,32 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
             else:  # nothing meets the v1 cap: the strictest card
                 card = {"threshold": tops[-1], "margin": CARD_MARGINS[-1], "employer_bar": max(bar, tops[-1])}
             # 2. open tier, on top of the card tier
-            best_o = None
-            res_o: dict[float, dict[float, int]] = {}
-            for om in OPEN_MARGINS:
-                for ot in [t for t in tops if t >= card["threshold"]] + [1.01]:
-                    r = dict(card, open_threshold=ot, open_margin=max(om, card["margin"]))
-                    bad = sum(t == "open" and unrelated(g, m) for g, m, t in tiers(dev_v, r))
-                    bad += sum(t == "open" and m != g["pathway"] for g, m, t in tiers(dev_p, r))
-                    bad += sum(t == "open" for g, m, t in tiers(dev_n, r))
-                    if bad:
+            # unsafe = dev rows whose card match would be a wrong open: (score, lead) of that match
+            def score_lead(sc, m):
+                others = [v for k, v in sc.items() if k != m]
+                return sc[m], sc[m] - (max(others) if others else -1.0)
+            unsafe, good = [], []
+            for kind, rows in (("v", dev_v), ("p", dev_p), ("n", dev_n)):
+                for g, sc in rows:
+                    m = route_question(g["q"], sc, card)[0]
+                    if m is None:
                         continue
-                    ok = sum(t == "open" and m == g["pathway"] for g, m, t in tiers(dev_p, r))
-                    res_o.setdefault(om, {})[ot] = ok
-            best_o = max((v, om) for om, d in res_o.items() for v in d.values())
-            ok, om = best_o
-            ot = _midpoint([t for t, v in res_o[om].items() if v == ok])
+                    wrong = unrelated(g, m) if kind == "v" else (m != g["pathway"] if kind == "p" else True)
+                    if wrong:
+                        unsafe.append(score_lead(sc, m))
+                    elif kind == "p":
+                        good.append(score_lead(sc, m))
+            ok, om, ot, hr = _pick_open(unsafe, good, [t for t in tops if t >= card["threshold"]] + [1.01],
+                                        sorted({max(om, card["margin"]) for om in OPEN_MARGINS}))
             if keep and keep.get("open_margin") == om and keep.get("open_threshold") is not None \
                     and keep["open_threshold"] >= card["threshold"]:
-                r = dict(card, open_threshold=keep["open_threshold"], open_margin=om)
-                bad = sum(t == "open" and unrelated(g, m) for g, m, t in tiers(dev_v, r))
-                bad += sum(t == "open" and m != g["pathway"] for g, m, t in tiers(dev_p, r))
-                bad += sum(t == "open" for g, m, t in tiers(dev_n, r))
-                if not bad and sum(t == "open" and m == g["pathway"] for g, m, t in tiers(dev_p, r)) == ok:
-                    ot = keep["open_threshold"]
+                kt = keep["open_threshold"]
+                khr = _headroom(unsafe, kt, om)
+                if khr >= OPEN_HEADROOM - 1e-9 and sum(t >= kt and ld >= om for t, ld in good) == ok:
+                    ot, hr = kt, round(khr, 5)
+            rep_open = {"open_headroom": hr, "open_headroom_min": OPEN_HEADROOM}
             cfg = dict(card, open_threshold=ot, open_margin=om,
-                       calibrated_on="pathway + v1 gold dev splits: card <= 5% unrelated, open 0 unrelated")
+                       calibrated_on="pathway + v1 gold dev splits: card <= 5% unrelated, open 0 unrelated, headroom >= 0.01")
 
         def tally(rows, kind):
             out = {"n": len(rows), "open": 0, "card": 0, "open_wrong": 0, "card_wrong": 0, "misses": []}
@@ -1245,7 +1279,8 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
                "dev_negatives": tally(dev_n, "neg"), "holdout_negatives": tally(split(sc_n, "holdout"), "neg"),
                "dev_routing_unleaked": tally([x for x in dev_p if x[0].get("id") not in leaked], "pos"),
                "dev_leaked": sorted(leaked),
-               "gold_sha256": __import__("hashlib").sha256(gold_path.read_bytes()).hexdigest()}
+               "gold_sha256": __import__("hashlib").sha256(gold_path.read_bytes()).hexdigest(),
+               **(rep_open if dev_p and tops else {})}
         if sc_v:
             rep["v1_dev"] = tally(dev_v, "v1")
             rep["v1_holdout"] = tally(split(sc_v, "holdout"), "v1")

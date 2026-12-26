@@ -578,6 +578,8 @@ START_PROBES = [
     ("cfi", "I hold a CFI, how do I add the instrument instructor rating?"),
     ("student", "student just soloed, what does he still need"),
     (None, "what are the VFR minimums"),
+    ("military", "flew Chinooks for ten years, how do I go civilian and fly for a living"),
+    (None, "I fly a Piper Apache, how do I add the multi commercial"),
 ]
 # END START_PROBES
 
@@ -687,6 +689,23 @@ class RouterReference(unittest.TestCase):
         self.assertEqual(PW._cuts([0.9, 0.95, 0.9]), [0.8995, 0.925, 0.9505])
         self.assertGreaterEqual(min(PW.CARD_MARGINS), 0.012)
         self.assertGreaterEqual(min(PW.OPEN_MARGINS), 0.03)
+
+    def test_open_tier_keeps_headroom_from_unsafe_rows(self):
+        unsafe = [(0.95, 0.02), (0.93, 0.08)]  # (score, lead) of dev rows that must never open
+        self.assertAlmostEqual(PW._headroom(unsafe, 0.96, 0.03), 0.01)   # first row: 0.96 - 0.95 (its lead is short too)
+        self.assertAlmostEqual(PW._headroom(unsafe, 0.94, 0.03), 0.01)   # second row: score 0.01 short
+        self.assertLess(PW._headroom(unsafe, 0.92, 0.03), 0)             # second row would open
+        self.assertEqual(PW._headroom([], 0.9, 0.03), 1.0)
+        good = [(0.97, 0.05), (0.955, 0.05), (0.945, 0.04), (0.99, 0.2)]
+        cuts = [0.935, 0.94, 0.945, 0.95, 0.96, 0.98, 1.01]
+        n, om, ot, hr = PW._pick_open(unsafe, good, cuts, (0.03, 0.04, 0.05))
+        # 0.03 and 0.04: thresholds >= 0.94 keep 0.01 headroom (0.935 is 0.005 from the second row) and open all 4 at
+        # 0.94..0.945; at the middle 0.9425 the first row is 0.01 away at 0.03 (its lead) but 0.02 at 0.04, so 0.04
+        # wins with 0.0125 (the second row); 0.05 opens only 3
+        self.assertEqual((n, om, ot), (4, 0.04, 0.9425))
+        self.assertAlmostEqual(hr, 0.0125)
+        # nothing safe opens: the 1.01 cut, zero opens
+        self.assertEqual(PW._pick_open([(0.999, 0.5)], good, [0.95, 1.01], (0.03,))[:3], (0, 0.03, 1.01))
 
     def test_calibrate_two_tiers_on_dev_only(self):
         """Synthetic library: vectors are one-hot, so a question's score for a pathway is chosen by the test."""

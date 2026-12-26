@@ -235,6 +235,32 @@
    "must_not_cite": []
   },
   {
+   "id": "PG-012",
+   "q": "transitioning from Apache to airline pilot, what certificates and hours do I need",
+   "pathway": "P27",
+   "split": "dev",
+   "start": "FAA commercial helicopter + IR",
+   "must_cite": [
+    {
+     "key": "14 CFR 61.63",
+     "path": "(b)(1)"
+    },
+    {
+     "key": "14 CFR 61.160",
+     "path": "(a)"
+    },
+    {
+     "key": "14 CFR 61.153",
+     "path": "(e)"
+    },
+    {
+     "key": "14 CFR 121.436",
+     "path": "(b)"
+    }
+   ],
+   "must_not_cite": []
+  },
+  {
    "id": "PG-013",
    "q": "my student is close to soloing, which logbook sign-offs do I owe him first?",
    "pathway": "P01",
@@ -3246,23 +3272,19 @@
    "must_not_cite": []
   },
   {
-   "id": "PG-012",
-   "q": "transitioning from Apache to airline pilot, what certificates and hours do I need",
+   "id": "PG-211",
+   "q": "former Coast Guard rescue helicopter pilot, what's the route to the right seat at a regional airline?",
    "pathway": "P27",
    "split": "holdout",
    "start": "FAA commercial helicopter + IR",
    "must_cite": [
     {
-     "key": "14 CFR 61.63",
-     "path": "(b)(1)"
+     "key": "14 CFR 61.159",
+     "path": "(a)(5)"
     },
     {
      "key": "14 CFR 61.160",
      "path": "(a)"
-    },
-    {
-     "key": "14 CFR 61.153",
-     "path": "(e)"
     },
     {
      "key": "14 CFR 121.436",
