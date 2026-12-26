@@ -1,0 +1,545 @@
+{
+  "id": "P35",
+  "version": 1,
+  "kind": "topic",
+  "title": "Logging flight time: PIC, SIC, solo, instrument, cross-country",
+  "questions": [
+    "can I log PIC time when someone else is acting as PIC",
+    "what counts as cross country time",
+    "how do I log instrument time",
+    "can a CFI log PIC time while instructing",
+    "can a student pilot log PIC time",
+    "when can I log SIC time",
+    "what has to be in a logbook entry",
+    "can I log simulator time toward my instrument rating",
+    "do I have to log every flight",
+    "can a safety pilot log time",
+    "how to log instrument approaches for currency",
+    "what counts as solo time",
+    "logging flight time rules",
+    "50 nautical mile cross country rule for logging"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "G0",
+      "kind": "requirement",
+      "label": "What you must log",
+      "summary": "Log the training and experience you use for a certificate, rating or flight review, and the experience you use for recent flight experience.",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "Training and aeronautical experience used to meet the requirements for a certificate, rating, or flight review"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.51",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "The aeronautical experience required for meeting the recent flight experience requirements"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G1",
+      "kind": "requirement",
+      "label": "What each entry contains",
+      "summary": "Each entry: date, total time, departure and arrival points, aircraft type and identification, safety pilot if required, the kind of time (solo, PIC, SIC, training) and conditions (day or night, actual or simulated instrument).",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "each person must enter the following information for each flight or lesson logged"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.51",
+          "path": "(b)(1)(iii)",
+          "spans": [
+            {
+              "text": "Location where the aircraft departed and arrived"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G2",
+      "kind": "requirement",
+      "label": "Solo: only as sole occupant",
+      "summary": "Solo time is only time as the sole occupant of the aircraft.",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "may log as solo flight time only that flight time when the pilot is the sole occupant of the aircraft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G3",
+      "kind": "requirement",
+      "label": "PIC: sole manipulator if rated, or sole occupant",
+      "summary": "A certificated pilot may log PIC as sole manipulator of the controls of an aircraft they are rated for, as sole occupant, or when acting as PIC where more than one pilot is required (not sport or recreational pilots).",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(e)(1)(i)",
+          "spans": [
+            {
+              "text": "when the pilot is the sole manipulator of the controls of an aircraft for which the pilot is rated"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.51",
+          "path": "(e)(1)(ii)",
+          "spans": [
+            {
+              "text": "When the pilot is the sole occupant in the aircraft;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.51",
+          "path": "(e)(1)(iii)",
+          "spans": [
+            {
+              "text": "acts as pilot in command of an aircraft for which more than one pilot is required"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G4",
+      "kind": "requirement",
+      "label": "PIC under supervision: approved training program",
+      "summary": "A commercial or ATP holder rated for the aircraft may also log PIC while performing PIC duties under a qualified supervising PIC in an approved PIC training program.",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(e)(1)(iv)",
+          "spans": [
+            {
+              "text": "performs the duties of pilot in command while under the supervision of a qualified pilot in command"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.51",
+          "path": "(e)(1)(iv)(A)",
+          "spans": [
+            {
+              "text": "holds a commercial or airline transport pilot certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.51",
+          "path": "(e)(1)(iv)(B)",
+          "spans": [
+            {
+              "text": "undergoing an approved pilot in command training program"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G5",
+      "kind": "requirement",
+      "label": "Instructors: PIC for all time instructing",
+      "summary": "A flight instructor may log PIC for all flight time as the authorized instructor, if rated to act as PIC of that aircraft.",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(e)(3)",
+          "spans": [
+            {
+              "text": "may log pilot in command flight time for all flight time while serving as the authorized instructor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G7",
+      "kind": "requirement",
+      "label": "ATP: all time as PIC of an ATP operation",
+      "summary": "An ATP rated for the aircraft may log all flight time while acting as PIC of an operation that requires an ATP certificate.",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(e)(2)",
+          "spans": [
+            {
+              "text": "may log all flight time while acting as pilot in command of an operation requiring an airline transport pilot certificate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G6",
+      "kind": "requirement",
+      "label": "Student pilots: PIC only when solo",
+      "summary": "A student pilot logs PIC only as sole occupant, with a solo endorsement, while training for a certificate or rating.",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(e)(4)",
+          "spans": [
+            {
+              "text": "A student pilot may log pilot-in-command time only when the student pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.51",
+          "path": "(e)(4)(ii)",
+          "spans": [
+            {
+              "text": "Has a solo flight endorsement"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.51",
+          "path": "(e)(4)(iii)",
+          "spans": [
+            {
+              "text": "Is undergoing training for a pilot certificate or rating."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G8",
+      "kind": "requirement",
+      "label": "SIC: only where more than one pilot is required",
+      "summary": "Log SIC only when qualified (or rated) as required and more than one pilot is required by the type certificate or the rules the flight is under, a few program exceptions aside.",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(f)(1)",
+          "spans": [
+            {
+              "text": "occupies a crewmember station in an aircraft that requires more than one pilot by the aircraft's type certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.51",
+          "path": "(f)(2)",
+          "spans": [
+            {
+              "text": "more than one pilot is required under the type certification of the aircraft or the regulations under which the flight is being conducted"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G9",
+      "kind": "requirement",
+      "label": "Instrument time: solely by reference to instruments",
+      "summary": "Log instrument time only when flying solely by reference to instruments in actual or simulated conditions; an instructor logs it only when instructing in actual conditions.",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(g)(1)",
+          "spans": [
+            {
+              "text": "solely by reference to instruments under actual or simulated instrument flight conditions"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.51",
+          "path": "(g)(2)",
+          "spans": [
+            {
+              "text": "An authorized instructor may log instrument time when conducting instrument flight instruction in actual instrument flight conditions."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G10",
+      "kind": "requirement",
+      "label": "Approaches for currency: location and type",
+      "summary": "For instrument currency, record each approach's location and type, and the safety pilot's name if one is required.",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(g)(3)(i)",
+          "spans": [
+            {
+              "text": "The location and type of each instrument approach accomplished; and"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.51",
+          "path": "(g)(3)(ii)",
+          "spans": [
+            {
+              "text": "The name of the safety pilot, if required."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G11",
+      "kind": "requirement",
+      "label": "Simulators and devices: what must be recorded",
+      "summary": "Simulator or training-device instrument time counts toward a certificate or rating only with an authorized instructor present who signs; for recency, record the device, time and content.",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(g)(4)",
+          "spans": [
+            {
+              "text": "provided an authorized instructor is present to observe that time and signs the person's logbook or training record"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.51",
+          "path": "(g)(5)",
+          "spans": [
+            {
+              "text": "provided a logbook or training record is maintained to specify the training device, time, and the content"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G12",
+      "kind": "requirement",
+      "label": "Training time: endorsed by the instructor",
+      "summary": "Training from an authorized instructor is logged and endorsed with a description, lesson length, and the instructor's signature, certificate number and expiration or recent experience end date.",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(h)(1)",
+          "spans": [
+            {
+              "text": "may log training time when that person receives training from an authorized instructor"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.51",
+          "path": "(h)(2)(ii)",
+          "spans": [
+            {
+              "text": "a description of the training given, the length of the training lesson"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G13",
+      "kind": "requirement",
+      "label": "Cross-country: over 50 nm for most ratings",
+      "summary": "Cross-country time generally means a flight with a landing elsewhere, navigating there; for private, commercial and instrument experience, a landing more than 50 nm straight-line from the original departure point.",
+      "cites": [
+        {
+          "key": "14 CFR 61.1",
+          "path": "(b)[Cross-country time](i)(C)",
+          "spans": [
+            {
+              "text": "That includes a landing at a point other than the point of departure; and"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.1",
+          "path": "(b)[Cross-country time](ii)",
+          "spans": [
+            {
+              "text": "a commercial pilot certificate, or an instrument rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.1",
+          "path": "(b)[Cross-country time](ii)(B)",
+          "spans": [
+            {
+              "text": "straight-line distance of more than 50 nautical miles"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G14",
+      "kind": "requirement",
+      "label": "Aircraft the time can be logged in",
+      "summary": "Logged flight time must be in a U.S.-registered aircraft with a standard or special airworthiness certificate, or certain foreign, military or public aircraft.",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(j)",
+          "spans": [
+            {
+              "text": "the time must be acquired in an aircraft that is identified as an aircraft"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.51",
+          "path": "(j)(1)",
+          "spans": [
+            {
+              "text": "An aircraft of U.S. registry with either a standard or special airworthiness certificate;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G15",
+      "kind": "requirement",
+      "label": "Show your logbook; students carry it on solo XC",
+      "summary": "Present your logbook on reasonable request by the FAA, the NTSB or law enforcement; student pilots carry their logbook and student certificate on every solo cross-country.",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(i)(1)",
+          "spans": [
+            {
+              "text": "for inspection upon a reasonable request by"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.51",
+          "path": "(i)(2)",
+          "spans": [
+            {
+              "text": "must carry the following items in the aircraft on all solo cross-country flights"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "G0",
+      "G1"
+    ],
+    [
+      "G0",
+      "G14"
+    ],
+    [
+      "G0",
+      "G15"
+    ],
+    [
+      "G0",
+      "G2"
+    ],
+    [
+      "G0",
+      "G3"
+    ],
+    [
+      "G0",
+      "G6"
+    ],
+    [
+      "G0",
+      "G8"
+    ],
+    [
+      "G0",
+      "G9"
+    ],
+    [
+      "G0",
+      "G12"
+    ],
+    [
+      "G0",
+      "G13"
+    ],
+    [
+      "G3",
+      "G4"
+    ],
+    [
+      "G3",
+      "G5"
+    ],
+    [
+      "G3",
+      "G7"
+    ],
+    [
+      "G9",
+      "G10"
+    ],
+    [
+      "G9",
+      "G11"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "G3",
+      "kind": "interpretation",
+      "note": "Logging PIC time and acting as PIC are different things: a rated pilot may log PIC as sole manipulator while another pilot acts as PIC and is responsible for the flight (FAA legal interpretations)."
+    },
+    {
+      "node": "G13",
+      "kind": "interpretation",
+      "note": "For the ATP and for military pilots qualifying for a commercial certificate, the definition is a flight more than 50 nm straight-line from the departure point and doesn't mention a landing; rotorcraft and sport pilot experience use 25 nm. Ask an examiner or FSDO."
+    },
+    {
+      "node": "G8",
+      "kind": "interpretation",
+      "note": "A safety pilot required by the operating rules for simulated instrument flight is a required pilot crewmember, so FAA legal interpretations let a rated safety pilot log SIC time, or PIC time when acting as PIC. Ask an examiner or FSDO."
+    },
+    {
+      "node": "G0",
+      "kind": "interpretation",
+      "note": "The rule names what must be logged; other flying doesn't have to be logged."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-26",
+    "packVersion": 18,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+  },
+  "check": {
+    "by": "studio QA",
+    "packVersion": 18,
+    "cfiReviewed": false
+  }
+}
