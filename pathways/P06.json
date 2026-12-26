@@ -1,0 +1,504 @@
+{
+  "id": "P06",
+  "version": 2,
+  "kind": "topic",
+  "title": "Flight instructor recent experience, renewal and reinstatement",
+  "questions": [
+    "how do I renew my CFI certificate",
+    "my CFI expired, how do I reinstate it",
+    "does a flight instructor certificate still expire",
+    "CFI recent experience requirements every 24 calendar months",
+    "can I renew my CFI with a FIRC",
+    "does the 80 percent pass rate count for CFI renewal",
+    "my CFI privileges lapsed more than 3 months ago, what now",
+    "do CFI certificates issued after December 2024 have an expiration date",
+    "flight instructor renewal options",
+    "what keeps my flight instructor privileges current",
+    "CFI reinstatement after expiration, practical test or refresher course",
+    "can I still instruct if I haven't done anything for my CFI in two years"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "D1",
+      "kind": "limit",
+      "label": "How long a flight instructor certificate lasts",
+      "summary": "Issued on or after December 1, 2024: no expiration. Issued earlier: expires 24 calendar months after the month issued, renewed or reinstated.",
+      "cites": [
+        {
+          "key": "14 CFR 61.19",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "issued under this part on or after December 1, 2024, is issued without an expiration date"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.19",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "issued before December 1, 2024, expires 24 calendar months"
+            },
+            {
+              "text": "issued, renewed, or reinstated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "kind": "requirement",
+      "label": "Older certificate: renew before the expiration month",
+      "summary": "Renew it by meeting an option below before the expiration month.",
+      "cites": [
+        {
+          "key": "14 CFR 61.197",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "may renew that certificate by establishing recent experience"
+            },
+            {
+              "text": "prior to the month of expiration on that person's flight instructor certificate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "kind": "requirement",
+      "label": "Instruct only with recent experience in 24 months",
+      "summary": "Meet one option below within the preceding 24 calendar months to instruct.",
+      "cites": [
+        {
+          "key": "14 CFR 61.197",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "may exercise the privileges of the person's flight instructor certificate only if, within the preceding 24 calendar months"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "requirement",
+      "label": "When the 24-month period starts",
+      "summary": "It starts from the month of issue or the month an option is met; meeting one within the 3 calendar months before the period's last month starts the new period from that last month.",
+      "cites": [
+        {
+          "key": "14 CFR 61.197",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "The month the FAA issued the flight instructor certificate;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.197",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "The month the recent experience requirements of paragraph (b) of this section are accomplished"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.197",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "accomplished within the 3 calendar months preceding the last month"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "O1",
+      "kind": "requirement",
+      "label": "Option: pass an instructor practical test",
+      "cites": [
+        {
+          "key": "14 CFR 61.197",
+          "path": "(b)(1)(i)",
+          "spans": [
+            {
+              "text": "One of the ratings listed on the flight instructor certificate; or"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.197",
+          "path": "(b)(1)(ii)",
+          "spans": [
+            {
+              "text": "An additional flight instructor rating; or"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "O2",
+      "kind": "requirement",
+      "label": "Or another option, documented to the FAA",
+      "cites": [
+        {
+          "key": "14 CFR 61.197",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "submitting documentation of such in a form and manner acceptable to the Administrator"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "O3",
+      "kind": "requirement",
+      "label": "Option: 5 applicants endorsed, 80% passed first time",
+      "cites": [
+        {
+          "key": "14 CFR 61.197",
+          "path": "(b)(2)(i)",
+          "spans": [
+            {
+              "text": "endorsed at least 5 applicants for a practical test"
+            },
+            {
+              "text": "at least 80 percent"
+            },
+            {
+              "text": "on the first attempt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "O4",
+      "kind": "requirement",
+      "label": "Option: check airman, chief CFI or pilot evaluator",
+      "summary": "Within 24 calendar months: check pilot or airman, chief flight instructor, airline or charter instructor, or a pilot-evaluation job.",
+      "cites": [
+        {
+          "key": "14 CFR 61.197",
+          "path": "(b)(2)(ii)",
+          "spans": [
+            {
+              "text": "company check pilot, chief flight instructor, company check airman, or flight instructor in a part 121 or 135 operation"
+            },
+            {
+              "text": "regular evaluation of pilots"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "O5",
+      "kind": "requirement",
+      "label": "Option: approved refresher course, last 3 months",
+      "cites": [
+        {
+          "key": "14 CFR 61.197",
+          "path": "(b)(2)(iii)",
+          "spans": [
+            {
+              "text": "Within the preceding 3 calendar months"
+            },
+            {
+              "text": "approved flight instructor refresher course"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "O6",
+      "kind": "requirement",
+      "label": "Option: military instructor or examiner check",
+      "cites": [
+        {
+          "key": "14 CFR 61.197",
+          "path": "(b)(2)(iv)",
+          "spans": [
+            {
+              "text": "passed an official U.S. Armed Forces military instructor pilot or pilot examiner proficiency check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "O7",
+      "kind": "requirement",
+      "label": "Option: instruct in the FAA proficiency program",
+      "summary": "While current yourself, instruct in it within 24 calendar months: at least 15 activities evaluating at least 5 different pilots, endorsing each, having completed a phase yourself in the preceding 12 calendar months.",
+      "cites": [
+        {
+          "key": "14 CFR 61.197",
+          "path": "(b)(2)(v)",
+          "spans": [
+            {
+              "text": "served as a flight instructor in an FAA-sponsored pilot proficiency program"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.197",
+          "path": "(b)(2)(v)(B)",
+          "spans": [
+            {
+              "text": "at least one phase of an FAA-sponsored pilot proficiency program in the preceding 12 calendar months"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.197",
+          "path": "(b)(2)(v)(C)",
+          "spans": [
+            {
+              "text": "at least 15 flight activities"
+            },
+            {
+              "text": "evaluated at least 5 different pilots"
+            },
+            {
+              "text": "has made the necessary endorsements in the logbooks of each pilot for each activity"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.197",
+          "path": "(b)(2)(v)(A)",
+          "spans": [
+            {
+              "text": "meets the appropriate flight instructor recent experience requirements of this part"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L1",
+      "kind": "limit",
+      "label": "Lapsed: no instructing until reinstated",
+      "summary": "Miss it, or let an older certificate expire, and you can't instruct until reinstated.",
+      "cites": [
+        {
+          "key": "14 CFR 61.197",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "may not exercise flight instructor privileges until those privileges are reinstated"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.197",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "fails to establish recent experience prior to the expiration of that person's flight instructor certificate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X1",
+      "kind": "requirement",
+      "label": "Reinstate within 3 months: refresher course",
+      "summary": "Apply to the FAA; within 3 calendar months of the period ending, a refresher course or practical test.",
+      "cites": [
+        {
+          "key": "14 CFR 61.199",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "filing a completed and signed application with the FAA"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.199",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "If 3 calendar months or less have passed"
+            },
+            {
+              "text": "approved flight instructor refresher course"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X2",
+      "kind": "requirement",
+      "label": "Reinstate after more than 3 months: practical test",
+      "summary": "After more than 3 calendar months: an instructor practical test for a rating held or an additional rating.",
+      "cites": [
+        {
+          "key": "14 CFR 61.199",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "If more than 3 calendar months have passed"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.199",
+          "path": "(a)(2)(i)",
+          "spans": [
+            {
+              "text": "for one of the ratings held on the flight instructor certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.199",
+          "path": "(a)(2)(ii)",
+          "spans": [
+            {
+              "text": "A flight instructor certification practical test for an additional rating."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X3",
+      "kind": "requirement",
+      "label": "Reinstate: military instructors and examiners",
+      "summary": "Military instructors and examiners: a qualifying Armed Forces check or course within 6 calendar months of applying.",
+      "cites": [
+        {
+          "key": "14 CFR 61.199",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "within the preceding 6 calendar months from the date of application for reinstatement"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.199",
+          "path": "(a)(3)(i)",
+          "spans": [
+            {
+              "text": "Passed a U.S. Armed Forces instructor pilot or pilot examiner proficiency check"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "D1",
+      "D2"
+    ],
+    [
+      "D1",
+      "R1"
+    ],
+    [
+      "R1",
+      "R2"
+    ],
+    [
+      "R1",
+      "O1"
+    ],
+    [
+      "R1",
+      "O2"
+    ],
+    [
+      "O2",
+      "O3"
+    ],
+    [
+      "O2",
+      "O4"
+    ],
+    [
+      "O2",
+      "O5"
+    ],
+    [
+      "O2",
+      "O6"
+    ],
+    [
+      "O2",
+      "O7"
+    ],
+    [
+      "R1",
+      "L1"
+    ],
+    [
+      "D2",
+      "L1"
+    ],
+    [
+      "L1",
+      "X1"
+    ],
+    [
+      "L1",
+      "X2"
+    ],
+    [
+      "L1",
+      "X3"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "D2",
+      "kind": "interpretation",
+      "note": "The text doesn't say plainly whether renewing a certificate issued before December 1, 2024 produces a new certificate without an expiration date: one paragraph covers certificates issued on or after that date, the other counts expiry from renewal."
+    },
+    {
+      "node": "L1",
+      "kind": "interpretation",
+      "note": "Civilian and military personnel serving outside the United States in support of U.S. Armed Forces operations have separate relief (expired-document provisions)."
+    },
+    {
+      "node": "R1",
+      "kind": "interpretation",
+      "note": "Ground instructor certificates are separate and not covered here."
+    },
+    {
+      "node": "D1",
+      "kind": "interpretation",
+      "note": "Whether an older certificate that is renewed or reinstated keeps an expiration date, or is reissued without one, isn't plain from the text; see the renewal step."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-26",
+    "packVersion": 18,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
+    "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)"
+  },
+  "check": {
+    "by": "studio QA",
+    "packVersion": 18,
+    "cfiReviewed": false
+  }
+}

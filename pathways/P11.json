@@ -1,0 +1,322 @@
+{
+  "id": "P11",
+  "version": 2,
+  "kind": "topic",
+  "title": "Private pilot privileges and limits, including cost sharing",
+  "questions": [
+    "what can a private pilot do",
+    "can a private pilot get paid to fly",
+    "can I split the cost of a flight with my passengers",
+    "pro rata share rule for private pilots",
+    "can I fly for my business as a private pilot",
+    "can a private pilot fly charity flights",
+    "can a private pilot be reimbursed for search and rescue flights",
+    "can a private pilot demonstrate an airplane to a buyer",
+    "private pilot privileges and limitations",
+    "can a private pilot tow gliders",
+    "can my friends pay for the fuel",
+    "can a private pilot fly without a medical",
+    "can I take my coworkers to a meeting in my plane as a private pilot",
+    "what does compensation or hire mean for a private pilot"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "P0",
+      "kind": "limit",
+      "label": "No PIC for compensation or hire",
+      "summary": "No PIC carrying passengers or property for compensation or hire, or PIC for compensation or hire, except below.",
+      "cites": [
+        {
+          "key": "14 CFR 61.113",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "carrying passengers or property for compensation or hire"
+            },
+            {
+              "text": "for compensation or hire, act as pilot in command of an aircraft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "kind": "limit",
+      "label": "Business flying: only if incidental",
+      "summary": "Only if the flight is incidental to a business or job and carries no passengers or property for hire.",
+      "cites": [
+        {
+          "key": "14 CFR 61.113",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "in connection with any business or employment"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.113",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "The flight is only incidental to that business or employment; and"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.113",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "The aircraft does not carry passengers or property for compensation or hire."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "kind": "limit",
+      "label": "Sharing costs: pay at least your pro rata share",
+      "summary": "With passengers, pay at least a pro rata share; only fuel, oil, airport expenditures or rental fees may be shared.",
+      "cites": [
+        {
+          "key": "14 CFR 61.113",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "may not pay less than the pro rata share"
+            },
+            {
+              "text": "fuel, oil, airport expenditures, or rental fees"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "kind": "limit",
+      "label": "Charitable, nonprofit or community event flights",
+      "summary": "When the sponsor and pilot meet that rule; a private pilot needs at least 500 hours of flight time.",
+      "cites": [
+        {
+          "key": "14 CFR 61.113",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "charitable, nonprofit, or community event flight described in § 91.146"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.146",
+          "path": "(b)(9)",
+          "spans": [
+            {
+              "text": "A private pilot acting as pilot in command has at least 500 hours of flight time"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "kind": "limit",
+      "label": "Search and location: expenses reimbursed",
+      "summary": "Fuel, oil, airport and rental costs, when a government agency or search organization sanctions and directs it.",
+      "cites": [
+        {
+          "key": "14 CFR 61.113",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "reimbursed for aircraft operating expenses that are directly related to search and location operations"
+            },
+            {
+              "text": "sanctioned and under the direction and control of"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "kind": "limit",
+      "label": "Aircraft salesman: 200 hours to demonstrate",
+      "summary": "With at least 200 hours logged, demonstrate an aircraft to a prospective buyer.",
+      "cites": [
+        {
+          "key": "14 CFR 61.113",
+          "path": "(f)",
+          "spans": [
+            {
+              "text": "aircraft salesman and who has at least 200 hours of logged flight time"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P6",
+      "kind": "limit",
+      "label": "Towing gliders or ultralights",
+      "summary": "If you meet the towing requirements.",
+      "cites": [
+        {
+          "key": "14 CFR 61.113",
+          "path": "(g)",
+          "spans": [
+            {
+              "text": "towing a glider or unpowered ultralight vehicle"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P7",
+      "kind": "limit",
+      "label": "Production flight tests of some light-sport aircraft",
+      "summary": "Powered-parachute or weight-shift light-sport aircraft, with at least 100 hours PIC in that category and class.",
+      "cites": [
+        {
+          "key": "14 CFR 61.113",
+          "path": "(h)",
+          "spans": [
+            {
+              "text": "production flight test in an aircraft intended for certification in the light-sport category"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.113",
+          "path": "(h)(1)",
+          "spans": [
+            {
+              "text": "The aircraft is a powered parachute or a weight-shift-control aircraft;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.113",
+          "path": "(h)(2)",
+          "spans": [
+            {
+              "text": "at least 100 hours of pilot-in-command time in the category and class"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P8",
+      "kind": "limit",
+      "label": "Without a medical: BasicMed limits",
+      "summary": "BasicMed with a valid U.S. driver's license: up to 7 occupants, 12,500 pounds and 6 passengers; not above 18,000 feet MSL or 250 knots; U.S. unless authorized.",
+      "cites": [
+        {
+          "key": "14 CFR 61.113",
+          "path": "(i)",
+          "spans": [
+            {
+              "text": "without holding a medical certificate issued under part 67 of this chapter provided the pilot holds a valid U.S. driver's license"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.113",
+          "path": "(i)(1)",
+          "spans": [
+            {
+              "text": "not more than 7 occupants, has a maximum takeoff weight of not more than 12,500 pounds, is operated with no more than 6 passengers"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.113",
+          "path": "(i)(2)(i)",
+          "spans": [
+            {
+              "text": "more than 18,000 feet above mean sea level"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.113",
+          "path": "(i)(2)(iii)",
+          "spans": [
+            {
+              "text": "At an indicated airspeed exceeding 250 knots"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "P0",
+      "P1"
+    ],
+    [
+      "P0",
+      "P2"
+    ],
+    [
+      "P0",
+      "P3"
+    ],
+    [
+      "P0",
+      "P4"
+    ],
+    [
+      "P0",
+      "P5"
+    ],
+    [
+      "P0",
+      "P6"
+    ],
+    [
+      "P0",
+      "P7"
+    ],
+    [
+      "P0",
+      "P8"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "P0",
+      "kind": "interpretation",
+      "note": "FAA legal interpretations read compensation broadly: logged flight time, free aircraft use or reimbursed expenses can count. Check before accepting anything for a flight."
+    },
+    {
+      "node": "P2",
+      "kind": "interpretation",
+      "note": "FAA legal interpretations add that the pilot must share a common purpose with the passengers (a reason to go there anyway) and must not hold out to the public."
+    },
+    {
+      "node": "P8",
+      "kind": "interpretation",
+      "note": "BasicMed also needs a prior FAA medical certificate, a course and an exam checklist; see the medical pathway. Carrying passengers also needs PIC currency; see the PIC currency pathway."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-26",
+    "packVersion": 18,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
+    "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)"
+  },
+  "check": {
+    "by": "studio QA",
+    "packVersion": 18,
+    "cfiReviewed": false
+  }
+}

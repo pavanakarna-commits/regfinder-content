@@ -1,0 +1,255 @@
+{
+  "id": "P25",
+  "version": 2,
+  "kind": "topic",
+  "title": "Commercial pilot privileges and limits",
+  "questions": [
+    "what can a commercial pilot do",
+    "can a commercial pilot fly charter",
+    "commercial pilot privileges and limitations",
+    "what does the no instrument rating limitation on a commercial certificate mean",
+    "50 nautical mile limitation commercial certificate without instrument rating",
+    "can I get paid to fly with just a commercial certificate",
+    "what medical do I need to fly commercially",
+    "can a commercial pilot do banner towing or aerial photography without a part 135 certificate",
+    "can a commercial pilot give flight instruction",
+    "jobs you can do with a commercial pilot certificate",
+    "do I need a 135 certificate to carry passengers for hire",
+    "commercial pilot carrying passengers for hire rules",
+    "can a commercial pilot ferry airplanes for money"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "K0",
+      "kind": "limit",
+      "label": "PIC for compensation or hire, if qualified",
+      "summary": "A commercial pilot may act as PIC carrying persons or property for compensation or hire, and for compensation or hire, if qualified under the pilot rules and the rules for that kind of operation.",
+      "cites": [
+        {
+          "key": "14 CFR 61.133",
+          "path": "(a)(1)(i)",
+          "spans": [
+            {
+              "text": "Carrying persons or property for compensation or hire"
+            },
+            {
+              "text": "the applicable parts of this chapter that apply to the operation"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.133",
+          "path": "(a)(1)(ii)",
+          "spans": [
+            {
+              "text": "For compensation or hire, provided the person is qualified"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K1",
+      "kind": "limit",
+      "label": "No instrument rating: paid passengers limited (50 nm, night)",
+      "summary": "Without an instrument rating in the same category and class, an airplane or powered-lift commercial certificate prohibits carrying passengers for hire on cross-country flights over 50 nm or at night, until that rating is earned.",
+      "cites": [
+        {
+          "key": "14 CFR 61.133",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "does not hold an instrument rating in the same category and class"
+            },
+            {
+              "text": "The carriage of passengers for hire in (airplanes) (powered-lifts) on cross-country flights in excess of 50 nautical miles or at night is prohibited."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K2",
+      "kind": "limit",
+      "label": "Second-class medical to use commercial privileges",
+      "summary": "Exercising commercial privileges, other than in a balloon or glider, needs at least a second-class medical certificate.",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "Must hold at least a second class medical certificate when exercising:"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(2)(ii)",
+          "spans": [
+            {
+              "text": "Privileges of a commercial pilot certificate in an aircraft other than a balloon or glider"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K3",
+      "kind": "limit",
+      "label": "Air carrier or commercial operator: operator certificate",
+      "summary": "Operating as an air carrier or commercial operator also needs an operator certificate and operations specifications, and such operations may not be advertised or offered without FAA authorization; the pilot certificate alone isn't enough.",
+      "cites": [
+        {
+          "key": "14 CFR 119.5",
+          "path": "(g)",
+          "spans": [
+            {
+              "text": "may operate as a direct air carrier or as a commercial operator without"
+            },
+            {
+              "text": "an appropriate certificate and appropriate operations specifications"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 119.5",
+          "path": "(k)",
+          "spans": [
+            {
+              "text": "No person may advertise or otherwise offer to perform an operation subject to this part"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K4",
+      "kind": "limit",
+      "label": "Some paid flying is outside the operator rules",
+      "summary": "Some paid flying is outside the operator certification rules, for example ferry or training flights and aerial work such as aerial photography or survey, except some operations in airplanes with 20 or more seats or a 6,000-pound payload; other rules, waivers or certificates can still apply.",
+      "cites": [
+        {
+          "key": "14 CFR 119.1",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "this part does not apply to"
+            },
+            {
+              "text": "passenger-seat configuration of 20 seats or more"
+            },
+            {
+              "text": "payload capacity of 6,000 pounds or more"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 119.1",
+          "path": "(e)(3)",
+          "spans": [
+            {
+              "text": "Ferry or training flights;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 119.1",
+          "path": "(e)(4)(iii)",
+          "spans": [
+            {
+              "text": "Aerial photography or survey;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K5",
+      "kind": "limit",
+      "label": "Teaching flying needs a flight instructor certificate",
+      "summary": "Giving solo training, endorsing applicants or endorsing logbooks for training given needs a flight instructor certificate; exceptions include lighter-than-air commercial pilots in those aircraft, ground instructors, and airline or training-center programs.",
+      "cites": [
+        {
+          "key": "14 CFR 61.3",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "no person other than the holder of a flight instructor certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.3",
+          "path": "(d)(2)(i)",
+          "spans": [
+            {
+              "text": "Give training required to qualify a person for solo flight and solo cross-country flight"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.3",
+          "path": "(d)(3)(i)",
+          "spans": [
+            {
+              "text": "commercial pilot certificate with a lighter-than-air rating"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "K0",
+      "K1"
+    ],
+    [
+      "K0",
+      "K2"
+    ],
+    [
+      "K0",
+      "K3"
+    ],
+    [
+      "K3",
+      "K4"
+    ],
+    [
+      "K0",
+      "K5"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "K3",
+      "kind": "interpretation",
+      "note": "Whether a job needs an operator certificate depends on the facts, such as who has operational control, whether persons or property are carried for compensation, and holding out to the public (FAA guidance, AC 120-12A). Private carriage for compensation can still need one."
+    },
+    {
+      "node": "K4",
+      "kind": "interpretation",
+      "note": "Commercial air tours within 25 statute miles of the departure airport also need a Letter of Authorization, and drug and alcohol testing rules may apply."
+    },
+    {
+      "node": "K2",
+      "kind": "interpretation",
+      "note": "BasicMed is for private pilot privileges: a commercial pilot can use it only when not exercising commercial privileges. Medical duration is in the medical pathway."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-26",
+    "packVersion": 18,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
+    "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)"
+  },
+  "check": {
+    "by": "studio QA",
+    "packVersion": 18,
+    "cfiReviewed": false
+  }
+}
