@@ -25,7 +25,7 @@
       "id": "G0",
       "kind": "requirement",
       "label": "What you must log",
-      "summary": "Log the training and experience you use for a certificate, rating or flight review, and the experience you use for recent flight experience.",
+      "summary": "Log training and experience used for a certificate, rating, flight review or recent flight experience.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -51,7 +51,7 @@
       "id": "G1",
       "kind": "requirement",
       "label": "What each entry contains",
-      "summary": "Each entry: date, total time, departure and arrival points, aircraft type and identification, safety pilot if required, the kind of time (solo, PIC, SIC, training) and conditions (day or night, actual or simulated instrument).",
+      "summary": "Date, total time, from and to, aircraft, safety pilot if required, kind of time and conditions (day, night, instrument).",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -77,7 +77,6 @@
       "id": "G2",
       "kind": "requirement",
       "label": "Solo: only as sole occupant",
-      "summary": "Solo time is only time as the sole occupant of the aircraft.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -94,7 +93,7 @@
       "id": "G3",
       "kind": "requirement",
       "label": "PIC: sole manipulator if rated, or sole occupant",
-      "summary": "A certificated pilot may log PIC as sole manipulator of the controls of an aircraft they are rated for, as sole occupant, or when acting as PIC where more than one pilot is required (not sport or recreational pilots).",
+      "summary": "As sole manipulator of an aircraft you're rated for, as sole occupant, or as PIC where more than one pilot is required.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -129,7 +128,7 @@
       "id": "G4",
       "kind": "requirement",
       "label": "PIC under supervision: approved training program",
-      "summary": "A commercial or ATP holder rated for the aircraft may also log PIC while performing PIC duties under a qualified supervising PIC in an approved PIC training program.",
+      "summary": "Commercial or ATP holders performing PIC duties under supervision in an approved PIC training program.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -164,7 +163,7 @@
       "id": "G5",
       "kind": "requirement",
       "label": "Instructors: PIC for all time instructing",
-      "summary": "A flight instructor may log PIC for all flight time as the authorized instructor, if rated to act as PIC of that aircraft.",
+      "summary": "If rated to act as PIC of that aircraft.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -181,7 +180,6 @@
       "id": "G7",
       "kind": "requirement",
       "label": "ATP: all time as PIC of an ATP operation",
-      "summary": "An ATP rated for the aircraft may log all flight time while acting as PIC of an operation that requires an ATP certificate.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -198,7 +196,7 @@
       "id": "G6",
       "kind": "requirement",
       "label": "Student pilots: PIC only when solo",
-      "summary": "A student pilot logs PIC only as sole occupant, with a solo endorsement, while training for a certificate or rating.",
+      "summary": "Only as sole occupant, with a solo endorsement, while training for a certificate or rating.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -233,7 +231,7 @@
       "id": "G8",
       "kind": "requirement",
       "label": "SIC: only where more than one pilot is required",
-      "summary": "Log SIC only when qualified (or rated) as required and more than one pilot is required by the type certificate or the rules the flight is under, a few program exceptions aside.",
+      "summary": "Only when qualified and more than one pilot is required by the type certificate or the operating rules.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -259,7 +257,7 @@
       "id": "G9",
       "kind": "requirement",
       "label": "Instrument time: solely by reference to instruments",
-      "summary": "Log instrument time only when flying solely by reference to instruments in actual or simulated conditions; an instructor logs it only when instructing in actual conditions.",
+      "summary": "Instructors log it only when instructing in actual conditions.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -285,7 +283,6 @@
       "id": "G10",
       "kind": "requirement",
       "label": "Approaches for currency: location and type",
-      "summary": "For instrument currency, record each approach's location and type, and the safety pilot's name if one is required.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -311,7 +308,7 @@
       "id": "G11",
       "kind": "requirement",
       "label": "Simulators and devices: what must be recorded",
-      "summary": "Simulator or training-device instrument time counts toward a certificate or rating only with an authorized instructor present who signs; for recency, record the device, time and content.",
+      "summary": "For a certificate or rating, an authorized instructor must be present and sign; for recency, record device, time and content.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -337,7 +334,7 @@
       "id": "G12",
       "kind": "requirement",
       "label": "Training time: endorsed by the instructor",
-      "summary": "Training from an authorized instructor is logged and endorsed with a description, lesson length, and the instructor's signature, certificate number and expiration or recent experience end date.",
+      "summary": "Endorsed with description, lesson length, signature, certificate number and expiration or recent experience end date.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -363,7 +360,7 @@
       "id": "G13",
       "kind": "requirement",
       "label": "Cross-country: over 50 nm for most ratings",
-      "summary": "Cross-country time generally means a flight with a landing elsewhere, navigating there; for private, commercial and instrument experience, a landing more than 50 nm straight-line from the original departure point.",
+      "summary": "A landing elsewhere using navigation; for private, commercial and instrument experience, more than 50 nm straight-line from the departure point.",
       "cites": [
         {
           "key": "14 CFR 61.1",
@@ -398,7 +395,7 @@
       "id": "G14",
       "kind": "requirement",
       "label": "Aircraft the time can be logged in",
-      "summary": "Logged flight time must be in a U.S.-registered aircraft with a standard or special airworthiness certificate, or certain foreign, military or public aircraft.",
+      "summary": "U.S. aircraft with a standard or special airworthiness certificate, or certain foreign, military or public aircraft.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -424,7 +421,6 @@
       "id": "G15",
       "kind": "requirement",
       "label": "Show your logbook; students carry it on solo XC",
-      "summary": "Present your logbook on reasonable request by the FAA, the NTSB or law enforcement; student pilots carry their logbook and student certificate on every solo cross-country.",
       "cites": [
         {
           "key": "14 CFR 61.51",

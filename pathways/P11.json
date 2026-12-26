@@ -25,7 +25,7 @@
       "id": "P0",
       "kind": "limit",
       "label": "No PIC for compensation or hire",
-      "summary": "A private pilot may not act as PIC of an aircraft carrying passengers or property for compensation or hire, or act as PIC for compensation or hire, except as below.",
+      "summary": "No PIC carrying passengers or property for compensation or hire, or PIC for compensation or hire, except below.",
       "cites": [
         {
           "key": "14 CFR 61.113",
@@ -45,7 +45,7 @@
       "id": "P1",
       "kind": "limit",
       "label": "Business flying: only if incidental",
-      "summary": "Flying in connection with a business or job is allowed only if the flight is incidental to it and carries no passengers or property for compensation or hire.",
+      "summary": "Only if the flight is incidental to a business or job and carries no passengers or property for hire.",
       "cites": [
         {
           "key": "14 CFR 61.113",
@@ -80,7 +80,7 @@
       "id": "P2",
       "kind": "limit",
       "label": "Sharing costs: pay at least your pro rata share",
-      "summary": "With passengers, the pilot must pay at least a pro rata share of the operating expenses, and only fuel, oil, airport expenditures or rental fees may be shared.",
+      "summary": "With passengers, pay at least a pro rata share; only fuel, oil, airport expenditures or rental fees may be shared.",
       "cites": [
         {
           "key": "14 CFR 61.113",
@@ -100,7 +100,7 @@
       "id": "P3",
       "kind": "limit",
       "label": "Charitable, nonprofit or community event flights",
-      "summary": "Charitable, nonprofit or community event flights are allowed when the sponsor and pilot meet that rule's requirements.",
+      "summary": "When the sponsor and pilot meet that rule.",
       "cites": [
         {
           "key": "14 CFR 61.113",
@@ -117,7 +117,7 @@
       "id": "P4",
       "kind": "limit",
       "label": "Search and location: expenses reimbursed",
-      "summary": "Fuel, oil, airport and rental costs of search and location flights may be reimbursed when a government agency or search organization sanctions and directs the operation.",
+      "summary": "Fuel, oil, airport and rental costs, when a government agency or search organization sanctions and directs it.",
       "cites": [
         {
           "key": "14 CFR 61.113",
@@ -137,7 +137,7 @@
       "id": "P5",
       "kind": "limit",
       "label": "Aircraft salesman: 200 hours to demonstrate",
-      "summary": "An aircraft salesman with at least 200 hours of logged flight time may demonstrate an aircraft in flight to a prospective buyer.",
+      "summary": "With at least 200 hours logged, demonstrate an aircraft to a prospective buyer.",
       "cites": [
         {
           "key": "14 CFR 61.113",
@@ -154,7 +154,7 @@
       "id": "P6",
       "kind": "limit",
       "label": "Towing gliders or ultralights",
-      "summary": "A private pilot who meets the towing requirements may tow a glider or unpowered ultralight.",
+      "summary": "If you meet the towing requirements.",
       "cites": [
         {
           "key": "14 CFR 61.113",
@@ -171,7 +171,7 @@
       "id": "P7",
       "kind": "limit",
       "label": "Production flight tests of some light-sport aircraft",
-      "summary": "Production flight tests of powered-parachute or weight-shift light-sport aircraft, with at least 100 hours PIC in that category and class and familiarity with production flight testing.",
+      "summary": "Powered-parachute or weight-shift light-sport aircraft, with at least 100 hours PIC in that category and class.",
       "cites": [
         {
           "key": "14 CFR 61.113",
@@ -206,7 +206,7 @@
       "id": "P8",
       "kind": "limit",
       "label": "Without a medical: BasicMed limits",
-      "summary": "Without an FAA medical certificate (BasicMed, with a valid U.S. driver's license): aircraft for up to 7 occupants and 12,500 pounds, at most 6 passengers, not above 18,000 feet MSL or 250 knots, and in the U.S. unless authorized.",
+      "summary": "BasicMed with a valid U.S. driver's license: up to 7 occupants, 12,500 pounds and 6 passengers; not above 18,000 feet MSL or 250 knots; U.S. unless authorized.",
       "cites": [
         {
           "key": "14 CFR 61.113",

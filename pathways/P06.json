@@ -23,7 +23,7 @@
       "id": "D1",
       "kind": "limit",
       "label": "How long a flight instructor certificate lasts",
-      "summary": "A flight instructor certificate issued on or after December 1, 2024 has no expiration date; one issued before then expires 24 calendar months after the month it was issued, renewed or reinstated.",
+      "summary": "Issued on or after December 1, 2024: no expiration. Issued earlier: expires 24 calendar months after the month issued, renewed or reinstated.",
       "cites": [
         {
           "key": "14 CFR 61.19",
@@ -52,7 +52,7 @@
       "id": "D2",
       "kind": "requirement",
       "label": "Older certificate: renew before the expiration month",
-      "summary": "An unexpired certificate issued before December 1, 2024 is renewed by meeting one of the recent experience options below before its expiration month.",
+      "summary": "An older unexpired certificate is renewed by meeting an option before its expiration month.",
       "cites": [
         {
           "key": "14 CFR 61.197",
@@ -72,7 +72,7 @@
       "id": "R1",
       "kind": "requirement",
       "label": "Instruct only with recent experience in 24 months",
-      "summary": "To instruct, a CFI must have met one of the recent experience options within the preceding 24 calendar months.",
+      "summary": "Meet one option below within the preceding 24 calendar months to instruct.",
       "cites": [
         {
           "key": "14 CFR 61.197",
@@ -89,7 +89,7 @@
       "id": "R2",
       "kind": "requirement",
       "label": "When the 24-month period starts",
-      "summary": "The period starts from the month of issue or the month an option is completed; completing it within the 3 calendar months before the period's last month starts the new period from that last month.",
+      "summary": "It starts from the month of issue or the month an option is met; meeting one within the 3 calendar months before the period's last month starts the new period from that last month.",
       "cites": [
         {
           "key": "14 CFR 61.197",
@@ -124,7 +124,6 @@
       "id": "O1",
       "kind": "requirement",
       "label": "Option: pass an instructor practical test",
-      "summary": "Pass a practical test for a rating on the instructor certificate or for an additional instructor rating.",
       "cites": [
         {
           "key": "14 CFR 61.197",
@@ -150,7 +149,6 @@
       "id": "O2",
       "kind": "requirement",
       "label": "Or another option, documented to the FAA",
-      "summary": "Or complete one of these and submit documentation in a form and manner the FAA accepts:",
       "cites": [
         {
           "key": "14 CFR 61.197",
@@ -167,7 +165,6 @@
       "id": "O3",
       "kind": "requirement",
       "label": "Option: 5 applicants endorsed, 80% passed first time",
-      "summary": "endorse at least 5 practical test applicants in 24 calendar months, with at least 80 percent passing on the first attempt;",
       "cites": [
         {
           "key": "14 CFR 61.197",
@@ -190,7 +187,7 @@
       "id": "O4",
       "kind": "requirement",
       "label": "Option: check airman, chief CFI or pilot evaluator",
-      "summary": "serve within 24 calendar months as a company check pilot or check airman, chief flight instructor, flight instructor in an airline or charter operation, or in a job that regularly evaluates pilots;",
+      "summary": "Within 24 calendar months: check pilot or airman, chief flight instructor, airline or charter instructor, or a pilot-evaluation job.",
       "cites": [
         {
           "key": "14 CFR 61.197",
@@ -209,8 +206,7 @@
     {
       "id": "O5",
       "kind": "requirement",
-      "label": "Option: refresher course in the last 3 months",
-      "summary": "complete an approved flight instructor refresher course (ground, flight or both) within the preceding 3 calendar months;",
+      "label": "Option: approved refresher course, last 3 months",
       "cites": [
         {
           "key": "14 CFR 61.197",
@@ -230,7 +226,6 @@
       "id": "O6",
       "kind": "requirement",
       "label": "Option: military instructor or examiner check",
-      "summary": "pass a U.S. Armed Forces instructor pilot or pilot examiner proficiency check within 24 calendar months;",
       "cites": [
         {
           "key": "14 CFR 61.197",
@@ -247,7 +242,7 @@
       "id": "O7",
       "kind": "requirement",
       "label": "Option: instruct in the FAA proficiency program",
-      "summary": "or instruct in the FAA-sponsored pilot proficiency program within 24 calendar months: at least 15 activities evaluating at least 5 different pilots, having completed a phase yourself in the preceding 12 calendar months.",
+      "summary": "Instruct in it within 24 calendar months: at least 15 activities evaluating at least 5 different pilots, having completed a phase yourself in the preceding 12 calendar months.",
       "cites": [
         {
           "key": "14 CFR 61.197",
@@ -285,7 +280,7 @@
       "id": "L1",
       "kind": "limit",
       "label": "Lapsed: no instructing until reinstated",
-      "summary": "Miss the 24-month window (or let an older certificate expire) and you may not instruct until privileges are reinstated.",
+      "summary": "Miss it, or let an older certificate expire, and you can't instruct until reinstated.",
       "cites": [
         {
           "key": "14 CFR 61.197",
@@ -302,7 +297,7 @@
       "id": "X1",
       "kind": "requirement",
       "label": "Reinstate within 3 months: refresher course",
-      "summary": "To reinstate, file an application with the FAA; if 3 calendar months or less have passed since the period's last month, a refresher course (or a practical test) is enough.",
+      "summary": "Apply to the FAA; within 3 calendar months of the period ending, a refresher course or practical test.",
       "cites": [
         {
           "key": "14 CFR 61.199",
@@ -331,7 +326,7 @@
       "id": "X2",
       "kind": "requirement",
       "label": "Reinstate after more than 3 months: practical test",
-      "summary": "After more than 3 calendar months: an instructor practical test for a rating held or for an additional rating.",
+      "summary": "After more than 3 calendar months: an instructor practical test for a rating held or an additional rating.",
       "cites": [
         {
           "key": "14 CFR 61.199",
@@ -366,7 +361,7 @@
       "id": "X3",
       "kind": "requirement",
       "label": "Reinstate: military instructors and examiners",
-      "summary": "Military instructor pilots and examiners: a record of an Armed Forces instructor or examiner check (or qualifying course) within 6 calendar months of applying.",
+      "summary": "Military instructors and examiners: a qualifying Armed Forces check or course within 6 calendar months of applying.",
       "cites": [
         {
           "key": "14 CFR 61.199",

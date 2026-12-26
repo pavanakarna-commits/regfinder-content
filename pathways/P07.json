@@ -25,7 +25,7 @@
       "id": "R0",
       "kind": "requirement",
       "label": "Pilots need a flight review every 24 months",
-      "summary": "A pilot may act as PIC only with a flight review since the start of the 24th calendar month before (unless an exception applies).",
+      "summary": "A pilot acts as PIC only with a flight review since the start of the 24th calendar month before.",
       "cites": [
         {
           "key": "14 CFR 61.56",
@@ -42,7 +42,7 @@
       "id": "F0",
       "kind": "requirement",
       "label": "Given by an authorized instructor",
-      "summary": "The review is given by an authorized instructor, such as a flight instructor who meets the instructor recent experience rules, in an aircraft the pilot is rated for.",
+      "summary": "Given by an authorized instructor, such as a CFI meeting the recent experience rules, in an aircraft the pilot is rated for.",
       "cites": [
         {
           "key": "14 CFR 61.56",
@@ -68,7 +68,7 @@
       "id": "F1",
       "kind": "requirement",
       "label": "Content: 1 h flight, 1 h ground, rules and maneuvers",
-      "summary": "At least 1 hour of flight and 1 hour of ground training, covering the current general operating and flight rules and the maneuvers and procedures the instructor judges necessary.",
+      "summary": "At least 1 hour of flight and 1 hour of ground training: current general operating and flight rules, plus maneuvers the instructor judges necessary.",
       "cites": [
         {
           "key": "14 CFR 61.56",
@@ -103,7 +103,7 @@
       "id": "F2",
       "kind": "requirement",
       "label": "Gliders: 3 instructional flights instead",
-      "summary": "Glider pilots may substitute at least 3 instructional glider flights, each to pattern altitude, for the hour of flight training.",
+      "summary": "Each flight goes to traffic pattern altitude.",
       "cites": [
         {
           "key": "14 CFR 61.56",
@@ -123,7 +123,7 @@
       "id": "F3",
       "kind": "requirement",
       "label": "Instructors being reviewed may skip the ground hour",
-      "summary": "A flight instructor who, within the same period, met the instructor recent experience requirements or reinstated through a refresher course needs no ground hour.",
+      "summary": "Allowed if, in the same period, the instructor met the instructor recent experience rules or reinstated through a refresher course.",
       "cites": [
         {
           "key": "14 CFR 61.56",
@@ -158,7 +158,6 @@
       "id": "F4",
       "kind": "requirement",
       "label": "Endorse only a review you gave",
-      "summary": "Endorse the logbook only for a review you conducted, certifying it was completed satisfactorily.",
       "cites": [
         {
           "key": "14 CFR 61.56",
@@ -184,7 +183,7 @@
       "id": "F5",
       "kind": "requirement",
       "label": "May be combined with other recency training",
-      "summary": "It may be combined with recent flight experience requirements, such as an IPC, at the instructor's discretion.",
+      "summary": "At the instructor's discretion, for example with an IPC.",
       "cites": [
         {
           "key": "14 CFR 61.56",
@@ -204,7 +203,7 @@
       "id": "F6",
       "kind": "requirement",
       "label": "Simulator or training device: approved course only",
-      "summary": "A flight simulator or training device counts only in an approved training-center course; unless the simulator is approved for landings, the pilot must also meet the takeoff and landing recency rules.",
+      "summary": "Only in an approved training-center course; unless the simulator is approved for landings, the takeoff and landing recency rules still apply.",
       "cites": [
         {
           "key": "14 CFR 61.56",
@@ -230,7 +229,6 @@
       "id": "LB",
       "kind": "limit",
       "label": "Instructor rated in the aircraft's category and class",
-      "summary": "The instructor needs flight instructor and pilot certificates with the aircraft's category and class.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -265,7 +263,7 @@
       "id": "I0",
       "kind": "requirement",
       "label": "IPC: after six months past instrument currency",
-      "summary": "A pilot who has not met the instrument experience requirements for more than six calendar months regains instrument currency only through an IPC.",
+      "summary": "More than six calendar months past the instrument experience requirements, only an IPC restores currency.",
       "cites": [
         {
           "key": "14 CFR 61.57",
@@ -282,7 +280,7 @@
       "id": "I1",
       "kind": "requirement",
       "label": "Who may give an IPC",
-      "summary": "An authorized instructor may give it; so may an examiner, certain company and military check pilots, and others the FAA approves.",
+      "summary": "An authorized instructor, an examiner, certain company or military check pilots, or others the FAA approves.",
       "cites": [
         {
           "key": "14 CFR 61.57",
@@ -308,7 +306,7 @@
       "id": "I2",
       "kind": "requirement",
       "label": "IPC content: the instrument ACS areas",
-      "summary": "It must include the areas of operation in the applicable Airman Certification Standards, as appropriate to the rating held.",
+      "summary": "The applicable ACS areas of operation, as appropriate to the rating held.",
       "cites": [
         {
           "key": "14 CFR 61.57",
@@ -328,7 +326,7 @@
       "id": "I3",
       "kind": "requirement",
       "label": "IPC in an aircraft, simulator or FTD",
-      "summary": "It is given in an aircraft of the category or, except for gliders, a representative full flight simulator or flight training device.",
+      "summary": "In an aircraft of the category or, except for gliders, a representative simulator or training device.",
       "cites": [
         {
           "key": "14 CFR 61.57",
@@ -354,7 +352,6 @@
       "id": "I4",
       "kind": "requirement",
       "label": "Endorse only an IPC you gave",
-      "summary": "Endorse an IPC only for a pilot you tested to those standards.",
       "cites": [
         {
           "key": "14 CFR 61.195",

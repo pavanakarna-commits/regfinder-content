@@ -25,7 +25,7 @@
       "id": "S0",
       "kind": "limit",
       "label": "No passengers, no pay, no business flying",
-      "summary": "A student pilot may not act as PIC carrying a passenger, carrying property for compensation or hire, for compensation or hire, or in furtherance of a business.",
+      "summary": "Not as PIC with a passenger, carrying property for compensation or hire, for compensation or hire, or in furtherance of a business.",
       "cites": [
         {
           "key": "14 CFR 61.89",
@@ -60,7 +60,7 @@
       "id": "S1",
       "kind": "limit",
       "label": "Visibility 3 SM day, 5 SM night; see the surface",
-      "summary": "Not with flight or surface visibility below 3 statute miles by day or 5 at night, or without visual reference to the surface.",
+      "summary": "Not below 3 statute miles visibility by day or 5 at night, or without visual reference to the surface.",
       "cites": [
         {
           "key": "14 CFR 61.89",
@@ -86,7 +86,7 @@
       "id": "S2",
       "kind": "limit",
       "label": "No international flights; obey logbook limits",
-      "summary": "Not on international flights (a few Alaska to Yukon training routes are excepted), and never against limits an instructor wrote in the logbook.",
+      "summary": "Not on international flights (some Alaska routes excepted) or against an instructor's logbook limits.",
       "cites": [
         {
           "key": "14 CFR 61.89",
@@ -112,7 +112,6 @@
       "id": "S3",
       "kind": "limit",
       "label": "Not a required pilot in a two-pilot aircraft",
-      "summary": "Not a required pilot crewmember on an aircraft that needs more than one pilot (an airship training exception aside).",
       "cites": [
         {
           "key": "14 CFR 61.89",
@@ -129,7 +128,7 @@
       "id": "S14",
       "kind": "limit",
       "label": "Without a medical: only under BasicMed conditions",
-      "summary": "A student may act as PIC without an FAA medical certificate only with a valid U.S. driver's license, the BasicMed requirements and conditions, and the student limits; where they conflict, the student limits apply.",
+      "summary": "Without an FAA medical: valid U.S. driver's license plus BasicMed rules; student limits win any conflict.",
       "cites": [
         {
           "key": "14 CFR 61.89",
@@ -152,7 +151,7 @@
       "id": "S4",
       "kind": "requirement",
       "label": "Before solo: knowledge test from your instructor",
-      "summary": "Before solo: a knowledge test on the rules, the solo airport's airspace and the aircraft, given by your instructor, who reviews every wrong answer.",
+      "summary": "Given by your instructor (rules, local airspace, the aircraft), with wrong answers reviewed.",
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -187,7 +186,6 @@
       "id": "S5",
       "kind": "requirement",
       "label": "Before solo: pre-solo training and proficiency",
-      "summary": "And logged pre-solo flight training, with proficiency and safety judged by an authorized instructor in that make and model or a similar one.",
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -213,7 +211,7 @@
       "id": "S6",
       "kind": "requirement",
       "label": "Solo endorsement: make and model, 90 days",
-      "summary": "Every solo needs a logbook endorsement for that make and model from an instructor who gave the training within the 90 days before the flight.",
+      "summary": "From an instructor who gave the training within the 90 days before the flight.",
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -230,7 +228,7 @@
       "id": "S7",
       "kind": "requirement",
       "label": "Night solo: night training and its own endorsement",
-      "summary": "Night solo also needs night pattern work at that airport, night navigation near it, and a night solo endorsement from an instructor who gave the training within 90 days.",
+      "summary": "Night pattern work at that airport, night navigation near it, and an endorsement within 90 days.",
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -265,7 +263,7 @@
       "id": "S8",
       "kind": "limit",
       "label": "Beyond 25 nm or landing elsewhere: cross-country rules",
-      "summary": "Flying solo more than 25 nm from the departure airport, or landing anywhere else, needs the cross-country training and endorsements, apart from the nearby-airport case.",
+      "summary": "Solo beyond 25 nm or landing elsewhere needs cross-country training and endorsements.",
       "cites": [
         {
           "key": "14 CFR 61.93",
@@ -291,7 +289,7 @@
       "id": "S9",
       "kind": "requirement",
       "label": "Each solo XC: three endorsements",
-      "summary": "Each solo cross-country needs category and make-and-model cross-country endorsements, and a per-flight endorsement after the instructor reviews the planning.",
+      "summary": "Category and make-and-model cross-country endorsements, plus one per flight after a planning review.",
       "cites": [
         {
           "key": "14 CFR 61.93",
@@ -326,7 +324,7 @@
       "id": "S10",
       "kind": "requirement",
       "label": "Nearby airport within 25 nm: practice only",
-      "summary": "Solo to another airport within 25 nm of home base needs training on the route and there, and an endorsement, and is only to practise takeoffs and landings.",
+      "summary": "With route and airport training and an endorsement; only to practise takeoffs and landings.",
       "cites": [
         {
           "key": "14 CFR 61.93",
@@ -361,7 +359,7 @@
       "id": "S11",
       "kind": "requirement",
       "label": "Repeated solo XC within 50 nm: one endorsement",
-      "summary": "Repeated solo flights to one airport within 50 nm, after route training both ways and a proficiency endorsement, don't need a new endorsement each time.",
+      "summary": "After route training and a proficiency endorsement, no new endorsement each time.",
       "cites": [
         {
           "key": "14 CFR 61.93",
@@ -390,7 +388,7 @@
       "id": "S12",
       "kind": "requirement",
       "label": "Class B solo: training there, 90-day endorsement",
-      "summary": "Solo in Class B needs ground and flight training in that specific Class B area and an endorsement dated within 90 days.",
+      "summary": "Training in that specific Class B area; endorsement dated within 90 days.",
       "cites": [
         {
           "key": "14 CFR 61.95",
@@ -416,7 +414,7 @@
       "id": "S13",
       "kind": "requirement",
       "label": "Class B airport: own endorsement; some are off-limits",
-      "summary": "Solo at an airport inside Class B needs training at that airport and its own endorsement within 90 days; at the listed busiest airports only a private pilot or higher may take off or land as PIC.",
+      "summary": "Training there and a 90-day endorsement; at the listed busiest airports only private pilots or higher may take off or land.",
       "cites": [
         {
           "key": "14 CFR 61.95",
