@@ -1,0 +1,398 @@
+{
+  "id": "P31",
+  "version": 1,
+  "kind": "journey",
+  "title": "Foreign pilot license to a U.S. private pilot certificate",
+  "questions": [
+    "how do I get a US private pilot certificate based on my foreign license",
+    "I have an EASA PPL, can I fly an N-registered plane in the US",
+    "foreign pilot license conversion to FAA private pilot",
+    "can I use my Canadian license to get an FAA certificate without a checkride",
+    "requirements for an FAA certificate issued on the basis of a foreign pilot license",
+    "I hold a commercial license from another country, can I get an FAA commercial on it",
+    "does my foreign medical count for a US private certificate based on my license",
+    "can I add an instrument rating to my FAA certificate from my foreign instrument rating",
+    "piggyback FAA private pilot certificate on a foreign license",
+    "do I need to carry my foreign license when flying on my US certificate",
+    "UK private pilot wants to rent a plane in Florida, what FAA certificate do I need",
+    "can I use more than one foreign license for my US certificate",
+    "limits on a US pilot certificate issued based on a foreign license",
+    "do I need a flight review to fly in the US on a certificate based on my foreign license"
+  ],
+  "startAt": [
+    {
+      "id": "M0",
+      "label": "Foreign license",
+      "holds": "none"
+    },
+    {
+      "id": "M1",
+      "label": "U.S. private (foreign-based)",
+      "holds": "private"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "M0",
+      "kind": "milestone",
+      "label": "Foreign license, private level or higher (ICAO state)",
+      "cites": [
+        {
+          "key": "14 CFR 61.75",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "holds a foreign pilot license at the private pilot level or higher that was issued by a contracting State to the Convention on International Civil Aviation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R1",
+      "kind": "requirement",
+      "label": "License has no ICAO-standards limitation",
+      "cites": [
+        {
+          "key": "14 CFR 61.75",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "does not contain a limitation"
+            },
+            {
+              "text": "has not met all of the standards of ICAO"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "requirement",
+      "label": "No U.S. certificate other than student pilot",
+      "cites": [
+        {
+          "key": "14 CFR 61.75",
+          "path": "(b)(3)",
+          "spans": [
+            {
+              "text": "Does not hold a U.S. pilot certificate other than a U.S. student pilot certificate;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "kind": "requirement",
+      "label": "Medical: FAA medical or the license country's",
+      "summary": "Hold an FAA medical certificate or a medical license from the country that issued your pilot license.",
+      "cites": [
+        {
+          "key": "14 CFR 61.75",
+          "path": "(b)(4)",
+          "spans": [
+            {
+              "text": "Holds a medical certificate issued under part 67"
+            },
+            {
+              "text": "medical license issued by the country"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "kind": "requirement",
+      "label": "Read, speak, write and understand English",
+      "cites": [
+        {
+          "key": "14 CFR 61.75",
+          "path": "(b)(5)",
+          "spans": [
+            {
+              "text": "Is able to read, speak, write, and understand the English language."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "kind": "requirement",
+      "label": "One foreign license only, in English or transcribed",
+      "summary": "Only one foreign license can be the basis; it and the medical must be in English or come with a signed English transcription from the issuing authority.",
+      "cites": [
+        {
+          "key": "14 CFR 61.75",
+          "path": "(f)",
+          "spans": [
+            {
+              "text": "may use only one foreign pilot license as a basis"
+            },
+            {
+              "text": "must be written in English or accompanied by an English transcription"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X1",
+      "kind": "outOfScope",
+      "label": "FAA verification of your foreign license (process)",
+      "fixedText": "notInCorpus"
+    },
+    {
+      "id": "M1",
+      "kind": "milestone",
+      "label": "U.S. private certificate based on the foreign license",
+      "summary": "A U.S. private pilot certificate issued without a further proficiency test; it shows your foreign license number and country.",
+      "cites": [
+        {
+          "key": "14 CFR 61.75",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "without any further showing of proficiency"
+            },
+            {
+              "text": "must specify the person's foreign license number and country of issuance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L1",
+      "kind": "limit",
+      "label": "Private privileges only, even with a higher license",
+      "summary": "Your foreign aircraft ratings carry over for private pilot privileges only, whatever level the foreign license is.",
+      "cites": [
+        {
+          "key": "14 CFR 61.75",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "may be placed on that person's U.S. pilot certificate for private pilot privileges only"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.75",
+          "path": "(e)(2)",
+          "spans": [
+            {
+              "text": "Is limited to the privileges placed on the certificate by the Administrator;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "kind": "limit",
+      "label": "Carry the foreign license; its limits apply too",
+      "summary": "Fly only with the foreign license in your possession or readily accessible in the aircraft, within the limits of both licenses.",
+      "cites": [
+        {
+          "key": "14 CFR 61.75",
+          "path": "(g)",
+          "spans": [
+            {
+              "text": "can only be exercised when the pilot has the foreign pilot license"
+            },
+            {
+              "text": "in the holder's possession or readily accessible in the aircraft"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.75",
+          "path": "(e)(3)",
+          "spans": [
+            {
+              "text": "Is subject to the limitations and restrictions on the person's U.S. certificate and foreign pilot license"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L3",
+      "kind": "limit",
+      "label": "Acting as PIC: a flight review is required",
+      "summary": "Like any pilot in command, you need a flight review (or one of the listed substitutes) since the beginning of the 24th calendar month before the flight.",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "no person may act as pilot in command of an aircraft unless"
+            },
+            {
+              "text": "since the beginning of the 24th calendar month before the month"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.56",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "Accomplished a flight review given in an aircraft for which that pilot is rated by an authorized instructor and"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L4",
+      "kind": "limit",
+      "label": "Flying: FAA medical or the license country's, carried",
+      "summary": "When you fly on it, carry either an FAA medical certificate or the medical certificate from the country that issued your foreign license.",
+      "cites": [
+        {
+          "key": "14 CFR 61.3",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "holds the appropriate medical certificate issued under part 67"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.3",
+          "path": "(c)(2)(xi)",
+          "spans": [
+            {
+              "text": "holds a medical certificate issued by the foreign country that issued the foreign pilot license"
+            },
+            {
+              "text": "physical possession or readily accessible in the aircraft"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "M2",
+      "kind": "milestone",
+      "label": "Instrument rating from the foreign license",
+      "summary": "If your foreign license authorizes instrument privileges, add a U.S. instrument rating by passing the knowledge test within the 24 months before the month you apply.",
+      "optional": true,
+      "cites": [
+        {
+          "key": "14 CFR 61.75",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "holds an instrument rating on the foreign pilot license"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.75",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "The person's foreign pilot license authorizes instrument privileges;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.75",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "Within 24 months preceding the month"
+            },
+            {
+              "text": "passes the appropriate knowledge test"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "M0",
+      "R1"
+    ],
+    [
+      "R1",
+      "M1"
+    ],
+    [
+      "M0",
+      "R2"
+    ],
+    [
+      "R2",
+      "M1"
+    ],
+    [
+      "M0",
+      "R3"
+    ],
+    [
+      "R3",
+      "M1"
+    ],
+    [
+      "M0",
+      "R4"
+    ],
+    [
+      "R4",
+      "M1"
+    ],
+    [
+      "M0",
+      "R5"
+    ],
+    [
+      "R5",
+      "M1"
+    ],
+    [
+      "M0",
+      "X1"
+    ],
+    [
+      "M1",
+      "L1"
+    ],
+    [
+      "M1",
+      "L2"
+    ],
+    [
+      "M1",
+      "L3"
+    ],
+    [
+      "M1",
+      "L4"
+    ],
+    [
+      "M1",
+      "M2"
+    ]
+  ],
+  "flags": [],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-26",
+    "packVersion": 18,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+  },
+  "check": {
+    "packVersion": 18,
+    "cfiReviewed": false
+  }
+}
