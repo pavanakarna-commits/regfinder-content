@@ -1,0 +1,453 @@
+{
+  "id": "P07",
+  "version": 1,
+  "kind": "topic",
+  "title": "Giving a flight review or an IPC",
+  "questions": [
+    "how do I give a flight review as a CFI",
+    "what has to be covered in a flight review",
+    "can a CFI give an IPC",
+    "what does an instrument proficiency check consist of",
+    "do I need a CFII to give an IPC",
+    "flight review endorsement rules for instructors",
+    "can I combine a flight review and an IPC",
+    "can a flight review be done in a simulator",
+    "does a CFI need the hour of ground training for their own flight review",
+    "who can give an instrument proficiency check",
+    "how long does a BFR have to be",
+    "what can a CFI sign off for a flight review",
+    "IPC requirements for the instructor giving it",
+    "giving a BFR in a glider"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "R0",
+      "kind": "requirement",
+      "label": "Pilots need a flight review every 24 months",
+      "summary": "A pilot may act as PIC only with a flight review since the start of the 24th calendar month before (unless an exception applies).",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "since the beginning of the 24th calendar month before the month in which that pilot acts as pilot in command"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F0",
+      "kind": "requirement",
+      "label": "Given by an authorized instructor",
+      "summary": "The review is given by an authorized instructor, such as a flight instructor who meets the instructor recent experience rules, in an aircraft the pilot is rated for.",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "given in an aircraft for which that pilot is rated by an authorized instructor"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.1",
+          "path": "(b)[Authorized instructor](ii)",
+          "spans": [
+            {
+              "text": "holds a flight instructor certificate issued under part 61 of this chapter and is in compliance with § 61.197"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F1",
+      "kind": "requirement",
+      "label": "Content: 1 h flight, 1 h ground, rules and maneuvers",
+      "summary": "At least 1 hour of flight and 1 hour of ground training, covering the current general operating and flight rules and the maneuvers and procedures the instructor judges necessary.",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "a minimum of 1 hour of flight training and 1 hour of ground training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.56",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "A review of the current general operating and flight rules"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.56",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "at the discretion of the person giving the review"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "kind": "requirement",
+      "label": "Gliders: 3 instructional flights instead",
+      "summary": "Glider pilots may substitute at least 3 instructional glider flights, each to pattern altitude, for the hour of flight training.",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "a minimum of three instructional flights in a glider"
+            },
+            {
+              "text": "flight to traffic pattern altitude"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "kind": "requirement",
+      "label": "Instructors being reviewed may skip the ground hour",
+      "summary": "A flight instructor who, within the same period, met the instructor recent experience requirements or reinstated through a refresher course needs no ground hour.",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(f)",
+          "spans": [
+            {
+              "text": "need not accomplish the one hour of ground training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.56",
+          "path": "(f)(1)",
+          "spans": [
+            {
+              "text": "Satisfactorily completed the recent experience requirements for a flight instructor certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.56",
+          "path": "(f)(2)",
+          "spans": [
+            {
+              "text": "by satisfactorily completing an approved flight instructor refresher course"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F4",
+      "kind": "requirement",
+      "label": "Endorse only a review you gave",
+      "summary": "Endorse the logbook only for a review you conducted, certifying it was completed satisfactorily.",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "A logbook endorsed from an authorized instructor who gave the review"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(5)",
+          "spans": [
+            {
+              "text": "unless that instructor has conducted a review of that pilot"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F5",
+      "kind": "requirement",
+      "label": "May be combined with other recency training",
+      "summary": "It may be combined with recent flight experience requirements, such as an IPC, at the instructor's discretion.",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(h)",
+          "spans": [
+            {
+              "text": "may be accomplished in combination with the requirements of § 61.57"
+            },
+            {
+              "text": "at the discretion of the authorized instructor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F6",
+      "kind": "requirement",
+      "label": "Simulator or training device: approved course only",
+      "summary": "A flight simulator or training device counts only in an approved training-center course; unless the simulator is approved for landings, the pilot must also meet the takeoff and landing recency rules.",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(i)(1)",
+          "spans": [
+            {
+              "text": "used in accordance with an approved course conducted by a training center"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.56",
+          "path": "(i)(2)",
+          "spans": [
+            {
+              "text": "Unless the flight review is undertaken in a flight simulator that is approved for landings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LB",
+      "kind": "limit",
+      "label": "Instructor rated in the aircraft's category and class",
+      "summary": "The instructor needs flight instructor and pilot certificates with the aircraft's category and class.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "may not conduct flight training in any aircraft unless the flight instructor"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "Holds a flight instructor certificate with the applicable category and class rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "Holds a pilot certificate with the applicable category and class rating"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I0",
+      "kind": "requirement",
+      "label": "IPC: after six months past instrument currency",
+      "summary": "A pilot who has not met the instrument experience requirements for more than six calendar months regains instrument currency only through an IPC.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "for more than six calendar months may reestablish instrument currency only by completing an instrument proficiency check"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I1",
+      "kind": "requirement",
+      "label": "Who may give an IPC",
+      "summary": "An authorized instructor may give it; so may an examiner, certain company and military check pilots, and others the FAA approves.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(3)",
+          "spans": [
+            {
+              "text": "The instrument proficiency check must be given by"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(3)(iv)",
+          "spans": [
+            {
+              "text": "An authorized instructor; or"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I2",
+      "kind": "requirement",
+      "label": "IPC content: the instrument ACS areas",
+      "summary": "It must include the areas of operation in the applicable Airman Certification Standards, as appropriate to the rating held.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "must include the areas of operation contained in the applicable Airman Certification Standards"
+            },
+            {
+              "text": "as appropriate to the rating held"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I3",
+      "kind": "requirement",
+      "label": "IPC in an aircraft, simulator or FTD",
+      "summary": "It is given in an aircraft of the category or, except for gliders, a representative full flight simulator or flight training device.",
+      "cites": [
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(2)(i)",
+          "spans": [
+            {
+              "text": "In an aircraft that is appropriate to the aircraft category;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.57",
+          "path": "(d)(2)(ii)",
+          "spans": [
+            {
+              "text": "in a full flight simulator or flight training device that is representative of the aircraft category"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "I4",
+      "kind": "requirement",
+      "label": "Endorse only an IPC you gave",
+      "summary": "Endorse an IPC only for a pilot you tested to those standards.",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(6)",
+          "spans": [
+            {
+              "text": "unless that instructor has tested that pilot"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "R0",
+      "F0"
+    ],
+    [
+      "F0",
+      "F1"
+    ],
+    [
+      "F0",
+      "F2"
+    ],
+    [
+      "F0",
+      "F3"
+    ],
+    [
+      "F0",
+      "F4"
+    ],
+    [
+      "F0",
+      "F5"
+    ],
+    [
+      "F0",
+      "F6"
+    ],
+    [
+      "F0",
+      "LB"
+    ],
+    [
+      "I0",
+      "I1"
+    ],
+    [
+      "I1",
+      "I2"
+    ],
+    [
+      "I1",
+      "I3"
+    ],
+    [
+      "I1",
+      "I4"
+    ],
+    [
+      "I1",
+      "LB"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "I1",
+      "kind": "interpretation",
+      "note": "Whether giving an IPC needs an instrument instructor rating isn't settled by the rule text. FAA guidance (AC 61-98E) says the instructor must hold an instrument rating on both the pilot and flight instructor certificates for the category and class used. Ask an examiner or FSDO."
+    },
+    {
+      "node": "F4",
+      "kind": "interpretation",
+      "note": "The rule has no pass or fail grade for a flight review: if the review isn't satisfactory, the instructor doesn't endorse it and logs the training given (FAA guidance, AC 61-98)."
+    },
+    {
+      "node": "R0",
+      "kind": "interpretation",
+      "note": "Checkrides and some proficiency checks replace the flight review; see the PIC currency pathway."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-26",
+    "packVersion": 18,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+  },
+  "check": {
+    "by": "studio QA",
+    "packVersion": 18,
+    "cfiReviewed": false
+  }
+}
