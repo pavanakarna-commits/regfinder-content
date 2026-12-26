@@ -27,8 +27,7 @@
     },
     {
       "id": "M1",
-      "label": "U.S. private (foreign-based)",
-      "holds": "private"
+      "label": "U.S. private (foreign-based)"
     }
   ],
   "nodes": [
