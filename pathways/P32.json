@@ -1,6 +1,6 @@
 {
   "id": "P32",
-  "version": 1,
+  "version": 2,
   "kind": "topic",
   "title": "Part 135 pilot in command minimums",
   "questions": [
@@ -35,7 +35,7 @@
     {
       "id": "A1",
       "kind": "requirement",
-      "label": "ATP: jets, 10+ passenger seats, commuter",
+      "label": "Passenger flights: ATP for jets, 10+ seats, commuter",
       "summary": "In passenger-carrying operations, turbojets, airplanes with 10 or more passenger seats and multiengine commuter airplanes need an ATP and any required type rating; so do scheduled interstate helicopter flights in the 48 contiguous states, plus an instrument rating.",
       "cites": [
         {
@@ -79,8 +79,8 @@
     {
       "id": "A2",
       "kind": "requirement",
-      "label": "VFR: commercial, 500 h, instrument rating",
-      "summary": "Outside those cases, under VFR: at least a commercial certificate and 500 hours, including 100 cross-country, 25 of which at night. Airplanes also need an instrument rating or an ATP; helicopters need one only for VFR over-the-top.",
+      "label": "VFR: commercial, 500 h; instrument rating for airplanes",
+      "summary": "Outside those cases, under VFR: at least a commercial certificate and 500 hours, including 100 cross-country and 25 at night (whether the night hours must be cross-country is unsettled). Airplanes also need an instrument rating or an ATP; helicopters need one only for VFR over-the-top.",
       "cites": [
         {
           "key": "14 CFR 135.243",
@@ -180,7 +180,7 @@
       "id": "L1",
       "kind": "limit",
       "label": "VFR airplane: narrow exception to the instrument rating",
-      "summary": "The exception needs every listed condition, for example a single piston engine, an isolated area, and day VFR with a 1,000-foot ceiling and 3 miles visibility.",
+      "summary": "The exception needs every listed condition, for example a single piston engine, an isolated area, and day VFR with a 1,000-foot ceiling and 3 statute miles visibility.",
       "cites": [
         {
           "key": "14 CFR 135.243",
@@ -308,7 +308,7 @@
     {
       "id": "R2",
       "kind": "requirement",
-      "label": "Operating experience: check pilot, can be halved",
+      "label": "Operating experience: check pilot; landings cut up to half",
       "cites": [
         {
           "key": "14 CFR 135.244",
@@ -356,14 +356,15 @@
     {
       "node": "A2",
       "kind": "interpretation",
-      "note": "\"At least 25 hours of which were at night\" can be read as 25 night hours within the 100 cross-country hours, or as 25 night hours of the 500. Ask an examiner, FSDO or your operator's principal operations inspector."
+      "note": "\"At least 25 hours of which were at night\" can be read as 25 night hours within the 100 cross-country hours, or as 25 night hours of the 500. Logging 25 hours of night cross-country meets both readings. Ask an examiner, FSDO or your operator's principal operations inspector."
     }
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
     "at": "2026-12-26",
     "packVersion": 18,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
+    "review": "independently reviewed (Claude, qa-engineer agent), M2c batch C, 2026-12-26; v2 applies the review fixes: A1 label names passenger flights; A2 label limits the instrument rating to airplanes; A2 summary no longer implies the night hours sit inside the cross-country hours; A2 flag notes the reading that meets both; L1 statute miles; R2 label names the landing substitution"
   },
   "check": {
     "packVersion": 18,
