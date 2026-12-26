@@ -52,7 +52,7 @@
       "id": "D2",
       "kind": "requirement",
       "label": "Older certificate: renew before the expiration month",
-      "summary": "An older unexpired certificate is renewed by meeting an option before its expiration month.",
+      "summary": "Renew it by meeting an option below before the expiration month.",
       "cites": [
         {
           "key": "14 CFR 61.197",
@@ -242,7 +242,7 @@
       "id": "O7",
       "kind": "requirement",
       "label": "Option: instruct in the FAA proficiency program",
-      "summary": "Instruct in it within 24 calendar months: at least 15 activities evaluating at least 5 different pilots, having completed a phase yourself in the preceding 12 calendar months.",
+      "summary": "While current yourself, instruct in it within 24 calendar months: at least 15 activities evaluating at least 5 different pilots, endorsing each, having completed a phase yourself in the preceding 12 calendar months.",
       "cites": [
         {
           "key": "14 CFR 61.197",
@@ -271,6 +271,18 @@
             },
             {
               "text": "evaluated at least 5 different pilots"
+            },
+            {
+              "text": "has made the necessary endorsements in the logbooks of each pilot for each activity"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.197",
+          "path": "(b)(2)(v)(A)",
+          "spans": [
+            {
+              "text": "meets the appropriate flight instructor recent experience requirements of this part"
             }
           ]
         }
@@ -288,6 +300,15 @@
           "spans": [
             {
               "text": "may not exercise flight instructor privileges until those privileges are reinstated"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.197",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "fails to establish recent experience prior to the expiration of that person's flight instructor certificate"
             }
           ]
         }
