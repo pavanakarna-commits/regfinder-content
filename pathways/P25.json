@@ -53,7 +53,7 @@
       "id": "K1",
       "kind": "limit",
       "label": "No instrument rating: paid passengers limited (50 nm, night)",
-      "summary": "Without an instrument rating in the same category and class, an airplane or powered-lift commercial certificate prohibits carrying passengers for hire on cross-country flights over 50 nm or at night, until that instrument rating is earned.",
+      "summary": "Without an instrument rating in the same category and class, an airplane or powered-lift commercial certificate prohibits carrying passengers for hire on cross-country flights over 50 nm or at night, until that rating is earned.",
       "cites": [
         {
           "key": "14 CFR 61.133",
@@ -128,7 +128,7 @@
       "id": "K4",
       "kind": "limit",
       "label": "Some paid flying is outside the operator rules",
-      "summary": "Some paid flying is outside the operator certification rules, for example ferry or training flights and aerial work such as aerial photography or survey, except some operations with large airplanes; other rules, waivers or certificates can still apply.",
+      "summary": "Some paid flying is outside the operator certification rules, for example ferry or training flights and aerial work such as aerial photography or survey, except some operations in airplanes with 20 or more seats or a 6,000-pound payload; other rules, waivers or certificates can still apply.",
       "cites": [
         {
           "key": "14 CFR 119.1",
@@ -136,6 +136,12 @@
           "spans": [
             {
               "text": "this part does not apply to"
+            },
+            {
+              "text": "passenger-seat configuration of 20 seats or more"
+            },
+            {
+              "text": "payload capacity of 6,000 pounds or more"
             }
           ]
         },
@@ -221,7 +227,7 @@
     {
       "node": "K3",
       "kind": "interpretation",
-      "note": "Whether a particular job is common carriage (needing an operator certificate) or private carriage under the general operating rules depends on the facts, such as holding out to the public. Ask an FSDO."
+      "note": "Whether a job needs an operator certificate depends on the facts, such as who has operational control, whether persons or property are carried for compensation, and holding out to the public (FAA guidance, AC 120-12A). Private carriage for compensation can still need one. Ask an FSDO."
     },
     {
       "node": "K4",
