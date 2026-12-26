@@ -1,6 +1,6 @@
 {
   "id": "P21",
-  "version": 1,
+  "version": 2,
   "kind": "topic",
   "title": "IFR takeoff and landing minimums",
   "questions": [
@@ -132,6 +132,24 @@
         },
         {
           "key": "14 CFR 91.175",
+          "path": "(c)(3)(iv)",
+          "spans": [
+            {
+              "text": "The threshold lights."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(c)(3)(v)",
+          "spans": [
+            {
+              "text": "The runway end identifier lights."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
           "path": "(c)(3)(vi)",
           "spans": [
             {
@@ -150,10 +168,28 @@
         },
         {
           "key": "14 CFR 91.175",
+          "path": "(c)(3)(viii)",
+          "spans": [
+            {
+              "text": "The touchdown zone lights."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
           "path": "(c)(3)(ix)",
           "spans": [
             {
               "text": "The runway or runway markings."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.175",
+          "path": "(c)(3)(x)",
+          "spans": [
+            {
+              "text": "The runway lights."
             }
           ]
         }
@@ -200,7 +236,7 @@
       "id": "T6",
       "kind": "requirement",
       "label": "Missed approach when the conditions aren't met",
-      "summary": "Go missed immediately if the conditions aren't met below the MDA, or at the missed approach point or DA/DH and after it, or if an identifiable part of the airport goes out of sight while circling.",
+      "summary": "Go missed immediately if the conditions aren't met below the MDA or at or after the missed approach point or DA/DH, or if an identifiable part of the airport goes out of sight while circling, unless only because of a normal bank.",
       "cites": [
         {
           "key": "14 CFR 91.175",
@@ -235,6 +271,9 @@
           "spans": [
             {
               "text": "Whenever an identifiable part of the airport is not distinctly visible to the pilot during a circling maneuver"
+            },
+            {
+              "text": "results only from a normal bank of the aircraft"
             }
           ]
         }
@@ -244,7 +283,7 @@
       "id": "T7",
       "kind": "requirement",
       "label": "Takeoff minimums: only for the operators listed",
-      "summary": "The takeoff minimums here apply only to operators under the parts the paragraph names (air carrier, charter, large-airplane and foreign carrier operations): the airport's published minimums, or else 1 mile with two engines or fewer, 1/2 mile with more than two or for helicopters. Other Part 91 flights aren't bound by them.",
+      "summary": "These takeoff minimums bind only operators under the parts named (air carrier, charter, large-airplane and foreign carrier operations): the airport's published minimums, or else 1 mile with two engines or fewer, 1/2 mile with more than two or for helicopters. Other Part 91 flights aren't bound by them.",
       "cites": [
         {
           "key": "14 CFR 91.175",
@@ -368,7 +407,8 @@
     "by": "studio (Claude, product-manager agent)",
     "at": "2026-12-26",
     "packVersion": 18,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
+    "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchB.md)"
   },
   "check": {
     "by": "qa-engineer agent",
