@@ -262,7 +262,7 @@
       "id": "L1",
       "kind": "limit",
       "label": "Now: instrument rating, type and commercial/ATP training",
-      "summary": "Instrument training for an instrument rating, a type rating not limited to VFR, and commercial and ATP certificates.",
+      "summary": "Instrument training for an instrument rating, a type rating not limited to VFR, and commercial and ATP certificates, within the aircraft rating rules.",
       "cites": [
         {
           "key": "14 CFR 61.195",

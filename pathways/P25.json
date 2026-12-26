@@ -163,7 +163,7 @@
       "id": "K5",
       "kind": "limit",
       "label": "Teaching flying needs a flight instructor certificate",
-      "summary": "Giving solo training, endorsing applicants or logging training given needs a flight instructor certificate; commercial pilots with a lighter-than-air rating may train in those aircraft.",
+      "summary": "Giving solo training, endorsing applicants or endorsing logbooks for training given needs a flight instructor certificate; exceptions include lighter-than-air commercial pilots in those aircraft, ground instructors, and airline or training-center programs.",
       "cites": [
         {
           "key": "14 CFR 61.3",
