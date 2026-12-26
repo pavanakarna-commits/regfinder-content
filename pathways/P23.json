@@ -144,7 +144,7 @@
       "id": "Q2",
       "kind": "requirement",
       "label": "VOR check within 30 days for IFR",
-      "summary": "To fly IFR using VORs, check the VOR equipment within the preceding 30 days unless it is maintained under an approved procedure. Allowed error: plus or minus 4 degrees with a test signal or ground checkpoint at the departure airport, 6 with an airborne checkpoint or airway check, 4 between dual receivers.",
+      "summary": "To fly IFR using VORs, check the VOR equipment within the preceding 30 days unless it is maintained under an approved procedure. Allowed error: plus or minus 4 degrees with a test signal or ground checkpoint at the departure airport, 6 with an airborne checkpoint or airway check if neither is available, 4 between dual receivers.",
       "cites": [
         {
           "key": "14 CFR 91.171",
@@ -198,6 +198,9 @@
           "key": "14 CFR 91.171",
           "path": "(b)(3)",
           "spans": [
+            {
+              "text": "If neither a test signal nor a designated checkpoint on the surface is available"
+            },
             {
               "text": "use an airborne checkpoint"
             },
