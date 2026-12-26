@@ -1,0 +1,280 @@
+{
+  "id": "P20",
+  "version": 1,
+  "kind": "topic",
+  "title": "IFR fuel, alternate and flight plan rules",
+  "questions": [
+    "what are the IFR fuel requirements",
+    "how much fuel reserve do I need for an IFR flight",
+    "when do I need an alternate on an IFR flight plan",
+    "1-2-3 rule for IFR alternates",
+    "do I need an alternate if the destination forecast is 2000 and 3",
+    "what are the standard alternate minimums 600-2 and 800-2",
+    "can I use an airport with no instrument approach as my alternate",
+    "IFR fuel to destination plus alternate plus 45 minutes",
+    "what has to be in an IFR flight plan",
+    "what weather does my alternate airport need",
+    "helicopter IFR fuel and alternate requirements",
+    "do I need fuel for an alternate if I don't need to file one",
+    "IFR alternate airport requirements for the instrument checkride",
+    "how do I close an IFR flight plan"
+  ],
+  "startAt": [],
+  "nodes": [
+    {
+      "id": "R1",
+      "kind": "requirement",
+      "label": "IFR fuel: destination, alternate, then 45 minutes",
+      "summary": "In IFR conditions, carry fuel, considering weather reports and forecasts, to the first airport of intended landing, then to the alternate if one is required, then 45 minutes at normal cruising speed (helicopters 30).",
+      "cites": [
+        {
+          "key": "14 CFR 91.167",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "No person may operate a civil aircraft in IFR conditions unless it carries enough fuel"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.167",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "Complete the flight to the first airport of intended landing;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.167",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "fly from that airport to the alternate airport"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.167",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "Fly after that for 45 minutes at normal cruising speed"
+            },
+            {
+              "text": "for helicopters, fly after that for 30 minutes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "kind": "decision",
+      "label": "Do you need an alternate?",
+      "anyOf": [
+        "R2a",
+        "R2b"
+      ]
+    },
+    {
+      "id": "R2a",
+      "kind": "requirement",
+      "label": "No alternate: an approach, and 2,000 ft and 3 mi, ETA ±1 h",
+      "summary": "No alternate is needed if the first airport of intended landing has an instrument approach and forecasts show, from 1 hour before to 1 hour after the ETA, a ceiling of at least 2,000 feet above the airport and visibility of at least 3 miles. Helicopters differ.",
+      "cites": [
+        {
+          "key": "14 CFR 91.169",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "prescribes a standard instrument approach procedure to"
+            },
+            {
+              "text": "the first airport of intended landing"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.169",
+          "path": "(b)(2)(i)",
+          "spans": [
+            {
+              "text": "1 hour before and for 1 hour after the estimated time of arrival"
+            },
+            {
+              "text": "at least 2,000 feet above the airport elevation"
+            },
+            {
+              "text": "3 statute miles"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.167",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "Paragraph (a)(2) of this section does not apply if:"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R2b",
+      "kind": "requirement",
+      "label": "Otherwise: list an alternate and carry fuel for it",
+      "summary": "Otherwise the IFR flight plan must name an alternate, and the fuel must cover it.",
+      "cites": [
+        {
+          "key": "14 CFR 91.169",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "Except as provided in paragraph (b) of this section, an alternate airport."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "kind": "requirement",
+      "label": "Choosing the alternate: its forecast at your ETA",
+      "summary": "An airport can be the alternate only if forecasts for your arrival there show its published alternate minimums or, if none, 600-2 for a precision approach or 800-2 for a nonprecision one; with no approach, enough to descend from the MEA and land under basic VFR. Helicopters differ.",
+      "cites": [
+        {
+          "key": "14 CFR 91.169",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "at the estimated time of arrival at the alternate airport"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.169",
+          "path": "(c)(1)(i)",
+          "spans": [
+            {
+              "text": "The alternate airport minima specified in that procedure, or if none are specified the following standard approach minima"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.169",
+          "path": "(c)(1)(i)(A)",
+          "spans": [
+            {
+              "text": "Ceiling 600 feet and visibility 2 statute miles."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.169",
+          "path": "(c)(1)(i)(B)",
+          "spans": [
+            {
+              "text": "Ceiling 800 feet and visibility 2 statute miles."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.169",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "allowing descent from the MEA, approach, and landing under basic VFR"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "kind": "requirement",
+      "label": "IFR flight plan: the VFR plan items, plus the alternate",
+      "cites": [
+        {
+          "key": "14 CFR 91.169",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "each person filing an IFR flight plan must include in it the following information"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.169",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "Information required under § 91.153 (a) of this part;"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "kind": "requirement",
+      "label": "Close the flight plan when you cancel or arrive",
+      "cites": [
+        {
+          "key": "14 CFR 91.169",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "canceling or completing the flight"
+            },
+            {
+              "text": "shall notify an FAA Flight Service Station or ATC facility"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "R1",
+      "R2"
+    ],
+    [
+      "R2",
+      "R3"
+    ],
+    [
+      "R1",
+      "R4"
+    ],
+    [
+      "R4",
+      "R5"
+    ]
+  ],
+  "flags": [
+    {
+      "node": "R2a",
+      "kind": "interpretation",
+      "note": "Both the ceiling and the visibility must hold for the whole period, from 1 hour before to 1 hour after the estimated time of arrival. Ceiling means the lowest broken, overcast or obscuration layer (14 CFR 1.1). The rule doesn't name the forecast products; ask an examiner or FSDO if the only forecast is an area product."
+    },
+    {
+      "node": "R3",
+      "kind": "interpretation",
+      "note": "Approach charts can set higher alternate minimums or say the approach can't be used for alternate minimums; check the chart. Whether a GPS-only approach can be used at the alternate depends on the aircraft's navigation equipment (FAA guidance in the AIM). Ask an examiner or FSDO for a specific case."
+    }
+  ],
+  "authoring": {
+    "by": "studio (Claude, product-manager agent)",
+    "at": "2026-12-26",
+    "packVersion": 18,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026"
+  },
+  "check": {
+    "by": "qa-engineer agent",
+    "packVersion": 18,
+    "cfiReviewed": false
+  }
+}
