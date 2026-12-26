@@ -1123,7 +1123,8 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
     """The two routing tiers (SPEC-2 §6.1, §9) on the DEV splits only; defaults without a pathway gold set.
 
     Card tier (threshold, margin >= 0.012): at most CARD_V1_MAX of the v1 search gold dev questions may match a pathway
-    that cites none of their expected sections; within that, route as many pathway dev positives as possible to their
+    that cites none of their expected sections (unless the pathway gold's `v1_related` lists that pathway for the row: a
+    pathway built to answer that very question, PATHWAY-GOLD v4); within that, route as many pathway dev positives as possible to their
     pathway, then reject as many dev negatives as possible, then prefer the larger margin.
     Open tier (open_threshold >= threshold, open_margin >= 0.03): zero unrelated opens on the v1 dev questions, zero
     wrong opens on the pathway dev positives and zero opens on the dev negatives; within that, open as many dev
@@ -1151,8 +1152,11 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
         for pid, graph in con.execute("SELECT id, graph FROM pathways"):
             cites[pid] = {c["key"] for n in json.loads(graph)["nodes"] for c in (n.get("cites") or [])}
 
+        related = {k: set(v) for k, v in gold.get("v1_related", {}).items()}
+
         def unrelated(g, m) -> bool:
-            return m is not None and not (cites.get(m, set()) & set(g.get("expected", [])))
+            return m is not None and m not in related.get(g.get("id", ""), set()) \
+                and not (cites.get(m, set()) & set(g.get("expected", [])))
 
         def tiers(rows, r):
             return [(g, *route_tier(g["q"], sc, r)[:2]) for g, sc in rows]

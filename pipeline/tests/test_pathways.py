@@ -741,6 +741,15 @@ class RouterReference(unittest.TestCase):
         moved = PW.calibrate(con, lambda t: table[t], tmp / "g.json", tmp / "v.json",
                              keep={"threshold": 0.95, "margin": r["margin"], "open_threshold": 0.95, "open_margin": r["open_margin"]})
         self.assertEqual((moved["threshold"], moved["open_threshold"]), (0.965, 0.9725))
+        # v1_related (PATHWAY-GOLD v4): a v1 row a pathway was built to answer isn't an unrelated match, so "near ten"
+        # no longer caps the card tier and the threshold drops to route d2 (0.93) as well
+        v1["positives"][0]["id"] = "G1"
+        (tmp / "v.json").write_text(json.dumps(v1))
+        (tmp / "g.json").write_text(json.dumps(dict(gold, v1_related={"G1": ["P10"]})))
+        rel = PW.calibrate(con, lambda t: table[t], tmp / "g.json", tmp / "v.json")
+        self.assertLess(rel["threshold"], 0.93)
+        self.assertEqual(rel["dev_routing"]["ok"], 3)
+        self.assertEqual(rel["v1_dev"]["card_wrong"] + rel["v1_dev"]["open_wrong"], 0)
         con.close()
 
 
