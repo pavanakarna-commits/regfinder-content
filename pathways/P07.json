@@ -42,7 +42,7 @@
       "id": "F0",
       "kind": "requirement",
       "label": "Given by an authorized instructor",
-      "summary": "Given by an authorized instructor, such as a CFI meeting the recent experience rules, in an aircraft the pilot is rated for.",
+      "summary": "Such as a CFI meeting the recent experience rules, in an aircraft the pilot is rated for.",
       "cites": [
         {
           "key": "14 CFR 61.56",
@@ -103,7 +103,7 @@
       "id": "F2",
       "kind": "requirement",
       "label": "Gliders: 3 instructional flights instead",
-      "summary": "Each flight goes to traffic pattern altitude.",
+      "summary": "Instead of the flight hour; each flight goes to traffic pattern altitude.",
       "cites": [
         {
           "key": "14 CFR 61.56",
@@ -222,6 +222,15 @@
               "text": "Unless the flight review is undertaken in a flight simulator that is approved for landings"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.56",
+          "path": "(i)(3)",
+          "spans": [
+            {
+              "text": "must represent an aircraft or set of aircraft for which the pilot is rated"
+            }
+          ]
         }
       ]
     },
@@ -254,6 +263,32 @@
           "spans": [
             {
               "text": "Holds a pilot certificate with the applicable category and class rating"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LP",
+      "kind": "limit",
+      "label": "Instructor acting as PIC: medical needed",
+      "summary": "The instructor needs a medical certificate only when acting as PIC or as a required crewmember.",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(3)(ii)",
+          "spans": [
+            {
+              "text": "acting as the pilot in command or as a required flightcrew member"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(b)(7)",
+          "spans": [
+            {
+              "text": "not acting as pilot in command or serving as a required pilot flight crewmember"
             }
           ]
         }
@@ -417,6 +452,14 @@
     [
       "I1",
       "LB"
+    ],
+    [
+      "F0",
+      "LP"
+    ],
+    [
+      "I1",
+      "LP"
     ]
   ],
   "flags": [
@@ -434,6 +477,11 @@
       "node": "R0",
       "kind": "interpretation",
       "note": "Checkrides and some proficiency checks replace the flight review; see the PIC currency pathway."
+    },
+    {
+      "node": "LP",
+      "kind": "interpretation",
+      "note": "BasicMed holders may use the BasicMed exception when acting as pilot in command. A pilot whose flight review has lapsed may not act as pilot in command, so on that review the instructor normally does. Ask an examiner or FSDO."
     }
   ],
   "authoring": {
