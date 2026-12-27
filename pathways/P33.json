@@ -1,6 +1,6 @@
 {
   "id": "P33",
-  "version": 3,
+  "version": 4,
   "kind": "journey",
   "title": "Sport pilot and sport flight instructor, airplane",
   "questions": [
@@ -99,7 +99,7 @@
       "id": "R2",
       "kind": "requirement",
       "label": "Medical: FAA medical or U.S. driver's license",
-      "summary": "Outside gliders and balloons: an FAA medical or a U.S. driver's license, with conditions (license restrictions, FAA medical record, no known disqualifying condition).",
+      "summary": "Outside gliders and balloons: an FAA medical or U.S. driver's license (conditions: driving restrictions and orders, FAA medical record, no known disqualifying condition).",
       "cites": [
         {
           "key": "14 CFR 61.23",

@@ -1,6 +1,6 @@
 {
   "id": "P08",
-  "version": 2,
+  "version": 3,
   "kind": "topic",
   "title": "Complex, high-performance, high-altitude and tailwheel endorsements",
   "questions": [
@@ -189,6 +189,15 @@
         {
           "key": "14 CFR 61.31",
           "path": "(e)(2)(ii)",
+          "spans": [
+            {
+              "text": "satisfactorily completed a competency check under § 135.293"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(f)(2)(ii)",
           "spans": [
             {
               "text": "satisfactorily completed a competency check under § 135.293"

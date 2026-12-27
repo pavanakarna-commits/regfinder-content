@@ -1,6 +1,6 @@
 {
   "id": "P27",
-  "version": 2,
+  "version": 3,
   "kind": "journey",
   "title": "Military helicopter pilot to Part 121 airline",
   "questions": [
@@ -467,7 +467,7 @@
       "id": "M5a",
       "kind": "milestone",
       "label": "Restricted ATP for military pilots: 750 h",
-      "summary": "A military pilot training graduate not removed from flying status for proficiency or discipline may apply for a restricted ATP at 750 hours; confirm with an examiner.",
+      "summary": "A military pilot training graduate not removed from flying status for proficiency or discipline may apply for a restricted ATP at 750 hours.",
       "cites": [
         {
           "key": "14 CFR 61.160",
@@ -1054,7 +1054,7 @@
     {
       "node": "M5a",
       "kind": "interpretation",
-      "note": "The rule doesn't limit this to airplane-trained military pilots, and the FAA's 2013 explanation expected Army aviators to benefit. No FAA interpretation addresses helicopter graduates, so confirm with your examiner or FSDO. Fallback: the 1,500-hour route."
+      "note": "The rule doesn't limit this to airplane-trained military pilots, and the FAA's 2013 explanation expected Army aviators to benefit. No FAA interpretation addresses helicopter graduates. Fallback: the 1,500-hour route."
     },
     {
       "node": "M5a3",
@@ -1064,7 +1064,7 @@
     {
       "node": "M3r",
       "kind": "interpretation",
-      "note": "The text doesn't tie the 40 instrument hours to airplanes, and a 1991 FAA letter told an Army helicopter aviator his helicopter instrument time met the general instrument-time minimum. That letter predates the current wording, so confirm with an examiner. The 15 instructor hours and the airplane hours are airplane-specific."
+      "note": "The text doesn't tie the 40 instrument hours to airplanes, and a 1991 FAA letter told an Army helicopter aviator his helicopter instrument time met the general instrument-time minimum. That letter predates the current wording. The 15 instructor hours and the airplane hours are airplane-specific."
     }
   ],
   "authoring": {

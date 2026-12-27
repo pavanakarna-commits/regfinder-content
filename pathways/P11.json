@@ -1,6 +1,6 @@
 {
   "id": "P11",
-  "version": 2,
+  "version": 3,
   "kind": "topic",
   "title": "Private pilot privileges and limits, including cost sharing",
   "questions": [
@@ -191,7 +191,7 @@
       "id": "P7",
       "kind": "limit",
       "label": "Production flight tests of some light-sport aircraft",
-      "summary": "Powered-parachute or weight-shift light-sport aircraft, with at least 100 hours PIC in that category and class.",
+      "summary": "Powered-parachute or weight-shift light-sport aircraft, with at least 100 hours PIC in that category and class and familiarity with production flight testing procedures.",
       "cites": [
         {
           "key": "14 CFR 61.113",
@@ -217,6 +217,15 @@
           "spans": [
             {
               "text": "at least 100 hours of pilot-in-command time in the category and class"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.113",
+          "path": "(h)(3)",
+          "spans": [
+            {
+              "text": "familiar with the processes and procedures applicable to the conduct of production flight testing"
             }
           ]
         }

@@ -1,6 +1,6 @@
 {
   "id": "P32",
-  "version": 3,
+  "version": 4,
   "kind": "topic",
   "title": "Part 135 pilot in command minimums (airplanes and helicopters)",
   "questions": [
@@ -376,7 +376,7 @@
     {
       "node": "A2",
       "kind": "interpretation",
-      "note": "\"At least 25 hours of which were at night\" can be read as 25 night hours within the 100 cross-country hours, or as 25 night hours of the 500. Logging 25 hours of night cross-country meets both readings. Your operator's principal operations inspector can also advise."
+      "note": "\"At least 25 hours of which were at night\" can be read as 25 night hours within the 100 cross-country hours, or as 25 night hours of the 500. Logging 25 hours of night cross-country meets both readings."
     }
   ],
   "authoring": {

@@ -1,6 +1,6 @@
 {
   "id": "P17",
-  "version": 3,
+  "version": 4,
   "kind": "topic",
   "title": "Accident or incident: what to report to the NTSB",
   "questions": [
@@ -112,7 +112,7 @@
       "id": "K4",
       "kind": "requirement",
       "label": "A listed serious incident",
-      "summary": "Listed serious incidents include a flight control failure, a required crewmember unable to perform duties through injury or illness, in-flight fire, collision in flight, damage to other property over $25,000, a propeller blade released other than solely by ground contact, helicopter rotor blade damage needing major repair, and the other events listed.",
+      "summary": "Listed serious incidents include a flight control failure, a required crewmember unable to perform duties through injury or illness, in-flight fire, collision in flight, damage to other property estimated over $25,000, a propeller blade released other than solely by ground contact, helicopter rotor blade damage needing major repair, and the other events listed.",
       "cites": [
         {
           "key": "49 CFR 830.5",
