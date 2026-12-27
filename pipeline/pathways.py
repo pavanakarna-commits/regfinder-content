@@ -898,24 +898,31 @@ def verify_pack(con: sqlite3.Connection) -> dict:
 
 
 # ---------------------------------------------------------------- reference router (SPEC-2 §6.1; Swift: PathwayRouter)
-# QA BUG-98: helicopter words for the military start rule and the BUG-97 tier cap. An Apache is the AH-64 unless it's
-# the Piper PA-23 twin or a place; "chinook" / "seahawk" alone are a wind and a football team, so on their own they
-# need an aviation word next to them. Same strings in Swift (PathwayRouter).
+# QA BUG-98/105: helicopter words for the military start rule and the P27 tier cap. An Apache is the AH-64 unless it's
+# the Piper PA-23 twin or a place; "chinook", "seahawk" and "apache" on their own (no service word) are a wind, a
+# football team or a tribe, so they need an aviation word next to them; a designator (UH-60, CH-47, AH-64) or Black
+# Hawk is enough alone. Same strings in Swift (PathwayRouter).
 APACHE_RX = r"(?<!piper )(?<!piper's )(?<!pa-23 )(?<!pa23 )\bapaches?\b(?! junction)"
-HELI_TYPE_RX = r"\b(?:uh|hh|mh|sh|ah|ch|th|oh)-?\d{1,3}[a-z]?\b|\bblack[- ]?hawks?\b|" + APACHE_RX
-HELI_WORD_RX = (r"\b(?:helicopters?|helos?|heli|rotary[- ]wing|rotorcraft|chinooks?\b(?! winds?)|seahawks?\b(?! fans?))"
-                r"|" + HELI_TYPE_RX)
+HELI_DESIGNATOR_RX = r"\b(?:uh|hh|mh|sh|ah|ch|th|oh)-?\d{1,3}[a-z]?\b|\bblack[- ]?hawks?\b"
+HELI_TYPE_RX = HELI_DESIGNATOR_RX + r"|" + APACHE_RX
+HELI_WORD_RX = (r"\b(?:helicopters?|helos?|heli|rotary(?:[- ]wing)?\b(?! clubs?| engines?)|rotorcraft|"
+                r"chinooks?\b(?! winds?)|seahawks?\b(?! fans?))|" + HELI_TYPE_RX)
 MILITARY_RX = (r"\b(?:military|army|navy|air force|marines?|coast guard|ex-navy|ex-army)\b.*(?:" + HELI_WORD_RX + r")"
                r"|(?:\b(?:helicopters?|helos?|heli|rotary[- ]wing)\b|" + HELI_TYPE_RX + r").*\bmilitary\b"
-               r"|" + HELI_TYPE_RX +
-               r"|\b(?:flew|fly|flies|flying|flown|pilot of|pilot on) (?:the |an? )?(?:chinook|seahawk)s?\b"
-               r"|\b(?:chinook|seahawk)s? (?:pilot|helicopter|aviator|crew)")
-# QA BUG-97: a fixed-wing military pilot (P-8, C-130, KC-135, F-16, "fighter", "tanker", "jet", "fixed-wing") is no
-# helicopter pilot, so a helicopter-only pathway is at most a card for him unless the question also names a helicopter.
-FIXED_WING_RX = (r"\b(?:fixed[- ]?wing|fighters?|tankers?|bombers?|airlifters?|jets?|hercules|globemaster|poseidon|"
-                 r"stratotanker|p-?3|p-?8|[akmeh]?c-?130[a-z]?|kc-?135|kc-?46|kc-?10|c-?5|c-?17|c-?12|c-?40|c-?2|e-?2|"
-                 r"e-?3|e-?6|b-?1b?|b-?2|b-?52|f-?15|f-?16|f-?18|f/a-?18|f-?22|f-?35|a-?10|t-?6|t-?38|t-?45|t-?1a?|"
-                 r"u-?2|u-?28)\b")
+               r"|" + HELI_DESIGNATOR_RX +
+               r"|\b(?:flew|fly|flies|flying|flown|pilot of|pilot on|from) (?:the |an? )?(?:(?:chinook|seahawk)s?\b|"
+               + APACHE_RX + r")"
+               r"|(?:\b(?:chinook|seahawk)s?\b|" + APACHE_RX + r") (?:pilots?|helicopters?|aviators?|crew|gunships?)\b")
+# QA BUG-97/105: fixed-wing (and tiltrotor) military flying. P27 is the helicopter route, so it opens only when the
+# question names a helicopter (HELI_WORD_RX: helicopter, helo, rotary, rotorcraft or a helicopter type); otherwise its
+# match is at most a card. The fixed-wing list names why ("navy P-8", "Osprey"); a question naming neither, "navy pilot
+# transitioning to the airlines", is capped too.
+FIXED_WING_RX = (r"\b(?:fixed[- ]?wing|airplanes?|aeroplanes?|fighters?|tankers?|bombers?|airlifters?|jets?|"
+                 r"tilt[- ]?rotors?|hercules|globemaster|poseidon|stratotanker|(?:super )?hornets?|hawkeyes?|orions?|"
+                 r"ospreys?|growlers?|prowlers?|warthogs?|raptors?|greyhounds?|"
+                 r"p-?3c?|p-?8a?|[akmeh]?c-?130[a-z]?|kc-?135|kc-?46|kc-?10|c-?5|c-?17|c-?12|c-?21|c-?26|c-?37|c-?40|"
+                 r"c-?2a?|e-?2[cd]?|e-?3|e-?6|ea-?18g?|ea-?6b?|[cm]?v-?22b?|b-?1b?|b-?2|b-?52|f-?15|f-?16|f-?18|"
+                 r"f/a-?18[a-f]?|f-?22|f-?35|a-?10|t-?6|t-?34|t-?38|t-?44|t-?45|t-?1a?|u-?2|u-?28)\b")
 HELICOPTER_ONLY_PATHWAYS = ("P27",)
 
 
@@ -924,23 +931,35 @@ def _norm(question: str) -> str:
     return re.sub(r"\s+", " ", question.lower().replace("’", "'"))
 
 
+def names_helicopter(question: str) -> bool:
+    """The question names a helicopter: helicopter, helo, rotary, rotorcraft or a helicopter type (QA BUG-105)."""
+    return re.search(HELI_WORD_RX, _norm(question)) is not None
+
+
 def fixed_wing_only(question: str) -> bool:
-    """QA BUG-97: the question names fixed-wing (military) flying and no helicopter."""
-    q = _norm(question)
-    return re.search(FIXED_WING_RX, q) is not None and re.search(HELI_WORD_RX, q) is None
+    """QA BUG-97: the question names fixed-wing or tiltrotor (military) flying and no helicopter."""
+    return re.search(FIXED_WING_RX, _norm(question)) is not None and not names_helicopter(question)
+
+
+def cap_reason(question: str, match: str | None) -> str | None:
+    """Why a helicopter-only pathway (P27) can't open for this question, or None: "fixed-wing" (QA BUG-97) or
+    "no helicopter" (QA BUG-105). P27 opens only when the question names a helicopter."""
+    if match not in HELICOPTER_ONLY_PATHWAYS or names_helicopter(question):
+        return None
+    return "fixed-wing" if fixed_wing_only(question) else "no helicopter"
 
 
 def capped_to_card(question: str, match: str | None) -> bool:
-    """QA BUG-97: a helicopter-only pathway never opens for a fixed-wing pilot's question (at most the card)."""
-    return match in HELICOPTER_ONLY_PATHWAYS and fixed_wing_only(question)
+    """QA BUG-97/105: a helicopter-only pathway is at most a card unless the question names a helicopter."""
+    return cap_reason(question, match) is not None
 
 
 START_RULES = [  # (level, pattern) — first match wins; same list in Sources/Services/PathwayRouter.swift
     ("none", r"\bfrom (?:zero|scratch|nothing)\b|\bnew (?:student|pilot)\b|\bno (?:experience|certificate|ratings?)\b|\bnever flown\b"),
     # a military helicopter pilot: "military" = P30's "Military pilot" (so P30 keeps its 61.73(b)(3) conversion steps;
     # Lead J30-1), and through START_FALLBACKS P27's "FAA commercial helicopter + IR" (PATHWAY-GOLD PG-002, PG-008-012).
-    # A military helicopter type on its own says it too (PG-012 "transitioning from Apache"; "UH-60"); never a Piper
-    # Apache / PA-23 or Apache Junction, chinook winds or a Seahawks fan (QA BUG-98): MILITARY_RX.
+    # A military helicopter type says it too (PG-012 "transitioning from Apache"; "UH-60"); never a Piper Apache / PA-23,
+    # Apache Junction, chinook winds, a Seahawks fan (QA BUG-98) or a bare "Apache" (QA BUG-105): MILITARY_RX.
     ("military", MILITARY_RX),
     ("atp", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:atp|airline transport)\b"),
     ("cfi", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:cfi|flight instructor)\b"),
@@ -1086,8 +1105,8 @@ def route_question(question: str, scores: dict[str, float], routing: dict) -> tu
 def route_tier(question: str, scores: dict[str, float], routing: dict) -> tuple[str | None, str | None, list[str], str | None]:
     """SPEC-2 §6.1 two tiers (Lead 2026-12-23): `route_question`'s match is "open" (the chart opens, the results one tap
     back) when its score >= open_threshold and its lead over the second pathway >= open_margin, else "card" (a
-    "Checked pathway" card above the results); a helicopter-only pathway is at most a card for a fixed-wing question
-    (QA BUG-97). Returns (match, tier, near, out-of-scope rule)."""
+    "Checked pathway" card above the results); a helicopter-only pathway is at most a card unless the question names a
+    helicopter (QA BUG-97/105). Returns (match, tier, near, out-of-scope rule)."""
     m, near, oos = route_question(question, scores, routing)
     if m is None:
         return None, None, near, oos
@@ -1095,7 +1114,7 @@ def route_tier(question: str, scores: dict[str, float], routing: dict) -> tuple[
     lead = scores[m] - (max(others) if others else -1.0)
     ot, om = routing.get("open_threshold"), routing.get("open_margin")
     tier = "open" if ot is not None and om is not None and scores[m] >= ot and lead >= om else "card"
-    if tier == "open" and capped_to_card(question, m):  # QA BUG-97
+    if tier == "open" and capped_to_card(question, m):  # QA BUG-97/105
         tier = "card"
     return m, tier, near, oos
 

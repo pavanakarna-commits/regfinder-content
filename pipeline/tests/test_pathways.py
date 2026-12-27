@@ -597,6 +597,13 @@ START_PROBES = [
     (None, "I am not a sport pilot"),
     (None, "I don't have a sport pilot certificate yet"),
     ("none", "Navy veteran wants to become a commercial pilot and CFI, starting from nothing"),
+    # QA BUG-105: a bare "Apache" (no service or aviation word) is a tribe or a place; with one it's the AH-64
+    (None, "the Apache tribe reservation airspace"),
+    (None, "Apaches and Chinooks"),
+    ("military", "Apache pilot to the airlines"),
+    ("military", "I flew Apaches in the army, how do I get to the airlines"),
+    ("military", "transitioning from Apache to airline pilot, what certificates and hours do I need"),
+    (None, "member of the rotary club, army veteran, what do I need for a private"),
 ]
 # END START_PROBES
 
@@ -614,8 +621,34 @@ FIXED_WING_PROBES = [
     (False, "military helicopter pilot to Delta"),
     (False, "A commercial pilot from the military who flew helicopters wants to become a pilot at Delta. How does he get there?"),
     (False, "what are the VFR minimums"),
+    # QA BUG-105: airplane, Hornet, Hawkeye, Orion and the Osprey tiltrotor are fixed-wing for P27
+    (True, "military airplane pilot to the airlines"),
+    (True, "navy F/A-18 Super Hornet pilot, what do I need for an ATP"),
+    (True, "E-2 Hawkeye pilot to the airlines"),
+    (True, "P-3 Orion pilot getting out"),
+    (True, "Marine MV-22 Osprey pilot to the airlines"),
+    (False, "navy pilot transitioning to the airlines"),
 ]
 # END FIXED_WING_PROBES
+
+# BEGIN CAP_PROBES (QA BUG-97/105: P27 opens only when the question names a helicopter): the same list is the app's
+# PathwayM2cTests.capProbes. (cap reason for a P27 match or None, question)
+CAP_PROBES = [
+    ("no helicopter", "navy pilot transitioning to the airlines"),
+    ("no helicopter", "air force pilot to the airlines"),
+    ("fixed-wing", "navy P-8 pilot transitioning to the airlines"),
+    ("fixed-wing", "Marine MV-22 Osprey pilot to the airlines"),
+    ("no helicopter", "army aviator to a regional airline"),
+    (None, "A commercial pilot from the military who flew helicopters wants to become a pilot at Delta. How does he get there?"),
+    (None, "Army Black Hawk pilot getting out, what does he need to fly for an airline?"),
+    (None, "military helicopter pilot to Delta"),
+    (None, "can a rotary wing military pilot use the 750 hour restricted ATP"),
+    (None, "ex-navy helo pilot with an FAA commercial rotorcraft, path to regional airline first officer"),
+    (None, "transitioning from Apache to airline pilot, what certificates and hours do I need"),
+    (None, "I flew C-130s and Black Hawks in the army, how do I get to the airlines"),
+    (None, "military helicopter pilot wants to fly jets for Delta"),
+]
+# END CAP_PROBES
 
 # BEGIN CITE_LIKE_PROBES (rule 7; Lead M2c: a decimal with a leading zero isn't citation-like): the same list is the
 # app's PathwayRulesTests.citeLikeProbes. (text, citation-like strings found)
@@ -649,6 +682,11 @@ class RouterReference(unittest.TestCase):
         r = {"threshold": 0.9, "margin": 0.012, "open_threshold": 0.93, "open_margin": 0.05}
         sc = {"P27": 0.955, "P30": 0.90}
         self.assertEqual(PW.route_tier("navy P-8 pilot transitioning to the airlines", sc, r)[:2], ("P27", "card"))
+        for reason, q in CAP_PROBES:
+            self.assertEqual(PW.cap_reason(q, "P27"), reason, q)
+            self.assertEqual(PW.route_tier(q, sc, r)[1], "open" if reason is None else "card", q)
+        # QA BUG-105: a military question naming no aircraft is capped too
+        self.assertEqual(PW.route_tier("navy pilot transitioning to the airlines", sc, r)[:2], ("P27", "card"))
         self.assertEqual(PW.route_tier("military helicopter pilot to the airlines", sc, r)[:2], ("P27", "open"))
         # only helicopter-only pathways: P30 (any military pilot) still opens for a fixed-wing pilot
         self.assertEqual(PW.route_tier("navy P-8 pilot, FAA commercial", {"P30": 0.955, "P27": 0.90}, r)[:2], ("P30", "open"))

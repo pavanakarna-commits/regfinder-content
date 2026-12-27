@@ -5033,6 +5033,55 @@
    "pathway": "P27",
    "split": "holdout",
    "kind": "fixed-wing"
+  },
+  {
+   "id": "PO-13",
+   "q": "navy pilot transitioning to the airlines",
+   "pathway": "P27",
+   "split": "dev",
+   "kind": "no-aircraft"
+  },
+  {
+   "id": "PO-14",
+   "q": "military airplane pilot to the airlines",
+   "pathway": "P27",
+   "split": "dev",
+   "kind": "fixed-wing"
+  },
+  {
+   "id": "PO-15",
+   "q": "air force pilot to the airlines",
+   "pathway": "P27",
+   "split": "holdout",
+   "kind": "no-aircraft"
+  },
+  {
+   "id": "PO-16",
+   "q": "Marine MV-22 Osprey pilot to the airlines",
+   "pathway": "P27",
+   "split": "holdout",
+   "kind": "fixed-wing"
+  },
+  {
+   "id": "PO-17",
+   "q": "military helicopter mechanic wants to become an airline pilot",
+   "pathway": "P27",
+   "split": "dev",
+   "kind": "helicopter"
+  },
+  {
+   "id": "PO-18",
+   "q": "civilian helicopter tour pilot, how do I get to the airlines",
+   "pathway": "P27",
+   "split": "dev",
+   "kind": "helicopter"
+  },
+  {
+   "id": "PO-19",
+   "q": "helicopter CFI with 1000 hours wants to fly for the airlines",
+   "pathway": "P27",
+   "split": "dev",
+   "kind": "helicopter"
   }
  ]
 }
