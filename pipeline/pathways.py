@@ -898,20 +898,57 @@ def verify_pack(con: sqlite3.Connection) -> dict:
 
 
 # ---------------------------------------------------------------- reference router (SPEC-2 §6.1; Swift: PathwayRouter)
+# QA BUG-98: helicopter words for the military start rule and the BUG-97 tier cap. An Apache is the AH-64 unless it's
+# the Piper PA-23 twin or a place; "chinook" / "seahawk" alone are a wind and a football team, so on their own they
+# need an aviation word next to them. Same strings in Swift (PathwayRouter).
+APACHE_RX = r"(?<!piper )(?<!piper's )(?<!pa-23 )(?<!pa23 )\bapaches?\b(?! junction)"
+HELI_TYPE_RX = r"\b(?:uh|hh|mh|sh|ah|ch|th|oh)-?\d{1,3}[a-z]?\b|\bblack[- ]?hawks?\b|" + APACHE_RX
+HELI_WORD_RX = (r"\b(?:helicopters?|helos?|heli|rotary[- ]wing|rotorcraft|chinooks?\b(?! winds?)|seahawks?\b(?! fans?))"
+                r"|" + HELI_TYPE_RX)
+MILITARY_RX = (r"\b(?:military|army|navy|air force|marines?|coast guard|ex-navy|ex-army)\b.*(?:" + HELI_WORD_RX + r")"
+               r"|(?:\b(?:helicopters?|helos?|heli|rotary[- ]wing)\b|" + HELI_TYPE_RX + r").*\bmilitary\b"
+               r"|" + HELI_TYPE_RX +
+               r"|\b(?:flew|fly|flies|flying|flown|pilot of|pilot on) (?:the |an? )?(?:chinook|seahawk)s?\b"
+               r"|\b(?:chinook|seahawk)s? (?:pilot|helicopter|aviator|crew)")
+# QA BUG-97: a fixed-wing military pilot (P-8, C-130, KC-135, F-16, "fighter", "tanker", "jet", "fixed-wing") is no
+# helicopter pilot, so a helicopter-only pathway is at most a card for him unless the question also names a helicopter.
+FIXED_WING_RX = (r"\b(?:fixed[- ]?wing|fighters?|tankers?|bombers?|airlifters?|jets?|hercules|globemaster|poseidon|"
+                 r"stratotanker|p-?3|p-?8|[akmeh]?c-?130[a-z]?|kc-?135|kc-?46|kc-?10|c-?5|c-?17|c-?12|c-?40|c-?2|e-?2|"
+                 r"e-?3|e-?6|b-?1b?|b-?2|b-?52|f-?15|f-?16|f-?18|f/a-?18|f-?22|f-?35|a-?10|t-?6|t-?38|t-?45|t-?1a?|"
+                 r"u-?2|u-?28)\b")
+HELICOPTER_ONLY_PATHWAYS = ("P27",)
+
+
+def _norm(question: str) -> str:
+    """Lowercase, straight apostrophes, single spaces (a newline or no-break space is a space: QA BUG-98)."""
+    return re.sub(r"\s+", " ", question.lower().replace("’", "'"))
+
+
+def fixed_wing_only(question: str) -> bool:
+    """QA BUG-97: the question names fixed-wing (military) flying and no helicopter."""
+    q = _norm(question)
+    return re.search(FIXED_WING_RX, q) is not None and re.search(HELI_WORD_RX, q) is None
+
+
+def capped_to_card(question: str, match: str | None) -> bool:
+    """QA BUG-97: a helicopter-only pathway never opens for a fixed-wing pilot's question (at most the card)."""
+    return match in HELICOPTER_ONLY_PATHWAYS and fixed_wing_only(question)
+
+
 START_RULES = [  # (level, pattern) — first match wins; same list in Sources/Services/PathwayRouter.swift
     ("none", r"\bfrom (?:zero|scratch|nothing)\b|\bnew (?:student|pilot)\b|\bno (?:experience|certificate|ratings?)\b|\bnever flown\b"),
     # a military helicopter pilot: "military" = P30's "Military pilot" (so P30 keeps its 61.73(b)(3) conversion steps;
     # Lead J30-1), and through START_FALLBACKS P27's "FAA commercial helicopter + IR" (PATHWAY-GOLD PG-002, PG-008-012).
-    # A military-only helicopter type on its own says it too (round 2, PG-012 "transitioning from Apache"); a Piper Apache
-    # is an airplane.
-    ("military", r"\b(?:military|army|navy|air force|marines?|coast guard|ex-navy|ex-army)\b.*\b(?:helicopters?|helos?|heli|rotary[- ]wing|rotorcraft|black hawk|apache|chinook|seahawk)\b|\b(?:helicopters?|helos?|heli|rotary[- ]wing|black hawk|apache)\b.*\bmilitary\b|\b(?:black ?hawks?|chinooks?|seahawks?)\b|(?<!piper )\bapaches?\b"),
+    # A military helicopter type on its own says it too (PG-012 "transitioning from Apache"; "UH-60"); never a Piper
+    # Apache / PA-23 or Apache Junction, chinook winds or a Seahawks fan (QA BUG-98): MILITARY_RX.
+    ("military", MILITARY_RX),
     ("atp", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:atp|airline transport)\b"),
     ("cfi", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:cfi|flight instructor)\b"),
     ("commercial", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?commercial\b"),
     ("instrument", r"\b(?:i (?:have|hold)|i'?m|i am|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:private (?:pilot )?(?:certificate )?(?:and|with|\+) (?:an? |my )?(?:instrument|ir)\b|instrument[- ]rated|ifr[- ]rated)"),
     ("private", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:private|ppl)\b"),
     # M2c: a sport pilot (P33's "Sport pilot" chip)
-    ("sport", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?sport (?:pilot|certificate|license|licence)\b"),
+    ("sport", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:light[- ])?sport (?:pilot|certificate|license|licence)\b"),
     ("student", r"\b(?:i'?m an?|i am an?|as an?) student\b|\bstudent pilot certificate\b|\bjust soloed\b|\bstudent (?:pilot )?(?:who )?(?:just )?soloed\b"),
 ]
 OUT_OF_SCOPE_RULES = [  # (rule, pattern), first match wins; same list in Swift (PathwayRouter.outOfScopeRules)
@@ -984,7 +1021,7 @@ OUT_OF_SCOPE_RULES = [  # (rule, pattern), first match wins; same list in Swift 
 
 
 def start_hint(question: str) -> str | None:
-    q = question.lower().replace("’", "'")
+    q = _norm(question)
     for level, pat in START_RULES:
         if re.search(pat, q):
             return level
@@ -998,12 +1035,14 @@ def start_levels(entry: dict) -> list[str]:
 
 def start_point(level: str | None, graph: dict) -> dict | None:
     """The chip a start level preselects in a compiled pathway (Swift PathwayRouter.startPoint): the first entry that
-    holds the level, else the first that holds one of its START_FALLBACKS; None = no preselection (the first chip)."""
+    holds the level, else the first that holds one of its START_FALLBACKS; None = no preselection (the first chip).
+    "From nothing" never picks a chip that also holds `military` (QA BUG-99: P30's "Military pilot" holds none only so
+    builds 1-5 can read it): a zero-time veteran isn't told he is a military pilot."""
     if level is None:
         return None
     for lv in [level] + START_FALLBACKS.get(level, []):
         for e in graph.get("startAt") or []:
-            if lv in start_levels(e):
+            if lv in start_levels(e) and not (lv == "none" and "military" in start_levels(e)):
                 return e
     return None
 
@@ -1047,7 +1086,8 @@ def route_question(question: str, scores: dict[str, float], routing: dict) -> tu
 def route_tier(question: str, scores: dict[str, float], routing: dict) -> tuple[str | None, str | None, list[str], str | None]:
     """SPEC-2 §6.1 two tiers (Lead 2026-12-23): `route_question`'s match is "open" (the chart opens, the results one tap
     back) when its score >= open_threshold and its lead over the second pathway >= open_margin, else "card" (a
-    "Checked pathway" card above the results). Returns (match, tier, near, out-of-scope rule)."""
+    "Checked pathway" card above the results); a helicopter-only pathway is at most a card for a fixed-wing question
+    (QA BUG-97). Returns (match, tier, near, out-of-scope rule)."""
     m, near, oos = route_question(question, scores, routing)
     if m is None:
         return None, None, near, oos
@@ -1055,6 +1095,8 @@ def route_tier(question: str, scores: dict[str, float], routing: dict) -> tuple[
     lead = scores[m] - (max(others) if others else -1.0)
     ot, om = routing.get("open_threshold"), routing.get("open_margin")
     tier = "open" if ot is not None and om is not None and scores[m] >= ot and lead >= om else "card"
+    if tier == "open" and capped_to_card(question, m):  # QA BUG-97
+        tier = "card"
     return m, tier, near, oos
 
 
@@ -1176,11 +1218,14 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
         v1 = json.loads(v1_gold_path.read_text())["positives"] if v1_gold_path and v1_gold_path.exists() else []
         sc_p = [(g, best_scores(con, embed(g["q"]))) for g in pos]
         sc_n = [(g, best_scores(con, embed(g["q"]))) for g in neg]
+        # open negatives (PATHWAY-GOLD v4.3, QA BUG-97): questions that may get their pathway's card but never open it
+        sc_o = [(g, best_scores(con, embed(g["q"]))) for g in gold.get("open_negatives", []) if g.get("pathway") in ids]
         sc_v = [(g, best_scores(con, embed(g["q"]))) for g in v1]
 
         def split(rows, name):
             return [x for x in rows if x[0].get("split", "dev") == name]
         dev_p, dev_n, dev_v = split(sc_p, "dev"), split(sc_n, "dev"), split(sc_v, "dev")
+        dev_o = split(sc_o, "dev")
         cites: dict[str, set[str]] = {}
         for pid, graph in con.execute("SELECT id, graph FROM pathways"):
             cites[pid] = {c["key"] for n in json.loads(graph)["nodes"] for c in (n.get("cites") or [])}
@@ -1231,13 +1276,17 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
             def score_lead(sc, m):
                 others = [v for k, v in sc.items() if k != m]
                 return sc[m], sc[m] - (max(others) if others else -1.0)
+            # (a capped match can't open whatever the thresholds: QA BUG-97)
             unsafe, good = [], []
-            for kind, rows in (("v", dev_v), ("p", dev_p), ("n", dev_n)):
+            for kind, rows in (("v", dev_v), ("p", dev_p), ("n", dev_n), ("o", dev_o)):
                 for g, sc in rows:
                     m = route_question(g["q"], sc, card)[0]
-                    if m is None:
+                    if m is None or capped_to_card(g["q"], m):
                         continue
-                    wrong = unrelated(g, m) if kind == "v" else (not right(g, m) if kind == "p" else True)
+                    wrong = unrelated(g, m) if kind == "v" else (not right(g, m) if kind == "p" else
+                                                                 (m == g["pathway"] if kind == "o" else True))
+                    if kind == "o" and not wrong:
+                        continue
                     if wrong:
                         unsafe.append(score_lead(sc, m))
                     elif kind == "p":
@@ -1280,6 +1329,8 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
         leaked = _leaks(con, [g for g, _ in dev_p + dev_n])
         rep = {"dev_routing": tally(dev_p, "pos"), "holdout_routing": tally(split(sc_p, "holdout"), "pos"),
                "dev_negatives": tally(dev_n, "neg"), "holdout_negatives": tally(split(sc_n, "holdout"), "neg"),
+               "open_negatives": {"n": len(sc_o), "opened": sorted(g["id"] for g, m, t in tiers(sc_o, cfg)
+                                                                    if t == "open" and m == g["pathway"])},
                "dev_routing_unleaked": tally([x for x in dev_p if x[0].get("id") not in leaked], "pos"),
                "dev_leaked": sorted(leaked),
                "gold_sha256": __import__("hashlib").sha256(gold_path.read_bytes()).hexdigest(),

@@ -4948,5 +4948,91 @@
   "G242": [
    "P34"
   ]
- }
+ },
+ "open_negatives": [
+  {
+   "id": "PO-01",
+   "q": "navy P-8 pilot transitioning to the airlines",
+   "pathway": "P27",
+   "split": "dev",
+   "kind": "fixed-wing"
+  },
+  {
+   "id": "PO-02",
+   "q": "Marine Corps KC-130 pilot to a regional airline",
+   "pathway": "P27",
+   "split": "dev",
+   "kind": "fixed-wing"
+  },
+  {
+   "id": "PO-03",
+   "q": "army fixed-wing pilot transitioning to a part 121 airline",
+   "pathway": "P27",
+   "split": "dev",
+   "kind": "fixed-wing"
+  },
+  {
+   "id": "PO-04",
+   "q": "Coast Guard C-130 pilot wants to fly for an airline",
+   "pathway": "P27",
+   "split": "dev",
+   "kind": "fixed-wing"
+  },
+  {
+   "id": "PO-05",
+   "q": "I'm a military jet pilot, what do I need to fly for Delta",
+   "pathway": "P27",
+   "split": "dev",
+   "kind": "fixed-wing"
+  },
+  {
+   "id": "PO-06",
+   "q": "air force tanker pilot getting out, how do I become an airline first officer",
+   "pathway": "P27",
+   "split": "dev",
+   "kind": "fixed-wing"
+  },
+  {
+   "id": "PO-07",
+   "q": "I flew C-130s in the Air Force, how do I get to the airlines",
+   "pathway": "P27",
+   "split": "dev",
+   "kind": "fixed-wing"
+  },
+  {
+   "id": "PO-08",
+   "q": "military fixed wing pilot to airline pilot",
+   "pathway": "P27",
+   "split": "dev",
+   "kind": "fixed-wing"
+  },
+  {
+   "id": "PO-09",
+   "q": "ex-navy F-18 pilot, path to the airlines",
+   "pathway": "P27",
+   "split": "holdout",
+   "kind": "fixed-wing"
+  },
+  {
+   "id": "PO-10",
+   "q": "former Air Force fighter pilot wants to fly for United",
+   "pathway": "P27",
+   "split": "holdout",
+   "kind": "fixed-wing"
+  },
+  {
+   "id": "PO-11",
+   "q": "I was an Air Force C-17 pilot, how do I get an FAA commercial and ATP",
+   "pathway": "P27",
+   "split": "holdout",
+   "kind": "fixed-wing"
+  },
+  {
+   "id": "PO-12",
+   "q": "Air National Guard KC-135 pilot, what do I need for an ATP",
+   "pathway": "P27",
+   "split": "holdout",
+   "kind": "fixed-wing"
+  }
+ ]
 }

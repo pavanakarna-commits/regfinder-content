@@ -580,8 +580,42 @@ START_PROBES = [
     (None, "what are the VFR minimums"),
     ("military", "flew Chinooks for ten years, how do I go civilian and fly for a living"),
     (None, "I fly a Piper Apache, how do I add the multi commercial"),
+    # QA BUG-98: a Piper Apache / PA-23 anywhere, a place, a wind or a team isn't a military helicopter; UH-60 is
+    ("commercial", "army veteran here, I'm a commercial pilot and fly a Piper Apache now"),
+    (None, "I fly a piper  apache (twin)"),
+    (None, "Piper's Apache PA-23: complex endorsement?"),
+    (None, "PA-23 Apache complex endorsement"),
+    (None, "I fly out of Apache Junction, what do I need for a private"),
+    (None, "flying in chinook winds over the Rockies, any rules?"),
+    (None, "I'm a Seahawks fan and a student pilot"),
+    ("military", "I flew the UH-60 for 10 years, how do I get FAA ratings"),
+    ("military", "black-hawk pilot getting out, what next"),
+    ("military", "MH-60R Seahawk pilot, what do I need for the airlines"),
+    ("military", "military\nhelicopter pilot"),
+    ("sport", "I'm a light sport pilot wanting to instruct"),
+    ("sport", "i'm a sport\u00a0pilot"),
+    (None, "I am not a sport pilot"),
+    (None, "I don't have a sport pilot certificate yet"),
+    ("none", "Navy veteran wants to become a commercial pilot and CFI, starting from nothing"),
 ]
 # END START_PROBES
+
+# BEGIN FIXED_WING_PROBES (QA BUG-97: a helicopter-only pathway is at most a card): the same list is the app's
+# PathwayM2cTests.fixedWingProbes. (fixed-wing and no helicopter, question)
+FIXED_WING_PROBES = [
+    (True, "navy P-8 pilot transitioning to the airlines"),
+    (True, "Marine KC-130 pilot, how do I get to a regional airline"),
+    (True, "Coast Guard C-130 pilot wants to fly for a major"),
+    (True, "military jet pilot to Delta"),
+    (True, "army fixed-wing pilot to part 121"),
+    (True, "former F-16 fighter pilot, what do I need for an ATP"),
+    (True, "Air Force C-17 pilot getting out, path to the airlines"),
+    (False, "I flew C-130s and Black Hawks in the army, how do I get to the airlines"),
+    (False, "military helicopter pilot to Delta"),
+    (False, "A commercial pilot from the military who flew helicopters wants to become a pilot at Delta. How does he get there?"),
+    (False, "what are the VFR minimums"),
+]
+# END FIXED_WING_PROBES
 
 # BEGIN CITE_LIKE_PROBES (rule 7; Lead M2c: a decimal with a leading zero isn't citation-like): the same list is the
 # app's PathwayRulesTests.citeLikeProbes. (text, citation-like strings found)
@@ -609,6 +643,16 @@ class RouterReference(unittest.TestCase):
         for expected, q in START_PROBES:
             self.assertEqual(PW.start_hint(q), expected, q)
 
+    def test_fixed_wing_caps_a_helicopter_only_pathway_to_card(self):
+        for expected, q in FIXED_WING_PROBES:
+            self.assertEqual(PW.fixed_wing_only(q), expected, q)
+        r = {"threshold": 0.9, "margin": 0.012, "open_threshold": 0.93, "open_margin": 0.05}
+        sc = {"P27": 0.955, "P30": 0.90}
+        self.assertEqual(PW.route_tier("navy P-8 pilot transitioning to the airlines", sc, r)[:2], ("P27", "card"))
+        self.assertEqual(PW.route_tier("military helicopter pilot to the airlines", sc, r)[:2], ("P27", "open"))
+        # only helicopter-only pathways: P30 (any military pilot) still opens for a fixed-wing pilot
+        self.assertEqual(PW.route_tier("navy P-8 pilot, FAA commercial", {"P30": 0.955, "P27": 0.90}, r)[:2], ("P30", "open"))
+
     def test_start_point_and_fallbacks(self):
         """Lead J30-1: a military helicopter pilot keeps P30's conversion steps ("Military pilot") and still gets P27's
         "FAA commercial helicopter + IR"; a sport pilot gets P33's "Sport pilot"; no chip for the level = None."""
@@ -623,6 +667,9 @@ class RouterReference(unittest.TestCase):
         self.assertEqual(PW.start_point("sport", p33)["id"], "M1")
         self.assertIsNone(PW.start_point("sport", p27))
         self.assertIsNone(PW.start_point(None, p30))
+        # QA BUG-99: "from nothing" never claims "Military pilot" (M0 holds none only for builds 1-5); other none chips stay
+        self.assertIsNone(PW.start_point("none", p30))
+        self.assertEqual(PW.start_point("none", p33)["id"], "M0")
         self.assertEqual(PW.start_levels(p30["startAt"][0]), ["none", "military"])
 
     def test_out_of_scope(self):
