@@ -782,7 +782,7 @@
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v6: D3 flag: removed the 'ask an examiner or FSDO' line (the app appends it)"
   },
   "check": {
-    "by": "studio QA",
+    "by": "qa-engineer agent (independent review + app QA QA-M2a)",
     "at": "2026-12-23",
     "packVersion": 14,
     "cfiReviewed": false

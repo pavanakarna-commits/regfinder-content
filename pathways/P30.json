@@ -486,6 +486,8 @@
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v3: R5 flag: removed the 'ask an examiner or FSDO' line (the app appends it); 'Military pilot' chip holds none + military (Lead J30-1)"
   },
   "check": {
+    "by": "qa-engineer agent (independent review qa/M2c-review-batchC + app QA QA-M2c)",
+    "at": "2026-12-26",
     "packVersion": 18,
     "cfiReviewed": false
   }

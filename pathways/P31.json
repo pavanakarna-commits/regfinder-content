@@ -406,6 +406,8 @@
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v3: removed the 'U.S. private (foreign-based)' start chip (Lead J31-1); L2 flag: lapsed foreign license (Lead J31-2)"
   },
   "check": {
+    "by": "qa-engineer agent (independent review qa/M2c-review-batchC + app QA QA-M2c)",
+    "at": "2026-12-26",
     "packVersion": 18,
     "cfiReviewed": false
   }

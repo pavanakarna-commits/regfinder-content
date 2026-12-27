@@ -388,6 +388,8 @@
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v3: A2 flag: removed the 'ask an examiner or FSDO' line (the app appends it); title adds '(airplanes and helicopters)' (Lead J32-1); L1 highlights 135.243(d)(6) 'does not exceed 250 nautical miles' (Lead J32-2)"
   },
   "check": {
+    "by": "qa-engineer agent (independent review qa/M2c-review-batchC + app QA QA-M2c)",
+    "at": "2026-12-26",
     "packVersion": 18,
     "cfiReviewed": false
   }

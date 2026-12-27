@@ -840,6 +840,8 @@
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v3: L1 flag: removed the 'ask an examiner or FSDO' line (the app appends it); 'Sport pilot' chip holds sport (start rule); R2 summary names the driver's-license conditions (license restrictions, FAA medical record, no known disqualifying condition) and cites 61.23(c)(2)(i) (Lead J33-2); words trimmed in M1, L2, L3, E2, K1 to stay at 200 without dropping a qualifier"
   },
   "check": {
+    "by": "qa-engineer agent (independent review qa/M2c-review-batchC + app QA QA-M2c)",
+    "at": "2026-12-26",
     "packVersion": 18,
     "cfiReviewed": false
   }
