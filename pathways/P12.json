@@ -1,6 +1,6 @@
 {
   "id": "P12",
-  "version": 5,
+  "version": 6,
   "kind": "topic",
   "title": "Which medical? Class, duration, BasicMed, deficiency",
   "questions": [
@@ -11,16 +11,24 @@
     "first class vs second class vs third class medical, who needs which",
     "what class medical does a commercial pilot need",
     "how long does a third class last if I'm 40 or older",
-    "when does my first class medical turn into a third class",
     "BasicMed requirements and limitations",
     "BasicMed course and doctor exam, how often",
     "can I use BasicMed if my last medical was denied",
     "medical certificate expiration under 40 vs over 40",
-    "I'm on medication, can I still fly with my medical",
-    "do I need a medical as a private pilot",
     "what medical do I need for a student pilot certificate",
     "BasicMed passenger and altitude limits",
-    "medical deficiency, when can't I fly"
+    "medical deficiency, when can't I fly",
+    "3rd class medical duration over age 40",
+    "first class medical validity under 40",
+    "do I need any medical to be a ground instructor",
+    "BasicMed eligibility if I once had a special issuance",
+    "BasicMed doctor visit every 4 years and online course every 2",
+    "my second class expired, can I still fly as a private pilot",
+    "medical classes explained",
+    "should I get a first class medical even if I'm only a student right now",
+    "BasicMed 6 passengers 18,000 feet 250 knots",
+    "grounding myself with a cold, the rule on medical deficiency",
+    "can I fly on BasicMed if I never held an FAA medical"
   ],
   "startAt": [],
   "nodes": [
@@ -578,7 +586,7 @@
     {
       "node": "D4",
       "kind": "interpretation",
-      "note": "If the person receiving instruction can't act as pilot in command (for example a student pilot not endorsed for that flight, or a pilot not rated or not current for it), the instructor is pilot in command and needs a medical certificate or BasicMed. Ask an examiner or FSDO for a specific case."
+      "note": "If the person receiving instruction can't act as pilot in command (for example a student pilot not endorsed for that flight, or a pilot not rated or not current for it), the instructor is pilot in command and needs a medical certificate or BasicMed."
     }
   ],
   "authoring": {
@@ -587,10 +595,11 @@
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v4: QA re-sign RS-B fix (D8 U.S. driver's license); D11 treatment (RS-B rec 1); v5: QA re-sign 2 fix (D9 State-licensed physician)",
-    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
+    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v6: D4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)"
   },
   "check": {
-    "by": "studio QA",
+    "by": "qa-engineer agent (independent review + app QA QA-M2a)",
     "at": "2026-12-23",
     "packVersion": 14,
     "cfiReviewed": false

@@ -1,13 +1,12 @@
 {
   "id": "P10",
-  "version": 4,
+  "version": 5,
   "kind": "journey",
   "title": "Zero to private pilot, airplane single-engine",
   "questions": [
     "how do I get a private pilot license from scratch",
     "what are the requirements for a private pilot certificate airplane single engine",
     "student pilot to private pilot requirements",
-    "how many hours do I need for my private pilot license",
     "steps to get my PPL",
     "I want to learn to fly, where do I start",
     "PPL aeronautical experience requirements, 40 hours breakdown",
@@ -15,12 +14,21 @@
     "what do I need before my first solo and then my private checkride",
     "private pilot solo cross country requirements 150 nm",
     "private pilot knowledge test and checkride requirements",
-    "how long does it take to get a private pilot license, minimum hours",
-    "zero to private pilot, what are the requirements",
     "PPL requirements at a part 141 flight school",
-    "what do I need to get my private pilot certificate as a student pilot",
     "getting a private pilot certificate for airplanes: training, written and checkride",
-    "becoming a private pilot ASEL"
+    "becoming a private pilot ASEL",
+    "PPL minimum hours part 61",
+    "do I need a medical before I start flight lessons",
+    "never flown before, what's the process to get licensed",
+    "I'm 45 and want to finally learn to fly, what are the steps to a PPL",
+    "10 hours solo and 3 hours night for the private",
+    "private pilot long solo cross country 150 nm three landings",
+    "3 hours of checkride prep within 2 months for the private",
+    "PPL written test endorsement and how long the pass is valid",
+    "part 141 private pilot course 35 hours",
+    "ppl requirments checklist",
+    "student pilot certificate first, then private: what's the order",
+    "private pilot night requirements 100 nm cross country and 10 landings"
   ],
   "startAt": [
     {
@@ -823,7 +831,7 @@
     {
       "node": "B4",
       "kind": "interpretation",
-      "note": "The rule doesn't say what happens after the 60 days. Read plainly, the graduate must then show the Part 61 experience. Ask an examiner for a specific case."
+      "note": "The rule doesn't say what happens after the 60 days. Read plainly, the graduate must then show the Part 61 experience."
     }
   ],
   "authoring": {
@@ -832,10 +840,11 @@
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
-    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
+    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v5: B4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)"
   },
   "check": {
-    "by": "studio QA",
+    "by": "qa-engineer agent (independent review + app QA QA-M2a)",
     "at": "2026-12-23",
     "packVersion": 14,
     "cfiReviewed": false

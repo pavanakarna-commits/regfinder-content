@@ -1,6 +1,6 @@
 {
   "id": "P24",
-  "version": 5,
+  "version": 6,
   "kind": "journey",
   "title": "Private and instrument to commercial, airplane single-engine",
   "questions": [
@@ -14,12 +14,23 @@
     "commercial pilot night requirements 5 hours and 10 landings",
     "how do I become a commercial pilot, airplane single engine",
     "commercial ASEL knowledge test and practical test",
-    "commercial pilot license requirements",
     "time building for the commercial, PIC hours required",
-    "commercial certificate without an instrument rating limitation",
     "getting my CPL in a single engine airplane",
     "what training and hours does the commercial airplane certificate require",
-    "commercial pilot ASEL part 61 vs part 141 hours"
+    "commercial pilot ASEL part 61 vs part 141 hours",
+    "commercial long cross country 300 nm with a 250 nm leg",
+    "commercial night cross country 100 nm dual",
+    "10 hours complex or TAA training for the commercial",
+    "100 hours PIC for the commercial, does time building count",
+    "I'm a private IFR pilot with 180 hours, what's left for my commercial",
+    "commercial checkride prep 3 hours within 2 months",
+    "commercial written test endorsement",
+    "part 141 commercial 120 hours, instrument rating first",
+    "commercial 10 hours solo or performing PIC duties with an instructor aboard",
+    "do I need a second class medical for the commercial checkride",
+    "comm single engine requirments",
+    "commercial 20 hours of training including 10 instrument",
+    "minimum age for a commercial pilot certificate"
   ],
   "startAt": [
     {
@@ -758,7 +769,7 @@
     {
       "node": "D3",
       "kind": "interpretation",
-      "note": "The rule doesn't say what happens after the 60 days. Read plainly, the graduate must then show the Part 61 experience. Ask an examiner for a specific case."
+      "note": "The rule doesn't say what happens after the 60 days. Read plainly, the graduate must then show the Part 61 experience."
     }
   ],
   "authoring": {
@@ -767,10 +778,11 @@
     "packVersion": 14,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v4: QA re-sign RS-B fixes (R5c training; R8/D6 instructor on board); D4 'before the test' (RS-A note 1, RS-B rec 3); v5: QA re-sign 2 fix (R7/D4 single-engine airplane); R8/D6 authorized instructor on board (N1)",
-    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
+    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v6: D3 flag: removed the 'ask an examiner or FSDO' line (the app appends it)"
   },
   "check": {
-    "by": "studio QA",
+    "by": "qa-engineer agent (independent review + app QA QA-M2a)",
     "at": "2026-12-23",
     "packVersion": 14,
     "cfiReviewed": false

@@ -19,9 +19,18 @@ Format clarifications (also in SPEC-2 §5.2):
   - subpathway nodes name the pathway in `pathway` ("ref" is accepted too). Expanded node ids are "<node>/<child>",
     e.g. "S1/M1"; startAt and flags may use them.
   - startAt entries are milestone ids, or {"id", "label", "holds"} to name the chip ("Private + IR") and the start
-    rule level it matches (none|student|private|instrument|commercial|cfi|atp).
+    rule level(s) it matches: a string or a list of levels from HOLDS. Compiled as "holds" (the first level builds 1-5
+    know, LEGACY_HOLDS) plus "holdsAlso" (every other level, e.g. "sport", "military"): builds 1-5 decode "holds" into
+    a closed enum, so a new value there would drop the whole pathway; they ignore "holdsAlso".
   - rule 4's 60 % cap applies to paragraphs whose body is longer than SHORT_PARAGRAPH_WORDS words: a one-line
-    requirement ("Be at least 18 years of age;") can only be highlighted whole.
+    requirement ("Be at least 18 years of age;") can only be highlighted whole. A span under SPAN_MIN_WORDS words is
+    allowed only when it is the WHOLE paragraph body ("Altimeter.", "In-flight fire;"; Lead M2c J5), so a short list
+    item can be highlighted; the app's runtime check applies the same rule (PathwayRules.spanLengthOK).
+  - rule 7: a decimal with a leading zero ("0.04") isn't citation-like (no section or Part number starts with "0.");
+    Lead M2c. Same pattern in Swift (PathwayRules.citeLike).
+  - composed summary <= SUMMARY_MAX_WORDS words per basis view (SPEC-2 §5.1, Lead 2026-12-23), counted like the app:
+    the sentences AnswerLayout composes for the full view (a sub-pathway's own summary once instead of its members'
+    sentences; without one only its headline nodes' sentences), joined with spaces and split on spaces.
   - rule 6: spelled-out numbers are normalised on both sides, except the summary word "one" (a pronoun far more often
     than a count); numbers inside citation-like text ("Part 61", "61.109", which rule 7 governs) aren't counted.
   - training basis (owner, 2026-12-23): a node may carry "basis": "61" | "141" (or a list). Untagged nodes apply to
@@ -56,7 +65,12 @@ NODE_KINDS = {"milestone", "requirement", "limit", "decision", "subpathway", "ou
 CITED_KINDS = {"milestone", "requirement", "limit"}
 PATHWAY_KINDS = {"journey", "topic"}
 BASES = ("61", "141")
-HOLDS = ["none", "student", "private", "instrument", "commercial", "cfi", "atp"]
+LEGACY_HOLDS = ["none", "student", "private", "instrument", "commercial", "cfi", "atp"]  # builds 1-5's StartLevel enum
+HOLDS = LEGACY_HOLDS + ["sport", "military"]  # M2c: P33 "Sport pilot"; P30 "Military pilot" (Lead J30-1)
+# a start level with no chip of its own in a pathway falls back to these (same table in Swift StartLevel.fallbacks):
+# a military helicopter pilot is P27's "FAA commercial helicopter + IR" start, but P30's "Military pilot"
+START_FALLBACKS = {"military": ["commercial"]}
+SUMMARY_MAX_WORDS = 200
 ID_RX = re.compile(r"^[A-Z]\d{2}$")
 NODE_ID_RX = re.compile(r"^[A-Za-z][A-Za-z0-9_-]{0,15}$")
 
@@ -71,7 +85,9 @@ BANNED = [r"\bofficial\b", r"\bFAA[- ]approved\b", r"\bapproved by the FAA\b", r
           r"\bguaranteed?\b", r"\bcertified by\b"]
 BANNED_RX = re.compile("|".join(BANNED), re.I)
 # rule 7: citation-like strings
-CITE_LIKE_RX = re.compile(r"§+\s*[\d.()a-zA-Z]*|\b\d+\.\d+[a-z]?\b|\bPart\s+\d+\b|\bAIM\s+\d[\d-]*", re.I)
+# (a decimal with a leading zero, "0.04", isn't one: Lead M2c; Swift PathwayRules.citeLike is the same pattern)
+CITE_LIKE = r"§+\s*[\d.()a-zA-Z]*|\b(?!0\.)\d+\.\d+[a-z]?\b|\bPart\s+\d+\b|\bAIM\s+\d[\d-]*"
+CITE_LIKE_RX = re.compile(CITE_LIKE, re.I)
 
 CREATE = """
 CREATE TABLE IF NOT EXISTS pathways(id TEXT PRIMARY KEY, version INTEGER NOT NULL, kind TEXT NOT NULL, title TEXT NOT NULL,
@@ -196,6 +212,42 @@ def _cite_matches(s: str, cites: list[tuple[str, str]]) -> bool:
 
 def _words(s: str) -> int:
     return len(s.split())
+
+
+def span_length_ok(text: str, body: str | None) -> bool:
+    """Rule 4 span length (Swift: PathwayRules.spanLengthOK): 3-60 words, or fewer than 3 when the span is the whole
+    paragraph body (`body` = `_paragraph_body`; only needed for short spans). Words = whitespace-separated tokens."""
+    nw = _words(text)
+    if SPAN_MIN_WORDS <= nw <= SPAN_MAX_WORDS:
+        return True
+    return 0 < nw < SPAN_MIN_WORDS and body is not None and text == body
+
+
+def summary_word_count(texts: list[str]) -> int:
+    """Words of a composed summary as the app counts them (Swift PathwayRules.wordCount): the sentences joined with
+    single spaces, split on spaces, empty pieces dropped."""
+    return len([w for w in " ".join(texts).split(" ") if w])
+
+
+HEADLINE_KINDS = {"milestone", "decision", "outOfScope"}
+
+
+def composed_summary(nodes: dict[str, dict], groups: dict[str, dict], view_ids) -> list[str]:
+    """The sentences the app's AnswerLayout composes for a full basis view (no start chip), in any order: a node inside a
+    sub-pathway with its own summary contributes that summary once (the outermost such group); otherwise a node's own
+    summary, except a requirement/limit inside a sub-pathway without one (only headline nodes join)."""
+    out, seen = [], set()
+    for nid in view_ids:
+        n = nodes[nid]
+        gp = n.get("groupPath") or []
+        grp = next((g for g in gp if (groups.get(g) or {}).get("summary")), None)
+        if grp is not None:
+            if grp not in seen:
+                seen.add(grp)
+                out.append(groups[grp]["summary"])
+        elif n.get("summary") and (not gp or n.get("kind") in HEADLINE_KINDS):
+            out.append(n["summary"])
+    return out
 
 
 def _resolve_span(cor: Corpus, pid: str, nid: str, ci: int, key: str, path: str, span: dict, node_row) -> tuple:
@@ -598,8 +650,10 @@ def compile_one(pid: str, sources: dict[str, dict], cor: Corpus, amended: dict[s
                     errs.append(f"{sw} {sp.get('text', '')[:60]!r}: {e}")
                     continue
                 nw = _words(sp["text"])
-                if not SPAN_MIN_WORDS <= nw <= SPAN_MAX_WORDS:
-                    errs.append(f"{sw}: {nw} words; a span is {SPAN_MIN_WORDS}-{SPAN_MAX_WORDS} words (rule 4)")
+                short = nw < SPAN_MIN_WORDS
+                if not span_length_ok(sp["text"], _paragraph_body(cor, row[0], path) if short else None):
+                    errs.append(f"{sw}: {nw} words; a span is {SPAN_MIN_WORDS}-{SPAN_MAX_WORDS} words, or a whole paragraph "
+                                f"under {SPAN_MIN_WORDS} words (rule 4)")
                 pre = container[:s0]
                 sid = len(res.spans) + len(spans_out) + 1
                 spans_out.append((sid, pid, nid, ci, key, path, bid, r, col, s0, e0, utf16_len(pre),
@@ -691,6 +745,10 @@ def compile_one(pid: str, sources: dict[str, dict], cor: Corpus, amended: dict[s
             missing = sorted(numbers(CITE_LIKE_RX.sub(" ", g["summary"]), skip_one=True) - have, key=lambda x: (len(x), x))
             if missing:
                 verrs.append(f"{pid} sub-pathway {gid}: summary number(s) {missing} aren't in a span of its nodes or their ancestors (rule 6)")
+        # the composed summary of this view (SPEC-2 §5.1): at most SUMMARY_MAX_WORDS words
+        words = summary_word_count(composed_summary(nodes, groups, vnodes))
+        if words > SUMMARY_MAX_WORDS:
+            verrs.append(f"{pid}: composed summary is {words} words; at most {SUMMARY_MAX_WORDS} per basis view (SPEC-2 §5.1)")
         errs += [e + tag for e in verrs]
     for gid, g in groups.items():
         if g.get("summary"):
@@ -715,10 +773,15 @@ def compile_one(pid: str, sources: dict[str, dict], cor: Corpus, amended: dict[s
                 entry["label"] = s0["label"]
                 _text_rules(f"{pid} startAt {sid} label", s0["label"], [], errs)
             if s0.get("holds") is not None:
-                if s0["holds"] not in HOLDS:
-                    errs.append(f"{pid}: startAt {sid} holds must be one of {HOLDS}")
+                lv = s0["holds"] if isinstance(s0["holds"], list) else [s0["holds"]]
+                if not lv or any(x not in HOLDS for x in lv) or len(set(lv)) != len(lv):
+                    errs.append(f"{pid}: startAt {sid} holds must be one of {HOLDS} (or a list of them)")
                 else:
-                    entry["holds"] = s0["holds"]
+                    legacy = next((x for x in lv if x in LEGACY_HOLDS), None)
+                    if legacy is not None:
+                        entry["holds"] = legacy
+                    if rest := [x for x in lv if x != legacy]:
+                        entry["holdsAlso"] = rest
         start.append(entry)
     for n in compiled_nodes:
         b = _basis_set(nodes[n["id"]].get("basis")) & set(BASES)
@@ -835,15 +898,57 @@ def verify_pack(con: sqlite3.Connection) -> dict:
 
 
 # ---------------------------------------------------------------- reference router (SPEC-2 §6.1; Swift: PathwayRouter)
+# QA BUG-98: helicopter words for the military start rule and the BUG-97 tier cap. An Apache is the AH-64 unless it's
+# the Piper PA-23 twin or a place; "chinook" / "seahawk" alone are a wind and a football team, so on their own they
+# need an aviation word next to them. Same strings in Swift (PathwayRouter).
+APACHE_RX = r"(?<!piper )(?<!piper's )(?<!pa-23 )(?<!pa23 )\bapaches?\b(?! junction)"
+HELI_TYPE_RX = r"\b(?:uh|hh|mh|sh|ah|ch|th|oh)-?\d{1,3}[a-z]?\b|\bblack[- ]?hawks?\b|" + APACHE_RX
+HELI_WORD_RX = (r"\b(?:helicopters?|helos?|heli|rotary[- ]wing|rotorcraft|chinooks?\b(?! winds?)|seahawks?\b(?! fans?))"
+                r"|" + HELI_TYPE_RX)
+MILITARY_RX = (r"\b(?:military|army|navy|air force|marines?|coast guard|ex-navy|ex-army)\b.*(?:" + HELI_WORD_RX + r")"
+               r"|(?:\b(?:helicopters?|helos?|heli|rotary[- ]wing)\b|" + HELI_TYPE_RX + r").*\bmilitary\b"
+               r"|" + HELI_TYPE_RX +
+               r"|\b(?:flew|fly|flies|flying|flown|pilot of|pilot on) (?:the |an? )?(?:chinook|seahawk)s?\b"
+               r"|\b(?:chinook|seahawk)s? (?:pilot|helicopter|aviator|crew)")
+# QA BUG-97: a fixed-wing military pilot (P-8, C-130, KC-135, F-16, "fighter", "tanker", "jet", "fixed-wing") is no
+# helicopter pilot, so a helicopter-only pathway is at most a card for him unless the question also names a helicopter.
+FIXED_WING_RX = (r"\b(?:fixed[- ]?wing|fighters?|tankers?|bombers?|airlifters?|jets?|hercules|globemaster|poseidon|"
+                 r"stratotanker|p-?3|p-?8|[akmeh]?c-?130[a-z]?|kc-?135|kc-?46|kc-?10|c-?5|c-?17|c-?12|c-?40|c-?2|e-?2|"
+                 r"e-?3|e-?6|b-?1b?|b-?2|b-?52|f-?15|f-?16|f-?18|f/a-?18|f-?22|f-?35|a-?10|t-?6|t-?38|t-?45|t-?1a?|"
+                 r"u-?2|u-?28)\b")
+HELICOPTER_ONLY_PATHWAYS = ("P27",)
+
+
+def _norm(question: str) -> str:
+    """Lowercase, straight apostrophes, single spaces (a newline or no-break space is a space: QA BUG-98)."""
+    return re.sub(r"\s+", " ", question.lower().replace("’", "'"))
+
+
+def fixed_wing_only(question: str) -> bool:
+    """QA BUG-97: the question names fixed-wing (military) flying and no helicopter."""
+    q = _norm(question)
+    return re.search(FIXED_WING_RX, q) is not None and re.search(HELI_WORD_RX, q) is None
+
+
+def capped_to_card(question: str, match: str | None) -> bool:
+    """QA BUG-97: a helicopter-only pathway never opens for a fixed-wing pilot's question (at most the card)."""
+    return match in HELICOPTER_ONLY_PATHWAYS and fixed_wing_only(question)
+
+
 START_RULES = [  # (level, pattern) — first match wins; same list in Sources/Services/PathwayRouter.swift
     ("none", r"\bfrom (?:zero|scratch|nothing)\b|\bnew (?:student|pilot)\b|\bno (?:experience|certificate|ratings?)\b|\bnever flown\b"),
-    # a military helicopter pilot: P27's "FAA commercial helicopter + IR" start (61.73; PATHWAY-GOLD PG-002, PG-008-011)
-    ("commercial", r"\b(?:military|army|navy|air force|marines?|coast guard|ex-navy|ex-army)\b.*\b(?:helicopters?|helos?|heli|rotary[- ]wing|rotorcraft|black hawk|apache|chinook|seahawk)\b|\b(?:helicopters?|helos?|heli|rotary[- ]wing|black hawk|apache)\b.*\bmilitary\b"),
+    # a military helicopter pilot: "military" = P30's "Military pilot" (so P30 keeps its 61.73(b)(3) conversion steps;
+    # Lead J30-1), and through START_FALLBACKS P27's "FAA commercial helicopter + IR" (PATHWAY-GOLD PG-002, PG-008-012).
+    # A military helicopter type on its own says it too (PG-012 "transitioning from Apache"; "UH-60"); never a Piper
+    # Apache / PA-23 or Apache Junction, chinook winds or a Seahawks fan (QA BUG-98): MILITARY_RX.
+    ("military", MILITARY_RX),
     ("atp", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:atp|airline transport)\b"),
     ("cfi", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:cfi|flight instructor)\b"),
     ("commercial", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?commercial\b"),
     ("instrument", r"\b(?:i (?:have|hold)|i'?m|i am|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:private (?:pilot )?(?:certificate )?(?:and|with|\+) (?:an? |my )?(?:instrument|ir)\b|instrument[- ]rated|ifr[- ]rated)"),
     ("private", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:private|ppl)\b"),
+    # M2c: a sport pilot (P33's "Sport pilot" chip)
+    ("sport", r"\b(?:i (?:have|hold)|i'?m an?|i am an?|already (?:have|hold)|with (?:my|an?)) (?:my |an? )?(?:light[- ])?sport (?:pilot|certificate|license|licence)\b"),
     ("student", r"\b(?:i'?m an?|i am an?|as an?) student\b|\bstudent pilot certificate\b|\bjust soloed\b|\bstudent (?:pilot )?(?:who )?(?:just )?soloed\b"),
 ]
 OUT_OF_SCOPE_RULES = [  # (rule, pattern), first match wins; same list in Swift (PathwayRouter.outOfScopeRules)
@@ -870,15 +975,16 @@ OUT_OF_SCOPE_RULES = [  # (rule, pattern), first match wins; same list in Swift 
                       r"delta's (?:requires?|wants?|looks? for|expects?|minimums|requirements)|delta (?:requires?|"
                       r"wants?|looks? for|expects?))\b"),
     # Material that isn't in the corpus: guidance and testing material (ACS/PTS, ACs, 8900.1, interpretations, test prep,
-    # handbooks, oral exams), apps, and other transport modes (QA BUG-66). "knowledge test" alone is regulatory, and so
+    # handbooks, oral exams, the questions on the recreational drone TRUST test: M2c PN-341; the AIM covers TRUST itself),
+    # apps, and other transport modes (QA BUG-66). "knowledge test" alone is regulatory, and so
     # are the oral as part of the practical test, a CDL for BasicMed and a truck-towed glider (QA BUG-75).
     ("notInCorpus", r"\bacs\b|airman certification standards?|\bpts\b|practical test standards|\bac \d{2,3}-\d|"
                     r"advisory circular|\border 8900|\b8900\.1\b|chief counsel|\b(?:legal|faa) interpretations?\b|"
                     r"\binterpretation letters?\b|\binterpretations? (?:say|says|said)\b|\bfoi (?:oral|content|topics|"
                     r"study|book|questions|material)\b|\blearning theory\b|fundamentals of instructing (?:content|"
-                    r"topics|book|handbook)|\b(?:knowledge|written) (?:test|exam) (?:questions|answers|topics|content|"
+                    r"topics|book|handbook)|\b(?:knowledge|written|trust) (?:test|exam) (?:questions|answers|topics|content|"
                     r"study|prep|bank)\b|\bquestion bank\b|\bquestions (?:are )?(?:on|in) the\b.{0,40}\b(?:written|"
-                    r"knowledge|oral)\b|^(?!.*\b(?:practical test|checkride)).*\boral (?:exam|test)\b|\btest prep\b|"
+                    r"knowledge|oral|trust (?:test|exam))\b|^(?!.*\b(?:practical test|checkride)).*\boral (?:exam|test)\b|\btest prep\b|"
                     r"passing score|\btask list\b|\bphak\b|pilot's handbook of aeronautical knowledge|\bafh\b|"
                     r"(?<!operating )(?<!owner's )\bhandbooks?\b|\bforeflight\b|\bgarmin pilot\b|\bmyflightbook\b|"
                     r"\blogten\b|\bfltplan\b|\btrain conductors?\b|\brailroads?\b|\blocomotives?\b|"
@@ -915,10 +1021,29 @@ OUT_OF_SCOPE_RULES = [  # (rule, pattern), first match wins; same list in Swift 
 
 
 def start_hint(question: str) -> str | None:
-    q = question.lower().replace("’", "'")
+    q = _norm(question)
     for level, pat in START_RULES:
         if re.search(pat, q):
             return level
+    return None
+
+
+def start_levels(entry: dict) -> list[str]:
+    """The start levels a compiled startAt entry matches: "holds" (a level builds 1-5 know) plus "holdsAlso"."""
+    return ([entry["holds"]] if entry.get("holds") else []) + list(entry.get("holdsAlso") or [])
+
+
+def start_point(level: str | None, graph: dict) -> dict | None:
+    """The chip a start level preselects in a compiled pathway (Swift PathwayRouter.startPoint): the first entry that
+    holds the level, else the first that holds one of its START_FALLBACKS; None = no preselection (the first chip).
+    "From nothing" never picks a chip that also holds `military` (QA BUG-99: P30's "Military pilot" holds none only so
+    builds 1-5 can read it): a zero-time veteran isn't told he is a military pilot."""
+    if level is None:
+        return None
+    for lv in [level] + START_FALLBACKS.get(level, []):
+        for e in graph.get("startAt") or []:
+            if lv in start_levels(e) and not (lv == "none" and "military" in start_levels(e)):
+                return e
     return None
 
 
@@ -961,7 +1086,8 @@ def route_question(question: str, scores: dict[str, float], routing: dict) -> tu
 def route_tier(question: str, scores: dict[str, float], routing: dict) -> tuple[str | None, str | None, list[str], str | None]:
     """SPEC-2 §6.1 two tiers (Lead 2026-12-23): `route_question`'s match is "open" (the chart opens, the results one tap
     back) when its score >= open_threshold and its lead over the second pathway >= open_margin, else "card" (a
-    "Checked pathway" card above the results). Returns (match, tier, near, out-of-scope rule)."""
+    "Checked pathway" card above the results); a helicopter-only pathway is at most a card for a fixed-wing question
+    (QA BUG-97). Returns (match, tier, near, out-of-scope rule)."""
     m, near, oos = route_question(question, scores, routing)
     if m is None:
         return None, None, near, oos
@@ -969,6 +1095,8 @@ def route_tier(question: str, scores: dict[str, float], routing: dict) -> tuple[
     lead = scores[m] - (max(others) if others else -1.0)
     ot, om = routing.get("open_threshold"), routing.get("open_margin")
     tier = "open" if ot is not None and om is not None and scores[m] >= ot and lead >= om else "card"
+    if tier == "open" and capped_to_card(question, m):  # QA BUG-97
+        tier = "card"
     return m, tier, near, oos
 
 
@@ -1008,6 +1136,35 @@ DEFAULT_ROUTING = {"employer_bar": 0.95, "threshold": 0.92, "margin": 0.012, "op
 CARD_V1_MAX = 0.05            # share of v1 search gold (dev) questions allowed an unrelated match (card or open)
 CARD_MARGINS = (0.012, 0.016, 0.02, 0.025, 0.03)  # never 0: at margin 0 the held-out wrong cards doubled (PM, 18/88)
 OPEN_MARGINS = (0.03, 0.04, 0.05, 0.06, 0.08, 0.10)  # open: zero unrelated opens on any dev set, lead >= 0.03
+OPEN_HEADROOM = 0.01  # conservative open tier (Lead, M2c round 2): every dev row that must not open stays this far away
+
+
+def _headroom(unsafe: list[tuple[float, float]], ot: float, om: float) -> float:
+    """How far the open tier (open_threshold ot, open_margin om) is from opening the nearest unsafe dev row (score,
+    lead): a row opens iff score >= ot and lead >= om, so its distance is max(ot - score, om - lead); negative = it opens.
+    No unsafe rows -> 1.0."""
+    return min((max(ot - t, om - lead) for t, lead in unsafe), default=1.0)
+
+
+def _pick_open(unsafe: list[tuple[float, float]], good: list[tuple[float, float]], thresholds: list[float],
+               margins) -> tuple[int, float, float, float]:
+    """(dev opens, open margin, open threshold, headroom). Per margin: the thresholds whose headroom >= OPEN_HEADROOM
+    (an upper range: headroom only grows with the threshold), the most `good` rows (score, lead) they open, and the
+    middle of the thresholds that open that many. Across margins: the most opens, then the larger headroom at that
+    middle, then the larger margin. 1.01 is always a candidate, so something is always picked."""
+    best = None
+    for om in margins:
+        ok = [t for t in thresholds if _headroom(unsafe, t, om) >= OPEN_HEADROOM - 1e-9]  # fp: 0.94 - 0.93
+        if not ok:
+            continue
+        opens = {t: sum(s >= t and lead >= om for s, lead in good) for t in ok}
+        n = max(opens.values())
+        ot = _midpoint([t for t, v in opens.items() if v == n])
+        cand = (n, round(_headroom(unsafe, ot, om), 5), om, ot)
+        best = cand if best is None or cand[:3] > best[:3] else best
+    assert best is not None, "pass 1.01 among the thresholds"
+    n, hr, om, ot = best
+    return n, om, ot, hr
 
 
 def _midpoint(feasible: list[float]) -> float:
@@ -1039,11 +1196,14 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
     """The two routing tiers (SPEC-2 §6.1, §9) on the DEV splits only; defaults without a pathway gold set.
 
     Card tier (threshold, margin >= 0.012): at most CARD_V1_MAX of the v1 search gold dev questions may match a pathway
-    that cites none of their expected sections; within that, route as many pathway dev positives as possible to their
-    pathway, then reject as many dev negatives as possible, then prefer the larger margin.
+    that cites none of their expected sections (unless the pathway gold's `v1_related` lists that pathway for the row: a
+    pathway built to answer that very question, PATHWAY-GOLD v4); within that, route as many pathway dev positives as possible to their
+    pathway (or one the row's `accepts` lists: two pathways genuinely answer it, PATHWAY-GOLD v4.2), then reject as many dev negatives as possible, then prefer the larger margin.
     Open tier (open_threshold >= threshold, open_margin >= 0.03): zero unrelated opens on the v1 dev questions, zero
-    wrong opens on the pathway dev positives and zero opens on the dev negatives; within that, open as many dev
-    positives as possible, then prefer the larger margin.
+    wrong opens on the pathway dev positives and zero opens on the dev negatives, with every such row at least
+    OPEN_HEADROOM (0.01) away from opening (score below open_threshold or lead below open_margin by that much:
+    conservative, Lead round 2); within that, open as many dev positives as possible, then the larger headroom, then
+    the larger margin.
     Both thresholds are the middle of the range that achieves the best result, unless `keep` (the routing of the pack
     being rebuilt) still achieves that best result and every gate: then its tier stays put, so a re-calibration that
     doesn't need to move a threshold doesn't. Held-out rows are scored and reported, never used to choose.
@@ -1058,20 +1218,29 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
         v1 = json.loads(v1_gold_path.read_text())["positives"] if v1_gold_path and v1_gold_path.exists() else []
         sc_p = [(g, best_scores(con, embed(g["q"]))) for g in pos]
         sc_n = [(g, best_scores(con, embed(g["q"]))) for g in neg]
+        # open negatives (PATHWAY-GOLD v4.3, QA BUG-97): questions that may get their pathway's card but never open it
+        sc_o = [(g, best_scores(con, embed(g["q"]))) for g in gold.get("open_negatives", []) if g.get("pathway") in ids]
         sc_v = [(g, best_scores(con, embed(g["q"]))) for g in v1]
 
         def split(rows, name):
             return [x for x in rows if x[0].get("split", "dev") == name]
         dev_p, dev_n, dev_v = split(sc_p, "dev"), split(sc_n, "dev"), split(sc_v, "dev")
+        dev_o = split(sc_o, "dev")
         cites: dict[str, set[str]] = {}
         for pid, graph in con.execute("SELECT id, graph FROM pathways"):
             cites[pid] = {c["key"] for n in json.loads(graph)["nodes"] for c in (n.get("cites") or [])}
 
+        related = {k: set(v) for k, v in gold.get("v1_related", {}).items()}
+
         def unrelated(g, m) -> bool:
-            return m is not None and not (cites.get(m, set()) & set(g.get("expected", [])))
+            return m is not None and m not in related.get(g.get("id", ""), set()) \
+                and not (cites.get(m, set()) & set(g.get("expected", [])))
 
         def tiers(rows, r):
             return [(g, *route_tier(g["q"], sc, r)[:2]) for g, sc in rows]
+
+        def right(g, m) -> bool:  # the row's pathway, or one its "accepts" lists (PATHWAY-GOLD v4.2)
+            return m is not None and (m == g["pathway"] or m in g.get("accepts", ()))
 
         # employer bar: just below the weakest dev positive the hiring rule fires on; none (the usual case since BUG-71
         # moved bare employer names to their own rule) -> hiring questions never get a chart
@@ -1086,7 +1255,7 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
                     r = {"threshold": thr, "margin": mg, "employer_bar": max(bar, thr)}
                     if dev_v and sum(unrelated(g, m) for g, m, _ in tiers(dev_v, r)) > CARD_V1_MAX * len(dev_v):
                         continue
-                    ok_p = sum(m == g["pathway"] for g, m, _ in tiers(dev_p, r))
+                    ok_p = sum(right(g, m) for g, m, _ in tiers(dev_p, r))
                     ok_n = sum(m is None for g, m, _ in tiers(dev_n, r))
                     res.setdefault(mg, {})[thr] = (ok_p, ok_n)
             if res:
@@ -1096,44 +1265,49 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
                 if keep and keep.get("margin") == mg and "threshold" in keep:
                     k = {"threshold": keep["threshold"], "margin": mg, "employer_bar": max(bar, keep["threshold"])}
                     v1_ok = not dev_v or sum(unrelated(g, m) for g, m, _ in tiers(dev_v, k)) <= CARD_V1_MAX * len(dev_v)
-                    got = (sum(m == g["pathway"] for g, m, _ in tiers(dev_p, k)), sum(m is None for g, m, _ in tiers(dev_n, k)))
+                    got = (sum(right(g, m) for g, m, _ in tiers(dev_p, k)), sum(m is None for g, m, _ in tiers(dev_n, k)))
                     if v1_ok and got == want:
                         thr = keep["threshold"]
                 card = {"threshold": thr, "margin": mg, "employer_bar": max(bar, thr)}
             else:  # nothing meets the v1 cap: the strictest card
                 card = {"threshold": tops[-1], "margin": CARD_MARGINS[-1], "employer_bar": max(bar, tops[-1])}
             # 2. open tier, on top of the card tier
-            best_o = None
-            res_o: dict[float, dict[float, int]] = {}
-            for om in OPEN_MARGINS:
-                for ot in [t for t in tops if t >= card["threshold"]] + [1.01]:
-                    r = dict(card, open_threshold=ot, open_margin=max(om, card["margin"]))
-                    bad = sum(t == "open" and unrelated(g, m) for g, m, t in tiers(dev_v, r))
-                    bad += sum(t == "open" and m != g["pathway"] for g, m, t in tiers(dev_p, r))
-                    bad += sum(t == "open" for g, m, t in tiers(dev_n, r))
-                    if bad:
+            # unsafe = dev rows whose card match would be a wrong open: (score, lead) of that match
+            def score_lead(sc, m):
+                others = [v for k, v in sc.items() if k != m]
+                return sc[m], sc[m] - (max(others) if others else -1.0)
+            # (a capped match can't open whatever the thresholds: QA BUG-97)
+            unsafe, good = [], []
+            for kind, rows in (("v", dev_v), ("p", dev_p), ("n", dev_n), ("o", dev_o)):
+                for g, sc in rows:
+                    m = route_question(g["q"], sc, card)[0]
+                    if m is None or capped_to_card(g["q"], m):
                         continue
-                    ok = sum(t == "open" and m == g["pathway"] for g, m, t in tiers(dev_p, r))
-                    res_o.setdefault(om, {})[ot] = ok
-            best_o = max((v, om) for om, d in res_o.items() for v in d.values())
-            ok, om = best_o
-            ot = _midpoint([t for t, v in res_o[om].items() if v == ok])
+                    wrong = unrelated(g, m) if kind == "v" else (not right(g, m) if kind == "p" else
+                                                                 (m == g["pathway"] if kind == "o" else True))
+                    if kind == "o" and not wrong:
+                        continue
+                    if wrong:
+                        unsafe.append(score_lead(sc, m))
+                    elif kind == "p":
+                        good.append(score_lead(sc, m))
+            ok, om, ot, hr = _pick_open(unsafe, good, [t for t in tops if t >= card["threshold"]] + [1.01],
+                                        sorted({max(om, card["margin"]) for om in OPEN_MARGINS}))
             if keep and keep.get("open_margin") == om and keep.get("open_threshold") is not None \
                     and keep["open_threshold"] >= card["threshold"]:
-                r = dict(card, open_threshold=keep["open_threshold"], open_margin=om)
-                bad = sum(t == "open" and unrelated(g, m) for g, m, t in tiers(dev_v, r))
-                bad += sum(t == "open" and m != g["pathway"] for g, m, t in tiers(dev_p, r))
-                bad += sum(t == "open" for g, m, t in tiers(dev_n, r))
-                if not bad and sum(t == "open" and m == g["pathway"] for g, m, t in tiers(dev_p, r)) == ok:
-                    ot = keep["open_threshold"]
+                kt = keep["open_threshold"]
+                khr = _headroom(unsafe, kt, om)
+                if khr >= OPEN_HEADROOM - 1e-9 and sum(t >= kt and ld >= om for t, ld in good) == ok:
+                    ot, hr = kt, round(khr, 5)
+            rep_open = {"open_headroom": hr, "open_headroom_min": OPEN_HEADROOM}
             cfg = dict(card, open_threshold=ot, open_margin=om,
-                       calibrated_on="pathway + v1 gold dev splits: card <= 5% unrelated, open 0 unrelated")
+                       calibrated_on="pathway + v1 gold dev splits: card <= 5% unrelated, open 0 unrelated, headroom >= 0.01")
 
         def tally(rows, kind):
             out = {"n": len(rows), "open": 0, "card": 0, "open_wrong": 0, "card_wrong": 0, "misses": []}
             for g, m, t in tiers(rows, cfg):
                 if kind == "pos":
-                    good = m == g["pathway"]
+                    good = right(g, m)
                     if m is not None:
                         out[t if good else t + "_wrong"] += 1
                     if not good:
@@ -1155,9 +1329,12 @@ def calibrate(con: sqlite3.Connection, embed, gold_path: Path | None, v1_gold_pa
         leaked = _leaks(con, [g for g, _ in dev_p + dev_n])
         rep = {"dev_routing": tally(dev_p, "pos"), "holdout_routing": tally(split(sc_p, "holdout"), "pos"),
                "dev_negatives": tally(dev_n, "neg"), "holdout_negatives": tally(split(sc_n, "holdout"), "neg"),
+               "open_negatives": {"n": len(sc_o), "opened": sorted(g["id"] for g, m, t in tiers(sc_o, cfg)
+                                                                    if t == "open" and m == g["pathway"])},
                "dev_routing_unleaked": tally([x for x in dev_p if x[0].get("id") not in leaked], "pos"),
                "dev_leaked": sorted(leaked),
-               "gold_sha256": __import__("hashlib").sha256(gold_path.read_bytes()).hexdigest()}
+               "gold_sha256": __import__("hashlib").sha256(gold_path.read_bytes()).hexdigest(),
+               **(rep_open if dev_p and tops else {})}
         if sc_v:
             rep["v1_dev"] = tally(dev_v, "v1")
             rep["v1_holdout"] = tally(split(sc_v, "holdout"), "v1")
