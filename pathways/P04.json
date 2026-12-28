@@ -1,6 +1,6 @@
 {
   "id": "P04",
-  "version": 5,
+  "version": 6,
   "kind": "journey",
   "title": "Commercial to flight instructor, airplane single-engine",
   "questions": [
@@ -83,14 +83,15 @@
     {
       "id": "R1",
       "kind": "requirement",
-      "label": "Instrument rating on the pilot certificate",
+      "label": "Instrument rating or privileges on the pilot certificate",
+      "summary": "An instrument rating, or privileges on the pilot certificate that suit the instructor rating.",
       "cites": [
         {
           "key": "14 CFR 61.183",
           "path": "(c)(2)",
           "spans": [
             {
-              "text": "An instrument rating"
+              "text": "An instrument rating, or privileges on that person's pilot certificate"
             }
           ]
         },
@@ -163,7 +164,7 @@
     {
       "id": "R3",
       "kind": "requirement",
-      "label": "Fundamentals of instructing: endorsement + test",
+      "label": "Fundamentals of instructing: endorsement; test unless exempt",
       "cites": [
         {
           "key": "14 CFR 61.183",
@@ -185,15 +186,51 @@
               "text": "unless the applicant"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(1)(i)",
+          "spans": [
+            {
+              "text": "Within the 24-calendar-month period"
+            }
+          ]
         }
       ]
     },
     {
       "id": "R4",
       "kind": "requirement",
-      "label": "Aeronautical knowledge test",
-      "summary": "Knowledge test within 24 calendar months before the practical test.",
+      "label": "Aeronautical knowledge: logged ground training and test",
+      "summary": "Log ground training from an authorized instructor; pass the required knowledge tests within 24 calendar months before the practical test.",
       "cites": [
+        {
+          "key": "14 CFR 61.185",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must receive and log ground training from an authorized instructor"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.185",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "Except as provided in paragraph (b) of this section, the fundamentals of instructing"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.185",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "aeronautical knowledge areas for a recreational, private, and commercial pilot certificate"
+            }
+          ]
+        },
         {
           "key": "14 CFR 61.183",
           "path": "(f)",
@@ -228,6 +265,9 @@
             },
             {
               "text": "stall awareness, spin entry, spins, and spin recovery procedures"
+            },
+            {
+              "text": "that is certificated for spins"
             }
           ]
         }
@@ -332,9 +372,35 @@
       ]
     },
     {
+      "id": "N6",
+      "kind": "requirement",
+      "label": "Failed a test: more training and an endorsement to retest",
+      "optional": true,
+      "cites": [
+        {
+          "key": "14 CFR 61.49",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "The necessary training from an authorized instructor who has determined that the applicant is proficient to pass the test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.49",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "An endorsement from an authorized instructor who gave the applicant the additional training."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "N1",
       "kind": "requirement",
-      "label": "Failed on spins: retest in a spin-capable aircraft",
+      "label": "Failed on spins: retest in aircraft certificated for spins",
       "cites": [
         {
           "key": "14 CFR 61.49",
@@ -486,7 +552,7 @@
     {
       "id": "L4",
       "kind": "limit",
-      "label": "Limit: multiengine training needs 5 h in make/model",
+      "label": "Limit: multiengine training needs 5 h PIC in make/model",
       "summary": "Multiengine training needs 5 hours PIC in that make and model.",
       "cites": [
         {
@@ -535,6 +601,15 @@
       "cites": [
         {
           "key": "14 CFR 61.195",
+          "path": "(h)(2)",
+          "spans": [
+            {
+              "text": "and meet one of the following requirements"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
           "path": "(h)(2)(i)",
           "spans": [
             {
@@ -556,7 +631,13 @@
           "path": "(h)(2)(ii)",
           "spans": [
             {
-              "text": "at least five applicants for a practical test for a pilot certificate or rating, and at least 80 percent"
+              "text": "during the preceding 24 calendar months, at least five applicants"
+            },
+            {
+              "text": "at least 80 percent"
+            },
+            {
+              "text": "passed that test on their first attempt"
             }
           ]
         },
@@ -619,10 +700,41 @@
       ]
     },
     {
+      "id": "L10",
+      "kind": "limit",
+      "label": "Privileges: train and endorse within your CFI ratings",
+      "cites": [
+        {
+          "key": "14 CFR 61.193",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "within the limitations of that person's flight instructor certificate and ratings to conduct ground training, flight training"
+            },
+            {
+              "text": "to issue endorsements"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.193",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "do not permit"
+            },
+            {
+              "text": "would otherwise require an air carrier or operating certificate or specific authorization from the Administrator"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "O1",
       "kind": "requirement",
       "label": "Only to teach in multiengine airplanes: add MEI rating",
-      "summary": "Optional: multiengine instructor, same eligibility, no fundamentals test again.",
+      "summary": "Optional: multiengine instructor rating, meeting the eligibility rules for that rating, such as 15 hours PIC in the category and class; no fundamentals test again.",
       "cites": [
         {
           "key": "14 CFR 61.191",
@@ -657,7 +769,7 @@
     {
       "id": "O2",
       "kind": "requirement",
-      "label": "Only to give instrument-rating training: add CFII",
+      "label": "Only for IR, type-rating, com/ATP instrument training: CFII",
       "cites": [
         {
           "key": "14 CFR 61.191",
@@ -683,6 +795,18 @@
           "spans": [
             {
               "text": "A flight instructor certificate with an instrument rating."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "issuance of an instrument rating, a type rating not limited to VFR"
+            },
+            {
+              "text": "the instrument training required for commercial pilot and airline transport pilot certificates"
             }
           ]
         }
@@ -779,6 +903,10 @@
       "M0"
     ],
     [
+      "N6",
+      "M0"
+    ],
+    [
       "N1",
       "M0"
     ],
@@ -820,6 +948,10 @@
     ],
     [
       "M0",
+      "L10"
+    ],
+    [
+      "M0",
       "O1"
     ],
     [
@@ -841,6 +973,11 @@
       "node": "R2",
       "kind": "interpretation",
       "note": "BasicMed holders may use the BasicMed exception when acting as pilot in command."
+    },
+    {
+      "node": "M0",
+      "kind": "interpretation",
+      "note": "If you aren't a U.S. citizen, U.S. national or DoD endorsee, TSA rules apply to this training too: a valid TSA Determination of Eligibility, notice to TSA by the training provider, and a waiting period before training starts. You can't train after the eligibility expires (49 CFR 1552.7, 1552.31, 1552.51)."
     }
   ],
   "authoring": {
@@ -850,7 +987,7 @@
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
-    "zeroToHero": "v5: practical test endorsement cites; spin retest; multiengine and instrument instructor ratings are optional items of the one step; not checked yet"
+    "zeroToHero": "v5: practical test endorsement cites; spin retest; multiengine and instrument instructor ratings are optional items of the one step; v6: legal QA fixes (instrument instructor scope, ground training and test window, retest, first-attempt and 24-month conditions, 61.193 privileges); not checked yet"
   },
   "check": {
     "by": null,
