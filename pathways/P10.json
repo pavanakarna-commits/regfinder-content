@@ -1,6 +1,6 @@
 {
   "id": "P10",
-  "version": 5,
+  "version": 6,
   "kind": "journey",
   "title": "Zero to private pilot, airplane single-engine",
   "questions": [
@@ -32,12 +32,12 @@
   ],
   "startAt": [
     {
-      "id": "M0",
+      "id": "T0",
       "label": "Nothing",
       "holds": "none"
     },
     {
-      "id": "M1",
+      "id": "FS",
       "label": "Student pilot",
       "holds": "student"
     }
@@ -48,10 +48,179 @@
   ],
   "nodes": [
     {
+      "id": "T0",
+      "kind": "milestone",
+      "label": "Before training: citizenship or TSA check",
+      "summary": "Before flight training, the provider must establish that you are a U.S. citizen, U.S. national, DoD endorsee, or candidate with a valid TSA Determination of Eligibility.",
+      "cites": [
+        {
+          "key": "49 CFR 1552.7",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "before establishing that the individual is a U.S. citizen, U.S. national, DoD endorsee, or candidate with a valid Determination of Eligibility"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T1",
+      "kind": "requirement",
+      "label": "Training provider's records under this rule: 5 years",
+      "cites": [
+        {
+          "key": "49 CFR 1552.15",
+          "path": "(e)(1)",
+          "spans": [
+            {
+              "text": "for at least 5 years after expiration or discontinuance of use"
+            }
+          ]
+        },
+        {
+          "key": "49 CFR 1552.15",
+          "path": "(e)(2)",
+          "spans": [
+            {
+              "text": "uses its FTSP Portal account to confirm or manage"
+            },
+            {
+              "text": "is not required to maintain separate electronic or paper copies"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G0",
+      "kind": "decision",
+      "label": "Which one is the student?",
+      "anyOf": [
+        "G0a",
+        "G0b",
+        "G0c"
+      ]
+    },
+    {
+      "id": "G0a",
+      "kind": "requirement",
+      "label": "U.S. citizen or U.S. national: proof and a record",
+      "cites": [
+        {
+          "key": "49 CFR 1552.7",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "must examine the individual's government-issued documentation as proof of U.S. citizenship or U.S. nationality"
+            }
+          ]
+        },
+        {
+          "key": "49 CFR 1552.15",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "must maintain records that document the provider's verification of U.S. citizenship or U.S. nationality"
+            }
+          ]
+        },
+        {
+          "key": "49 CFR 1552.15",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "making the following endorsement in both the instructor's and the student's logbooks"
+            }
+          ]
+        },
+        {
+          "key": "49 CFR 1552.15",
+          "path": "(c)(3)",
+          "spans": [
+            {
+              "text": "may make and retain copies of the documentation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G0b",
+      "kind": "requirement",
+      "label": "Not a citizen, national or DoD endorsee: TSA first",
+      "cites": [
+        {
+          "key": "49 CFR 1552.31",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "receive a Determination of Eligibility from TSA prior to initiating flight training"
+            }
+          ]
+        },
+        {
+          "key": "49 CFR 1552.31",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "expires 5 years after the date it was issued, unless"
+            }
+          ]
+        },
+        {
+          "key": "49 CFR 1552.17",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "Candidates must obtain an FTSP Portal account"
+            }
+          ]
+        },
+        {
+          "key": "49 CFR 1552.17",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "notify TSA of all candidate flight training events and confirm that a candidate is eligible for flight training"
+            }
+          ]
+        },
+        {
+          "key": "49 CFR 1552.51",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must notify TSA through the FTSP Portal of all proposed and actual flight training events"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G0c",
+      "kind": "requirement",
+      "label": "DoD endorsee: endorsement confirmed on the FTSP Portal",
+      "cites": [
+        {
+          "key": "49 CFR 1552.7",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "must use the FTSP Portal to confirm that the endorsee's government-issued photo identification matches"
+            },
+            {
+              "text": "is exempt from the requirement to undergo the security threat assessment required by this part if the DoD attaché with jurisdiction for the foreign military pilot's country of citizenship has notified TSA through the FTSP Portal"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "M0",
       "kind": "milestone",
-      "label": "Student pilot",
-      "summary": "Student pilot: at least 16 and able to read, speak, write and understand English.",
+      "label": "Student pilot certificate",
+      "summary": "Student pilot certificate: at least 16 and able to read, speak, write and understand English.",
       "cites": [
         {
           "key": "14 CFR 61.83",
@@ -68,6 +237,65 @@
           "spans": [
             {
               "text": "Be able to read, speak, write, and understand the English language"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R0f",
+      "kind": "requirement",
+      "label": "Application: accepted form, and who may take it",
+      "cites": [
+        {
+          "key": "14 CFR 61.85",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "in a form acceptable to the Administrator"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.85",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "a flight instructor, or other person authorized by the Administrator"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R0g",
+      "kind": "requirement",
+      "label": "Instructor taking it: verify identity and eligibility",
+      "cites": [
+        {
+          "key": "14 CFR 61.193",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "Accept an application for a student pilot certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.193",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "Verify the identity of the applicant"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.193",
+          "path": "(b)(3)",
+          "spans": [
+            {
+              "text": "Verify that an applicant for a student pilot certificate meets the eligibility requirements in § 61.83"
             }
           ]
         }
@@ -100,17 +328,80 @@
       ]
     },
     {
+      "id": "R0h",
+      "kind": "requirement",
+      "label": "Only if using BasicMed: driver's license, earlier medical",
+      "cites": [
+        {
+          "key": "14 CFR 61.23",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "must hold and possess either a medical certificate issued under part 67 of this chapter or a U.S. driver's license"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(c)(3)(i)(B)",
+          "spans": [
+            {
+              "text": "At any point after July 14, 2006, have held a medical certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(c)(3)(i)(C)",
+          "spans": [
+            {
+              "text": "Complete the medical education course"
+            },
+            {
+              "text": "during the 24 calendar months before"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(c)(3)(i)(D)",
+          "spans": [
+            {
+              "text": "Receive a comprehensive medical examination from a State-licensed physician during the 48 calendar months before"
+            }
+          ]
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "FS",
+      "kind": "milestone",
+      "label": "First solo",
+      "summary": "First solo: only after the instructor's knowledge test, logged pre-solo training, proficiency judged by an authorized instructor, and a solo endorsement for the specific make and model.",
+      "cites": [
+        {
+          "key": "14 CFR 61.87",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "A student pilot may not operate an aircraft in solo flight unless that student has met the requirements of this section."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "R0b",
       "kind": "requirement",
-      "label": "Pre-solo knowledge test and training",
-      "summary": "Before solo: pass the instructor's knowledge test and log the pre-solo training.",
+      "label": "Pre-solo knowledge test from your instructor",
       "cites": [
         {
           "key": "14 CFR 61.87",
           "path": "(b)",
           "spans": [
             {
-              "text": "demonstrate satisfactory aeronautical knowledge on a knowledge test"
+              "text": "must demonstrate satisfactory aeronautical knowledge on a knowledge test"
             }
           ]
         },
@@ -125,10 +416,38 @@
         },
         {
           "key": "14 CFR 61.87",
+          "path": "(b)(2)(ii)",
+          "spans": [
+            {
+              "text": "review all incorrect answers with the student before authorizing that student to conduct a solo flight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R0p",
+      "kind": "requirement",
+      "label": "Pre-solo training, and proficiency judged by instructor",
+      "cites": [
+        {
+          "key": "14 CFR 61.87",
           "path": "(c)(1)",
           "spans": [
             {
-              "text": "Received and logged flight training for the maneuvers and procedures of this section"
+              "text": "that are appropriate to the make and model of aircraft to be flown"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.87",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "Demonstrated satisfactory proficiency and safety, as judged by an authorized instructor"
+            },
+            {
+              "text": "or similar make and model of aircraft to be flown"
             }
           ]
         }
@@ -137,18 +456,209 @@
     {
       "id": "R0c",
       "kind": "requirement",
-      "label": "Solo endorsement for the make and model",
-      "summary": "Solo needs a make-and-model endorsement within the 90 days before the flight.",
+      "label": "Solo endorsement: make and model, 90 days",
       "cites": [
         {
           "key": "14 CFR 61.87",
           "path": "(n)",
           "spans": [
             {
-              "text": "received an endorsement in the student's logbook for the specific make and model aircraft to be flown"
+              "text": "for the specific make and model aircraft to be flown by an authorized instructor who gave the training within the 90 days preceding the date of the flight"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N1",
+      "kind": "requirement",
+      "label": "Only for night solo: night training, own endorsement",
+      "cites": [
+        {
+          "key": "14 CFR 61.87",
+          "path": "(o)(1)",
+          "spans": [
+            {
+              "text": "Flight training at night on night flying procedures"
             },
             {
-              "text": "within the 90 days preceding the date of the flight"
+              "text": "at the airport where the solo flight will be conducted"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.87",
+          "path": "(o)(2)",
+          "spans": [
+            {
+              "text": "Navigation training at night in the vicinity of the airport"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.87",
+          "path": "(o)(3)",
+          "spans": [
+            {
+              "text": "specific make and model"
+            },
+            {
+              "text": "by an authorized instructor who gave the training within the 90-day period preceding the date of the flight"
+            }
+          ]
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "N2",
+      "kind": "requirement",
+      "label": "Only for Class B solo: training there, own endorsement",
+      "cites": [
+        {
+          "key": "14 CFR 61.95",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "both ground and flight training from an authorized instructor on that Class B airspace area"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.95",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "the endorsement is dated within the 90-day period preceding the date of the flight in that Class B airspace area"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.95",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "found proficient to conduct solo flight in that specific Class B airspace area"
+            }
+          ]
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "L1",
+      "kind": "limit",
+      "label": "To stay current: instructor updates logbook every 90 days",
+      "cites": [
+        {
+          "key": "14 CFR 61.87",
+          "path": "(p)(4)",
+          "spans": [
+            {
+              "text": "provided an authorized instructor updates the student's logbook every 90 days thereafter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L2",
+      "kind": "limit",
+      "label": "Student limits: no passengers or pay, and more",
+      "cites": [
+        {
+          "key": "14 CFR 61.89",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "That is carrying a passenger"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.89",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "For compensation or hire"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.89",
+          "path": "(a)(6)",
+          "spans": [
+            {
+              "text": "less than 3 statute miles during daylight hours or 5 statute miles at night"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.89",
+          "path": "(a)(8)",
+          "spans": [
+            {
+              "text": "contrary to any limitations placed in the pilot's logbook by an authorized instructor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "XC",
+      "kind": "milestone",
+      "label": "Solo cross-country",
+      "summary": "Solo cross-country: ground and flight training, category and make-and-model endorsements, and a planning endorsement for each flight, with limited exceptions.",
+      "cites": [
+        {
+          "key": "14 CFR 61.93",
+          "path": "(a)(1)(i)",
+          "spans": [
+            {
+              "text": "any flight greater than 25 nautical miles from the airport from where the flight originated"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(a)(1)(ii)",
+          "spans": [
+            {
+              "text": "Making a solo flight and landing at any location other than the airport of origination"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "R0t",
+      "kind": "requirement",
+      "label": "Cross-country ground and flight training, proficiency",
+      "cites": [
+        {
+          "key": "14 CFR 61.93",
+          "path": "(a)(2)(i)",
+          "spans": [
+            {
+              "text": "appropriate to the make and model of aircraft for which solo cross-country privileges are sought"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(a)(2)(ii)",
+          "spans": [
+            {
+              "text": "Have demonstrated cross-country proficiency on the appropriate maneuvers and procedures of this section to an authorized instructor"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "must have received ground and flight training from an authorized instructor on the cross-country maneuvers and procedures"
             }
           ]
         }
@@ -157,8 +667,7 @@
     {
       "id": "R0d",
       "kind": "requirement",
-      "label": "Solo cross-country endorsements",
-      "summary": "Each solo cross-country needs endorsements, including one after a planning review.",
+      "label": "Cross-country endorsements: category; make and model",
       "cites": [
         {
           "key": "14 CFR 61.93",
@@ -166,19 +675,248 @@
           "spans": [
             {
               "text": "solo cross-country endorsement from the authorized instructor who conducted the training"
+            },
+            {
+              "text": "for the specific category"
             }
           ]
         },
         {
           "key": "14 CFR 61.93",
-          "path": "(c)(3)",
+          "path": "(c)(2)",
           "spans": [
             {
-              "text": "make an endorsement in the person's logbook after reviewing that person's cross-country planning"
+              "text": "solo cross-country endorsement from an authorized instructor"
+            },
+            {
+              "text": "for the specific make and model of aircraft"
             }
           ]
         }
       ]
+    },
+    {
+      "id": "R0e",
+      "kind": "requirement",
+      "label": "Each cross-country flight: planning endorsement",
+      "cites": [
+        {
+          "key": "14 CFR 61.93",
+          "path": "(c)(3)",
+          "spans": [
+            {
+              "text": "For each cross-country flight, the authorized instructor who reviews the cross-country planning"
+            },
+            {
+              "text": "after reviewing that person's cross-country planning"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(c)(3)(ii)",
+          "spans": [
+            {
+              "text": "prepared to make the flight safely under the known conditions"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(c)(3)(iii)",
+          "spans": [
+            {
+              "text": "any limitations required by the student's authorized instructor are met"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N3",
+      "kind": "requirement",
+      "label": "Only within 25 NM, to practice landings: own endorsement",
+      "cites": [
+        {
+          "key": "14 CFR 61.93",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "within 25 nautical miles from the airport where the student pilot normally receives training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(b)(1)(i)",
+          "spans": [
+            {
+              "text": "flight training at the other airport, and that training includes flight in both directions over the route"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(b)(1)(ii)",
+          "spans": [
+            {
+              "text": "The authorized instructor who gave the training endorses the student pilot's logbook authorizing the flight"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(b)(1)(iii)",
+          "spans": [
+            {
+              "text": "has a solo flight endorsement in accordance with § 61.87"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(b)(1)(iv)",
+          "spans": [
+            {
+              "text": "has determined that the student pilot is proficient to make the flight"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(b)(1)(v)",
+          "spans": [
+            {
+              "text": "The purpose of the flight is to practice takeoffs and landings at that other airport"
+            }
+          ]
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "N4",
+      "kind": "requirement",
+      "label": "Only repeated flights within 50 NM: training, endorsements",
+      "cites": [
+        {
+          "key": "14 CFR 61.93",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "Repeated specific solo"
+            },
+            {
+              "text": "within 50 nautical miles of the airport from which the flight originated"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(b)(2)(i)",
+          "spans": [
+            {
+              "text": "flight training in both directions over the route"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(b)(2)(ii)",
+          "spans": [
+            {
+              "text": "certifying that the student is proficient to make such flights"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(b)(2)(iii)",
+          "spans": [
+            {
+              "text": "has a solo flight endorsement in accordance with § 61.87"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(b)(2)(iv)",
+          "spans": [
+            {
+              "text": "has a solo cross country flight endorsement in accordance with paragraph (c) of this section"
+            },
+            {
+              "text": "separate endorsements are not required to be made for each flight"
+            }
+          ]
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "N5",
+      "kind": "requirement",
+      "label": "Only at a Class B airport: training there, own endorsement",
+      "cites": [
+        {
+          "key": "14 CFR 61.95",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "to, from, or at an airport located within Class B airspace"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.95",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "both ground and flight training from an instructor authorized"
+            },
+            {
+              "text": "received at the specific airport for which the solo flight is authorized"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.95",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "the endorsement is dated within the 90-day period preceding the date of the flight at that airport"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.95",
+          "path": "(b)(3)",
+          "spans": [
+            {
+              "text": "found proficient to conduct solo flight operations at that specific airport"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.131",
+          "path": "(b)(1)(iv)",
+          "spans": [
+            {
+              "text": "The aircraft is operated by a student pilot who has met the requirements of § 61.94 or § 61.95"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.131",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "those airports listed in section 4 of appendix D to this part unless the pilot in command holds at least a private pilot certificate"
+            }
+          ]
+        }
+      ],
+      "optional": true
     },
     {
       "id": "M1",
@@ -442,7 +1180,25 @@
           "path": "(d)",
           "spans": [
             {
-              "text": "Receive a logbook endorsement"
+              "text": "Receive a logbook endorsement from an authorized instructor who"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.103",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "prepared for the required knowledge test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.35",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "accomplished the appropriate ground-training or a home-study course"
             }
           ]
         },
@@ -623,6 +1379,15 @@
       "cites": [
         {
           "key": "14 CFR 61.103",
+          "path": "(f)",
+          "spans": [
+            {
+              "text": "Receive flight training and a logbook endorsement from an authorized instructor"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.103",
           "path": "(f)(2)",
           "spans": [
             {
@@ -638,177 +1403,390 @@
               "text": "Pass a practical test on the areas of operation"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.107",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must receive and log ground and flight training from an authorized instructor on the areas of operation"
+            }
+          ]
         }
       ]
+    },
+    {
+      "id": "R1k",
+      "kind": "requirement",
+      "label": "Practical test endorsement: last 2 months, weak areas",
+      "cites": [
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(i)",
+          "spans": [
+            {
+              "text": "Has received and logged training time within 2 calendar months preceding the month of application"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(ii)",
+          "spans": [
+            {
+              "text": "Is prepared for the required practical test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(iii)",
+          "spans": [
+            {
+              "text": "demonstrated satisfactory knowledge of the subject areas in which the applicant was deficient on the airman knowledge test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N6",
+      "kind": "requirement",
+      "label": "Failed a test: more training and an endorsement to retest",
+      "cites": [
+        {
+          "key": "14 CFR 61.49",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "The necessary training from an authorized instructor who has determined that the applicant is proficient to pass the test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.49",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "An endorsement from an authorized instructor who gave the applicant the additional training."
+            }
+          ]
+        }
+      ],
+      "optional": true
     }
   ],
   "edges": [
     [
-      "M0",
+      "T1",
+      "T0"
+    ],
+    [
+      "T0",
+      "G0"
+    ],
+    [
+      "G0",
+      "M0"
+    ],
+    [
+      "T0",
+      "R0f"
+    ],
+    [
+      "R0f",
+      "M0"
+    ],
+    [
+      "T0",
+      "R0g"
+    ],
+    [
+      "R0g",
+      "M0"
+    ],
+    [
+      "T0",
       "R0a"
+    ],
+    [
+      "R0a",
+      "M0"
+    ],
+    [
+      "T0",
+      "R0h"
+    ],
+    [
+      "R0h",
+      "M0"
+    ],
+    [
+      "R0a",
+      "FS"
+    ],
+    [
+      "R0h",
+      "FS"
+    ],
+    [
+      "M0",
+      "FS"
     ],
     [
       "M0",
       "R0b"
     ],
     [
+      "R0b",
+      "FS"
+    ],
+    [
+      "M0",
+      "R0p"
+    ],
+    [
+      "R0p",
+      "FS"
+    ],
+    [
       "M0",
       "R0c"
     ],
     [
+      "R0c",
+      "FS"
+    ],
+    [
       "M0",
+      "N1"
+    ],
+    [
+      "N1",
+      "FS"
+    ],
+    [
+      "M0",
+      "N2"
+    ],
+    [
+      "N2",
+      "FS"
+    ],
+    [
+      "FS",
+      "L1"
+    ],
+    [
+      "FS",
+      "L2"
+    ],
+    [
+      "FS",
+      "XC"
+    ],
+    [
+      "FS",
+      "R0t"
+    ],
+    [
+      "R0t",
+      "XC"
+    ],
+    [
+      "FS",
       "R0d"
     ],
     [
-      "M0",
-      "R1a"
-    ],
-    [
-      "M0",
-      "R1b"
-    ],
-    [
-      "M0",
-      "R1c"
-    ],
-    [
-      "M0",
-      "R1d"
-    ],
-    [
-      "M0",
-      "R1e"
-    ],
-    [
-      "M0",
-      "R1f"
-    ],
-    [
-      "M0",
-      "R1g"
-    ],
-    [
-      "M0",
-      "R1h"
-    ],
-    [
-      "M0",
-      "R1i"
-    ],
-    [
-      "M0",
-      "B1"
-    ],
-    [
-      "M0",
-      "B2"
-    ],
-    [
-      "M0",
-      "B3"
-    ],
-    [
-      "M0",
-      "B4"
-    ],
-    [
-      "M0",
-      "B5"
-    ],
-    [
-      "M0",
-      "B6"
-    ],
-    [
-      "M0",
-      "B7"
-    ],
-    [
-      "M0",
-      "B8"
-    ],
-    [
-      "R0a",
-      "M1"
-    ],
-    [
-      "R0b",
-      "M1"
-    ],
-    [
-      "R0c",
-      "M1"
-    ],
-    [
       "R0d",
+      "XC"
+    ],
+    [
+      "FS",
+      "R0e"
+    ],
+    [
+      "R0e",
+      "XC"
+    ],
+    [
+      "FS",
+      "N3"
+    ],
+    [
+      "N3",
+      "XC"
+    ],
+    [
+      "FS",
+      "N4"
+    ],
+    [
+      "N4",
+      "XC"
+    ],
+    [
+      "FS",
+      "N5"
+    ],
+    [
+      "N5",
+      "XC"
+    ],
+    [
+      "XC",
       "M1"
     ],
     [
-      "R1a",
-      "M1"
-    ],
-    [
-      "R1b",
-      "M1"
-    ],
-    [
-      "R1c",
-      "M1"
-    ],
-    [
-      "R1d",
-      "M1"
-    ],
-    [
-      "R1e",
-      "M1"
-    ],
-    [
-      "R1f",
-      "M1"
-    ],
-    [
-      "R1g",
-      "M1"
+      "XC",
+      "R1h"
     ],
     [
       "R1h",
       "M1"
     ],
     [
-      "R1i",
-      "M1"
+      "XC",
+      "B1"
     ],
     [
       "B1",
       "M1"
     ],
     [
+      "XC",
+      "B2"
+    ],
+    [
       "B2",
       "M1"
+    ],
+    [
+      "XC",
+      "B3"
     ],
     [
       "B3",
       "M1"
     ],
     [
+      "XC",
+      "B4"
+    ],
+    [
       "B4",
       "M1"
+    ],
+    [
+      "XC",
+      "B5"
     ],
     [
       "B5",
       "M1"
     ],
     [
+      "XC",
+      "B6"
+    ],
+    [
       "B6",
       "M1"
+    ],
+    [
+      "XC",
+      "B7"
     ],
     [
       "B7",
       "M1"
     ],
     [
+      "XC",
+      "B8"
+    ],
+    [
       "B8",
+      "M1"
+    ],
+    [
+      "XC",
+      "R1a"
+    ],
+    [
+      "R1a",
+      "M1"
+    ],
+    [
+      "XC",
+      "R1b"
+    ],
+    [
+      "R1b",
+      "M1"
+    ],
+    [
+      "XC",
+      "R1c"
+    ],
+    [
+      "R1c",
+      "M1"
+    ],
+    [
+      "XC",
+      "R1d"
+    ],
+    [
+      "R1d",
+      "M1"
+    ],
+    [
+      "XC",
+      "R1e"
+    ],
+    [
+      "R1e",
+      "M1"
+    ],
+    [
+      "XC",
+      "R1i"
+    ],
+    [
+      "R1i",
+      "M1"
+    ],
+    [
+      "XC",
+      "R1f"
+    ],
+    [
+      "R1f",
+      "M1"
+    ],
+    [
+      "XC",
+      "R1g"
+    ],
+    [
+      "R1g",
+      "M1"
+    ],
+    [
+      "XC",
+      "R1k"
+    ],
+    [
+      "R1k",
+      "M1"
+    ],
+    [
+      "XC",
+      "N6"
+    ],
+    [
+      "N6",
       "M1"
     ]
   ],
@@ -836,17 +1814,18 @@
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-23",
-    "packVersion": 14,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "at": "2026-12-28",
+    "packVersion": 21,
+    "sourceEdition": "eCFR Titles 14 and 49, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
-    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v5: B4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)"
+    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v5: B4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
+    "zeroToHero": "v6: citizenship and TSA, application, first solo and solo cross-country stages; optional cards; practical test endorsement; retest; neutral wording for the solo endorsement and its 90 days; AC 61-65K; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review + app QA QA-M2a)",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }
