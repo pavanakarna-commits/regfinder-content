@@ -120,3 +120,70 @@ Yes, for airplanes, which is what the sentence covers.
 - P33, P12, P07 and P11 are each at 200 words, the limit. The `D9b` label is 53 characters.
 - I read the four joined summaries as one paragraph each. None of the new sentences changes the meaning of the ones next to it.
 - `P1` and `P4` must go in together, as reviewer D says.
+
+## Sign-off read at `4c954cc`
+
+| Chart at `4c954cc` | Verdict |
+|---|---|
+| P12 v11 Which medical | **PASS** |
+| P14 v9 VFR minimums and airspace entry | **PASS** |
+| P33 v8 Sport pilot and sport instructor | **PASS** |
+
+No P0, P1 or P2. This covers `4c954cc` on `wip/zero-to-hero`, read against pack 22.
+
+### Independence: I had worked on all three before
+
+The task says I audited none of these in the first round. That isn't right:
+- **P33:** I audited it (`qa/audit-E.md`), and several of its labels, the L3 summary and most of the M0 note are my wording.
+- **P12 and P14:** I cross-checked them (`qa/cross-D.md`). In P12, two sentences of the `D9c` note, the `D6` summary and parts of the `D4` note are my wording. In P14, I drafted parts of the `WX4` note.
+
+I'm independent only on the text others wrote. For this round that is S-1 to S-5 and M2, except the phrase in S-1 noted above. My earlier wording in P33 was checked in `qa/cross-E.md`, and Y-1 was approved by reviewers C and D. Whoever signs should decide whether that is enough.
+
+### 1. Changes since `ed6b8ac`
+
+Only the approved texts changed. I compared each one with its source by script, and all match exactly.
+
+| Text | Card | Source |
+|---|---|---|
+| S-1 note, and the 61.329(b) highlight | P12 `D3` | `d1238c2` |
+| Y-1 sentences | P12 `D4` | `94a2cbf` |
+| S-5 note, and the 61.23(c)(3)(i)(A) highlight | P12 `D8` | `d1238c2` |
+| S-2 label | P12 `D9b` | `e35562b` |
+| S-3 summary | P12 `D9b` | `d1238c2` |
+| S-4 | P14 `WX4` | `d1238c2` |
+| M2 summary, and the 61.413(a)(6) highlight | P33 `M2` | `e35562b` |
+
+Otherwise only the version, the authoring history and the `pathways/notes` files differ. No edge or card order changed, and the `check` blocks are empty.
+
+### 2. Full read
+
+**P12: the notes on `D3`, `D4` and `G` agree.**
+
+| Case | `D3` | `D4` | `G` |
+|---|---|---|---|
+| Glider or balloon, own rating or instructing, day or night | No medical | No medical to instruct | Not fully charted |
+| Pilot in command at night with sport pilot privileges, any aircraft | Medical or BasicMed, whatever the certificate | The same, for instructors | Sport pilots have other rules |
+| Training at night by an instructor with a sport pilot rating | Not covered | Night training and endorsement needed, pilot in command or not | Not covered |
+
+`D3` states the general rule and `D4` applies it to instructors. `G` sends no one the wrong way.
+
+**Y-1 sits correctly on `D4`.** It follows the sentences on gliders, balloons and driver's licenses, so "At night, however" limits all three. The second sentence covers the instructor who isn't pilot in command, which is what this card is about.
+
+**P14 and P33** match their cited sections. They agree with each other, and with P12, on 3 miles, night training, the endorsement, and a medical or BasicMed at night.
+
+**Joined summaries:** all three read correctly as one paragraph, at 200 words each.
+
+### 3. Highlights
+
+All 254 highlights in the three charts are exact text in pack 22. Each is unique or names its occurrence. The commit compiles with 0 errors (35 pathways, 2,075 highlights).
+
+### For a later version (all P3)
+
+- **P12 `D9b`:** the label doesn't mention a withdrawn special issuance. The summary does.
+- **P12 `D4`:** 61.415(n) and 61.23(b)(6)(i) are used in the note but not highlighted.
+- **P12 joined summary:** the glider and balloon exception appears without the night limit. `D3`'s note has it.
+- **P14 `WX4`:** the summary gives 5 miles for a student at night without saying that a student seeking a sport certificate can't fly at night. The note does.
+- **P33 `L3`:** "no night without the endorsement" doesn't mention the medical. `E2` does.
+- **P33 `K2`:** the instructor's own training for simplified flight controls (61.415(m)) and for instrument instruction in faster airplanes (61.415(h)) isn't shown.
+
+**Not checked:** the FAA guidance quoted in notes, pack 22 against the current eCFR, and the app's display.
