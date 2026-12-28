@@ -1,6 +1,6 @@
 {
   "id": "P10",
-  "version": 8,
+  "version": 9,
   "kind": "journey",
   "title": "Zero to private pilot, airplane single-engine",
   "questions": [
@@ -77,7 +77,7 @@
       "id": "R0a",
       "kind": "requirement",
       "label": "Medical: solo, private flying, checkride in an aircraft",
-      "summary": "Solo and private flying need at least third class, unless using BasicMed. No BasicMed if the last medical was suspended or revoked, or the last special issuance withdrawn or application denied.",
+      "summary": "Solo and private flying need at least third class, unless using BasicMed. No BasicMed without an FAA medical held after July 14, 2006, or if the last was suspended or revoked, or the last special issuance withdrawn or application denied.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -103,6 +103,15 @@
           "spans": [
             {
               "text": "When taking a practical test in an aircraft for a recreational pilot, private pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(c)(3)(i)(B)",
+          "spans": [
+            {
+              "text": "At any point after July 14, 2006, have held a medical certificate"
             }
           ]
         },
@@ -196,7 +205,7 @@
       "id": "R0b",
       "kind": "requirement",
       "label": "Pre-solo knowledge test and training",
-      "summary": "Before solo: pass the instructor's knowledge test, log the pre-solo training and show proficiency to an authorized instructor.",
+      "summary": "Before solo: instructor's knowledge test, logged pre-solo training, proficiency judged by an authorized instructor.",
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -266,7 +275,7 @@
       "id": "R0d",
       "kind": "requirement",
       "label": "Solo cross-country endorsements",
-      "summary": "Each solo cross-country needs endorsements, including one after a planning review.",
+      "summary": "Each solo cross-country needs endorsements, including one after planning review.",
       "cites": [
         {
           "key": "14 CFR 61.93",
@@ -301,7 +310,7 @@
       "id": "M1",
       "kind": "milestone",
       "label": "Private pilot, airplane single-engine",
-      "summary": "Then the private pilot certificate (age 17).",
+      "summary": "Then the private certificate (age 17).",
       "cites": [
         {
           "key": "14 CFR 61.103",
@@ -422,7 +431,7 @@
       "id": "B5",
       "kind": "requirement",
       "label": "Part 141 course: 3 h XC, 3 h night, 3 h instrument",
-      "summary": "Including 3 hours each of cross-country, night and instrument.",
+      "summary": "3 hours each of cross-country, night and instrument.",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix B to Part 141",
@@ -587,7 +596,7 @@
       "id": "R1c",
       "kind": "requirement",
       "label": "Part 61: 3 h cross-country, 3 h night, 3 h instrument",
-      "summary": "Including 3 hours each of cross-country, night and instrument.",
+      "summary": "3 hours each of cross-country, night and instrument.",
       "cites": [
         {
           "key": "14 CFR 61.109",
@@ -1013,7 +1022,7 @@
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v5: B4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
-    "liveCorrections": "v6: corrections to published text: 61.87(n) dates the training, traffic pattern, medical for the practical test, 61.39(a)(6), AC 61-65K; v7: final QA fixes D-3, D-6; v8: R0a: who can't use BasicMed; not checked yet"
+    "liveCorrections": "v6: corrections to published text: 61.87(n) dates the training, traffic pattern, medical for the practical test, 61.39(a)(6), AC 61-65K; v7: final QA fixes D-3, D-6; v8: R0a: who can't use BasicMed; v9: R0a: BasicMed needs an FAA medical held after July 14, 2006; not checked yet"
   },
   "check": {
     "by": null,
