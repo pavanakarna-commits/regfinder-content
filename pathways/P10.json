@@ -2058,7 +2058,7 @@
     {
       "node": "R0h",
       "kind": "interpretation",
-      "note": "BasicMed is ruled out if the last medical was suspended or revoked, or the last special issuance withdrawn or application denied. Some mental health, neurological or heart conditions need a completed special issuance first, and a condition that may affect flying needs a physician's care. See the medical pathway."
+      "note": "BasicMed is ruled out if the last medical was suspended or revoked, or the last special issuance withdrawn or application denied. Some mental health, neurological or heart conditions need a completed special issuance first, and a diagnosed condition that may affect flying needs a physician's care. See the medical pathway."
     }
   ],
   "authoring": {
