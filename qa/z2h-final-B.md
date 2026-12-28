@@ -8,6 +8,8 @@
 
 ## Sign-off
 
+**Superseded by the "Final" section at the end, which covers `b3f465d` and `4aebb2c`.**
+
 | Pathway | `wip/live-corrections` @ `8136c4e` | `wip/zero-to-hero` @ `d8c73b3` |
 |---|---|---|
 | P01 v9 | **PASS** | **PASS** (same file) |
@@ -100,3 +102,75 @@ Applied together to scratch copies of both branches: **0 compiler errors, all hi
 **P10 v8** (zero-to-hero)
 
 - `N4` 61.93(b)(2)(i): "flight training in both directions over the route" + "takeoffs, and landings at the airports to be used"
+
+## Final
+
+- **Content:** `wip/live-corrections` @ `b3f465d` (from `8136c4e`) and `wip/zero-to-hero` @ `4aebb2c` (from `d8c73b3`). This section replaces the sign-off table at the top.
+- **Standard:** FAIL only for a P0 or P1. Each PASS is also a chart I would publish as it stands, and covers that exact commit.
+
+| Pathway | `wip/live-corrections` @ `b3f465d` | `wip/zero-to-hero` @ `4aebb2c` |
+|---|---|---|
+| P01 v10 | **PASS** | **PASS** (same file) |
+| P04 | v6 **PASS** | v8 **PASS** |
+| P09 v5 | **PASS** | **PASS** (same file) |
+| P10 | v8 **FAIL**: F-1 (P1) | v10 **PASS** |
+
+P01 and P09 are byte-identical in the two branches, as are their notes files. Both branches compile with 0 errors, and all highlights in these four are exact (240 live, 348 zero-to-hero).
+
+### F-1 (P1, live P10 only): a new student can conclude that BasicMed is open to them
+
+The live summary now says: "unless using BasicMed. No BasicMed if the last medical was suspended or revoked, or the last special issuance withdrawn or application denied." That reads as the full list of who is barred. The bar that stops most new students is missing: they must have held an FAA medical certificate at some point after July 14, 2006 (61.23(c)(3)(i)(B)). A student who has never had a medical has nothing suspended, withdrawn or denied, so they would conclude that they qualify.
+
+The condition isn't in the summary or in any highlight. It is only in the card's note, which appears after tapping the card. In the app's source, the summary card, VoiceOver summary, chart and exports show at most "Ask an examiner or FSDO" in its place. `8136c4e` and `main` say only "unless using BasicMed", with no list of who is barred, so this is new in `b3f465d`.
+
+**Exact fix, live P10.** All of it goes in together, because the shorter sentences make room.
+
+- `R0a` summary: "Solo and private flying need at least third class, unless using BasicMed. No BasicMed without an FAA medical held after July 14, 2006, or if the last was suspended or revoked, or the last special issuance withdrawn or application denied."
+- `R0a` add highlight, 61.23(c)(3)(i)(B), before (c)(3)(ii): "At any point after July 14, 2006, have held a medical certificate"
+- `R0b` summary: "Before solo: instructor's knowledge test, logged pre-solo training, proficiency judged by an authorized instructor."
+- `R0d` summary: "Each solo cross-country needs endorsements, including one after planning review."
+- `M1` summary: "Then the private certificate (age 17)."
+- `R1c` and `B5` summary: "3 hours each of cross-country, night and instrument."
+
+Tested on a scratch copy: 0 errors, summary 200 words (Part 61) and 199 (Part 141). Applied word for word, P10 needs only a diff check to pass.
+
+### P04 `R2`, both branches: does the P07 glider and balloon fault apply? No
+
+- P04 covers one certificate: flight instructor, airplane single-engine. The title and the milestone card both say so. 61.23(b)(6)(ii) is for a flight instructor certificate with a glider rating, (b)(6)(i) for a sport pilot rating in a glider or balloon, and (b)(5) for a commercial pilot with a balloon rating. This chart leads to none of them.
+- So "needed only when acting as PIC or required crew" is right for every pilot this chart covers. P07 is different: it covers reviews in gliders.
+- I agree with Y-1 for P07 but wouldn't copy its text here. It would add exceptions, and two highlights, for certificates this chart doesn't cover.
+- The card itself doesn't say "airplanes". Optional text is under F-3.
+
+**Safety pilot text: correct.** 91.109(c)(1) requires a safety pilot in the other control seat for simulated instrument flight, so an instructor in that seat is required crew. 61.23(a)(3)(ii) then requires at least a third-class medical, "except when operating under" BasicMed, and (c)(1)(vii) allows BasicMed as PIC or required crew. The rule doesn't use the words "required crew" for a safety pilot, so it is right that the note is marked as an interpretation.
+
+### BasicMed text against 61.23(c)(3) and 68.9
+
+| Point | Live `R0a` | Zero-to-hero `R0h` |
+|---|---|---|
+| "Last" or "most recent" on each bar | Correct on all three | Correct on all three |
+| Medical held after July 14, 2006 | Note only: **F-1** | Highlighted; also in the `R0a` note |
+| Special issuance conditions, 68.9(a) | Correct. "Some" is right, because each list is limited | Correct |
+| Heart conditions | "One-time special issuance for each diagnosis" is highlighted | Same |
+| Physician's care, (c)(3)(i)(E) | Correct | Correct |
+| Course and exam | In the note, without the 24 and 48 months | Highlighted with both periods |
+| Specialist's judgment, 68.9(c)(1) and (d)(1) | Missing: F-2 | Missing: F-2 |
+| Can a new student conclude they qualify? | **Yes: F-1** | No. The label says "all its conditions, not just a license", and the summary has no partial list |
+
+### Diff check
+
+- P01 `E5b`, `E6`; P09 summaries, `S11`, `S13`; live P10 `R0b`, `R0d`; zero-to-hero P10 `N4`: word for word as I proposed.
+- **P09 summary, read as a pilot would, in the app's order (requirements, then limits):** D-1 is fixed. Each sentence now carries its own condition, and "none per flight" is tied to repeated flights to one airport within 50 nm. One small gap is F-4.
+
+### For a later version
+
+Tested together with F-1 on both branches: 0 errors, no summary over 200 words.
+
+- **F-2 (P2), live P10 `R0a` note and zero-to-hero P10 `R0h` note.** 68.9(c)(1) and (d)(1) also rule BasicMed out on a specialist's judgment, or when a driver's license is revoked because of the condition. Add before "See the medical pathway.": "With a diagnosed mental health or neurological condition, BasicMed also doesn't apply if your State-licensed medical specialist judges that it makes you unable to fly safely or may reasonably be expected to, or if your driver's license is revoked because of it."
+- **F-2, zero-to-hero P10 `R0h` note,** so that its list is complete too. Replace "BasicMed is ruled out if the last medical" with "BasicMed is ruled out if you have held no FAA medical certificate after July 14, 2006, if the last medical".
+- **F-3 (P3), P04 `R2` summary, both branches:** "Later, instructing in airplanes needs a medical or BasicMed only as PIC or required crew, including safety pilot in simulated instrument flight."
+- **F-4 (P3), P09, both branches.** The joined summary doesn't say that the night sentence is about night solo.
+  - `S7` summary: "Night solo: night pattern work at, and night navigation near, that airport; make-and-model endorsement from an instructor who gave that training within 90 days before the flight."
+  - `S1` summary: "Not below 3 statute miles visibility by day, 5 at night, or without visual reference to the surface."
+  - `S4` summary: "Before solo: instructor's knowledge test (rules, local airspace, aircraft), wrong answers reviewed."
+
+**Not checked:** the app on screen. Where the note appears comes from reading the app's source.
