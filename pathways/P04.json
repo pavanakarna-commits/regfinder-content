@@ -1,6 +1,6 @@
 {
   "id": "P04",
-  "version": 6,
+  "version": 7,
   "kind": "journey",
   "title": "Commercial to flight instructor, airplane single-engine",
   "questions": [
@@ -49,7 +49,7 @@
       "id": "M0",
       "kind": "milestone",
       "label": "Flight instructor, airplane single-engine",
-      "summary": "Be 18, with a commercial or ATP certificate and an airplane single-engine rating.",
+      "summary": "Be at least 18, with a commercial or ATP certificate and an airplane single-engine rating.",
       "cites": [
         {
           "key": "14 CFR 61.183",
@@ -160,6 +160,32 @@
           ]
         }
       ]
+    },
+    {
+      "id": "F1",
+      "kind": "requirement",
+      "label": "Part 141 course: 40 h ground, 25 h flight",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix F to Part 141",
+          "path": "Section 3(a)(1)",
+          "spans": [
+            {
+              "text": "40 hours of training if the course is for an initial issuance of a flight instructor certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix F to Part 141",
+          "path": "Section 4(a)(1)",
+          "spans": [
+            {
+              "text": "25 hours, if the course is for an airplane"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
     },
     {
       "id": "R3",
@@ -597,8 +623,35 @@
     {
       "id": "L6",
       "kind": "limit",
-      "label": "Limit: flight-training initial CFI applicants",
+      "label": "Limit: training initial CFI applicants, ground and flight",
       "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(h)(1)",
+          "spans": [
+            {
+              "text": "to an initial applicant for a flight instructor certificate must be given by an authorized instructor who"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(h)(1)(i)",
+          "spans": [
+            {
+              "text": "has held that certificate for at least 24 calendar months, and has given at least 40 hours of ground training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(h)(1)(ii)",
+          "spans": [
+            {
+              "text": "has given at least 100 hours of ground training in an FAA-approved course"
+            }
+          ]
+        },
         {
           "key": "14 CFR 61.195",
           "path": "(h)(2)",
@@ -814,32 +867,6 @@
       "optional": true
     },
     {
-      "id": "F1",
-      "kind": "requirement",
-      "label": "Part 141 course: 40 h ground, 25 h flight",
-      "cites": [
-        {
-          "key": "14 CFR Part 141, Appendix F to Part 141",
-          "path": "Section 3(a)(1)",
-          "spans": [
-            {
-              "text": "40 hours of training if the course is for an initial issuance of a flight instructor certificate"
-            }
-          ]
-        },
-        {
-          "key": "14 CFR Part 141, Appendix F to Part 141",
-          "path": "Section 4(a)(1)",
-          "spans": [
-            {
-              "text": "25 hours, if the course is for an airplane"
-            }
-          ]
-        }
-      ],
-      "basis": "141"
-    },
-    {
       "id": "F2",
       "kind": "requirement",
       "label": "Course graduate: practical test within 60 days",
@@ -977,7 +1004,7 @@
     {
       "node": "M0",
       "kind": "interpretation",
-      "note": "If you aren't a U.S. citizen, U.S. national or DoD endorsee, TSA rules apply to this training too: a valid TSA Determination of Eligibility, notice to TSA by the training provider, and a waiting period before training starts. You can't train after the eligibility expires (49 CFR 1552.7, 1552.31, 1552.51)."
+      "note": "If you aren't a U.S. citizen, U.S. national or DoD endorsee, TSA rules apply to this training too: a valid TSA Determination of Eligibility, notice to TSA by the training provider, and a waiting period before training starts. You can't train after the eligibility expires (49 CFR 1552.7, 1552.31, 1552.51). TSA decides eligibility, so ask TSA first."
     }
   ],
   "authoring": {
@@ -987,7 +1014,7 @@
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
-    "zeroToHero": "v5: practical test endorsement cites; spin retest; multiengine and instrument instructor ratings are optional items of the one step; v6: legal QA fixes (instrument instructor scope, ground training and test window, retest, first-attempt and 24-month conditions, 61.193 privileges); not checked yet"
+    "zeroToHero": "v5: practical test endorsement cites; spin retest; multiengine and instrument instructor ratings are optional items of the one step; v6: legal QA fixes (instrument instructor scope, ground training and test window, retest, first-attempt and 24-month conditions, 61.193 privileges); v7: QA re-check fixes (ground training limit for initial instructor applicants, order of the Part 141 course card); not checked yet"
   },
   "check": {
     "by": null,

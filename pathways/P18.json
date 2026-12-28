@@ -1,6 +1,6 @@
 {
   "id": "P18",
-  "version": 7,
+  "version": 8,
   "kind": "journey",
   "title": "Private to instrument rating, airplane",
   "questions": [
@@ -75,6 +75,135 @@
         }
       ],
       "basis": "61"
+    },
+    {
+      "id": "C0",
+      "kind": "requirement",
+      "label": "Part 141 course: private before flight portion",
+      "summary": "The private certificate comes before the course's flight portion.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 2",
+          "spans": [
+            {
+              "text": "must hold at least a private pilot certificate"
+            },
+            {
+              "text": "prior to enrolling in the flight portion"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "C1",
+      "kind": "requirement",
+      "label": "Part 141 course: 30 h ground, 35 h instrument",
+      "summary": "At least 30 hours of ground and 35 hours of instrument training.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 3(a)(1)",
+          "spans": [
+            {
+              "text": "30 hours of training if the course is for an initial instrument rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 4(a)(1)",
+          "spans": [
+            {
+              "text": "35 hours of instrument training if the course is for an initial instrument rating"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "C4",
+      "kind": "requirement",
+      "label": "Part 141 course: 250 nm IFR cross-country",
+      "summary": "An IFR cross-country of at least 250 nm along airways or ATC routing, one 100 nm straight-line leg, an approach at each airport, 3 kinds of approaches.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 4(c)(1)(i)",
+          "spans": [
+            {
+              "text": "is performed under IFR"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 4(c)(1)(ii)",
+          "spans": [
+            {
+              "text": "at least 250 nautical miles along airways or ATC-directed routing"
+            },
+            {
+              "text": "straight-line distance of 100 nautical miles"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 4(c)(1)(iii)",
+          "spans": [
+            {
+              "text": "Involves an instrument approach at each airport"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 4(c)(1)(iv)",
+          "spans": [
+            {
+              "text": "Involves three different kinds of approaches"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
+    },
+    {
+      "id": "C2",
+      "kind": "requirement",
+      "label": "Part 141 course: simulator credit limit",
+      "summary": "Simulator credit at most 50 percent of flight training hours, training devices 40 percent, less for a basic aviation training device.",
+      "cites": [
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 4(b)(2)",
+          "spans": [
+            {
+              "text": "cannot exceed 50 percent of the total flight training hour requirements"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 4(b)(3)",
+          "spans": [
+            {
+              "text": "cannot exceed 40 percent of the total flight training hour requirements"
+            },
+            {
+              "text": "Credit for training in a basic aviation training device"
+            },
+            {
+              "text": "cannot exceed 25 percent"
+            }
+          ]
+        }
+      ],
+      "basis": "141"
     },
     {
       "id": "R2",
@@ -341,60 +470,6 @@
       "basis": "61"
     },
     {
-      "id": "C1",
-      "kind": "requirement",
-      "label": "Part 141 course: 30 h ground, 35 h instrument",
-      "summary": "At least 30 hours of ground and 35 hours of instrument training.",
-      "cites": [
-        {
-          "key": "14 CFR Part 141, Appendix C to Part 141",
-          "path": "Section 3(a)(1)",
-          "spans": [
-            {
-              "text": "30 hours of training if the course is for an initial instrument rating"
-            }
-          ]
-        },
-        {
-          "key": "14 CFR Part 141, Appendix C to Part 141",
-          "path": "Section 4(a)(1)",
-          "spans": [
-            {
-              "text": "35 hours of instrument training if the course is for an initial instrument rating"
-            }
-          ]
-        }
-      ],
-      "basis": "141"
-    },
-    {
-      "id": "C2",
-      "kind": "requirement",
-      "label": "Part 141 course: simulator credit limit",
-      "summary": "Simulator credit at most 50 percent of flight training hours, training devices 40 percent.",
-      "cites": [
-        {
-          "key": "14 CFR Part 141, Appendix C to Part 141",
-          "path": "Section 4(b)(2)",
-          "spans": [
-            {
-              "text": "cannot exceed 50 percent of the total flight training hour requirements"
-            }
-          ]
-        },
-        {
-          "key": "14 CFR Part 141, Appendix C to Part 141",
-          "path": "Section 4(b)(3)",
-          "spans": [
-            {
-              "text": "cannot exceed 40 percent of the total flight training hour requirements"
-            }
-          ]
-        }
-      ],
-      "basis": "141"
-    },
-    {
       "id": "C3",
       "kind": "requirement",
       "label": "Course graduate: practical test within 60 days",
@@ -412,75 +487,6 @@
             },
             {
               "text": "within the 60-day period after the date of graduation"
-            }
-          ]
-        }
-      ],
-      "basis": "141"
-    },
-    {
-      "id": "C4",
-      "kind": "requirement",
-      "label": "Part 141 course: 250 nm IFR cross-country",
-      "summary": "An IFR cross-country of at least 250 nm along airways or ATC routing, one 100 nm straight-line leg, an approach at each airport, 3 kinds of approaches.",
-      "cites": [
-        {
-          "key": "14 CFR Part 141, Appendix C to Part 141",
-          "path": "Section 4(c)(1)(i)",
-          "spans": [
-            {
-              "text": "is performed under IFR"
-            }
-          ]
-        },
-        {
-          "key": "14 CFR Part 141, Appendix C to Part 141",
-          "path": "Section 4(c)(1)(ii)",
-          "spans": [
-            {
-              "text": "at least 250 nautical miles along airways or ATC-directed routing"
-            },
-            {
-              "text": "straight-line distance of 100 nautical miles"
-            }
-          ]
-        },
-        {
-          "key": "14 CFR Part 141, Appendix C to Part 141",
-          "path": "Section 4(c)(1)(iii)",
-          "spans": [
-            {
-              "text": "Involves an instrument approach at each airport"
-            }
-          ]
-        },
-        {
-          "key": "14 CFR Part 141, Appendix C to Part 141",
-          "path": "Section 4(c)(1)(iv)",
-          "spans": [
-            {
-              "text": "Involves three different kinds of approaches"
-            }
-          ]
-        }
-      ],
-      "basis": "141"
-    },
-    {
-      "id": "C0",
-      "kind": "requirement",
-      "label": "Part 141 course: private before flight portion",
-      "summary": "The private certificate comes before the course's flight portion.",
-      "cites": [
-        {
-          "key": "14 CFR Part 141, Appendix C to Part 141",
-          "path": "Section 2",
-          "spans": [
-            {
-              "text": "must hold at least a private pilot certificate"
-            },
-            {
-              "text": "prior to enrolling in the flight portion"
             }
           ]
         }
@@ -569,7 +575,7 @@
     {
       "node": "M0",
       "kind": "interpretation",
-      "note": "If you aren't a U.S. citizen, U.S. national or DoD endorsee, TSA rules apply to this training too: a valid TSA Determination of Eligibility, notice to TSA by the training provider, and a waiting period before training starts. You can't train after the eligibility expires (49 CFR 1552.7, 1552.31, 1552.51)."
+      "note": "If you aren't a U.S. citizen, U.S. national or DoD endorsee, TSA rules apply to this training too: a valid TSA Determination of Eligibility, notice to TSA by the training provider, and a waiting period before training starts. You can't train after the eligibility expires (49 CFR 1552.7, 1552.31, 1552.51). TSA decides eligibility, so ask TSA first."
     }
   ],
   "authoring": {
@@ -580,7 +586,7 @@
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v5: C3 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
-    "zeroToHero": "v6: knowledge test note cites the current edition, AC 61-65K; v7: legal QA fixes (practical test endorsement, retest, TSA note); not checked yet"
+    "zeroToHero": "v6: knowledge test note cites the current edition, AC 61-65K; v7: legal QA fixes (practical test endorsement, retest, TSA note); v8: QA re-check fixes (basic training device limit, Part 141 course before the tests); not checked yet"
   },
   "check": {
     "by": null,
