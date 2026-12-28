@@ -1,0 +1,78 @@
+# Stage 2 review C: P12, P14 and P33 at ed6b8ac
+
+- **QA:** qa-engineer agent, 2026-12-28. **Content:** `ed6b8ac` on `wip/zero-to-hero`, compared with `main` `743087b`. **Pack:** 22 (hash matches its manifest), read-only.
+- **Severity:** P0 = states wrong law. P1 = could lead someone to break a rule, or to believe they qualify when they don't. P2 = incomplete in a way that matters. P3 = wording, or a condition the card itself or a sibling chart already shows. Only P0 or P1 fails a chart.
+
+## Result
+
+| Chart | Decision at ed6b8ac | P2 | P3 |
+|---|---|---|---|
+| P12 v10 Which medical | **PASS** | S-1 | S-2, S-3 |
+| P14 v8 VFR minimums | **PASS** | none | S-4 |
+| P33 v7 Sport pilot and instructor | **PASS** | none | none |
+
+No P0 or P1.
+
+**Not fully independent.** I audited P33 last time and wrote its new M2 sentence (X-11 in `cross-E.md`), word for word. I also wrote part of P14's `WX4` note (X-12 to X-15). The changes in P12, the L3 note, and the make and model, 90-day and "safe reading" words in `WX4` are not mine. If sign-off needs a reader who wrote none of it, P33 M2 needs one.
+
+## The two rulings
+
+**P12 D3: the wider exception is right.** "Except in gliders and balloons" holds for every group the sentence names:
+
+| Group | Rule |
+|---|---|
+| Student | 61.23(b)(1) |
+| Private | (b)(3) glider, (b)(4) balloon |
+| Instructing as PIC | (b)(6)(ii) glider; (b)(5) balloon, where commercial pilots give the training |
+| Practical tests | (b)(10) |
+| Recreational | No effect: 61.101(e)(2) bars recreational pilots from acting as PIC of gliders and balloons |
+
+**Sport privileges at night: D4's note alone is not quite enough, but this is a P2, not a P1.** 61.329(b) and 61.23(c)(1)(vi) require a medical certificate or BasicMed at night even in a glider or balloon. D4's note says so for instructors only. A private pilot without a glider rating, flying a glider on sport privileges, reads D3 and sees "private" and "except in gliders". It isn't a P1 because D3 is about private privileges, the note on G says sport pilots have other rules, and the case is narrow. Fix: S-1.
+
+**P12 D9b: the rule is right in the summary and highlight, but not in the label.** 61.23(c)(3)(iv) bars BasicMed only if the most recent application was completed and denied. The highlight now quotes that in full. The label still says "not after a denial". Fix: S-2 and S-3.
+
+## Findings and proposed text
+
+All replacement text here is mine, so **another reviewer must approve it**.
+
+- **S-1 (P2). P12 D3.** Add this note, and add D4's 61.329(b) cite and highlight to D3:
+
+> The glider and balloon exception doesn't cover acting as pilot in command at night with sport pilot privileges. That needs a medical certificate or BasicMed in any aircraft, including a glider or balloon, whatever certificate the pilot holds (14 CFR 61.329(b), 61.23(c)(1)(vi)).
+
+- **S-2 (P3). P12 D9b label** is stricter than the rule: a pilot denied once and approved later is not barred. Replace "BasicMed: not after a denial, suspension or revocation" with:
+
+> BasicMed: last medical or application can rule it out
+
+- **S-3 (P3). P12 D9b summary.** In "or last special issuance withdrawn or application denied", "last" can be read as not covering the application. Same length:
+
+> Not if the last medical was suspended or revoked, last special issuance withdrawn, or last application denied.
+
+- **S-4 (P3). P14 WX4 note.** 61.87(o)(1) and (2) tie the student's night training to the airport of the solo flight and its vicinity. The endorsement is the gate, and P01, P09 and P10 show the rule. Replace "any other student needs night training and a night solo endorsement" with:
+
+> any other student needs night training at the airport of the solo flight and in its vicinity, and a night solo endorsement
+
+## Every change checked
+
+| Change | Finding |
+|---|---|
+| P12 D3 summary and highlights | Correct; S-1 |
+| P12 D4 note, 61.329(b) highlight | Correct. 61.329 is about acting as PIC and needs the training and endorsement as well; 61.415(n) requires the same of instructors. |
+| P12 D9 | Correct. "Every 48" reads as 48 calendar months after "24 calendar months". No condition lost. |
+| P12 D9b | Correct; S-2, S-3 |
+| P12 D9c | Correct. "Complete special issuance first" keeps 68.9(a), and the physician's care clause keeps 61.23(c)(3)(i)(E). |
+| P12 G note | Correct. "Aren't fully charted" is now accurate, since D3 and D4 chart part of it. |
+| P14 WX4, student | Correct: 61.87(o)(3), make and model, training within the preceding 90 days; S-4 |
+| P14 WX4, recreational | Correct. The words "flight or surface visibility" appear only as a quotation of 61.101(i)(3), followed by the safe reading. The 3-mile limits say "if either ... is below". |
+| P33 M2 | Correct. 61.411 asks for 150 hours as a pilot, not all in airplanes; C4 has the breakdown. |
+| P33 L3 note | Correct: 61.315(c)(12) bars flying if either visibility is below 3 miles, and (c)(13) requires visual reference to the surface. |
+
+**Whole charts.** I read all three charts through, with each joined summary as one paragraph. Nothing contradicts the changes, and P14 and P33 agree on sport visibility and night flying.
+
+## Checks run
+
+- Only the cards and notes listed in the task changed, plus version, authoring and `check` fields. No edges changed.
+- The 19 sections I read for these changes have the same text in packs 21 and 22.
+- Compiler against pack 22: 35 pathways, 2,071 highlights, 0 errors. My own check of the 251 highlights in these charts: all present; those that repeat name an occurrence.
+- Gold rows for these charts: 18, no misses.
+- With S-1 to S-4 applied to a scratch copy: 0 errors, P12's summary stays at 200 words, no gold misses.
+- Not run: app build, Swift tests, simulator.
