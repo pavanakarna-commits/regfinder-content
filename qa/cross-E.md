@@ -102,3 +102,29 @@ Make the same change to PG-178 in `Tests/Fixtures/pathway_gold.json`. Otherwise 
 - Gold rows for P27 to P34 replayed with a script that copies the app's start-chip trimming: 49 rows. `8136c4e` has no misses. `a1619af` misses only PG-178, on (b)(3)(i) and (ii).
 - Every replacement above, applied together to a scratch copy: compiler 0 errors; summaries P27 200 words, P32 199, P33 200; the same single gold miss.
 - Not run: app build, Swift tests, simulator. The author's branch and PATHWAY-GOLD.md were not edited.
+
+## Final
+
+Content: `50fa317` on `wip/live-corrections-audit`, checked 2026-12-28. **This section replaces the results above for sign-off.**
+
+| Pathway | Final at 50fa317 | Change since a1619af |
+|---|---|---|
+| P27 v5 | **PASS** | X-1, X-5, X-6 applied |
+| P28 v7 | **PASS** | none, file identical |
+| P29 v5 | **PASS** | X-7 applied |
+| P30 v4 | **PASS** | none, file identical |
+| P31 v4 | **PASS** | none, file identical |
+| P32 v6 | **PASS** | X-2, X-8 applied |
+| P33 v6 | **PASS** | X-3, X-4, X-9, X-10 applied |
+| P34 v3 | **PASS** | none, file identical |
+
+- **Only what was asked for changed.** Every label, summary, cite, highlight, note and edge in the four changed files equals the copy I tested. The only other differences are the version number and the authoring line.
+- **Trimmed text keeps its meaning:** P27 M3 and M5b, P32 A2, P33 M1 and K1. In P33 M1, "15 instruction" is 61.313's 15 hours of flight training from an instructor, and R4 shows the full wording.
+- **P33 R2 against 61.23(c)(2):** all four conditions are there. (i) license restrictions and driving orders; (ii) last medical application; (iii) last medical suspended or revoked, or special issuance withdrawn; (iv) knowing, or having reason to know, of a condition that makes flying unsafe.
+- **P27 M8c against 121.436:** correct. The 1,000 hours must be in the roles listed in (a)(3), and (c) allows 500 military hours, only as pilot in command, in those aircraft, in operations needing more than one pilot. M8b, the captain step, cites the list.
+- **Checks:** compiler 0 errors (35 pathways, 1,723 highlights). My highlight check: 410 in P27 to P34, all present in active sections. Gold rows: PG-178 is still the only miss, and it needs the row change above.
+- **Independence:** I drafted the replacement sentences in X-1 to X-10, so for those lines this is a re-read by their author, not a second opinion. The rest of the text is not mine.
+
+One P3, not blocking, for the next version:
+
+- **X-11. P33 M2.** "150 hours (airplane)" can be read as 150 hours in airplanes. 61.411 asks for 150 hours as a pilot, 50 of them in a single-engine airplane, and C4 shows that. Same length: "Sport instructor (airplane): age 18, 150 hours and tests."
