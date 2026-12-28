@@ -161,7 +161,7 @@ Otherwise only the version, the authoring history and the `pathways/notes` files
 
 | Case | `D3` | `D4` | `G` |
 |---|---|---|---|
-| Glider or balloon, own rating or instructing, day or night | No medical | No medical to instruct | Not fully charted |
+| Glider or balloon, private pilot using the rating held, or instructing under it, day or night | No medical | No medical to instruct | Not fully charted |
 | Pilot in command at night with sport pilot privileges, any aircraft | Medical or BasicMed, whatever the certificate | The same, for instructors | Sport pilots have other rules |
 | Training at night by an instructor with a sport pilot rating | Not covered | Night training and endorsement needed, pilot in command or not | Not covered |
 
