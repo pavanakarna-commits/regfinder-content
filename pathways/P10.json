@@ -1,6 +1,6 @@
 {
   "id": "P10",
-  "version": 5,
+  "version": 6,
   "kind": "journey",
   "title": "Zero to private pilot, airplane single-engine",
   "questions": [
@@ -76,8 +76,8 @@
     {
       "id": "R0a",
       "kind": "requirement",
-      "label": "Medical for student and private flying",
-      "summary": "Student and private flying need at least third class, unless using BasicMed.",
+      "label": "Medical: solo, private flying, checkride in an aircraft",
+      "summary": "Solo and private flying need at least third class, unless using BasicMed.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -94,6 +94,15 @@
           "spans": [
             {
               "text": "or student pilot certificate, except when operating under the conditions and limitations set forth in § 61.113(i)"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(3)(iii)",
+          "spans": [
+            {
+              "text": "When taking a practical test in an aircraft for a recreational pilot, private pilot"
             }
           ]
         }
@@ -137,18 +146,24 @@
     {
       "id": "R0c",
       "kind": "requirement",
-      "label": "Solo endorsement for the make and model",
-      "summary": "Solo needs a make-and-model endorsement within the 90 days before the flight.",
+      "label": "Solo endorsement: make and model, training within 90 days",
+      "summary": "Solo needs a make-and-model endorsement from an instructor who gave the training within the 90 days before the flight. The endorsement stays current only if an authorized instructor updates the logbook every 90 days thereafter.",
       "cites": [
         {
           "key": "14 CFR 61.87",
           "path": "(n)",
           "spans": [
             {
-              "text": "received an endorsement in the student's logbook for the specific make and model aircraft to be flown"
-            },
+              "text": "for the specific make and model aircraft to be flown by an authorized instructor who gave the training within the 90 days preceding the date of the flight"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.87",
+          "path": "(p)(4)",
+          "spans": [
             {
-              "text": "within the 90 days preceding the date of the flight"
+              "text": "provided an authorized instructor updates the student's logbook every 90 days thereafter"
             }
           ]
         }
@@ -341,7 +356,7 @@
       "id": "B6",
       "kind": "requirement",
       "label": "Part 141 night: 100 nm XC, 10 full-stop landings",
-      "summary": "Night: over-100 nm cross-country, 10 full-stop takeoffs and landings.",
+      "summary": "Night: over-100 nm cross-country, 10 full-stop pattern takeoffs and landings.",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix B to Part 141",
@@ -357,7 +372,7 @@
           "path": "Section 4(b)(1)(ii)(B)",
           "spans": [
             {
-              "text": "10 takeoffs and 10 landings to a full stop"
+              "text": "10 takeoffs and 10 landings to a full stop (with each landing involving a flight in the traffic pattern)"
             }
           ]
         }
@@ -397,7 +412,7 @@
     {
       "id": "B8",
       "kind": "requirement",
-      "label": "Part 141 solo: 3 full-stop landings, towered",
+      "label": "Part 141 solo: 3 full-stop pattern landings, towered",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix B to Part 141",
@@ -506,7 +521,7 @@
       "id": "R1d",
       "kind": "requirement",
       "label": "Part 61 night: over 100 nm XC, 10 full-stop landings",
-      "summary": "Night: over-100 nm cross-country, 10 full-stop takeoffs and landings.",
+      "summary": "Night: over-100 nm cross-country, 10 full-stop pattern takeoffs and landings.",
       "cites": [
         {
           "key": "14 CFR 61.109",
@@ -522,7 +537,7 @@
           "path": "(a)(2)(ii)",
           "spans": [
             {
-              "text": "10 takeoffs and 10 landings to a full stop"
+              "text": "10 takeoffs and 10 landings to a full stop (with each landing involving a flight in the traffic pattern)"
             }
           ]
         }
@@ -568,8 +583,8 @@
     {
       "id": "R1i",
       "kind": "requirement",
-      "label": "Part 61 solo: 50 nm leg, towered landings",
-      "summary": "One leg over 50 nm straight-line; 3 solo takeoffs and full-stop landings at a towered airport.",
+      "label": "Part 61 solo: 50 nm leg, 3 towered pattern landings",
+      "summary": "One leg over 50 nm straight-line; 3 solo takeoffs and full-stop pattern landings at a towered airport.",
       "cites": [
         {
           "key": "14 CFR 61.109",
@@ -623,6 +638,15 @@
       "cites": [
         {
           "key": "14 CFR 61.103",
+          "path": "(f)",
+          "spans": [
+            {
+              "text": "Receive flight training and a logbook endorsement from an authorized instructor"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.103",
           "path": "(f)(2)",
           "spans": [
             {
@@ -636,6 +660,51 @@
           "spans": [
             {
               "text": "Pass a practical test on the areas of operation"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.107",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must receive and log ground and flight training from an authorized instructor on the areas of operation"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)",
+          "spans": [
+            {
+              "text": "Have an endorsement, if required by this part"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(i)",
+          "spans": [
+            {
+              "text": "Has received and logged training time within 2 calendar months preceding the month of application"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(ii)",
+          "spans": [
+            {
+              "text": "Is prepared for the required practical test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(iii)",
+          "spans": [
+            {
+              "text": "demonstrated satisfactory knowledge of the subject areas in which the applicant was deficient on the airman knowledge test"
             }
           ]
         }
@@ -826,7 +895,7 @@
     {
       "node": "R1b",
       "kind": "interpretation",
-      "note": "In a Part 141 course, the school's graduation certificate or a statement of accomplishment for the ground school is accepted as authorization for the knowledge test (FAA AC 61-65J, 10.2). The knowledge test itself is still required."
+      "note": "In a Part 141 course, FAA guidance (AC 61-65K, 10.2) lists as evidence of ground training for the knowledge test the school's graduation certificate for a course appropriate to the certificate or rating sought, or its statement that the ground school was completed. The knowledge test itself is still required."
     },
     {
       "node": "B4",
@@ -836,17 +905,18 @@
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "at": "2026-12-28",
+    "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
-    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v5: B4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)"
+    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v5: B4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
+    "liveCorrections": "v6: corrections to published text: 61.87(n) dates the training, traffic pattern, medical for the practical test, 61.39(a)(6), AC 61-65K; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review + app QA QA-M2a)",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }
