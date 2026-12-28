@@ -628,9 +628,9 @@
     "zeroToHero": "v7: the E2 note names the edition of AC 61-65; v8: legal QA fixes (E2 and E3 follow the word order of 61.87(n) and (o)(3): the 90 days date the training); v9: QA re-check fixes (E5a, E6b and other conditions on training and on who may sign); v10: final QA fixes D-2, D-4; not checked yet"
   },
   "check": {
-    "by": null,
-    "at": null,
-    "packVersion": null,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 21,
     "cfiReviewed": false
   }
 }

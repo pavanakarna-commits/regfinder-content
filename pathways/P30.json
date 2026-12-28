@@ -1,6 +1,6 @@
 {
   "id": "P30",
-  "version": 3,
+  "version": 4,
   "kind": "journey",
   "title": "Military pilot to FAA commercial, instrument, type and CFI",
   "questions": [
@@ -199,7 +199,7 @@
       "id": "M1",
       "kind": "milestone",
       "label": "FAA commercial certificate on military qualifications",
-      "summary": "An FAA commercial certificate on the basis of your military qualifications, for the category and class your records support.",
+      "summary": "An FAA commercial certificate on your military qualifications, for the category and class your records support.",
       "cites": [
         {
           "key": "14 CFR 61.73",
@@ -250,7 +250,7 @@
       "id": "M2",
       "kind": "milestone",
       "label": "Instrument rating on military qualifications",
-      "summary": "Add the instrument rating for that category with a military instrument proficiency check and a record that you're qualified to fly instruments on Federal airways.",
+      "summary": "Add the instrument rating for that category with a military instrument proficiency check and a record that you're qualified to fly instruments on Federal airways in that category and class.",
       "cites": [
         {
           "key": "14 CFR 61.73",
@@ -275,7 +275,7 @@
           "path": "(d)(2)",
           "spans": [
             {
-              "text": "instrument pilot qualified by the U.S. Armed Forces to conduct instrument flying on Federal airways"
+              "text": "instrument pilot qualified by the U.S. Armed Forces to conduct instrument flying on Federal airways in that aircraft category and class"
             }
           ]
         }
@@ -285,7 +285,7 @@
       "id": "M3",
       "kind": "milestone",
       "label": "Type rating for a comparable civilian type",
-      "summary": "A type rating is possible only for a military type that has a comparable civilian type designation.",
+      "summary": "A type rating needs a military pilot and instrument proficiency check, or 10 hours as a military pilot, in that type, and the type must have a comparable civilian type designation.",
       "optional": true,
       "cites": [
         {
@@ -305,6 +305,45 @@
               "text": "comparable civilian type designation"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.73",
+          "path": "(b)(3)(i)",
+          "spans": [
+            {
+              "text": "military pilot and instrument proficiency check in a military aircraft of the kind of aircraft category, class, and type"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.73",
+          "path": "(b)(3)(ii)",
+          "spans": [
+            {
+              "text": "logging 10 hours of pilot time as a military pilot"
+            },
+            {
+              "text": "category, class, and type"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.73",
+          "path": "(f)(1)",
+          "spans": [
+            {
+              "text": "Holds a category and class rating for that type of aircraft at the airline transport pilot certification level"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.73",
+          "path": "(f)(2)",
+          "spans": [
+            {
+              "text": "Has passed an official U.S. military pilot check and instrument proficiency check in that type of aircraft."
+            }
+          ]
         }
       ]
     },
@@ -312,7 +351,7 @@
       "id": "M4",
       "kind": "milestone",
       "label": "Flight instructor on military instructor status",
-      "summary": "Current or former military instructor pilots and pilot examiners who hold a commercial (or ATP) and an instrument rating for that category can apply for a flight instructor certificate.",
+      "summary": "Current or former military instructor pilots and pilot examiners who hold a commercial (or ATP) for that category and class, and an instrument rating, can apply for a flight instructor certificate.",
       "cites": [
         {
           "key": "14 CFR 61.73",
@@ -475,20 +514,26 @@
       "node": "R5",
       "kind": "interpretation",
       "note": "The rule names the instructor knowledge areas, not the test titles. It doesn't say which knowledge test or tests cover them."
+    },
+    {
+      "node": "M3",
+      "kind": "interpretation",
+      "note": "Putting the type rating on an existing airline transport pilot certificate has its own paragraph: you need the category and class rating at that level and the military pilot and instrument checks in that type. It lists no 10-hour option."
     }
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-26",
-    "packVersion": 18,
+    "at": "2026-12-28",
+    "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude, qa-engineer agent), M2c batch C, 2026-12-26; v2 applies the review fixes: start chips follow the next-goal convention (commercial chip on M2, the commercial+instrument chip removed); R4b highlights class and type; R5 rating-sought qualifier; M4 'can apply for'",
-    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v3: R5 flag: removed the 'ask an examiner or FSDO' line (the app appends it); 'Military pilot' chip holds none + military (Lead J30-1)"
+    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v3: R5 flag: removed the 'ask an examiner or FSDO' line (the app appends it); 'Military pilot' chip holds none + military (Lead J30-1)",
+    "liveCorrections": "v4: corrections to published text: type rating, instrument rating, instructor; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review qa/M2c-review-batchC + app QA QA-M2c)",
-    "at": "2026-12-26",
-    "packVersion": 18,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 21,
     "cfiReviewed": false
   }
 }

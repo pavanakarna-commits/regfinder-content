@@ -1,6 +1,6 @@
 {
   "id": "P12",
-  "version": 6,
+  "version": 9,
   "kind": "topic",
   "title": "Which medical? Class, duration, BasicMed, deficiency",
   "questions": [
@@ -47,7 +47,7 @@
       "id": "D1",
       "kind": "requirement",
       "label": "First class: ATP PIC; some airline SIC; age 60+",
-      "summary": "First class: ATP pilot-in-command, three-pilot flag or supplemental SIC, and airline pilots 60 or older.",
+      "summary": "First class: ATP pilot-in-command, flag or supplemental SIC with three or more pilots, and airline pilots 60 or older.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -97,7 +97,7 @@
       "id": "D2",
       "kind": "requirement",
       "label": "Second class: commercial and airline SIC",
-      "summary": "Second class: commercial (not balloon or glider) and other airline SIC.",
+      "summary": "Second class: commercial, except in a glider (in a balloon, only for compensation or hire other than flight training), and other airline SIC.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -128,14 +128,35 @@
               "text": "other than operations specified in paragraph (a)(1)(ii) of this section"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(2)(iii)",
+          "spans": [
+            {
+              "text": "Except as provided in paragraph (b)(5) of this section"
+            },
+            {
+              "text": "commercial pilot certificate with a balloon class rating for compensation or hire"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(b)(5)",
+          "spans": [
+            {
+              "text": "if the person is providing flight training"
+            }
+          ]
         }
       ]
     },
     {
       "id": "D3",
       "kind": "requirement",
-      "label": "Third class: student, private, CFI as PIC",
-      "summary": "Third class: student, recreational, private, and instructing as PIC, unless on BasicMed.",
+      "label": "Third class: student, private, CFI as PIC, checkrides",
+      "summary": "Third class: student, recreational, private, instructing as PIC, and practical tests in an aircraft, unless on BasicMed.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -163,13 +184,25 @@
               "text": "acting as the pilot in command or as a required flightcrew member"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(a)(3)(iii)",
+          "spans": [
+            {
+              "text": "When taking a practical test in an aircraft"
+            },
+            {
+              "text": "commercial pilot, or airline transport pilot certificate, or for a flight instructor certificate"
+            }
+          ]
         }
       ]
     },
     {
       "id": "D4",
       "kind": "requirement",
-      "label": "No medical: CFI not acting as PIC, ground instructor",
+      "label": "No medical: CFI not PIC or safety pilot, ground instructor",
       "summary": "None: instructing while not PIC or required crew, or ground instructing.",
       "cites": [
         {
@@ -189,6 +222,42 @@
               "text": "ground instructor certificate"
             }
           ]
+        },
+        {
+          "key": "14 CFR 91.109",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "No person may operate a civil aircraft in simulated instrument flight unless"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.109",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "occupied by a safety pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(b)(5)",
+          "spans": [
+            {
+              "text": "in a balloon if the person is providing flight training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(b)(6)(ii)",
+          "spans": [
+            {
+              "text": "A glider category rating"
+            }
+          ]
         }
       ]
     },
@@ -196,7 +265,7 @@
       "id": "D5",
       "kind": "requirement",
       "label": "How long first class lasts",
-      "summary": "First class for ATP PIC: 12 calendar months if under 40 at the exam, else 6.",
+      "summary": "First-class jobs: 12 calendar months if under 40 at the exam, else 6.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -215,24 +284,55 @@
               "occurrence": 1
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "(ii) Age 40 or older",
+              "occurrence": 1
+            },
+            {
+              "text": "for a pilot flightcrew member in part 121 operations who has reached his or her 60th birthday"
+            }
+          ]
         }
       ]
     },
     {
       "id": "D5b",
       "kind": "requirement",
-      "label": "First class keeps covering lower privileges",
+      "label": "First class: commercial 12 months; private 60, 24 at 40+",
       "cites": [
         {
           "key": "14 CFR 61.23",
           "path": "(d)",
           "spans": [
             {
-              "text": "12th month after the month of the date of examination",
-              "occurrence": 2
+              "text": "(iii) Any age",
+              "occurrence": 1
             },
             {
+              "text": "a commercial pilot certificate (other than a commercial pilot certificate with a balloon rating when conducting flight training)",
+              "occurrence": 1
+            },
+            {
+              "text": "12th month after the month of the date of examination",
+              "occurrence": 2
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(d)",
+          "spans": [
+            {
               "text": "(iv) Under age 40"
+            },
+            {
+              "text": "a recreational pilot certificate, a private pilot certificate",
+              "occurrence": 1
             },
             {
               "text": "60th month after the month of the date of examination",
@@ -245,6 +345,9 @@
           "path": "(d)",
           "spans": [
             {
+              "text": "(v) Age 40 or older"
+            },
+            {
               "text": "24th month after the month of the date of examination",
               "occurrence": 1
             }
@@ -256,7 +359,7 @@
       "id": "D6",
       "kind": "requirement",
       "label": "How long second class lasts",
-      "summary": "Second class: 12 calendar months.",
+      "summary": "Second-class jobs: 12 calendar months.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -276,7 +379,7 @@
     {
       "id": "D6b",
       "kind": "requirement",
-      "label": "Second class keeps covering lower privileges",
+      "label": "Second class: private use 60 months; 24 if 40+ at exam",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -286,8 +389,21 @@
               "text": "(ii) Under age 40"
             },
             {
+              "text": "a recreational pilot certificate, a private pilot certificate",
+              "occurrence": 3
+            },
+            {
               "text": "60th month after the month of the date of examination",
               "occurrence": 2
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "(iii) Age 40 or older"
             },
             {
               "text": "24th month after the month of the date of examination",
@@ -382,7 +498,7 @@
     {
       "id": "D9b",
       "kind": "requirement",
-      "label": "BasicMed: who can't use it",
+      "label": "BasicMed: not after a denial, suspension or revocation",
       "summary": "Not if the last medical was suspended or revoked, a special issuance withdrawn, or an application denied.",
       "cites": [
         {
@@ -418,6 +534,62 @@
           "spans": [
             {
               "text": "cannot have been completed and denied"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D9c",
+      "kind": "requirement",
+      "label": "BasicMed: some conditions need a special issuance first",
+      "summary": "With certain mental health, neurological or heart conditions, complete the special issuance process first; be under a physician's care for any diagnosed condition that may affect flying.",
+      "cites": [
+        {
+          "key": "14 CFR 68.9",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must have completed the process for obtaining an Authorization for Special Issuance of a Medical Certificate for each of the following"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 68.9",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "A mental health disorder, limited to an established medical history or clinical diagnosis"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 68.9",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "A neurological disorder, limited to an established medical history or clinical diagnosis"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 68.9",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "A cardiovascular condition, limited to a one-time special issuance for each diagnosis"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(c)(3)(i)(E)",
+          "spans": [
+            {
+              "text": "diagnosed with any medical condition that may impact the ability of the individual to fly"
+            },
+            {
+              "text": "under the care and treatment of a State-licensed physician"
             }
           ]
         }
@@ -512,6 +684,9 @@
           "path": "(a)(1)",
           "spans": [
             {
+              "text": "Knows or has reason to know of"
+            },
+            {
               "text": "unable to meet the requirements for the medical certificate"
             }
           ]
@@ -580,28 +755,43 @@
     [
       "D8",
       "D9b"
+    ],
+    [
+      "D8",
+      "D9c"
     ]
   ],
   "flags": [
     {
       "node": "D4",
       "kind": "interpretation",
-      "note": "If the person receiving instruction can't act as pilot in command (for example a student pilot not endorsed for that flight, or a pilot not rated or not current for it), the instructor is pilot in command and needs a medical certificate or BasicMed."
+      "note": "If the person receiving instruction can't act as pilot in command (for example a student pilot not endorsed for that flight, or a pilot not rated or not current for it), the instructor is pilot in command and, except in a glider or balloon, needs a medical certificate or BasicMed. An instructor acting as safety pilot in simulated instrument flight is required crew and needs a medical certificate or BasicMed, even when the other pilot is pilot in command. No medical is needed to instruct in a glider or balloon. An instructor with a sport pilot rating may be able to use a U.S. driver's license instead; see 61.23(c). At night, however, an instructor flying with sport pilot privileges needs a medical certificate or BasicMed in any aircraft, including a glider or balloon."
+    },
+    {
+      "node": "D9c",
+      "kind": "interpretation",
+      "note": "The conditions listed are: a severe personality disorder shown by repeated overt acts, psychosis, bipolar disorder, or substance dependence within the previous 2 years; epilepsy, or an unexplained disturbance of consciousness or loss of nervous system control; and heart attack, coronary heart disease that has required treatment, heart valve replacement or heart replacement. The special issuance for a heart condition is needed once per diagnosis. A medical history of a listed mental health or neurological condition counts, not only a current diagnosis. Any diagnosed mental health or neurological condition, listed or not, also rules BasicMed out if your State-licensed medical specialist judges that it makes you unable to fly safely or may reasonably be expected to, or if your driver's license is revoked because of it; otherwise you certify every 2 years that you are under such a specialist's care for it."
+    },
+    {
+      "node": "G",
+      "kind": "interpretation",
+      "note": "Sport pilots, glider and balloon pilots, and military pilots have other medical rules that aren't charted here."
     }
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "at": "2026-12-28",
+    "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v4: QA re-sign RS-B fix (D8 U.S. driver's license); D11 treatment (RS-B rec 1); v5: QA re-sign 2 fix (D9 State-licensed physician)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
-    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v6: D4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)"
+    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v6: D4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
+    "liveCorrections": "v9: corrections to published text: balloon second class, BasicMed conditions, durations by operation, safety pilot; cross-check fixes; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review + app QA QA-M2a)",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 21,
     "cfiReviewed": false
   }
 }

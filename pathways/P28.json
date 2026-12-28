@@ -1,6 +1,6 @@
 {
   "id": "P28",
-  "version": 6,
+  "version": 7,
   "kind": "journey",
   "title": "Commercial and instrument to ATP or restricted ATP, airplane",
   "questions": [
@@ -179,7 +179,7 @@
       "id": "F2",
       "kind": "requirement",
       "label": "Both routes: class, instrument, airplane PIC hours",
-      "summary": "Both routes: 50 hours in the class, 75 instrument, 250 airplane PIC (or SIC doing PIC duties), including 100 cross-country and 25 night.",
+      "summary": "Both routes: 50 hours in the class, 75 instrument, 250 airplane PIC (or SIC doing PIC duties under a PIC's supervision), including 100 cross-country and 25 night.",
       "cites": [
         {
           "key": "14 CFR 61.159",
@@ -207,7 +207,7 @@
               "text": "250 hours of flight time in an airplane as a pilot in command"
             },
             {
-              "text": "or as second in command performing the duties of pilot in command"
+              "text": "performing the duties of pilot in command while under the supervision"
             }
           ]
         },
@@ -286,6 +286,9 @@
           "path": "(a)",
           "spans": [
             {
+              "text": "Except for a person who has been removed from flying status for lack of proficiency or because of a disciplinary action involving aircraft operations"
+            },
+            {
               "text": "a U.S. military pilot or former U.S. military pilot may apply"
             },
             {
@@ -301,14 +304,23 @@
               "text": "1,500 hours total time as a pilot, 200 hours of cross-country time"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "graduated from a U.S. Armed Forces undergraduate pilot training school"
+            }
+          ]
         }
       ]
     },
     {
       "id": "RA2",
       "kind": "requirement",
-      "label": "Degree route (school's approved course): 1,000 or 1,250 h",
-      "summary": "Aviation-degree graduates of an authorized school, trained in its approved course: 1,000 hours (bachelor's, 60 credits) or 1,250 (associate's or bachelor's with at least 30 credits).",
+      "label": "Degree route: commercial + IR in the school's courses",
+      "summary": "Aviation-degree graduates of an authorized school with commercial and instrument rating ground and flight training in its approved courses (flying: or a partner school's): 1,000 hours (bachelor's, 60 aviation credits) or 1,250 (associate's or bachelor's with at least 30).",
       "cites": [
         {
           "key": "14 CFR 61.160",
@@ -346,6 +358,9 @@
           "spans": [
             {
               "text": "The required flight training was completed as part of an approved part 141 curriculum"
+            },
+            {
+              "text": "or at a part 141 pilot school that has a training agreement"
             }
           ]
         },
@@ -387,6 +402,54 @@
               "text": "completes fewer than 60 semester credit hours but at least 30 credit hours"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(b)(3)",
+          "spans": [
+            {
+              "text": "Holds a commercial pilot certificate with an airplane category and instrument rating if"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(b)(3)(i)",
+          "spans": [
+            {
+              "text": "The required ground training was completed as part of an approved part 141 curriculum"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(c)(3)",
+          "spans": [
+            {
+              "text": "Holds a commercial pilot certificate with an airplane category and instrument rating if"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(c)(3)(i)",
+          "spans": [
+            {
+              "text": "The required ground training was completed as part of an approved part 141 curriculum"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.160",
+          "path": "(c)(3)(ii)",
+          "spans": [
+            {
+              "text": "The required flight training was completed as part of an approved part 141 curriculum"
+            },
+            {
+              "text": "or at a part 141 pilot school that has a written training agreement"
+            }
+          ]
         }
       ],
       "basis": "141"
@@ -412,7 +475,7 @@
       "id": "RA4",
       "kind": "limit",
       "label": "Restricted ATP: limits until lifted",
-      "summary": "Restricted: no PIC in airline or certain fractional and charter operations, no SIC on three-pilot crews.",
+      "summary": "Restricted: no PIC in airline or certain fractional and charter operations, and no SIC on flag or supplemental crews of three or more pilots, until you meet the full ATP age and experience requirements.",
       "cites": [
         {
           "key": "14 CFR 61.167",
@@ -428,7 +491,7 @@
           "path": "(b)(2)",
           "spans": [
             {
-              "text": "requiring three or more pilots"
+              "text": "Serve as second in command in flag or supplemental operations in part 121 of this chapter requiring three or more pilots"
             }
           ]
         },
@@ -447,7 +510,7 @@
       "id": "MA",
       "kind": "milestone",
       "label": "ATP, airplane multiengine: practical test",
-      "summary": "Practical test in instrument conditions; large airplanes need a type rating.",
+      "summary": "Pass the practical test, in instrument conditions when a type rating is included. Acting as PIC of a large or turbojet airplane needs a type rating.",
       "cites": [
         {
           "key": "14 CFR 61.157",
@@ -472,6 +535,9 @@
           "path": "(a)",
           "spans": [
             {
+              "text": "acts as a pilot in command"
+            },
+            {
               "text": "must hold a type rating for that aircraft"
             }
           ]
@@ -482,6 +548,24 @@
           "spans": [
             {
               "text": "Large aircraft (except lighter-than-air)."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.157",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "applies for a type rating to be concurrently completed with an airline transport pilot certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "Turbojet-powered airplanes."
             }
           ]
         }
@@ -563,20 +647,26 @@
       "node": "RA",
       "kind": "interpretation",
       "note": "The military route has further conditions (military records, not removed from flying status for proficiency or discipline). See the military helicopter to airline pathway."
+    },
+    {
+      "node": "M0",
+      "kind": "interpretation",
+      "note": "If you aren't a U.S. citizen, U.S. national or DoD endorsee, TSA rules apply to this training too: a valid TSA Determination of Eligibility, notice to TSA by the training provider, and a waiting period before training starts. You can't train after the eligibility expires (49 CFR 1552.7, 1552.31, 1552.51). TSA decides eligibility, so ask TSA first."
     }
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "at": "2026-12-28",
+    "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v5: QA re-sign RS-B fix (RA2 authorized school); R3 'after the program' (RS-B rec 4); v6: QA re-sign 2 fix (RA U.S. military pilots)",
-    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
+    "liveCorrections": "v7: corrections to published text: degree route, type rating, restricted ATP limits, TSA note; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review + app QA QA-M2a)",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 21,
     "cfiReviewed": false
   }
 }

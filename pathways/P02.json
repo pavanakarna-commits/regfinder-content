@@ -1,6 +1,6 @@
 {
   "id": "P02",
-  "version": 4,
+  "version": 6,
   "kind": "topic",
   "title": "CFI limitations",
   "questions": [
@@ -72,7 +72,7 @@
       "id": "L2",
       "kind": "limit",
       "label": "Category and class on both certificates",
-      "summary": "Outside the instrument cases below, teach only in a category and class on both certificates.",
+      "summary": "Teach only in a category and class on both certificates, except some instrument training.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -98,7 +98,7 @@
       "id": "L3",
       "kind": "limit",
       "label": "IR and commercial/ATP instrument training: CFII",
-      "summary": "Instrument training for an instrument rating, a type rating not limited to VFR, or the commercial or ATP certificate needs a CFII; multiengine airplanes add rules.",
+      "summary": "Instrument training for an instrument rating, a type rating not limited to VFR, or the commercial or ATP certificate needs a CFII who also meets the category and class rule or, except in multiengine airplanes, holds a commercial or ATP certificate rated for the aircraft and trains a pilot rated in it.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -127,6 +127,30 @@
           "spans": [
             {
               "text": "If the flight instructor is conducting the instrument training in a multiengine airplane"
+            },
+            {
+              "text": "and meet the requirements of paragraph (b) of this section"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(c)(1)(i)",
+          "spans": [
+            {
+              "text": "Meet the requirements of paragraph (b) of this section"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(c)(1)(ii)",
+          "spans": [
+            {
+              "text": "with the appropriate category and class ratings for the aircraft"
+            },
+            {
+              "text": "provided the pilot receiving instrument training holds a pilot certificate with category and class ratings appropriate"
             }
           ]
         }
@@ -185,6 +209,59 @@
       ]
     },
     {
+      "id": "L4s",
+      "kind": "limit",
+      "label": "Endorsing solo: you gave the training, student is prepared",
+      "cites": [
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(1)(i)",
+          "spans": [
+            {
+              "text": "Given that student the flight training required for solo flight privileges"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(1)(ii)",
+          "spans": [
+            {
+              "text": "Determined that the student is prepared to conduct the flight safely"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "has determined the student's flight preparation, planning, equipment, and proposed procedures are adequate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(3)(i)",
+          "spans": [
+            {
+              "text": "Given that student ground and flight training in that Class B airspace or at that airport"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(3)(ii)",
+          "spans": [
+            {
+              "text": "Determined that the student is proficient to operate the aircraft safely."
+            }
+          ]
+        }
+      ],
+      "summary": "Endorse solo only for prepared students you trained; cross-country and Class B add checks."
+    },
+    {
       "id": "L5",
       "kind": "limit",
       "label": "Type-rated aircraft need a type rating",
@@ -223,7 +300,7 @@
     {
       "id": "L7",
       "kind": "limit",
-      "label": "Aircraft needs two pilot stations",
+      "label": "Certificate or rating training: two pilot stations",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -249,10 +326,48 @@
       ]
     },
     {
+      "id": "L7d",
+      "kind": "limit",
+      "label": "Flight instruction: fully functioning dual controls",
+      "cites": [
+        {
+          "key": "14 CFR 91.109",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "unless that aircraft has fully functioning dual controls"
+            },
+            {
+              "text": "instrument flight instruction may be given in an airplane that is equipped with a single, functioning throwover control wheel"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.109",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "to conduct a flight review required by § 61.56 of this chapter, or to obtain recent flight experience or an instrument proficiency check"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(g)(1)",
+          "spans": [
+            {
+              "text": "in an aircraft that complies with the requirements of § 91.109"
+            }
+          ]
+        }
+      ],
+      "summary": "Flight instruction needs dual controls, with limited throwover-wheel exceptions."
+    },
+    {
       "id": "L8g",
       "kind": "limit",
       "label": "Ground training initial CFI applicants",
-      "summary": "Ground training an initial instructor applicant needs 24 calendar months and 40 hours of ground training given, or 100 hours in an approved course.",
+      "summary": "Ground training an initial instructor applicant needs 24 calendar months and 40 hours given, or 100 hours in an approved course.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -278,7 +393,7 @@
       "id": "L8",
       "kind": "limit",
       "label": "Training initial CFI applicants",
-      "summary": "Flight training an initial applicant needs 24 calendar months and 200 hours given, or 5 applicants for a pilot certificate or rating endorsed in 24 months with 80% passing first time, or the 200 hours plus an approved enhanced qualification program.",
+      "summary": "Flight training an initial applicant needs 24 calendar months and 200 hours given; or 5 applicants for a pilot certificate or rating trained and endorsed in the last 24 calendar months, 80% passing first time; or the 200 hours plus an approved enhanced qualification program.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -303,7 +418,13 @@
           "path": "(h)(2)(ii)",
           "spans": [
             {
-              "text": "at least five applicants for a practical test for a pilot certificate or rating, and at least 80 percent"
+              "text": "Have trained and endorsed, during the preceding 24 calendar months, at least five applicants"
+            },
+            {
+              "text": "at least 80 percent"
+            },
+            {
+              "text": "passed that test on their first attempt"
             }
           ]
         },
@@ -382,27 +503,36 @@
     [
       "L0",
       "L8g"
+    ],
+    [
+      "L0",
+      "L7d"
+    ],
+    [
+      "L0",
+      "L4s"
     ]
   ],
   "flags": [
     {
       "node": "L0",
       "kind": "interpretation",
-      "note": "Specialised limits (Category II and III, night vision goggles, simplified flight controls) are not shown here."
+      "note": "Specialised limits (Category II and III, night vision goggles, simplified flight controls, recreational pilot endorsements) are not shown here."
     }
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "at": "2026-12-28",
+    "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
-    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
+    "liveCorrections": "v6: corrections to published text: CFII category and class rule, dual controls, solo endorsement limits; cross-check fixes; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review + app QA QA-M2a)",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 21,
     "cfiReviewed": false
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "P07",
-  "version": 2,
+  "version": 5,
   "kind": "topic",
   "title": "Giving a flight review or an IPC",
   "questions": [
@@ -250,7 +250,7 @@
     {
       "id": "LB",
       "kind": "limit",
-      "label": "Instructor rated in the aircraft's category and class",
+      "label": "Instructor rated: category, class, and type if required",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -278,14 +278,23 @@
               "text": "Holds a pilot certificate with the applicable category and class rating"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "unless the flight instructor holds a type rating for that aircraft"
+            }
+          ]
         }
       ]
     },
     {
       "id": "LP",
       "kind": "limit",
-      "label": "Instructor acting as PIC: medical needed",
-      "summary": "A medical certificate is needed only when acting as PIC or required crew.",
+      "label": "Instructor as PIC or required crew: medical or BasicMed",
+      "summary": "Except in gliders and balloons, instructors as PIC, required crew or safety pilot need a medical or BasicMed.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -302,6 +311,100 @@
           "spans": [
             {
               "text": "not acting as pilot in command or serving as a required pilot flight crewmember"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.109",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "No person may operate a civil aircraft in simulated instrument flight unless"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.109",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "The other control seat is occupied by a safety pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(b)(5)",
+          "spans": [
+            {
+              "text": "in a balloon if the person is providing flight training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(b)(6)(ii)",
+          "spans": [
+            {
+              "text": "A glider category rating"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "LD",
+      "kind": "limit",
+      "label": "Dual controls, or a throwover wheel under set conditions",
+      "cites": [
+        {
+          "key": "14 CFR 91.109",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "unless that aircraft has fully functioning dual controls"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.109",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "equipped with a single, functioning throwover control wheel"
+            },
+            {
+              "text": "to conduct a flight review required by § 61.56"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.109",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "is qualified to serve and serves as pilot in command during the entire flight"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.109",
+          "path": "(b)(3)",
+          "spans": [
+            {
+              "text": "has logged at least 25 hours of pilot-in-command flight time in the make and model of airplane"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.109",
+          "path": "(c)(3)",
+          "spans": [
+            {
+              "text": "equipped with fully functioning dual controls"
+            },
+            {
+              "text": "in a single-engine airplane, equipped with a single, functioning, throwover control wheel"
             }
           ]
         }
@@ -354,7 +457,7 @@
       "id": "I2",
       "kind": "requirement",
       "label": "IPC content: the instrument ACS areas",
-      "summary": "The applicable ACS areas of operation, as appropriate to the rating held.",
+      "summary": "The applicable ACS areas for the rating held.",
       "cites": [
         {
           "key": "14 CFR 61.57",
@@ -374,7 +477,7 @@
       "id": "I3",
       "kind": "requirement",
       "label": "IPC in an aircraft, simulator or FTD",
-      "summary": "In an aircraft of the category (gliders: also a single-engine airplane) or, except for gliders, a representative simulator or training device.",
+      "summary": "In an aircraft of the category (gliders: also a single-engine airplane) or, except for gliders, a representative simulator or flight training device.",
       "cites": [
         {
           "key": "14 CFR 61.57",
@@ -482,6 +585,14 @@
     [
       "I1",
       "LP"
+    ],
+    [
+      "F0",
+      "LD"
+    ],
+    [
+      "I1",
+      "LD"
     ]
   ],
   "flags": [
@@ -498,25 +609,31 @@
     {
       "node": "R0",
       "kind": "interpretation",
-      "note": "Checkrides and some proficiency checks replace the flight review; see the PIC currency pathway."
+      "note": "A passed checkride and some passed proficiency checks replace the flight review; see the PIC currency pathway."
     },
     {
       "node": "LP",
       "kind": "interpretation",
-      "note": "BasicMed holders may use the BasicMed exception when acting as pilot in command. A pilot whose flight review has lapsed may not act as pilot in command, so on that review the instructor normally does."
+      "note": "An instructor acting as safety pilot in simulated instrument flight is required crew and needs a medical certificate or BasicMed, even when the other pilot is pilot in command. BasicMed holders may use the BasicMed exception when acting as pilot in command or required crew. A pilot whose flight review has lapsed may not act as pilot in command, so on that review the instructor normally does. No medical is needed to instruct in a glider or balloon. An instructor with a sport pilot rating may be able to use a U.S. driver's license instead; see 61.23(c). At night, however, an instructor flying with sport pilot privileges needs a medical certificate or BasicMed in any aircraft, including a glider or balloon."
+    },
+    {
+      "node": "LD",
+      "kind": "interpretation",
+      "note": "In an airplane with only a throwover wheel, the pilot being reviewed must be able to act as pilot in command and do so for the whole flight. A pilot whose flight review has lapsed can't, so that review needs an aircraft with fully functioning dual controls."
     }
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-26",
-    "packVersion": 18,
+    "at": "2026-12-28",
+    "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
-    "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)"
+    "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)",
+    "liveCorrections": "v5: corrections to published text: type rating, safety pilot medical, dual controls; cross-check fixes; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review qa/M2c-review-batchA + app QA QA-M2c)",
-    "at": "2026-12-26",
-    "packVersion": 18,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 21,
     "cfiReviewed": false
   }
 }

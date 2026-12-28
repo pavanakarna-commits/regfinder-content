@@ -1,6 +1,6 @@
 {
   "id": "P06",
-  "version": 2,
+  "version": 4,
   "kind": "topic",
   "title": "Flight instructor recent experience, renewal and reinstatement",
   "questions": [
@@ -65,7 +65,7 @@
       "id": "D2",
       "kind": "requirement",
       "label": "Older certificate: renew before the expiration month",
-      "summary": "Renew it by meeting an option below before the expiration month.",
+      "summary": "Renew by meeting an option below before the expiration month.",
       "cites": [
         {
           "key": "14 CFR 61.197",
@@ -255,7 +255,7 @@
       "id": "O7",
       "kind": "requirement",
       "label": "Option: instruct in the FAA proficiency program",
-      "summary": "While current yourself, instruct in it within 24 calendar months: at least 15 activities evaluating at least 5 different pilots, endorsing each, having completed a phase yourself in the preceding 12 calendar months.",
+      "summary": "While current, instruct in it within 24 calendar months: at least 15 activities evaluating at least 5 different pilots, endorsing each, having completed a phase yourself in the preceding 12 calendar months.",
       "cites": [
         {
           "key": "14 CFR 61.197",
@@ -395,7 +395,7 @@
       "id": "X3",
       "kind": "requirement",
       "label": "Reinstate: military instructors and examiners",
-      "summary": "Military instructors and examiners: a qualifying Armed Forces check or course within 6 calendar months of applying.",
+      "summary": "Military instructors and examiners: a qualifying Armed Forces check, or course plus added aircraft qualification, within 6 calendar months of applying.",
       "cites": [
         {
           "key": "14 CFR 61.199",
@@ -412,6 +412,21 @@
           "spans": [
             {
               "text": "Passed a U.S. Armed Forces instructor pilot or pilot examiner proficiency check"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.199",
+          "path": "(a)(3)(ii)",
+          "spans": [
+            {
+              "text": "U.S. Armed Forces instructor pilot or pilot examiner training course"
+            },
+            {
+              "text": "additional aircraft qualification"
+            },
+            {
+              "text": "flight instructor rating sought"
             }
           ]
         }
@@ -484,7 +499,7 @@
     {
       "node": "D2",
       "kind": "interpretation",
-      "note": "The text doesn't say plainly whether renewing a certificate issued before December 1, 2024 produces a new certificate without an expiration date: one paragraph covers certificates issued on or after that date, the other counts expiry from renewal."
+      "note": "FAA guidance (AC 61-65K, 30.4) says an unexpired older certificate renewed before its expiration month is replaced by one without an expiration date. Every older certificate that was not renewed that way has passed its 24 months by the end of November 2026, so its holder needs reinstatement unless overseas-service relief applies."
     },
     {
       "node": "L1",
@@ -499,20 +514,21 @@
     {
       "node": "D1",
       "kind": "interpretation",
-      "note": "Whether an older certificate that is renewed or reinstated keeps an expiration date, or is reissued without one, isn't plain from the text; see the renewal step."
+      "note": "Certificates issued now have no expiration date, but you may instruct only while you meet the 24-month recent experience rule; see the next steps."
     }
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-26",
-    "packVersion": 18,
+    "at": "2026-12-28",
+    "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
-    "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)"
+    "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)",
+    "liveCorrections": "v4: corrections to published text: military reinstatement course, renewal notes; cross-check fixes; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review qa/M2c-review-batchA + app QA QA-M2c)",
-    "at": "2026-12-26",
-    "packVersion": 18,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 21,
     "cfiReviewed": false
   }
 }

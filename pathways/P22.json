@@ -1,6 +1,6 @@
 {
   "id": "P22",
-  "version": 2,
+  "version": 3,
   "kind": "topic",
   "title": "Lost communications under IFR",
   "questions": [
@@ -200,10 +200,10 @@
               "text": "leave the clearance limit at the expect-further-clearance time if one has been received"
             },
             {
-              "text": "upon arrival over the clearance limit"
+              "text": "upon arrival over the clearance limit, and proceed to a fix from which an approach begins"
             },
             {
-              "text": "proceed to a fix from which an approach begins"
+              "text": "as close as possible to the estimated time of arrival"
             }
           ]
         }
@@ -242,15 +242,16 @@
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-26",
-    "packVersion": 18,
+    "at": "2026-12-28",
+    "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
-    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v2: C1 flag: removed the 'ask an examiner or FSDO' line (the app appends it)"
+    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v2: C1 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
+    "liveCorrections": "v3: corrections to published text: estimated time of arrival; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review qa/M2c-review-batchB + app QA QA-M2c)",
-    "at": "2026-12-26",
-    "packVersion": 18,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 21,
     "cfiReviewed": false
   }
 }
