@@ -1,6 +1,6 @@
 {
   "id": "P09",
-  "version": 6,
+  "version": 7,
   "kind": "topic",
   "title": "Student pilot limitations and solo rules",
   "questions": [
@@ -74,7 +74,7 @@
           "path": "(a)(6)",
           "spans": [
             {
-              "text": "less than 3 statute miles during daylight hours or 5 statute miles at night"
+              "text": "With a flight or surface visibility of less than 3 statute miles during daylight hours or 5 statute miles at night"
             }
           ]
         },
@@ -350,7 +350,7 @@
       "id": "S10",
       "kind": "requirement",
       "label": "Nearby airport within 25 nm: practice only",
-      "summary": "Within 25 nm, only to practice takeoffs and landings: route and airport training and an endorsement.",
+      "summary": "Another airport within 25 nm, only to practice takeoffs and landings: route and airport training, endorsement.",
       "cites": [
         {
           "key": "14 CFR 61.93",
@@ -609,7 +609,7 @@
     {
       "node": "S0",
       "kind": "interpretation",
-      "note": "Students seeking a sport pilot certificate have extra limits not shown here: night, altitude, which aircraft, and Class B, C and D airspace and towered airports (14 CFR 61.89(c)). Students seeking a recreational certificate also need the training and endorsement in 14 CFR 61.94 for that airspace and those airports."
+      "note": "Students seeking a sport pilot certificate may not act as pilot in command at night, and have extra limits not shown here on altitude, which aircraft, and Class B, C and D airspace and towered airports (14 CFR 61.89(c)). For that airspace and those airports, students seeking a sport or recreational certificate need the training and endorsement in 14 CFR 61.94."
     },
     {
       "node": "S9",
@@ -623,7 +623,7 @@
     "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)",
-    "zeroToHero": "v3: legal QA fix: S7 dates the training, not only the endorsement (61.87(o)(3)); S6 label; four summaries lose an article to stay within 200 words; v4: QA re-check fixes (S11 endorsements, night navigation, 90-day logbook update, ground and flight training in Class B); v5: final QA fixes D-1, D-2, D-5: summary sentences that stand on their own; v6: night solo named; S0 note; not checked yet"
+    "zeroToHero": "v3: legal QA fix: S7 dates the training, not only the endorsement (61.87(o)(3)); S6 label; four summaries lose an article to stay within 200 words; v4: QA re-check fixes (S11 endorsements, night navigation, 90-day logbook update, ground and flight training in Class B); v5: final QA fixes D-1, D-2, D-5: summary sentences that stand on their own; v6: night solo named; S0 note; v7: S0 note, S1 highlight, S10 summary; not checked yet"
   },
   "check": {
     "by": null,

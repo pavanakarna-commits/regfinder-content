@@ -1,6 +1,6 @@
 {
   "id": "P12",
-  "version": 10,
+  "version": 11,
   "kind": "topic",
   "title": "Which medical? Class, duration, BasicMed, deficiency",
   "questions": [
@@ -251,6 +251,15 @@
           "spans": [
             {
               "text": "in a balloon if the person is providing flight training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.329",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "hold a medical certificate issued under part 67 of this chapter or meet the conditions of § 61.113(i)"
             }
           ]
         }
@@ -558,14 +567,23 @@
               "text": "indicated airspeed exceeding 250 knots"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(c)(3)(i)(A)",
+          "spans": [
+            {
+              "text": "Comply with all medical requirements or restrictions associated with his or her U.S. driver's license"
+            }
+          ]
         }
       ]
     },
     {
       "id": "D9b",
       "kind": "requirement",
-      "label": "BasicMed: not after a denial, suspension or revocation",
-      "summary": "Not if the last medical was suspended or revoked, or last special issuance withdrawn or application denied.",
+      "label": "BasicMed: denial, suspension or revocation can bar it",
+      "summary": "Not if the last medical was suspended or revoked, last special issuance withdrawn, or last application denied.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -831,7 +849,7 @@
     {
       "node": "D4",
       "kind": "interpretation",
-      "note": "If the person receiving instruction can't act as pilot in command (for example a student pilot not endorsed for that flight, or a pilot not rated or not current for it), the instructor is pilot in command and, except in a glider or balloon, needs a medical certificate or BasicMed. An instructor acting as safety pilot in simulated instrument flight is required crew and needs a medical certificate or BasicMed, even when the other pilot is pilot in command. No medical is needed to instruct in a glider or balloon. An instructor with a sport pilot rating may be able to use a U.S. driver's license instead; see 61.23(c). At night, however, an instructor acting as pilot in command with sport pilot privileges needs a medical certificate or BasicMed in any aircraft, including a glider or balloon, as well as the night training and endorsement."
+      "note": "If the person receiving instruction can't act as pilot in command (for example a student pilot not endorsed for that flight, or a pilot not rated or not current for it), the instructor is pilot in command and, except in a glider or balloon, needs a medical certificate or BasicMed. An instructor acting as safety pilot in simulated instrument flight is required crew and needs a medical certificate or BasicMed, even when the other pilot is pilot in command. No medical is needed to instruct in a glider or balloon. An instructor with a sport pilot rating may be able to use a U.S. driver's license instead; see 61.23(c). At night, however, an instructor acting as pilot in command with sport pilot privileges needs a medical certificate or BasicMed in any aircraft, including a glider or balloon. Whether or not they act as pilot in command, instructors with a sport pilot rating may not give training at night until they have completed the night training and endorsement in 14 CFR 61.329 for that category and class (14 CFR 61.415(n))."
     },
     {
       "node": "D9c",
@@ -842,6 +860,16 @@
       "node": "G",
       "kind": "interpretation",
       "note": "Sport pilots, glider and balloon pilots, and military pilots have other medical rules that aren't fully charted here."
+    },
+    {
+      "node": "D3",
+      "kind": "interpretation",
+      "note": "The glider and balloon exception doesn't cover acting as pilot in command at night with sport pilot privileges. That needs a medical certificate or BasicMed in any aircraft, including a glider or balloon, whatever certificate the pilot holds (14 CFR 61.329(b), 61.23(c)(1)(vi))."
+    },
+    {
+      "node": "D8",
+      "kind": "interpretation",
+      "note": "Follow every medical requirement or restriction on your driver's license (14 CFR 61.23(c)(3)(i)(A)). Transport category rotorcraft are excluded (14 CFR 61.113(i)(1))."
     }
   ],
   "authoring": {
@@ -852,7 +880,7 @@
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v4: QA re-sign RS-B fix (D8 U.S. driver's license); D11 treatment (RS-B rec 1); v5: QA re-sign 2 fix (D9 State-licensed physician)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v6: D4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
-    "liveCorrections": "v9: corrections to published text: balloon second class, BasicMed conditions, durations by operation, safety pilot; cross-check fixes; v10: D3 gliders and balloons, D9b most recent, D4 night; not checked yet"
+    "liveCorrections": "v9: corrections to published text: balloon second class, BasicMed conditions, durations by operation, safety pilot; cross-check fixes; v10: D3 gliders and balloons, D9b most recent, D4 night; v11: D4 night training, D3 and D8 notes, D9b; not checked yet"
   },
   "check": {
     "by": null,

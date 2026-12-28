@@ -1,6 +1,6 @@
 {
   "id": "P07",
-  "version": 6,
+  "version": 7,
   "kind": "topic",
   "title": "Giving a flight review or an IPC",
   "questions": [
@@ -55,7 +55,7 @@
       "id": "F0",
       "kind": "requirement",
       "label": "Given by an authorized instructor",
-      "summary": "Such as a CFI meeting the recent experience rules, in an aircraft the pilot is rated for.",
+      "summary": "An authorized instructor gives it, such as a CFI meeting the recent experience rules, in an aircraft the pilot is rated for.",
       "cites": [
         {
           "key": "14 CFR 61.56",
@@ -116,7 +116,7 @@
       "id": "F2",
       "kind": "requirement",
       "label": "Gliders: 3 instructional flights instead",
-      "summary": "Instead of the flight hour; each flight goes to traffic pattern altitude.",
+      "summary": "Gliders: 3 instructional flights, each to traffic pattern altitude, may replace the flight hour.",
       "cites": [
         {
           "key": "14 CFR 61.56",
@@ -136,7 +136,7 @@
       "id": "F3",
       "kind": "requirement",
       "label": "Instructors being reviewed may skip the ground hour",
-      "summary": "If, in the same period, they met the instructor recent experience rules or reinstated through a refresher course.",
+      "summary": "Instructors being reviewed may skip the ground hour if, in that 24-month period, they met instructor recent experience rules or reinstated by refresher course.",
       "cites": [
         {
           "key": "14 CFR 61.56",
@@ -196,7 +196,6 @@
       "id": "F5",
       "kind": "requirement",
       "label": "May be combined with other recency training",
-      "summary": "At the instructor's discretion, for example with an IPC.",
       "cites": [
         {
           "key": "14 CFR 61.56",
@@ -216,7 +215,7 @@
       "id": "F6",
       "kind": "requirement",
       "label": "Simulator or training device: approved course only",
-      "summary": "Only in an approved training-center course; unless the simulator is approved for landings, the takeoff and landing recency rules still apply.",
+      "summary": "Simulators and training devices: approved training-center course only; unless the simulator is approved for landings, the takeoff and landing recency rules still apply.",
       "cites": [
         {
           "key": "14 CFR 61.56",
@@ -431,7 +430,7 @@
       "id": "I1",
       "kind": "requirement",
       "label": "Who may give an IPC",
-      "summary": "An authorized instructor, an examiner, certain company or military check pilots, or others the FAA approves.",
+      "summary": "An authorized instructor, an examiner, certain company or military check pilots, or others the FAA approves may give it.",
       "cites": [
         {
           "key": "14 CFR 61.57",
@@ -457,7 +456,6 @@
       "id": "I2",
       "kind": "requirement",
       "label": "IPC content: the instrument ACS areas",
-      "summary": "The applicable ACS areas for the rating held.",
       "cites": [
         {
           "key": "14 CFR 61.57",
@@ -477,7 +475,7 @@
       "id": "I3",
       "kind": "requirement",
       "label": "IPC in an aircraft, simulator or FTD",
-      "summary": "In an aircraft of the category (gliders: also a single-engine airplane) or, except for gliders, a representative simulator or flight training device.",
+      "summary": "Use an aircraft of the category (gliders: also a single-engine airplane) or, except for gliders, a representative simulator or flight training device.",
       "cites": [
         {
           "key": "14 CFR 61.57",
@@ -614,7 +612,7 @@
     {
       "node": "LP",
       "kind": "interpretation",
-      "note": "An instructor acting as safety pilot in simulated instrument flight is required crew and needs a medical certificate or BasicMed, even when the other pilot is pilot in command. BasicMed holders may use the BasicMed exception when acting as pilot in command or required crew. A pilot whose flight review has lapsed may not act as pilot in command, so on that review the instructor normally does. No medical is needed to instruct in a glider or balloon. An instructor with a sport pilot rating may be able to use a U.S. driver's license instead; see 61.23(c). At night, however, an instructor acting as pilot in command with sport pilot privileges needs a medical certificate or BasicMed in any aircraft, including a glider or balloon, as well as the night training and endorsement."
+      "note": "An instructor acting as safety pilot in simulated instrument flight is required crew and needs a medical certificate or BasicMed, even when the other pilot is pilot in command. BasicMed holders may use the BasicMed exception when acting as pilot in command or required crew. A pilot whose flight review has lapsed may not act as pilot in command, so on that review the instructor normally does. No medical is needed to instruct in a glider or balloon. An instructor with a sport pilot rating may be able to use a U.S. driver's license instead; see 61.23(c). At night, however, an instructor acting as pilot in command with sport pilot privileges needs a medical certificate or BasicMed in any aircraft, including a glider or balloon. Whether or not they act as pilot in command, instructors with a sport pilot rating may not give training at night until they have completed the night training and endorsement in 14 CFR 61.329 for that category and class (14 CFR 61.415(n))."
     },
     {
       "node": "LD",
@@ -628,7 +626,7 @@
     "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)",
-    "liveCorrections": "v5: corrections to published text: type rating, safety pilot medical, dual controls; cross-check fixes; v6: LP note, night; not checked yet"
+    "liveCorrections": "v5: corrections to published text: type rating, safety pilot medical, dual controls; cross-check fixes; v6: LP note, night; v7: LP night training, joined summary; not checked yet"
   },
   "check": {
     "by": null,

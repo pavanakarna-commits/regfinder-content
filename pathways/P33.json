@@ -1,6 +1,6 @@
 {
   "id": "P33",
-  "version": 7,
+  "version": 8,
   "kind": "journey",
   "title": "Sport pilot and sport flight instructor, airplane",
   "questions": [
@@ -757,7 +757,7 @@
       "id": "M2",
       "kind": "milestone",
       "label": "Sport flight instructor: sport training only",
-      "summary": "Sport instructor (airplane): age 18, 150 hours and tests. In airplanes, teach (pay allowed) only for sport pilot and sport instructor certificates and privileges.",
+      "summary": "Sport instructor (airplane): age 18, 150 hours, tests. In airplanes: only sport pilot training, sport instructor training and sport pilots' flight reviews (pay allowed).",
       "cites": [
         {
           "key": "14 CFR 61.413",
@@ -813,6 +813,15 @@
           "spans": [
             {
               "text": "Sport pilot privileges;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.413",
+          "path": "(a)(6)",
+          "spans": [
+            {
+              "text": "A flight review or operating privilege for a sport pilot"
             }
           ]
         }
@@ -1041,7 +1050,7 @@
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude, qa-engineer agent), M2c batch C, 2026-12-26; v2 applies the review fixes: L3 label no longer says day-only (night with the 61.329 endorsement); L2 adds 'in furtherance of a business'; L1 highlights 'since its original certification'",
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v3: L1 flag: removed the 'ask an examiner or FSDO' line (the app appends it); 'Sport pilot' chip holds sport (start rule); R2 summary names the driver's-license conditions (license restrictions, FAA medical record, no known disqualifying condition) and cites 61.23(c)(2)(i) (Lead J33-2); words trimmed in M1, L2, L3, E2, K1 to stay at 200 without dropping a qualifier",
-    "liveCorrections": "v6: corrections to published text: sport instructor limits, training behind each endorsement, driver's license conditions, TSA note; cross-check fixes; v7: M2 hours, L3 visibility; not checked yet"
+    "liveCorrections": "v6: corrections to published text: sport instructor limits, training behind each endorsement, driver's license conditions, TSA note; cross-check fixes; v7: M2 hours, L3 visibility; v8: M2 flight reviews; not checked yet"
   },
   "check": {
     "by": null,
