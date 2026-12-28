@@ -163,3 +163,27 @@ On a scratch copy of `50fa317` this compiles with 0 errors.
 The author's commit is **`78b6d73`** (P14 v6). Its note is the old start plus the `21afa62` ending, word for word. Apart from the version, the authoring line and the P14 notes file, nothing else changed since `50fa317`, and it compiles with 0 errors.
 
 **P14 at `78b6d73`: FAIL** on X-12. It needs the replacement note above, then a check of that one note.
+
+### Two points from the author, and the final text
+
+`78b6d73` differs from `50fa317` only in `pathways/P14.json` and `pathways/notes/P14.md`. It still fails on X-12, whatever the answer to these two points.
+
+**1. "Sport pilot endorsement" or "sport pilot privileges": not a P1, but the wider wording is better.** X-15 stays P3. A pilot who adds single-engine airplane or helicopter privileges under 61.321(b) takes a practical test, but the privilege is still recorded by a logbook endorsement: the FAA's explanation of the 2025 rule says so (90 FR 35125), and 61.317 works the same way. So the current words do describe that pilot. They could still be misread by someone who thinks "I took a practical test, not an endorsement". The wider wording catches nobody 61.303(a) leaves out:
+
+- Rated, with a medical certificate, row (1)(ii): not caught, because the pilot has the rating.
+- Rated for a glider or balloon, with neither document, row (3)(ii): not caught, for the same reason.
+- Not rated, rows (1)(iii), (2)(iii) and (3)(iii): caught, as the table requires.
+
+**2. BasicMed: the note is right.** The table is silent on it, but BasicMed is a separate way to use private or recreational privileges, not "only a U.S. driver's license".
+
+- 61.23(c)(1) lists the two separately: sport privileges in (ii), and private or recreational privileges under 61.113(i) in (v). Each has its own conditions, in (c)(2) and (c)(3).
+- 61.113(i) and 61.101(k) let the pilot fly under their own certificate's limits, and don't mention 61.315.
+- The FAA describes it that way: pilots who "complied with BasicMed to operate basic general aviation aircraft using private pilot privileges" may now choose "sport pilot privileges and a driver's license" instead (90 FR 35106).
+- 61.329(b) accepts either a medical certificate or BasicMed for sport pilots at night, as the note says.
+- BasicMed doesn't lift the sport limits for a pilot without the rating. The note's second condition covers that pilot whatever medical they hold.
+
+**Final `WX4` note: PASS as text.** This is the same text as above, X-12 to X-15 included. Apply it word for word, replacing the whole note:
+
+> These apply on top of the airspace minimums; the higher one governs. None of these pilots may act as pilot in command if either the flight visibility or the surface visibility is below: student pilot, 3 statute miles by day and 5 at night; recreational pilot, 3 statute miles; sport pilot, 3 statute miles. All three also need visual reference to the surface. A pilot with a recreational certificate or higher follows the sport pilot limits in this note too when relying on a driver's license alone (no medical certificate or BasicMed), or when flying with sport pilot privileges instead of a category and class rating. Night flying as pilot in command has its own limits: a student seeking a sport pilot certificate may not; any other student needs night training and a night solo endorsement; a recreational pilot may not between sunset and sunrise, except solo under an instructor's supervision toward another certificate or rating, with the instructor's logbook endorsement for that flight and flight or surface visibility of at least 5 statute miles; and a sport pilot needs the night training and endorsement, and a medical certificate or BasicMed.
+
+With it applied to `78b6d73`, all 35 pathways compile with 0 errors. I wrote the X-12 to X-15 changes, so this PASS is not an independent one for those words.
