@@ -1,6 +1,6 @@
 {
   "id": "P08",
-  "version": 5,
+  "version": 6,
   "kind": "topic",
   "title": "Complex, high-performance, high-altitude and tailwheel endorsements",
   "questions": [
@@ -368,7 +368,7 @@
       "id": "D2",
       "kind": "requirement",
       "label": "Tailwheel: who is exempt",
-      "summary": "Tailwheel PIC time logged before April 15, 1991.",
+      "summary": "Exempt: tailwheel PIC logged before April 15, 1991.",
       "cites": [
         {
           "key": "14 CFR 61.31",
@@ -476,7 +476,7 @@
     "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)",
-    "liveCorrections": "v5: corrections to published text: who is exempt from the endorsements; cross-check fixes; not checked yet"
+    "liveCorrections": "v6: corrections to published text: who is exempt from the endorsements; cross-check fixes; not checked yet"
   },
   "check": {
     "by": null,
