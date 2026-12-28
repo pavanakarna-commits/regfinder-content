@@ -1025,9 +1025,9 @@
     "liveCorrections": "v6: corrections to published text: 61.87(n) dates the training, traffic pattern, medical for the practical test, 61.39(a)(6), AC 61-65K; v7: final QA fixes D-3, D-6; v8: R0a: who can't use BasicMed; v9: R0a: BasicMed needs an FAA medical held after July 14, 2006; not checked yet"
   },
   "check": {
-    "by": null,
-    "at": null,
-    "packVersion": null,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 21,
     "cfiReviewed": false
   }
 }
