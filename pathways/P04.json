@@ -1,6 +1,6 @@
 {
   "id": "P04",
-  "version": 4,
+  "version": 5,
   "kind": "journey",
   "title": "Commercial to flight instructor, airplane single-engine",
   "questions": [
@@ -286,6 +286,15 @@
         },
         {
           "key": "14 CFR 61.183",
+          "path": "(g)",
+          "spans": [
+            {
+              "text": "Receive a logbook endorsement from an authorized instructor on the areas of operation"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.183",
           "path": "(h)",
           "spans": [
             {
@@ -301,8 +310,70 @@
               "text": "within 2 calendar months preceding the month of application"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(ii)",
+          "spans": [
+            {
+              "text": "Is prepared for the required practical test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(iii)",
+          "spans": [
+            {
+              "text": "demonstrated satisfactory knowledge of the subject areas in which the applicant was deficient on the airman knowledge test"
+            }
+          ]
         }
       ]
+    },
+    {
+      "id": "N1",
+      "kind": "requirement",
+      "label": "Failed on spins: retest in a spin-capable aircraft",
+      "cites": [
+        {
+          "key": "14 CFR 61.49",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "failed the practical test due to deficiencies in instructional proficiency on stall awareness, spin entry, spins, or spin recovery"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.49",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "Comply with the requirements of paragraph (a) of this section before being retested"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.49",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "is of the appropriate aircraft category for the rating sought and is certificated for spins"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.49",
+          "path": "(b)(3)",
+          "spans": [
+            {
+              "text": "Demonstrate satisfactory instructional proficiency on stall awareness, spin entry, spins, and spin recovery to an examiner during the retest."
+            }
+          ]
+        }
+      ],
+      "optional": true
     },
     {
       "id": "L1",
@@ -549,8 +620,8 @@
     },
     {
       "id": "O1",
-      "kind": "milestone",
-      "label": "Optional later: multiengine instructor rating",
+      "kind": "requirement",
+      "label": "Only to teach in multiengine airplanes: add MEI rating",
       "summary": "Optional: multiengine instructor, same eligibility, no fundamentals test again.",
       "cites": [
         {
@@ -577,6 +648,41 @@
           "spans": [
             {
               "text": "airplane category and multiengine class rating"
+            }
+          ]
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "O2",
+      "kind": "requirement",
+      "label": "Only to give instrument-rating training: add CFII",
+      "cites": [
+        {
+          "key": "14 CFR 61.191",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must meet the eligibility requirements listed in § 61.183"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.191",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "is not required to pass the knowledge test on the areas listed in § 61.185(a)(1)"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.183",
+          "path": "(c)(2)(iv)",
+          "spans": [
+            {
+              "text": "A flight instructor certificate with an instrument rating."
             }
           ]
         }
@@ -673,6 +779,10 @@
       "M0"
     ],
     [
+      "N1",
+      "M0"
+    ],
+    [
       "M0",
       "R2"
     ],
@@ -713,6 +823,10 @@
       "O1"
     ],
     [
+      "M0",
+      "O2"
+    ],
+    [
       "O1",
       "L4"
     ]
@@ -731,16 +845,17 @@
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-23",
-    "packVersion": 14,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "at": "2026-12-28",
+    "packVersion": 21,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
-    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
+    "zeroToHero": "v5: practical test endorsement cites; spin retest; multiengine and instrument instructor ratings are optional items of the one step; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review + app QA QA-M2a)",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }
