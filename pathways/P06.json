@@ -1,6 +1,6 @@
 {
   "id": "P06",
-  "version": 3,
+  "version": 4,
   "kind": "topic",
   "title": "Flight instructor recent experience, renewal and reinstatement",
   "questions": [
@@ -420,7 +420,13 @@
           "path": "(a)(3)(ii)",
           "spans": [
             {
-              "text": "Completed a U.S. Armed Forces instructor pilot or pilot examiner training course and received an additional aircraft qualification"
+              "text": "U.S. Armed Forces instructor pilot or pilot examiner training course"
+            },
+            {
+              "text": "additional aircraft qualification"
+            },
+            {
+              "text": "flight instructor rating sought"
             }
           ]
         }
@@ -517,7 +523,7 @@
     "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)",
-    "liveCorrections": "v3: corrections to published text: military reinstatement course, renewal notes; not checked yet"
+    "liveCorrections": "v4: corrections to published text: military reinstatement course, renewal notes; cross-check fixes; not checked yet"
   },
   "check": {
     "by": null,
