@@ -1,6 +1,6 @@
 {
   "id": "P35",
-  "version": 3,
+  "version": 4,
   "kind": "topic",
   "title": "Logging flight time: PIC, SIC, solo, instrument, cross-country",
   "questions": [
@@ -140,7 +140,7 @@
       "id": "G4",
       "kind": "requirement",
       "label": "PIC under supervision: approved training program",
-      "summary": "Commercial or ATP holders rated in the aircraft, performing supervised PIC duties in an approved PIC training program; the supervising PIC logs and certifies it.",
+      "summary": "Commercial or ATP holders rated in the aircraft, performing supervised PIC duties in an approved PIC training program; the supervising PIC certifies it.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -174,7 +174,13 @@
           "path": "(e)(1)(iv)(D)",
           "spans": [
             {
-              "text": "certifies the pilot in command training in the pilot's logbook and attests to that certification with his or her signature"
+              "text": "logs the pilot in command training"
+            },
+            {
+              "text": "certifies the pilot in command training"
+            },
+            {
+              "text": "attests to that certification with his or her signature"
             }
           ]
         }
@@ -424,7 +430,7 @@
           "path": "(b)[Cross-country time](ii)(B)",
           "spans": [
             {
-              "text": "more than 50 nautical miles from the original point of departure"
+              "text": "straight-line distance of more than 50 nautical miles from the original point"
             }
           ]
         }
@@ -507,7 +513,7 @@
           ]
         }
       ],
-      "summary": "Carry it, or endorsement evidence: sport pilots on all flights, sport instructors when training. Recreational pilots: certain solo flights; students: solo cross-countries."
+      "summary": "Carry logbook or endorsement evidence: sport pilots always, sport instructors when teaching. Carry logbook: recreational pilots on certain solo flights, students on solo cross-countries."
     }
   ],
   "edges": [
@@ -600,7 +606,7 @@
     "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)",
-    "liveCorrections": "v3: corrections to published text: who carries a logbook, SIC and PIC logging conditions; not checked yet"
+    "liveCorrections": "v4: corrections to published text: who carries a logbook, SIC and PIC logging conditions; cross-check fixes; not checked yet"
   },
   "check": {
     "by": null,
