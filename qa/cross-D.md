@@ -88,7 +88,8 @@ One replacement fixes X-2 and X-3. Replace the note's last sentence ("Night flyi
 | Pathway | At `50fa317` |
 |---|---|
 | P12 v8 | **PASS** |
-| P14 v5 | **FAIL** (X-8, X-9). See "P14 after the new `WX4` note" below for the current result |
+| P14 v5 | **FAIL** (X-8, X-9), fixed since |
+| **P14 v7 at `9dd290b`** | **PASS** |
 | P15 v4 | **PASS** (unchanged) |
 | P16 v5 | **PASS** (unchanged) |
 | P17 v6 | **PASS** |
@@ -125,7 +126,9 @@ With this text in a scratch copy of `50fa317`, all 35 pathways compile with 0 er
 
 ### P14 after the new `WX4` note
 
-**Text: PASS. Commit: not in yet, so there is nothing to sign.** The branch is still at `78b6d73`, which has the old sentences and is a **FAIL** on X-12.
+**P14 v7 at `9dd290b`: PASS.** Its `WX4` note matches the reviewed text word for word. Since `78b6d73`, nothing else in P14 changed except the version, the authoring line and the P14 notes file. It compiles with 0 errors. The version before it, v6 at `78b6d73`, was a **FAIL** on X-12.
+
+**P12 has changed since its PASS.** The PASS above is for v8 at `50fa317`. `3d1888a` makes it v9, with a new `D4` note and highlights, which this check has not reviewed.
 
 The text checked is the whole note in the "P14 WX4" section of `qa/cross-E.md` at `248d405`. X-12 was right, and this check missed it: "3 statute miles flight or surface visibility" can be read as either one being enough. The rules bar the flight when either is below 3.
 
@@ -146,5 +149,3 @@ The label and summary give the right numbers without saying which visibility cou
 **For a later version (P3, neither blocks):**
 - **X-16.** The recreational night exception still says "flight or surface visibility of at least 5 statute miles". Those are the rule's own words in 61.101(i)(3), so the note is no looser than the rule, but it reads differently from the first sentence. Possible text: "with the instructor's logbook endorsement for that flight and at least 5 statute miles (the rule says "flight or surface visibility"; the safe reading is both)".
 - **X-17.** The student's night solo endorsement must be for that make and model, from training within the 90 days before the flight (61.87(o)(3)). Possible text: "any other student needs night training and a night solo endorsement for that make and model, from training within the preceding 90 days".
-
-With the new note in a scratch copy of `78b6d73`, all 35 pathways compile with 0 errors.
