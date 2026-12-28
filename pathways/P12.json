@@ -1,6 +1,6 @@
 {
   "id": "P12",
-  "version": 8,
+  "version": 9,
   "kind": "topic",
   "title": "Which medical? Class, duration, BasicMed, deficiency",
   "questions": [
@@ -238,6 +238,24 @@
           "spans": [
             {
               "text": "occupied by a safety pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(b)(5)",
+          "spans": [
+            {
+              "text": "in a balloon if the person is providing flight training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(b)(6)(ii)",
+          "spans": [
+            {
+              "text": "A glider category rating"
             }
           ]
         }
@@ -747,7 +765,7 @@
     {
       "node": "D4",
       "kind": "interpretation",
-      "note": "If the person receiving instruction can't act as pilot in command (for example a student pilot not endorsed for that flight, or a pilot not rated or not current for it), the instructor is pilot in command and needs a medical certificate or BasicMed. An instructor acting as safety pilot in simulated instrument flight is required crew and needs a medical certificate or BasicMed, even when the other pilot is pilot in command."
+      "note": "If the person receiving instruction can't act as pilot in command (for example a student pilot not endorsed for that flight, or a pilot not rated or not current for it), the instructor is pilot in command and, except in a glider or balloon, needs a medical certificate or BasicMed. An instructor acting as safety pilot in simulated instrument flight is required crew and needs a medical certificate or BasicMed, even when the other pilot is pilot in command. No medical is needed to instruct in a glider or balloon. An instructor with a sport pilot rating may be able to use a U.S. driver's license instead; see 61.23(c). At night, however, an instructor flying with sport pilot privileges needs a medical certificate or BasicMed in any aircraft, including a glider or balloon."
     },
     {
       "node": "D9c",
@@ -768,7 +786,7 @@
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v4: QA re-sign RS-B fix (D8 U.S. driver's license); D11 treatment (RS-B rec 1); v5: QA re-sign 2 fix (D9 State-licensed physician)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v6: D4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
-    "liveCorrections": "v8: corrections to published text: balloon second class, BasicMed conditions, durations by operation, safety pilot; cross-check fixes; not checked yet"
+    "liveCorrections": "v9: corrections to published text: balloon second class, BasicMed conditions, durations by operation, safety pilot; cross-check fixes; not checked yet"
   },
   "check": {
     "by": null,
