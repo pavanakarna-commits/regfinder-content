@@ -160,3 +160,129 @@ Content: `4c954cc` on `wip/zero-to-hero`, pack 22, checked 2026-12-28.
 
 - P07 F6: joined, the simulator sentence doesn't say it is about the flight review, so it can seem to limit simulators for an IPC as well. That is stricter than the rule, and I3 gives the IPC rule.
 - P09 S10: the summary doesn't say the 25 nm are measured from the airport where the student normally trains. The highlight does.
+
+## Reviewer B's and D's texts for P04, P10, P18, P24, P26 and the endorsement list
+
+Content: `4c954cc`, pack 22, checked 2026-12-28. Texts: `qa/z2h-stage2-B.md` (`3c00531`), `qa/z2h-stage2-A.md` (`959ced2`), `qa/stage2-D.md` (`5639db4`). I wrote none of them, and this section adds no wording of my own.
+
+| Text | Ruling |
+|---|---|
+| B E-1, A E-9, D E-9: P04 `O1`, `O2` | **Tags go in.** One final version below (D's) |
+| B E-2: P18 `C2` summary and two highlights | **APPROVE** |
+| B E-4: P24 `R7` summary | **APPROVE** |
+| B E-5: P26 edges `["S24/N6", "A"]`, `["S24/X4", "A"]` | **APPROVE** |
+| B E-6: P10 `N3` `when` | **APPROVE** |
+| D E-1: P10 `FS` summary (settles E-12) | **APPROVE** |
+| D E-1: P10 `R0a` summary, with A's 61.23(c)(3)(i)(B) highlight | **APPROVE** |
+| D E-2: A.7 note | Words **APPROVED**; `requiredByRule: false` **NOT approved** (P2) |
+| D E-3: A.14 note | **APPROVE** |
+
+B's E-3 and E-7 and A's E-10 (A.86) wait for a later version.
+
+### P04 O1 and O2: the endorsement is required
+
+- **61.183** opens with "To be eligible for a flight instructor certificate or rating", and (g) requires the logbook endorsement "appropriate to the flight instructor rating sought".
+- **61.191(a)** makes an applicant for an added rating meet 61.183. **61.191(b)** waives only the fundamentals knowledge test.
+- **61.187(a)** requires the same endorsement, for the areas of operation of the rating sought: (b)(2) for multiengine, (b)(7) for instrument.
+- **61.39(a)(6)** applies to a practical test for a "certificate or rating".
+
+So B is right, and leaving the tags off isn't the better choice. The untagged cards were incomplete (P2), not wrong, because they already send the reader to 61.183.
+
+**Samples:** A.47 has a blank for category and class, so it fits multiengine (`O1`). A.48 is the instrument instructor sample (`O2`). The AC says each is needed in addition to A.1 and A.2, so D's version is complete and B's is not. All four cites are needed: the app shows the card's highlights as the rule behind each sample.
+
+**Final, both cards.** Keep the current cites, label, `when` and `O1` summary. Add these after them:
+
+```json
+[
+ {
+  "key": "14 CFR 61.183",
+  "path": "(g)",
+  "spans": [
+   {
+    "text": "Receive a logbook endorsement from an authorized instructor on the areas of operation"
+   }
+  ]
+ },
+ {
+  "key": "14 CFR 61.39",
+  "path": "(a)(6)(i)",
+  "spans": [
+   {
+    "text": "within 2 calendar months preceding the month of application"
+   }
+  ]
+ },
+ {
+  "key": "14 CFR 61.39",
+  "path": "(a)(6)(ii)",
+  "spans": [
+   {
+    "text": "Is prepared for the required practical test"
+   }
+  ]
+ },
+ {
+  "key": "14 CFR 61.39",
+  "path": "(a)(6)(iii)",
+  "spans": [
+   {
+    "text": "demonstrated satisfactory knowledge of the subject areas in which the applicant was deficient on the airman knowledge test"
+   }
+  ]
+ }
+]
+```
+
+- `O1`: `"endorsements": ["A.47", "A.1", "A.2"]`
+- `O2`: `"endorsements": ["A.48", "A.1", "A.2"]`
+
+**New entry in `endorsements.json`, between A.47 and A.49:**
+
+```json
+{
+ "id": "A.48",
+ "title": "Flight instructor certificate with instrument–(category/class) rating/practical test: 14 CFR §§ 61.183(g) and 61.187(a) and (b)(7)",
+ "note": "The endorsement for a practical test is required in addition to the 14 CFR § 61.39 endorsements provided in endorsements 1 and 2 (see paragraphs A.1 and A.2).",
+ "wording": "I certify that [First name, MI, Last name] has received the required certificated flight instructor - instrument training of 14 CFR § 61.187(b)(7). I have determined they are prepared for the certificated flight instructor - instrument–[airplane, helicopter, or powered-lift] practical test.",
+ "page": "A-16",
+ "requiredByRule": true
+}
+```
+
+The title, note, wording and page were copied by `endorsements.py extract` from the PDF with the SHA-256 in `docs/ZERO-TO-HERO.md` 4.1, and `verify` finds no differences. I also read page A-16 as an image: nothing is cut, and the hyphens and dashes match. `requiredByRule` is `true` because of 61.183(g) and 61.187(a).
+
+### Why the others are right
+
+- **P18 `C2`:** Appendix C 4(b)(2) to (4) limit credit to a share of the "hour requirements of the course or of this section, whichever is less". The new summary says required hours, not hours flown.
+- **P24 `R7`:** the card cites 61.129(a)(3)(v), "within the preceding 2 calendar months from the month of the test". 61.65(d)(2)(i) counts from the date of the test and 61.39(a)(6)(i) from the month of application, but this card cites neither. B says the highlight already shows the starting point. It doesn't: it stops at "2 calendar months". The opened paragraph does show it, and a longer highlight would pass the 60 percent limit.
+- **P26 edges:** 61.49 applies to any failed test, and 61.31(i) to any tailwheel airplane. Only the "Commercial single-engine" start changes, by these two cards in each view.
+- **P10 `N3`:** 61.93(b)(1) is about "another airport". 39 characters, limit 40.
+- **P10 `FS`:** 61.87(a) puts the test, training and proficiency on all solo flight. 61.87(n) requires an endorsement by an instructor "who gave the training within the 90 days preceding the date of the flight", so the dating is exact, and "Every" is more accurate than "First". Lost: the word "specific" before make and model, which changes nothing. The 90-day update in 61.87(p)(4) stays on `L1`, and night solo, 61.87(o), on `N1`.
+- **P10 `R0a`:** "At any point after July 14, 2006, have held a medical certificate" is 61.23(c)(3)(i)(B). "Conditions include" keeps it from reading as the full list, which `R0h` has.
+- **A.14 note:** matches 49 CFR 1552.15(c)(2) and (c)(3), and the rule's printed text does differ from the sample. "Can" doesn't make the record look optional: the card highlights "must maintain records", and the AC's own note says "must keep".
+
+### A.7: keep requiredByRule true
+
+Read alone, D's note is safe: it says the update is required every 90 days and that each solo still needs the 61.87(n) endorsement. But with `requiredByRule: false`, the wording screen (`EndorsementScreen.swift` at `3cdc31b`) prints **"The rule doesn't require this endorsement."** above the sample, before the note. A student on day 91 could stop there. Under 61.87(p)(4) the solo endorsement stays current only if the logbook is updated, and A.7 is the FAA's sample for that update.
+
+- **Now:** leave the A.7 entry as it is: `true`, no note. A calls that stricter than the rule, and it misleads nobody into flying.
+- **Once the compiler and the app accept a note on a required endorsement:** add D's note word for word, still with `true`.
+
+### Checks
+
+All approved texts are on one scratch copy with the final `O1` and `O2` and the A.48 entry. A.7 is unchanged there, and the A.14 note was read but not compiled.
+
+- **Compiler:** 35 pathways, 2,093 highlights, 0 errors. The 429 highlights in P04, P10, P18, P24 and P26 are exact and unique.
+- **Words:** P10 stays at 200 in both full views. P26 goes from 200 to 191. P24 is at 173 in the Part 61 view and P18 at 122 in the Part 141 view.
+- **Gold questions:** 36 rows for P01, P04, P10, P18, P24 and P26, no misses.
+- **PDF, measured:** I built the app's own export code (`wip/stage2-app`, `3cdc31b`) as a command-line tool.
+
+| P26 | Pages before | Pages after |
+|---|---|---|
+| Full route, Part 61 (cap 9) | 9 | 9, quotes at 88 percent size (94 before) |
+| Full route, Part 141 (cap 9) | 9 | 9, quotes at 82 percent size, as before |
+| Every other start | 4 to 7 | the same |
+
+The full Part 141 route is at the smallest quote size, so the next step would drop the AI summary. Before and after these edits, the P26 starts "Student pilot" and "Private" print over their 4-page cap, and "Student pilot", "Private" and "Private + IR" leave out the AI summary and the "Only if" quotes. P04, P10, P18 and P24 keep the same page counts.
+
+**Not run:** the app itself, Swift tests, the simulator. The PDF tool runs on macOS, so page breaks on an iPhone could differ slightly.
