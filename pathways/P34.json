@@ -381,9 +381,9 @@
     "liveCorrections": "v3: corrections to published text: recency, what the part covers; not checked yet"
   },
   "check": {
-    "by": null,
-    "at": null,
-    "packVersion": null,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 21,
     "cfiReviewed": false
   }
 }

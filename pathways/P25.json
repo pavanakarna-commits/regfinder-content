@@ -285,9 +285,9 @@
     "liveCorrections": "v3: corrections to published text: balloon second class, BasicMed note, operator certificate note; not checked yet"
   },
   "check": {
-    "by": null,
-    "at": null,
-    "packVersion": null,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 21,
     "cfiReviewed": false
   }
 }

@@ -1249,9 +1249,9 @@
     "liveCorrections": "v5: corrections to published text: military route conditions, multiengine experience, military credit; cross-check fixes; not checked yet"
   },
   "check": {
-    "by": null,
-    "at": null,
-    "packVersion": null,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 21,
     "cfiReviewed": false
   }
 }

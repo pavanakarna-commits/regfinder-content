@@ -1039,9 +1039,9 @@
     "liveCorrections": "v6: corrections to published text: sport instructor limits, training behind each endorsement, driver's license conditions, TSA note; cross-check fixes; not checked yet"
   },
   "check": {
-    "by": null,
-    "at": null,
-    "packVersion": null,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 21,
     "cfiReviewed": false
   }
 }
