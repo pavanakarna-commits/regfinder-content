@@ -1,6 +1,6 @@
 {
   "id": "P33",
-  "version": 4,
+  "version": 5,
   "kind": "journey",
   "title": "Sport pilot and sport flight instructor, airplane",
   "questions": [
@@ -99,7 +99,7 @@
       "id": "R2",
       "kind": "requirement",
       "label": "Medical: FAA medical or U.S. driver's license",
-      "summary": "Outside gliders and balloons: an FAA medical or U.S. driver's license (conditions: driving restrictions and orders, FAA medical record, no known disqualifying condition).",
+      "summary": "FAA medical, or U.S. driver's license (obey its restrictions) unless your last FAA application was denied, last medical or special issuance suspended, revoked or withdrawn, or you know or should know of a disqualifying condition.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -145,7 +145,7 @@
           "path": "(c)(2)(ii)",
           "spans": [
             {
-              "text": "found eligible for the issuance of at least a third-class airman medical certificate"
+              "text": "Have been found eligible for the issuance of at least a third-class airman medical certificate"
             }
           ]
         },
@@ -154,7 +154,7 @@
           "path": "(c)(2)(iii)",
           "spans": [
             {
-              "text": "suspended or revoked"
+              "text": "suspended or revoked or most recent Authorization for a Special Issuance of a Medical Certificate withdrawn"
             }
           ]
         },
@@ -172,7 +172,7 @@
     {
       "id": "R3",
       "kind": "requirement",
-      "label": "Knowledge test and practical test, with endorsements",
+      "label": "Ground training, knowledge and practical tests, endorsements",
       "cites": [
         {
           "key": "14 CFR 61.307",
@@ -195,6 +195,24 @@
             },
             {
               "text": "receive a logbook endorsement from the authorized instructor who provided you with flight training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.309",
+          "path": "",
+          "spans": [
+            {
+              "text": "receive and log ground training from an authorized instructor or complete a home-study course"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(1)(i)",
+          "spans": [
+            {
+              "text": "Within the 24-calendar-month period"
             }
           ]
         }
@@ -226,7 +244,29 @@
           "path": "(a)",
           "spans": [
             {
+              "text": "2 hours of cross-country flight training",
+              "occurrence": 1
+            },
+            {
+              "text": "10 takeoffs and landings to a full stop",
+              "occurrence": 1
+            },
+            {
+              "text": "at least 25 nautical miles between the takeoff and landing locations",
+              "occurrence": 1
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.313",
+          "path": "(a)",
+          "spans": [
+            {
               "text": "2 hours of flight training with an authorized instructor",
+              "occurrence": 1
+            },
+            {
+              "text": "in preparation for the practical test within the preceding 2 calendar months",
               "occurrence": 1
             }
           ]
@@ -237,7 +277,7 @@
       "id": "M1",
       "kind": "milestone",
       "label": "Sport pilot certificate, airplane endorsement",
-      "summary": "Sport pilot certificate at 17, after 20 hours (15 with an instructor, 5 solo) and both tests; it lists no ratings; your logbook is endorsed.",
+      "summary": "Sport pilot certificate at 17, after 20 hours (15 with an instructor, 5 solo) and both tests.",
       "cites": [
         {
           "key": "14 CFR 61.317",
@@ -257,7 +297,7 @@
       "id": "L1",
       "kind": "limit",
       "label": "Which airplanes: the sport aircraft limits",
-      "summary": "Among other limits, airplanes need a VS1 of at most 59 knots CAS at maximum takeoff weight and at most 4 seats; retractable gear or a manual controllable-pitch propeller needs training and an endorsement.",
+      "summary": "Airplane limits include at most 4 seats and 59 knots CAS VS1 at maximum takeoff weight; retractable gear or a manual controllable-pitch propeller needs training and an endorsement.",
       "cites": [
         {
           "key": "14 CFR 61.316",
@@ -348,7 +388,7 @@
       "id": "L3",
       "kind": "limit",
       "label": "Night only if endorsed; 10,000 MSL/2,000 AGL; 3 miles",
-      "summary": "Limits include no night without the endorsement, no Class A, nothing above 10,000 feet MSL or 2,000 feet AGL (whichever is higher), and 3 statute miles visibility.",
+      "summary": "Limits include no night without the endorsement, no Class A, nothing above 10,000 feet MSL or 2,000 feet AGL (whichever is higher), 3 statute miles visibility.",
       "cites": [
         {
           "key": "14 CFR 61.315",
@@ -391,7 +431,7 @@
     {
       "id": "L4",
       "kind": "limit",
-      "label": "Speed endorsements: VH up to 87 kt, or above",
+      "label": "VH above 87 kt, or 87 and below: training and endorsement",
       "cites": [
         {
           "key": "14 CFR 61.315",
@@ -410,13 +450,61 @@
               "text": "Has a VH less than or equal to 87 knots CAS, unless you have met the requirements of § 61.327(a)"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.327",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "Receive and log ground and flight training from an authorized instructor"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.327",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "Receive a logbook endorsement from the authorized instructor who provided the training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.327",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "Receive and log ground and flight training from an authorized instructor"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.327",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "Receive a logbook endorsement from the authorized instructor who provided the training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.327",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "logged flight time as pilot in command of an airplane"
+            },
+            {
+              "text": "prior to April 2, 2010"
+            }
+          ]
         }
       ]
     },
     {
       "id": "E1",
       "kind": "milestone",
-      "label": "Endorsement: Class B, C, D and towered airports",
+      "label": "Training and endorsement: Class B, C, D, towered airports",
       "optional": true,
       "cites": [
         {
@@ -443,7 +531,7 @@
       "id": "E2",
       "kind": "milestone",
       "label": "Endorsement: night (FAA medical or BasicMed)",
-      "summary": "Three hours of night training from an instructor, including a cross-country and 10 full-stop night landings, an FAA medical or BasicMed (a driver's license alone isn't enough), and an endorsement.",
+      "summary": "Three hours of night training from an instructor, including a cross-country and 10 full-stop landings, an FAA medical or BasicMed (not just a driver's license), and an endorsement.",
       "optional": true,
       "cites": [
         {
@@ -530,8 +618,26 @@
     {
       "id": "C2",
       "kind": "requirement",
-      "label": "Knowledge tests: instructing (unless exempt), sport",
+      "label": "Ground training and tests: sport; instructing unless exempt",
       "cites": [
+        {
+          "key": "14 CFR 61.407",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "must receive and log ground training from an authorized instructor"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.405",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "you must receive a logbook endorsement certifying you are prepared for the test"
+            }
+          ]
+        },
         {
           "key": "14 CFR 61.405",
           "path": "(a)(1)",
@@ -556,6 +662,24 @@
           "spans": [
             {
               "text": "Hold a flight instructor certificate or ground instructor certificate issued under this part;"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.407",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must receive and log ground training from an authorized instructor on the fundamentals of instruction"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(1)(i)",
+          "spans": [
+            {
+              "text": "Within the 24-calendar-month period"
             }
           ]
         }
@@ -589,7 +713,7 @@
     {
       "id": "C4",
       "kind": "requirement",
-      "label": "Airplane: 150 h, 100 PIC, 25 cross-country",
+      "label": "Airplane: 150 h; 100 PIC, 15 in sport airplanes; 25 XC",
       "cites": [
         {
           "key": "14 CFR 61.411",
@@ -620,7 +744,7 @@
               "text": "10 hours of cross-country time in a single-engine airplane"
             },
             {
-              "text": "15 hours of flight time as pilot in command in a single-engine airplane"
+              "text": "15 hours of flight time as pilot in command in a single-engine airplane that is an aircraft meeting the performance limits and design requirements"
             }
           ]
         }
@@ -629,15 +753,18 @@
     {
       "id": "M2",
       "kind": "milestone",
-      "label": "Flight instructor certificate, sport pilot rating",
-      "summary": "Sport flight instructor at 18, after 150 hours (airplane) and the tests; paid flight training is allowed.",
+      "label": "Sport flight instructor: sport training only",
+      "summary": "At 18, after 150 hours (airplane) and tests. In airplanes, teach only for sport pilot and sport instructor certificates and privileges; pay is allowed.",
       "cites": [
         {
           "key": "14 CFR 61.413",
           "path": "(a)",
           "spans": [
             {
-              "text": "conduct ground training, flight training, certain checking events, and to issue endorsements"
+              "text": "within the limits of your certificate and rating"
+            },
+            {
+              "text": "to issue endorsements related to"
             }
           ]
         },
@@ -658,6 +785,33 @@
               "text": "does not list aircraft category and class ratings"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.413",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "A student pilot seeking a sport pilot certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.413",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "A flight instructor certificate with a sport pilot rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.413",
+          "path": "(a)(5)",
+          "spans": [
+            {
+              "text": "Sport pilot privileges;"
+            }
+          ]
         }
       ]
     },
@@ -665,7 +819,7 @@
       "id": "K1",
       "kind": "limit",
       "label": "Sport aircraft only; 8 h a day; one person",
-      "summary": "Teach only in sport aircraft, at most 8 hours of flight training in 24 consecutive hours, carrying at most one person.",
+      "summary": "Teach only in sport aircraft, at most 8 flight-training hours in 24 consecutive hours, carrying one person at most.",
       "cites": [
         {
           "key": "14 CFR 61.415",
@@ -699,7 +853,7 @@
     {
       "id": "K2",
       "kind": "limit",
-      "label": "Teaching in towered airspace or at night: own endorsement",
+      "label": "Own endorsement to teach: towers, night, speed, gear/prop",
       "cites": [
         {
           "key": "14 CFR 61.415",
@@ -716,6 +870,33 @@
           "spans": [
             {
               "text": "unless you have completed the night experience and instructor endorsement requirements"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.415",
+          "path": "(f)",
+          "spans": [
+            {
+              "text": "unless you have the endorsement specified in § 61.327 (a)"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.415",
+          "path": "(g)",
+          "spans": [
+            {
+              "text": "unless you have the endorsement specified in § 61.327 (b)"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.415",
+          "path": "(l)",
+          "spans": [
+            {
+              "text": "unless you have received training and an instructor endorsement validating proficiency"
             }
           ]
         }
@@ -829,20 +1010,26 @@
       "node": "L1",
       "kind": "interpretation",
       "note": "Whether a particular airplane qualifies, for example a certificated four-seater, depends on its certification data (VS1 at maximum takeoff weight and most critical center of gravity, \"since its original certification\"). Check the aircraft's data."
+    },
+    {
+      "node": "M0",
+      "kind": "interpretation",
+      "note": "If you aren't a U.S. citizen, U.S. national or DoD endorsee, TSA rules apply to this training too: a valid TSA Determination of Eligibility, notice to TSA by the training provider, and a waiting period before training starts. You can't train after the eligibility expires (49 CFR 1552.7, 1552.31, 1552.51). TSA decides eligibility, so ask TSA first."
     }
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-26",
-    "packVersion": 18,
+    "at": "2026-12-28",
+    "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude, qa-engineer agent), M2c batch C, 2026-12-26; v2 applies the review fixes: L3 label no longer says day-only (night with the 61.329 endorsement); L2 adds 'in furtherance of a business'; L1 highlights 'since its original certification'",
-    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v3: L1 flag: removed the 'ask an examiner or FSDO' line (the app appends it); 'Sport pilot' chip holds sport (start rule); R2 summary names the driver's-license conditions (license restrictions, FAA medical record, no known disqualifying condition) and cites 61.23(c)(2)(i) (Lead J33-2); words trimmed in M1, L2, L3, E2, K1 to stay at 200 without dropping a qualifier"
+    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v3: L1 flag: removed the 'ask an examiner or FSDO' line (the app appends it); 'Sport pilot' chip holds sport (start rule); R2 summary names the driver's-license conditions (license restrictions, FAA medical record, no known disqualifying condition) and cites 61.23(c)(2)(i) (Lead J33-2); words trimmed in M1, L2, L3, E2, K1 to stay at 200 without dropping a qualifier",
+    "liveCorrections": "v5: corrections to published text: sport instructor limits, training behind each endorsement, driver's license conditions, TSA note; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review qa/M2c-review-batchC + app QA QA-M2c)",
-    "at": "2026-12-26",
-    "packVersion": 18,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }
