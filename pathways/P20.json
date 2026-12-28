@@ -1,6 +1,6 @@
 {
   "id": "P20",
-  "version": 3,
+  "version": 4,
   "kind": "topic",
   "title": "IFR fuel, alternate and flight plan rules",
   "questions": [
@@ -178,7 +178,7 @@
           "path": "(c)(1)(i)(A)",
           "spans": [
             {
-              "text": "Ceiling 600 feet and visibility 2 statute miles."
+              "text": "For a precision approach procedure. Ceiling 600 feet and visibility 2 statute miles."
             }
           ]
         },
@@ -187,7 +187,7 @@
           "path": "(c)(1)(i)(B)",
           "spans": [
             {
-              "text": "Ceiling 800 feet and visibility 2 statute miles."
+              "text": "For a nonprecision approach procedure. Ceiling 800 feet and visibility 2 statute miles."
             }
           ]
         },
@@ -205,7 +205,7 @@
     {
       "id": "R4",
       "kind": "requirement",
-      "label": "IFR flight plan: the VFR plan items, plus the alternate",
+      "label": "IFR flight plan: VFR plan items, plus any required alternate",
       "cites": [
         {
           "key": "14 CFR 91.169",
@@ -279,15 +279,16 @@
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-26",
-    "packVersion": 18,
+    "at": "2026-12-28",
+    "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
-    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v2: R2a flag: removed the 'ask an examiner or FSDO' line (the app appends it); R3 flag: removed the 'ask an examiner or FSDO' line (the app appends it)"
+    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v2: R2a flag: removed the 'ask an examiner or FSDO' line (the app appends it); R3 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
+    "liveCorrections": "v4: corrections to published text: precision and nonprecision, required alternate; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review qa/M2c-review-batchB + app QA QA-M2c)",
-    "at": "2026-12-26",
-    "packVersion": 18,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }
