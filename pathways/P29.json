@@ -1,6 +1,6 @@
 {
   "id": "P29",
-  "version": 4,
+  "version": 5,
   "kind": "topic",
   "title": "Airline pilot qualification: first officer, captain, age, medical",
   "questions": [
@@ -333,6 +333,9 @@
             },
             {
               "text": "within 120 days"
+            },
+            {
+              "text": "including operating experience required under paragraph (c) of this section"
             }
           ]
         },
@@ -369,6 +372,15 @@
           "spans": [
             {
               "text": "Perform the duties of a pilot in command under the supervision of a check pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 121.434",
+          "path": "(h)",
+          "spans": [
+            {
+              "text": "The following exceptions apply to the consolidation requirement"
             }
           ]
         }
@@ -413,7 +425,7 @@
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
-    "liveCorrections": "v4: corrections to published text: first-class duration, operating experience, crews of three or more; not checked yet"
+    "liveCorrections": "v5: corrections to published text: first-class duration, operating experience, crews of three or more; cross-check fixes; not checked yet"
   },
   "check": {
     "by": null,
