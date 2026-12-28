@@ -136,3 +136,27 @@ E noted that P12 has no driver's license medical restrictions (61.23(c)(3)(i)(A)
 - All of Y-1 to Y-8 with my corrections, plus S-0 to S-5, on one scratch copy of `ed6b8ac` against pack 22: 35 pathways, 0 errors. P07, P09, P11 and P12 are each at 200 words, the limit.
 - Gold rows for P07, P09, P11, P12, P14 and P33: 36, no misses.
 - P14 and P33 stay **PASS**.
+
+## Final: P07, P09 and P11 at 4c954cc
+
+Content: `4c954cc` on `wip/zero-to-hero`, pack 22, checked 2026-12-28.
+
+| Chart | Decision at 4c954cc | P0 | P1 |
+|---|---|---|---|
+| P07 v7 Flight review and IPC | **PASS** | 0 | 0 |
+| P09 v7 Student limits and solo | **PASS** | 0 | 0 |
+| P11 v8 Private pilot privileges | **PASS** | 0 | 0 |
+
+- **Changes since `ed6b8ac`:** only the cards listed for this check: P07 LP, F0, F2, F3, F5, F6, I1, I2, I3; P09 S0, S1, S10; P11 P1, P4, P8. The rest is version numbers, authoring lines and the notes files. Order and edges are the same.
+- **Source of each text:** P07 F3 and P11 P1 and P4 are reviewer D's versions in `qa/stage2-D.md` (`e35562b`), not mine. Reviewer E approved them, and I agree. The other summaries match `qa/stage2-E.md` word for word. The LP and S0 notes and the S1 highlight match the copy I tested. The P8 note is E's text with "rotorcraft".
+- **P07 F5 and I2 without summaries:** nothing becomes misleading. The joined paragraph no longer says that a review can be combined with other recency training, or that the IPC covers the ACS areas. Neither gap allows anything the rules forbid, and both labels and highlights still say it.
+- **Read as compiled:** each full chart once, with its joined summary as one paragraph. No sentence allows something its section forbids.
+- **Highlights:** 135 in these charts, all exact in pack 22, in active sections, and each found once in its paragraph.
+- **Compiler:** 35 pathways, 2,075 highlights, 0 errors. Each of the three summaries is at the 200-word limit. The 36 gold rows for P07, P09, P11, P12, P14 and P33 have no misses.
+- **Independence:** the only words of mine in these charts are "rotorcraft" in P11 P8, and "being reviewed" and "by refresher course" in P07 F3.
+- **Not run:** app build, Swift tests, simulator. P12, P14 and P33 also changed in this commit and are not part of this check.
+
+**For a later version (P3, not blocking):**
+
+- P07 F6: joined, the simulator sentence doesn't say it is about the flight review, so it can seem to limit simulators for an IPC as well. That is stricter than the rule, and I3 gives the IPC rule.
+- P09 S10: the summary doesn't say the 25 nm are measured from the airport where the student normally trains. The highlight does.
