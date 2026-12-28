@@ -135,3 +135,84 @@ On a copy of `ed6b8ac` with pack 22, the chart text in E-1, the notes in E-4, E-
 - **The PDF pages as images.** The tool to render them isn't installed, so symbols were checked in extracted text only.
 - **Tag placement on P18, P24 and P26.** That is reviewer B's.
 - **A flight instructor's review.** This compares text with the rules and the AC only.
+
+---
+
+# Sign-off read: P18 v11, P24 v11 and P26 v12 at `edfcafe`
+
+- **Content:** `edfcafe` on `wip/zero-to-hero` (its head), against `ed6b8ac`. **Pack:** live pack 22, read-only. **Date:** 2026-12-28.
+- No pathway, list or `check` block was edited. No build or simulator was run.
+
+| Chart | Result | P0 | P1 |
+|---|---|---|---|
+| **P18 v11**, Part 61 and Part 141 | **PASS** | 0 | 0 |
+| **P24 v11**, Part 61 and Part 141 | **PASS** | 0 | 0 |
+| **P26 v12**, as compiled, Part 61 and Part 141, all six starts | **PASS** | 0 | 0 |
+
+## Only the approved texts changed
+
+Each changed text matches a review report word for word. No card was added, removed or moved. Labels and notes are the same.
+
+| Changed | Text from | Approved by |
+|---|---|---|
+| P18 `C2` summary and two highlights | B, E-2 | C |
+| P24 `R7` summary | B, E-4 | C |
+| P26 edges `S24/N6` and `S24/X4` to `A` | B, E-5 | C |
+| Borrowed from P10: `T0`, `M0`, `XC`, `R1b` summaries | **A (mine), E-1** | D |
+| Borrowed from P10: `FS`, `R0a` summaries | D's corrections of my E-1 | C |
+| Borrowed from P10: `R0a` highlight | **A (mine), E-1** | D, C |
+| Borrowed from P10: `N3` `when` | B, E-6 | C |
+| Borrowed from P04: `M0` highlight | **A (mine), E-11** | D |
+| Borrowed from P04: `O1`, `O2` cites and tags | C's final version, from **mine (E-9)**, B's and D's | C |
+
+The approvals are in `qa/stage2-C.md` (`a6d320f`) and `qa/stage2-D.md` (`5639db4`). I don't sign my own wording here; I only confirm that it reads correctly in P26. B signs P10, P04 and the endorsement list.
+
+## The two new cards for "Commercial single-engine"
+
+Both are right.
+
+- **`N6`, "Failed a test"**, A.77: the step has a practical test, and 61.49 applies to any failed knowledge or practical test.
+- **`X4`, "PIC of a tailwheel airplane"**, A.75: 61.31(i) covers any tailwheel airplane, single-engine or multiengine.
+- Both show as "only if" cards, so neither looks compulsory.
+- This start goes from 36 to 38 cards in the Part 61 view and from 40 to 42 in the Part 141 view. The other five starts and the full route have the same cards in the same steps. There, both cards stay in the commercial step, and neither is repeated in the multiengine step.
+
+| Start | Part 61 cards | Part 141 cards |
+|---|---|---|
+| Nothing | 104 | 106 |
+| Student pilot | 95 | 97 |
+| Private | 66 | 67 |
+| Private + IR | 55 | 57 |
+| Commercial single-engine | **38** | **42** |
+| Commercial SEL + MEL | 30 | 32 |
+
+## The full read
+
+- **P18 `C2`:** right. Appendix C 4(b)(2), (3) and (4) each take a share of the required hours "of the course or of this section, whichever is less".
+- **P24 `R7`:** right. 61.129(a)(3)(v) counts "from the month of the test".
+- **P26 joined summary:** 191 words in both views. Read as one paragraph, it states no rule wrongly and drops no condition that would make something look allowed.
+- **"Every solo: only after ..."** under the "First solo" step reads correctly: 61.87(a) and (n) apply to every solo flight.
+- **`R0a`** shows on its card in P26, not in the joined summary. "Conditions include" doesn't read as a full list, and `R0h` follows it.
+- **`O1` and `O2`** now show the endorsements an added instructor rating needs: 61.191(a), 61.183(g), 61.39(a)(6).
+- P18's summary is 108 words (Part 61) and 122 (Part 141). P24's is 173 and 157.
+
+## Checks
+
+- **Compiler:** 35 pathways, 2,095 highlights, 0 errors.
+- **Highlights:** 42 in P18, 87 in P24, 46 in P26, and 255 in the P10 and P04 cards it borrows. Each is exact and found once in its paragraph.
+- **eCFR of 2026-12-22:** the text of every section cited in P18, P24 and P26 matches, tables excluded.
+- **Tags and `when` in compiled P26:** the same as in the source charts on all 129 cards. Each tag's card cites the rule behind it, and every optional card has a `when` that states the real condition.
+- "Flight or surface visibility" appears in none of the five charts.
+
+## For a later version (not blocking, no wording proposed)
+
+- **P2, P26 `S10/R0h`:** the driver's license medical restrictions, 61.23(c)(3)(i)(A), aren't on the BasicMed card. B found this on P10, and P26 borrows the card.
+- **P3, P26 `A3` and `S04/O1`:** A.2 is about subjects missed on a knowledge test. The multiengine add-on often has no knowledge test (61.63(c)(4)), and then there is nothing for A.2 to cover. The cards don't say so. This is stricter than the rule, not looser.
+- **P3, P18 `R5`:** the summary says "within 2 calendar months of the test". The rule says before the date of the test.
+- **P3, P26 `S10/R1f` and `S10/B3`:** they don't say what the 2 calendar months and the 60 days are counted from. B found this on P10.
+- **Still open from B's report:** E-3 (P18 `R6`, 61.65(a)(5)) and E-7 (A.86 for home study).
+
+## Not verified
+
+- **The app.** The steps and card counts come from my copy of its layout logic. The rule notes on required endorsements (A.5, A.10, A.44 and A.78 in P26) need the app version that shows them.
+- **PDF length.** I didn't measure it. C measured the approved texts on a scratch copy, not `edfcafe` itself: the full route stays at 9 pages, its cap, in both views. C also found that the "Student pilot" and "Private" starts print over their 4-page cap, both before and after these edits.
+- **A flight instructor's review.** This compares text with the rules only.
