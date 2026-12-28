@@ -1,6 +1,6 @@
 {
   "id": "P04",
-  "version": 7,
+  "version": 8,
   "kind": "journey",
   "title": "Commercial to flight instructor, airplane single-engine",
   "questions": [
@@ -138,8 +138,8 @@
     {
       "id": "R2",
       "kind": "limit",
-      "label": "Medical when instructing: only as PIC or crew",
-      "summary": "Later, a medical is needed only when acting as PIC or required crew.",
+      "label": "Instructor as PIC or required crew: medical or BasicMed",
+      "summary": "Later, a medical or BasicMed is needed only when acting as PIC or required crew, including safety pilot in simulated instrument flight.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -156,6 +156,24 @@
           "spans": [
             {
               "text": "not acting as pilot in command or serving as a required pilot flight crewmember"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.109",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "No person may operate a civil aircraft in simulated instrument flight unless"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.109",
+          "path": "(c)(1)",
+          "spans": [
+            {
+              "text": "The other control seat is occupied by a safety pilot"
             }
           ]
         }
@@ -999,7 +1017,7 @@
     {
       "node": "R2",
       "kind": "interpretation",
-      "note": "BasicMed holders may use the BasicMed exception when acting as pilot in command."
+      "note": "An instructor acting as safety pilot in simulated instrument flight is required crew and needs a medical certificate or BasicMed, even when the other pilot is pilot in command. BasicMed holders may use the BasicMed exception when acting as pilot in command or required crew."
     },
     {
       "node": "M0",
@@ -1014,7 +1032,7 @@
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
-    "zeroToHero": "v5: practical test endorsement cites; spin retest; multiengine and instrument instructor ratings are optional items of the one step; v6: legal QA fixes (instrument instructor scope, ground training and test window, retest, first-attempt and 24-month conditions, 61.193 privileges); v7: QA re-check fixes (ground training limit for initial instructor applicants, order of the Part 141 course card); not checked yet"
+    "zeroToHero": "v5: practical test endorsement cites; spin retest; multiengine and instrument instructor ratings are optional items of the one step; v6: legal QA fixes (instrument instructor scope, ground training and test window, retest, first-attempt and 24-month conditions, 61.193 privileges); v7: QA re-check fixes (ground training limit for initial instructor applicants, order of the Part 141 course card); v8: R2: an instructor acting as safety pilot is required crew; not checked yet"
   },
   "check": {
     "by": null,

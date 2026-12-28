@@ -1,6 +1,6 @@
 {
   "id": "P10",
-  "version": 8,
+  "version": 9,
   "kind": "journey",
   "title": "Zero to private pilot, airplane single-engine",
   "questions": [
@@ -1057,6 +1057,9 @@
           "spans": [
             {
               "text": "flight training in both directions over the route"
+            },
+            {
+              "text": "takeoffs, and landings at the airports to be used"
             }
           ]
         },
@@ -2004,7 +2007,7 @@
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v5: B4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
-    "zeroToHero": "v6: citizenship and TSA, application, first solo and solo cross-country stages; optional cards; practical test endorsement; retest; neutral wording for the solo endorsement and its 90 days; AC 61-65K; v7: legal QA fixes (TSA waiting period and expiry, medical moved to first solo, BasicMed exclusions, 90 days in the first solo summary, traffic pattern); v8: QA re-check fixes (waiting period on the TSA validity card, Class B airports in the first solo step); not checked yet"
+    "zeroToHero": "v6: citizenship and TSA, application, first solo and solo cross-country stages; optional cards; practical test endorsement; retest; neutral wording for the solo endorsement and its 90 days; AC 61-65K; v7: legal QA fixes (TSA waiting period and expiry, medical moved to first solo, BasicMed exclusions, 90 days in the first solo summary, traffic pattern); v8: QA re-check fixes (waiting period on the TSA validity card, Class B airports in the first solo step); v9: final QA fix D-2; not checked yet"
   },
   "check": {
     "by": null,
