@@ -1,6 +1,6 @@
 {
   "id": "P29",
-  "version": 3,
+  "version": 4,
   "kind": "topic",
   "title": "Airline pilot qualification: first officer, captain, age, medical",
   "questions": [
@@ -67,7 +67,7 @@
       "id": "Q2",
       "kind": "limit",
       "label": "First officer: a restricted ATP is limited",
-      "summary": "A restricted ATP can't be PIC in these operations or SIC on three-pilot crews.",
+      "summary": "A restricted ATP can't be PIC in these operations or SIC on flag or supplemental crews of three or more pilots.",
       "cites": [
         {
           "key": "14 CFR 61.167",
@@ -83,7 +83,7 @@
           "path": "(b)(2)",
           "spans": [
             {
-              "text": "requiring three or more pilots"
+              "text": "Serve as second in command in flag or supplemental operations in part 121 of this chapter requiring three or more pilots"
             }
           ]
         }
@@ -93,7 +93,7 @@
       "id": "Q3",
       "kind": "requirement",
       "label": "Captain: unrestricted ATP, type, 1,000 h",
-      "summary": "A captain needs an unrestricted ATP, a type rating and 1,000 hours, such as Part 121 SIC time.",
+      "summary": "A captain needs an unrestricted ATP, a type rating and 1,000 hours in the listed airline, fractional or charter roles, such as Part 121 SIC time.",
       "cites": [
         {
           "key": "14 CFR 121.436",
@@ -137,7 +137,7 @@
       "id": "Q4",
       "kind": "limit",
       "label": "Captain: military credit toward the 1,000 h",
-      "summary": "Up to 500 military PIC hours may count, in multiengine turbine fixed-wing or powered-lift aircraft needing more than one pilot.",
+      "summary": "Up to 500 military PIC hours may count, in multiengine turbine fixed-wing airplanes or powered-lift aircraft, in operations requiring more than one pilot.",
       "cites": [
         {
           "key": "14 CFR 121.436",
@@ -153,7 +153,7 @@
           "path": "(c)(1)",
           "spans": [
             {
-              "text": "multiengine, turbine-powered, fixed-wing airplane or powered-lift aircraft"
+              "text": "As pilot in command in a multiengine, turbine-powered, fixed-wing airplane or powered-lift aircraft"
             }
           ]
         },
@@ -179,7 +179,7 @@
           "path": "(e)",
           "spans": [
             {
-              "text": "has reached his or her 65th birthday"
+              "text": "No pilot may serve as a pilot in operations under this part if that person has reached his or her 65th birthday"
             }
           ]
         }
@@ -189,7 +189,7 @@
       "id": "Q6",
       "kind": "requirement",
       "label": "First officer medical: at least second class",
-      "summary": "First officers need at least second class; first class on three-pilot flag or supplemental crews and from the 60th birthday.",
+      "summary": "First officers need at least second class; first class on flag or supplemental crews of three or more pilots and from the 60th birthday.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -267,8 +267,8 @@
     {
       "id": "Q8",
       "kind": "requirement",
-      "label": "First class for PIC: 12 months, or 6 at 40+",
-      "summary": "For PIC, first class lasts 12 calendar months if under 40 at the exam, else 6.",
+      "label": "First class lasts 12 months, or 6 if 40+ at the exam",
+      "summary": "Where first class is required, it lasts 12 calendar months if you were under 40 at the exam, otherwise 6.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -297,6 +297,15 @@
               "occurrence": 1
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(d)",
+          "spans": [
+            {
+              "text": "for second-in-command privileges in a flag or supplemental operation in part 121 requiring three or more pilots, or for a pilot flightcrew member in part 121 operations who has reached his or her 60th birthday"
+            }
+          ]
         }
       ]
     },
@@ -304,14 +313,14 @@
       "id": "Q9",
       "kind": "requirement",
       "label": "Operating experience and 100 h consolidation",
-      "summary": "New pilots complete operating experience and 100 hours of line flying within 120 days of the type rating test or check.",
+      "summary": "On each new airplane type or crew position, pilots complete operating experience under a check pilot and, with listed exceptions, 100 hours of line flying within 120 days of the type rating test or proficiency check.",
       "cites": [
         {
           "key": "14 CFR 121.434",
           "path": "(a)",
           "spans": [
             {
-              "text": "the operating experience, operating cycles, and the line operating flight time for consolidation of knowledge and skills"
+              "text": "on that type airplane and in that crewmember position, the operating experience, operating cycles, and the line operating flight time for consolidation of knowledge and skills"
             }
           ]
         },
@@ -333,6 +342,33 @@
           "spans": [
             {
               "text": "an airline transport pilot certificate with type rating practical test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 121.434",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "under the supervision of an appropriately qualified check pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 121.434",
+          "path": "(g)(2)",
+          "spans": [
+            {
+              "text": "A § 121.441 proficiency check."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 121.434",
+          "path": "(c)(1)(i)",
+          "spans": [
+            {
+              "text": "Perform the duties of a pilot in command under the supervision of a check pilot"
             }
           ]
         }
@@ -372,16 +408,17 @@
   "flags": [],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "at": "2026-12-28",
+    "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
-    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
+    "liveCorrections": "v4: corrections to published text: first-class duration, operating experience, crews of three or more; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review + app QA QA-M2a)",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }
