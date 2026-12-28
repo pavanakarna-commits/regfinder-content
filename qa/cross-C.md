@@ -5,7 +5,7 @@
 - **Method:** I read the regulation behind every changed card in full, with sibling paragraphs. I judged each card against the rule, not against audit C's proposal. I also read each summary as the app shows it: one paragraph without the card labels.
 - No pathway or `check` block was edited. No build or simulator was run.
 
-## Sign-off
+## First-round decisions (replaced by "Final" at the end)
 
 | Pathway at `a1619af` | Decision | P1 | P2 | P3 |
 |---|---|---|---|---|
@@ -160,9 +160,9 @@ No P0 or P1. Two P2, six P3. All eight P1s and nine P2s from audit C are fixed. 
 - How the cards look in the app.
 - **Due 2027-03-01:** an amendment to 61.51 (89 FR 80050) changes the certificate-date item in a training entry. Read P03 `R4b` and P35 `G12` again then.
 
-## Final
+## Second round: `50fa317` (replaced by "Final" below)
 
-- **Content:** `wip/live-corrections-audit` @ `50fa317`, compared line by line with `a1619af` and with the replacements above. This section replaces the sign-off table at the top.
+- **Content:** `wip/live-corrections-audit` @ `50fa317`, compared line by line with `a1619af` and with the replacements above. This round replaced the first-round decisions.
 - **Standard:** PASS means I would publish the chart as it stands. That is stricter than the "P0 or P1 only" rule used above.
 
 | Pathway at `50fa317` | Decision | Open |
@@ -205,3 +205,43 @@ No P0 or P1. Two P2, six P3. All eight P1s and nine P2s from audit C are fixed. 
 All three together compile with 0 errors on a scratch copy (P07 199 words, P08 200, P11 200). Y-2 and Y-3 are optional. If they are applied, P08 and P11 need a diff check at the new commit.
 
 Several joined sentences in P07, P08 and P35 still depend on their card labels for the subject, such as P35 `G5` and `G7`. They are unclear alone but not wrong, and most were already published that way.
+
+## Final
+
+- **Content:** `wip/live-corrections-audit` @ `3d1888a`, compared line by line with `50fa317`.
+- **Standard:** PASS means I would publish the chart as it stands.
+
+| Pathway at `3d1888a` | Decision | Open |
+|---|---|---|
+| P02 v6 CFI limitations | **PASS** | none |
+| P03 v3 CFI records | **PASS** | none |
+| P05 v3 CFII and MEI | **PASS** | none |
+| P06 v4 Instructor recent experience | **PASS** | none |
+| P07 v5 Giving a flight review or IPC | **PASS** | Z-1 (P3, optional) |
+| P08 v6 Additional endorsements | **PASS** | none |
+| P11 v6 Private pilot privileges | **PASS** | none |
+| P13 v6 PIC currency | **PASS** | none |
+| P35 v4 Logging time | **PASS** | none |
+
+### Changes checked
+
+- P02, P03, P05, P06, P13 and P35 are identical to `50fa317`, authoring notes included.
+- Y-1, Y-2 and Y-3 are applied word for word, including `LP`'s highlights and first two added sentences. The only text I hadn't written is the night sentence below. The other edits are version numbers, the `liveCorrections` line and the authoring notes.
+- I read the joined summaries of P07, P08 and P11 again in the app's sentence order. No new problem.
+- Compiler, 35 pathways: 0 errors. All 327 highlights in the nine are exact. 61.3, 61.23, 61.315, 61.329 and 61.415 match the live eCFR of 12/22/2026.
+
+### The night sentence in P07 `LP`
+
+"At night, however, an instructor flying with sport pilot privileges needs a medical certificate or BasicMed in any aircraft, including a glider or balloon." **Correct.**
+
+- **61.329(b)** is the direct source. To act as PIC at night with a sport pilot certificate, a pilot must hold a medical or meet 61.113(i), which is BasicMed. It has no glider or balloon exception.
+- **61.23(c)(1)(vi)** says the same "notwithstanding" (b)(1), (b)(2) and (b)(6). So neither (b)(2) nor (b)(6)(i) exempts anyone who is using sport pilot privileges at night. A driver's license alone isn't enough either, because the flight must meet 61.113(i).
+- **61.415(n)** doesn't itself require a medical. It requires a sport-rated instructor to have the night experience and endorsement in 61.329 before teaching at night. It supports the topic, not the medical point.
+- **Who is still exempt at night:** (c)(1)(vi) doesn't override (b)(3), (b)(4), (b)(5) or (b)(7). A pilot using a glider rating in a glider, a private pilot with a balloon rating, a commercial balloon pilot giving training, and an instructor who is neither PIC nor required crew still need no medical.
+- **"Flying with sport pilot privileges" catches the right group.** It turns on the privileges used, not on the instructor's rating. It includes a private pilot flying on sport privileges, and leaves out a sport-rated instructor who flies a glider on a glider rating.
+
+**Z-1 (P3, optional).** "Flying with" could be read to include an instructor who is aboard but isn't PIC or required crew, whom 61.23(b)(7) still exempts. That reading is on the strict side, and the card highlights (b)(7). A closer match to 61.329:
+
+- **P07 `LP`** note, last sentence: At night, however, an instructor acting as pilot in command with sport pilot privileges needs a medical certificate or BasicMed in any aircraft, including a glider or balloon.
+
+This compiles with 0 errors. P12 `D4` has the same sentence, so change both or neither. P12 is not part of this sign-off. If Z-1 is applied, P07 needs a diff check at the new commit.
