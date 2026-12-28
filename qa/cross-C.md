@@ -1,0 +1,161 @@
+# Cross-check C: corrected P02, P03, P05, P06, P07, P08, P11, P13, P35
+
+- **QA:** studio QA (qa-engineer agent). I wrote none of this content and did not do audit C.
+- **Date:** 2026-12-28. **Content:** `wip/live-corrections-audit` @ `a1619af`, compared with `8136c4e`. **Pack:** 21, opened read-only.
+- **Method:** I read the regulation behind every changed card in full, with sibling paragraphs. I judged each card against the rule, not against audit C's proposal. I also read each summary as the app shows it: one paragraph without the card labels.
+- No pathway or `check` block was edited. No build or simulator was run.
+
+## Sign-off
+
+| Pathway at `a1619af` | Decision | P1 | P2 | P3 |
+|---|---|---|---|---|
+| P02 v5 CFI limitations | **PASS** | 0 | 0 | X-4 |
+| P03 v3 CFI records | **PASS** | 0 | 0 | 0 |
+| P05 v3 CFII and MEI | **PASS** | 0 | 0 | 0 |
+| P06 v3 Instructor recent experience | **PASS** | 0 | 0 | X-5 |
+| P07 v3 Giving a flight review or IPC | **PASS** | 0 | X-2 | X-1 |
+| P08 v4 Additional endorsements | **PASS** | 0 | X-3 | 0 |
+| P11 v4 Private pilot privileges | **PASS** | 0 | 0 | X-6 |
+| P13 v6 PIC currency | **PASS** | 0 | 0 | 0 |
+| P35 v3 Logging time | **PASS** | 0 | 0 | X-7, X-8 |
+
+No P0 or P1. Two P2, six P3. All eight P1s and nine P2s from audit C are fixed. A PASS covers this commit only; any edit, including the ones below, needs its changed cards read again.
+
+## Findings
+
+### P2
+
+**X-2. P07 `LP`: the joined summary doesn't say what is needed.** It reads "Needed when acting as PIC or required crew, ...", straight after the simulator sentence. The old text began "A medical certificate is needed". The label, highlights and note are right.
+
+**X-3. P08 `X1`: the joined summary reads as a requirement, not an exemption.** "Not needed with" was removed, leaving "Logged PIC time in that kind of airplane before August 4, 1997, or approved training plus ...". The rule content is right.
+
+### P3
+
+- **X-1, P07 `LD`:** the main 91.109(b) limits are highlighted, including that the pilot flying must serve as PIC and the instructor's 25 hours. Two things are unclear. The 91.109(c)(3) highlight stops at "in a single-engine airplane", so it doesn't read as a limit on throwover wheels. And no note says what the PIC condition means for a lapsed pilot: the `LP` note says the instructor normally acts as PIC on that review, which isn't allowed with a throwover wheel.
+- **X-4, P02:** `L4s` and `L7d` give their main condition only in the label, so the joined summary leaves it out. `L2` refers to "the instrument card", which means nothing in a paragraph. `L8g` is shortened to make room.
+- **X-5, P06 `X3`:** the highlight stops before "appropriate to the flight instructor rating sought".
+- **X-6, P11:** in the joined summary, `P6` and `P7` don't say they are about towing and production tests. The `P6` highlight "Within 24 calendar months before the flight has" stops before what is required. `P2` is shortened to make room.
+- **X-7, P35 `G15`:** "Carry it" has nothing to refer to in the joined summary, and "sport instructors when training" could mean receiving training. `G4` is shortened to make room.
+- **X-8, P35 `G13`:** the new highlight dropped "straight-line". The summary still has it.
+
+## Exact replacements
+
+"..." separates highlights in the same paragraph. Each highlight line replaces that paragraph's highlights, or adds the paragraph if the card doesn't cite it. Everything not listed stays. X-2, X-4, X-6 and X-7 must each go in whole, because the shorter cards make room for the longer ones.
+
+- **X-1, P07 `LD`**
+  - highlight, 91.109 (c)(3): "equipped with fully functioning dual controls" ... "in a single-engine airplane, equipped with a single, functioning, throwover control wheel"
+  - note: In an airplane with only a throwover wheel, the pilot being reviewed must be able to act as pilot in command and do so for the whole flight. A pilot whose flight review has lapsed can't, so that review needs an aircraft with fully functioning dual controls.
+- **X-2, P07 `LP`**
+  - summary: The instructor needs a medical or BasicMed as PIC or required crew, including safety pilot in simulated instrument flight.
+- **X-2, P07 `I2`**
+  - summary: The applicable ACS areas for the rating held.
+- **X-3, P08 `X1`**
+  - summary: Exempt: logged PIC time in that kind of airplane before August 4, 1997, or approved training plus a documented operator competency check in that kind.
+- **X-4, P02 `L2`**
+  - summary: Teach only in a category and class on both certificates, except some instrument training.
+- **X-4, P02 `L4s`**
+  - summary: Endorse solo only for prepared students you trained; cross-country and Class B add checks.
+- **X-4, P02 `L7d`**
+  - summary: Flight instruction needs dual controls, with limited throwover-wheel exceptions.
+- **X-4, P02 `L8g`**
+  - summary: Ground training an initial instructor applicant needs 24 calendar months and 40 hours given, or 100 hours in an approved course.
+- **X-5, P06 `X3`**
+  - highlight, 61.199 (a)(3)(ii): "U.S. Armed Forces instructor pilot or pilot examiner training course" ... "additional aircraft qualification" ... "flight instructor rating sought"
+- **X-6, P11 `P2`**
+  - summary: With passengers, pay at least a pro rata share; share only fuel, oil, airport expenditures or rental fees.
+- **X-6, P11 `P6`**
+  - summary: Tow only with 100 hours PIC in the tow aircraft's category, class and type, tow endorsements and recent towing experience.
+  - highlight, 61.69 (a)(6)(i): "Made at least three actual or simulated tows" ... "while accompanied by a qualified pilot"
+  - highlight, 61.69 (a)(6)(ii): "Made at least three flights as pilot in command of a glider or unpowered ultralight vehicle towed by an aircraft."
+- **X-6, P11 `P7`**
+  - summary: Production tests: powered parachute or weight-shift only, 100 hours PIC in that category and class, test familiarity.
+- **X-7, P35 `G15`**
+  - summary: Carry logbook or endorsement evidence: sport pilots always, sport instructors when teaching. Carry logbook: recreational pilots on certain solo flights, students on solo cross-countries.
+- **X-7, P35 `G4`**
+  - summary: Commercial or ATP holders rated in the aircraft, performing supervised PIC duties in an approved PIC training program; the supervising PIC certifies it.
+- **X-8, P35 `G13`**
+  - highlight, 61.1 (b)[Cross-country time](ii)(B): "straight-line distance of more than 50 nautical miles from the original point"
+
+## Audit C findings
+
+| Finding | Status at `a1619af` |
+|---|---|
+| C-1 P02 dual controls | Fixed by `L7d` |
+| C-2 P02 category and class | Fixed: `L2`, `L3` match 61.195(b), (c)(1), (c)(2) |
+| C-3 P03 training entry | Fixed by `R4b` |
+| C-4 P08 pressurized | Fixed in `C3` |
+| C-5 P08 kind of airplane | Fixed in `X1`; wording, X-3 |
+| C-6 P11 BasicMed exclusions | Fixed in `P8` and its note |
+| C-7 P13 passed | Fixed in `N3` |
+| C-8 P35 who carries a logbook | Fixed in `G15`; wording, X-7 |
+| C-9 P02 solo endorsements | Fixed by `L4s`; wording, X-4 |
+| C-10 P05 `A3` | Fixed |
+| C-11 P07 type rating | Fixed in `LB` |
+| C-12 P07 safety pilot | Fixed in `LP`; wording, X-2 |
+| C-13 P07 dual controls | Fixed by `LD`; highlight and note, X-1 |
+| C-14 P11 event flights | Fixed in `P3` |
+| C-15 P11 towing | Fixed in `P6`; highlight, X-6 |
+| C-16 P35 `G4` | Fixed |
+| C-17 P35 `G8` | Fixed |
+| C-18 to C-21, C-23 to C-25 | Fixed |
+| C-22 P06 `X3` | Fixed; highlight, X-5 |
+| C-26 P13 `N4`, `N5`; P35 `G13` | Fixed; `G13` highlight, X-8 |
+
+## Changed cards
+
+| Card | Rule read | Result |
+|---|---|---|
+| P02 `L2` | 61.195(b) | Correct. X-4 |
+| P02 `L3` | 61.195(b), (c) | Correct, including no waiver in multiengine airplanes |
+| P02 `L4s` (new) | 61.195(d)(1)-(3) | Correct. X-4 |
+| P02 `L7` | 61.195(g)(2) | Correct |
+| P02 `L7d` (new) | 91.109(a), (b); 61.195(g)(1) | Correct. The balloon exception is left out, which is the strict side. X-4 |
+| P02 `L8` | 61.195(h)(2) | Correct: trained and endorsed, last 24 months, 80% first time |
+| P03 `R2`, `R4`, `R4b` (new) | 61.189; 61.51(h)(2) | Correct |
+| P05 `A3`, `A6`, `B6`, `L1` | 61.185(a); 61.187; 61.195(c) | Correct |
+| P06 `D2`, `O7`, both notes | 61.19(d); 61.197; AC 61-65K 30.4 | Correct; the words cut carried no condition |
+| P06 `X3` | 61.199(a)(3) | Correct. X-5 |
+| P07 `LB` | 61.195(b), (e) | Correct |
+| P07 `LP` | 61.23; 91.109(c)(1) | Correct; agrees with P12 `D4`. X-2 |
+| P07 `LD` (new) | 91.109(a)-(c) | Correct. X-1 |
+| P07 `I3`, `R0` note | 61.57(d); 61.56(d) | Correct |
+| P08 `A2`, `B1`, `C1`, `C3` | 61.31(e)-(g) | Correct |
+| P08 `X1` | 61.31(e)(2), (f)(2) | Correct. X-3 |
+| P11 `P3` | 91.146 | Correct |
+| P11 `P5`, `P7` | 61.113(f), (h) | Correct. `P7` wording, X-6 |
+| P11 `P6` | 61.113(g); 61.69 | Correct. X-6 |
+| P11 `P8` and note | 61.113(i); 61.23(c)(3); 68.9 | Correct |
+| P13 `N3`, `N4`, `N5` | 61.56(d), (e), (g) | Correct |
+| P35 `G0`, `G9` | 61.51(a), (g) | Correct without a summary |
+| P35 `G3` and note | 61.51(e)(1)(i)-(iii) | Correct |
+| P35 `G4` | 61.51(e)(1)(iv) | Correct |
+| P35 `G8` and note | 61.51(f); 135.99(c) | Correct |
+| P35 `G11`, `G14` | 61.51(g)(4), (5), (j) | Correct |
+| P35 `G13` | 61.1(b) cross-country time | Correct. X-8 |
+| P35 `G15` | 61.51(i) | Correct. X-7 |
+
+## Questions asked
+
+- **P35 `G3`, changed without a finding:** the change is right. 61.51(e)(1)(iii) excludes sport and recreational pilots from logging PIC in the more-than-one-pilot case only; they can still log as sole manipulator or sole occupant.
+- **P35 `G15`, sport-rated instructors:** right to add. 61.51(i)(5) makes them carry a logbook or other evidence of endorsements on all flights when providing flight training.
+- **P35 `G0` and `G9` summaries removed:** the labels and highlights keep every condition. The joined summary no longer mentions what must be logged or instrument time.
+- **P35 `G11`, `G14` and P11 `P5`, `P7` shortened:** no condition lost.
+- **BasicMed, P11 `P8` against the P12 fixes in audit D:** they agree on the limits, the July 14, 2006 date, the bars, the special-issuance conditions, physician's care, and the 24- and 48-month periods.
+- **P07 `LD`, 91.109(c)(3):** the author was right to include it; see X-1.
+
+## Mechanics
+
+| Check | Result |
+|---|---|
+| Compiler, `a1619af`, 35 pathways | 0 errors, 1,708 highlights |
+| Highlights in these nine (317), own script | All exact and in the cited paragraph |
+| Longest joined summary | 200 words (P06, P07, P35), at the limit |
+| Compiler, every replacement above applied to a scratch copy | 0 errors, 1,714 highlights, longest summary in the edited six 200 words |
+| 21 cited CFR sections, and 68.9, pack against the live eCFR of 12/22/2026 | Same text |
+
+## Not verified
+
+- Appendices F and G to Part 141, which unchanged cards cite, were not compared with the eCFR.
+- I read all of P02, P07, P11 and P35 at this commit. In the other five I read the changed cards in depth and relied on audit C for the unchanged ones.
+- How the cards look in the app.
+- **Due 2027-03-01:** an amendment to 61.51 (89 FR 80050) changes the certificate-date item in a training entry. Read P03 `R4b` and P35 `G12` again then.
