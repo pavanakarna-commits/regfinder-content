@@ -1,0 +1,80 @@
+# Cross-check D: corrected P12, P14 to P17, P19 to P23 and P25
+
+- **Checked:** commit `a1619af` on `wip/live-corrections-audit`, against base `8136c4e`.
+- **Findings being corrected:** `qa/audit-D.md` (D-1 to D-35).
+- **Regulation text:** pack 21, opened read-only.
+- **Checker:** wrote none of this text and didn't audit these charts before.
+
+A PASS covers this commit only. FAIL is only for a P0 or P1.
+
+## Verdicts
+
+| Pathway at `a1619af` | Verdict | P1 | P2 | P3 |
+|---|---|---|---|---|
+| P12 v7 Medical | **PASS** | 0 | 1 (X-1) | 2 (X-4, X-5) |
+| P14 v4 VFR minimums, airspace | **PASS** | 0 | 2 (X-2, X-3) | 0 |
+| P15 v4 Airworthiness | **PASS** | 0 | 0 | 0 |
+| P16 v5 Preflight, fuel, alcohol | **PASS** | 0 | 0 | 0 |
+| P17 v5 NTSB reporting | **PASS** | 0 | 0 | 2 (X-6, X-7) |
+| P19 v7 Instrument currency | **PASS** | 0 | 0 | 0 |
+| P20 v4 IFR fuel, alternate | **PASS** | 0 | 0 | 0 |
+| P21 v4 IFR minimums | **PASS** | 0 | 0 | 0 |
+| P22 v3 Lost communications | **PASS** | 0 | 0 | 0 |
+| P23 v4 IFR equipment | **PASS** | 0 | 0 | 0 |
+| P25 v3 Commercial privileges | **PASS** | 0 | 0 | 0 |
+
+No P0 or P1. All three original P1s (D-1, D-2, D-3) and all six original P2s (D-4 to D-8, D-11) are fixed. The P3s are fixed too, some only in a highlight or note. The three P2s below are all in notes on the two new cards; fix them before sign-off if the charts are being edited again.
+
+## P2
+
+**X-1. P12 `D9c` note: the specialist bar is looser than 68.9(c)(1) and (d)(1).** The note rules BasicMed out "if a specialist finds it makes flying unsafe". The rule also rules it out if the specialist judges that the condition "may reasonably be expected to" make the pilot unable to fly. These bars apply to any clinically diagnosed mental health or neurological condition, but the sentence follows the special issuance list and can be read as covering only that list. The note also doesn't say that an "established medical history" counts, although the highlights do. This is P2 and not P1 because a specialist's warning of that kind would normally be read as adverse, and `D11` still applies. It is the closest call in this check, because no highlight on the card shows the missing words.
+
+Replace the note's last sentence ("A mental health or neurological condition also rules BasicMed out ... caring for you.") with:
+
+> A medical history of a listed mental health or neurological condition counts, not only a current diagnosis. Any diagnosed mental health or neurological condition, listed or not, also rules BasicMed out if your State-licensed medical specialist judges that it makes you unable to fly safely or may reasonably be expected to, or if your driver's license is revoked because of it; otherwise you certify every 2 years that you are under such a specialist's care for it.
+
+**X-2. P14 `WX4` note: the night limits leave out two groups.**
+- The card gives "student at night: 5". A student seeking a sport pilot certificate may not act as PIC at night at all (61.89(c)(2)).
+- "Recreational pilots generally may not" doesn't give the exception's own minimum. Supervised solo at night needs 5 statute miles (61.101(i)(3)), and the card shows only 3 for recreational pilots.
+- A sport pilot needs night training and a medical certificate or BasicMed as well as the endorsement (61.329(a) to (c)).
+
+**X-3. P14 `WX4` note: pilots flying as sport pilots on a driver's license aren't mentioned.** A private pilot flying a sport-eligible aircraft on only a driver's license must follow the 61.315 limits (61.303(a) table, row (2)(ii)), including 3 miles. The card names only "sport" pilots, so that pilot could take the 1-mile Class G minimum.
+
+One replacement fixes X-2 and X-3. Replace the note's last sentence ("Night flying has its own limits: ... night endorsement.") with:
+
+> A pilot with a higher certificate who flies with sport pilot privileges on a driver's license alone follows the sport pilot limit. Night flying as pilot in command has its own limits: a student seeking a sport pilot certificate may not; a recreational pilot may not, except solo under an instructor's supervision toward another certificate or rating, with at least 5 statute miles; and a sport pilot needs the night training and endorsement, and a medical certificate or BasicMed.
+
+## P3
+
+| No. | Card | Problem | Replacement |
+|---|---|---|---|
+| X-4 | P12 `D9c` summary | 61.23(c)(3)(i)(E) applies to a diagnosed condition; the summary says "any condition" (stricter; the highlight is right) | "With certain mental health, neurological or heart conditions, complete the special issuance process first; be under a physician's care for any diagnosed condition that may affect flying." |
+| X-5 | P12 `D6` summary | Read joined, `D5` is tied to an operation and `D6` isn't, so 12 months looks like the limit for private flying too (stricter; `D6b`'s label is right) | "Second-class jobs: 12 calendar months." |
+| X-6 | P17 `K2` summary | "Fatally injured" is narrower than "suffers death" (830.2); the label and highlight are right | "An accident: between boarding for flight and disembarking, someone dies or is seriously injured (for example hospitalized over 48 hours, starting within 7 days, or a fracture, except simple ones of fingers, toes or nose), or the aircraft is substantially damaged." |
+| X-7 | P17 `K7` summary | Only photographs are mentioned; 830.10(c) also requires sketches and notes (the highlight has all three) | "Preserve wreckage, cargo and records; move them only as needed to free injured or trapped people or protect wreckage or public, after sketches, notes and photos if possible." |
+
+## Points checked closely
+
+| Card | Result |
+|---|---|
+| P12 `D9c` conditions | All ten conditions in 68.9(a)(1) to (3) are in the note, with the 2-year limit on substance dependence only and "once per diagnosis" on heart conditions only. The license bar and 2-year certification match (c) and (d). Bars: X-1 |
+| P12 `D2`, P25 `K2` | Match 61.23(a)(2)(ii), (iii) and (b)(5): gliders exempt, balloons second class for hire except flight training. Airships aren't exempted |
+| P12 `D3` | "Unless on BasicMed" is right for every operation listed; (a)(3)(i) to (iii) each carry that exception |
+| P12 `D4` | Label, summary and note match 61.23(b)(7), (b)(8), (a)(3)(ii) and 91.109(c)(1) |
+| P12 `D5`, `D5b`, `D6b` | Match every row of the 61.23(d) table. Balloon flight training is excepted in the highlight. Read joined without `D5b` and `D6b`, the periods are stricter, never looser |
+| P14 `WX4` numbers | Match 61.89(a)(6), 61.101(e)(9) and 61.315(c)(12), and are correctly limited to acting as PIC. Who they apply to: X-2, X-3 |
+| P14 `WE`, `WC` | Class C, D and E below 10,000 feet share the same numbers, so the joined sentence is right. "Below 10,000 feet" applies only to Class E. `WC` keeps its label and highlights |
+| P14 `WG1`, `WX3` | The dropped words don't change the meaning; "unless" still applies only to the sunrise-to-sunset limit |
+| P14 `NE` note | Matches 91.126(d) and 91.127(c) |
+| P15 `A2`, `A6` | "Registration" also fits the other documents 91.203(a)(2) accepts. "Preceding" is still in the `A6` highlight |
+| P15 `A4m`, `A4n` | Match 91.213(a)(4), (d)(3) and (d)(4) |
+| P16 `F7`, `F8` | The patient exception now goes only with drugs; drug results added from 91.17(d) |
+| P23 `Q2` | Order of methods and the 4, 6 and 4 degree limits match 91.171(b) and (c) |
+| P25 `K0`, `K3` | Nothing lost in the shorter text. "Also needs" still says the pilot certificate isn't enough |
+
+## How it was checked
+
+- Every changed label, summary, note, citation and highlight was compared with its whole section or, for long sections, the whole lettered paragraph, plus related paragraphs such as 61.303 and 61.329. Each summary was also read as the app joins it.
+- `a1619af` compiles with 0 errors (35 pathways, 1708 highlights). In these 11 charts, 427 highlights were checked for exact, unique text: 0 bad.
+- With all the replacements above applied to a scratch copy, it still compiles with 0 errors. P12, P14 and P17 are then at the 200-word limit, so any further summary text needs a cut.
+- **Not checked:** the AC 120-12A wording in P25's `K3` note (the download didn't return the document; the author's notes say it was read on faa.gov), the pack against the current eCFR, and the app's display of these charts.
