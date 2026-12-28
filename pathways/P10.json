@@ -330,7 +330,7 @@
     {
       "id": "R0h",
       "kind": "requirement",
-      "label": "Only if using BasicMed: driver's license, earlier medical",
+      "label": "BasicMed only: driver's license, earlier medical, and more",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -1420,6 +1420,15 @@
       "kind": "requirement",
       "label": "Practical test endorsement: last 2 months, weak areas",
       "cites": [
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)",
+          "spans": [
+            {
+              "text": "Have an endorsement, if required by this part"
+            }
+          ]
+        },
         {
           "key": "14 CFR 61.39",
           "path": "(a)(6)(i)",

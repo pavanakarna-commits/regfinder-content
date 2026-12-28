@@ -446,6 +446,15 @@
       "cites": [
         {
           "key": "14 CFR 61.39",
+          "path": "(a)(6)",
+          "spans": [
+            {
+              "text": "Have an endorsement, if required by this part"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
           "path": "(a)(6)(i)",
           "spans": [
             {

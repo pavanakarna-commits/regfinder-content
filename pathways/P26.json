@@ -130,7 +130,7 @@
     {
       "id": "A1",
       "kind": "requirement",
-      "label": "Only to solo a twin before the rating: endorsement",
+      "label": "Only to solo a twin before the rating: training, endorsement",
       "cites": [
         {
           "key": "14 CFR 61.31",
