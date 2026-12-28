@@ -7,7 +7,7 @@
  "instrument": ["14CFR61:A", "14CFR61:B", "14CFR91:B", "14CFR91:C", "14CFR95", "14CFR97", "AIM:Chapter 1", "AIM:Chapter 4", "AIM:Chapter 5", "PCG"],
  "commercial": ["14CFR61:A", "14CFR61:F", "14CFR91:A", "14CFR91:B", "14CFR91:C", "14CFR91:D", "14CFR91:E", "14CFR119:A", "49CFR830", "AIM:Chapter 4", "AIM:Chapter 5", "PCG"],
  "atp": ["14CFR61:G", "14CFR117", "14CFR121", "14CFR91:F", "14CFR91:G", "49CFR830", "AIM:Chapter 5", "AIM:Chapter 7", "PCG"],
- "cfi": ["14CFR61:A", "14CFR61:H", "14CFR61:C", "14CFR61:E", "14CFR141", "14CFR91:A", "14CFR91:B", "AIM:Chapter 3", "AIM:Chapter 4", "PCG"],
+ "cfi": ["14CFR61:A", "14CFR61:B", "14CFR61:C", "14CFR61:E", "14CFR61:F", "14CFR61:H", "14CFR67", "14CFR68", "14CFR141", "14CFR91:A", "14CFR91:B", "14CFR91:C", "14CFR91:E", "49CFR1552", "49CFR830", "AIM:Chapter 3", "AIM:Chapter 4", "PCG"],
  "cfii": ["14CFR61:H", "14CFR61:B", "14CFR91:B", "14CFR91:C", "14CFR97", "AIM:Chapter 1", "AIM:Chapter 5", "PCG"],
  "mei": ["14CFR61:H", "14CFR61:B", "14CFR91:B", "14CFR91:C", "AIM:Chapter 4", "AIM:Chapter 5", "PCG"],
  "ground": ["14CFR61:A", "14CFR61:I", "14CFR141", "14CFR91:A", "14CFR91:B", "AIM:Chapter 3", "AIM:Chapter 4", "PCG"],
