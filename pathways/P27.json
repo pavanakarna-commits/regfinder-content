@@ -1,6 +1,6 @@
 {
   "id": "P27",
-  "version": 4,
+  "version": 5,
   "kind": "journey",
   "title": "Military helicopter pilot to Part 121 airline",
   "questions": [
@@ -122,7 +122,7 @@
           "path": "(d)(2)",
           "spans": [
             {
-              "text": "instrument pilot qualified by the U.S. Armed Forces to conduct instrument flying on Federal airways"
+              "text": "instrument pilot qualified by the U.S. Armed Forces to conduct instrument flying on Federal airways in that aircraft category and class"
             }
           ]
         },
@@ -136,7 +136,7 @@
           ]
         }
       ],
-      "summary": "U.S. military pilots not removed from flying status for proficiency or discipline can apply, for the category and class they flew, with military records and checks and the military competency knowledge test."
+      "summary": "U.S. military pilots not removed from flying status for proficiency or discipline can apply for a commercial certificate in the category and class they flew, with military records and checks and the military competency knowledge test."
     },
     {
       "id": "M1b",
@@ -208,7 +208,7 @@
           "path": "(b)(1)",
           "spans": [
             {
-              "text": "of which 50 hours must be in airplanes"
+              "text": "100 hours in powered aircraft, of which 50 hours must be in airplanes"
             }
           ]
         },
@@ -226,7 +226,7 @@
           "path": "(b)(2)(ii)",
           "spans": [
             {
-              "text": "of which at least 10 hours must be in airplanes"
+              "text": "50 hours in cross-country flight of which at least 10 hours must be in airplanes"
             }
           ]
         },
@@ -363,7 +363,7 @@
       "id": "M3",
       "kind": "milestone",
       "label": "Instrument-airplane rating",
-      "summary": "Then instrument-airplane: training, endorsement and a practical test, but no new knowledge test if you hold an instrument rating.",
+      "summary": "Then instrument-airplane: training, endorsement and a practical test, no new knowledge test if you hold an instrument rating.",
       "cites": [
         {
           "key": "14 CFR 61.65",
@@ -743,7 +743,7 @@
       "id": "M5b",
       "kind": "milestone",
       "label": "Or: 1,500 h restricted ATP, or full ATP at 23",
-      "summary": "The full ATP needs 1,500 hours, 500 of them cross-country, and age 23. The restricted ATP on this route needs 1,500 hours, 200 cross-country, and age 21.",
+      "summary": "The full ATP needs 1,500 hours, 500 cross-country, and age 23. The restricted ATP on this route needs 1,500 hours, 200 cross-country, and age 21.",
       "cites": [
         {
           "key": "14 CFR 61.160",
@@ -1044,7 +1044,7 @@
       "id": "M8c",
       "kind": "limit",
       "label": "Military credit: 500 h, only as PIC, never in helicopters",
-      "summary": "A captain needs 1,000 hours; up to 500 military hours count, only as pilot in command of multiengine turbine airplanes or powered-lift in operations requiring more than one pilot. Helicopter time earns none.",
+      "summary": "A captain needs 1,000 hours in listed roles; up to 500 military hours count, only as pilot in command of multiengine turbine airplanes or powered-lift in operations requiring more than one pilot. Helicopter time earns none.",
       "cites": [
         {
           "key": "14 CFR 121.436",
@@ -1246,7 +1246,7 @@
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; questions-only update (routing), content and check unchanged",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
-    "liveCorrections": "v4: corrections to published text: military route conditions, multiengine experience, military credit; not checked yet"
+    "liveCorrections": "v5: corrections to published text: military route conditions, multiengine experience, military credit; cross-check fixes; not checked yet"
   },
   "check": {
     "by": null,
