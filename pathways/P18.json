@@ -3,6 +3,7 @@
   "version": 9,
   "kind": "journey",
   "title": "Private to instrument rating, airplane",
+  "form": "ledger",
   "questions": [
     "what do I need for my instrument rating",
     "instrument rating airplane requirements",
@@ -219,6 +220,9 @@
       "kind": "requirement",
       "label": "Knowledge test: endorsement, test, 24 months",
       "summary": "Knowledge test: endorsement first; the pass counts for 24 calendar months.",
+      "endorsements": [
+        "A.42"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.65",
@@ -361,6 +365,9 @@
       "id": "R6e",
       "kind": "requirement",
       "label": "Practical test endorsement: recent training, missed topics",
+      "endorsements": [
+        "A.44"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.39",
@@ -404,6 +411,9 @@
       "id": "R6",
       "kind": "requirement",
       "label": "Practical test endorsement and test",
+      "endorsements": [
+        "A.43"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.65",
@@ -430,6 +440,10 @@
       "kind": "requirement",
       "label": "Failed a test: more training and an endorsement to retest",
       "optional": true,
+      "when": "Failed a test",
+      "endorsements": [
+        "A.77"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.49",

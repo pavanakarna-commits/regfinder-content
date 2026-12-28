@@ -1,0 +1,259 @@
+{
+ "schema": 1,
+ "source": {
+  "doc": "AC 61-65K",
+  "title": "Certification: Pilots and Flight and Ground Instructors",
+  "date": "2025-11-14",
+  "url": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_61-65K.pdf",
+  "sha256": "34c255d17ffa65c4a2454343c9ab8dfc2a9069e782ecb72a8d53d287e290b2c9",
+  "checked": "2026-12-28",
+  "mustInclude": "Each endorsement must be legible and include the instructor’s signature, date of signature, certificated flight instructor (CFI) or certificated ground instructor certificate number, and flight instructor recent experience (RE) end date or certificate expiration date, as applicable.",
+  "mustIncludePage": "A-7"
+ },
+ "items": [
+  {
+   "id": "A.1",
+   "title": "Prerequisites for practical test: 14 CFR § 61.39(a)(6)(i) and (ii)",
+   "wording": "I certify that [First name, MI, Last name] has received and logged training time within 2 calendar months preceding the month of application in preparation for the practical test and they are prepared for the required practical test for the issuance of [applicable] certificate.",
+   "page": "A-7",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.2",
+   "title": "Review of deficiencies identified on airman knowledge test: 14 CFR § 61.39(a)(6)(iii), as required",
+   "wording": "I certify that [First name, MI, Last name] has demonstrated satisfactory knowledge of the subject areas in which they were deficient on the [applicable] airman knowledge test.",
+   "page": "A-7",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.3",
+   "title": "Pre-solo aeronautical knowledge: 14 CFR § 61.87(b)",
+   "wording": "I certify that [First name, MI, Last name] has satisfactorily completed the pre-solo knowledge test of 14 CFR § 61.87(b) for the [make and model (M/M)] aircraft.",
+   "page": "A-7",
+   "requiredByRule": false,
+   "ruleNote": "This rule asks for a knowledge test, not a separate endorsement."
+  },
+  {
+   "id": "A.4",
+   "title": "Pre-solo flight training: 14 CFR § 61.87(c)(1) and (2)",
+   "wording": "I certify that [First name, MI, Last name] has received and logged pre-solo flight training for the maneuvers and procedures that are appropriate to the [M/M] aircraft. I have determined they have demonstrated satisfactory proficiency and safety on the maneuvers and procedures required by 14 CFR § 61.87 in this or similar make and model of aircraft to be flown.",
+   "page": "A-8",
+   "requiredByRule": false,
+   "ruleNote": "This rule asks for the training and the instructor's judgment, not a separate endorsement."
+  },
+  {
+   "id": "A.5",
+   "title": "Pre-solo flight training at night: 14 CFR § 61.87(o)",
+   "note": "Flight training must be received within the 90-calendar-day period preceding the date of the flight.",
+   "wording": "I certify that [First name, MI, Last name] has received flight training at night on night flying procedures that include takeoffs, approaches, landings, and go-arounds at night at the [airport name] airport where the solo flight will be conducted; navigation training at night in the vicinity of the [airport name] airport where the solo flight will be conducted. This endorsement expires 90 calendar days from the date the flight training at night was received.",
+   "page": "A-8",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.6",
+   "title": "Solo flight (first 90-calendar-day period): 14 CFR § 61.87(n)",
+   "wording": "I certify that [First name, MI, Last name] has received the required training to qualify for solo flying. I have determined they meet the applicable requirements of 14 CFR § 61.87(n) and are proficient to make solo flights in [M/M].",
+   "page": "A-8",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.7",
+   "title": "Solo flight (each additional 90-calendar-day period): 14 CFR § 61.87(p)",
+   "wording": "I certify that [First name, MI, Last name] has received the required training to qualify for solo flying. I have determined that they meet the applicable requirements of 14 CFR § 61.87(p) and are proficient to make solo flights in [M/M].",
+   "page": "A-8",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.8",
+   "title": "Solo takeoffs and landings at another airport within 25 nautical miles (NM): 14 CFR § 61.93(b)(1)",
+   "wording": "I certify that [First name, MI, Last name] has received the required training of 14 CFR § 61.93(b)(1). I have determined that they are proficient to practice solo takeoffs and landings at [airport name]. The takeoffs and landings at [airport name] are subject to the following conditions: [List any applicable conditions or limitations.]",
+   "page": "A-8",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.9",
+   "title": "Solo cross-country flight: 14 CFR § 61.93(c)(1) and (2)",
+   "wording": "I certify that [First name, MI, Last name] has received the required solo cross-country training. I find they have met the applicable requirements of 14 CFR § 61.93 and are proficient to make solo cross-country flights in a [M/M] aircraft, [aircraft category].",
+   "page": "A-8",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.10",
+   "title": "Solo cross-country flight: 14 CFR § 61.93(c)(3)",
+   "wording": "I have reviewed the cross-country planning of [First name, MI, Last name]. I find the planning and preparation to be correct to make the solo flight from [origination airport] to [origination airport] via [route of flight] with landings at [names of the airports] in a [M/M] aircraft on [date]. [List any applicable conditions or limitations.]",
+   "page": "A-8",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.11",
+   "title": "Repeated solo cross-country flights not more than 50 NM from the point of departure: 14 CFR § 61.93(b)(2)",
+   "wording": "I certify that [First name, MI, Last name] has received the required training in both directions between and at both [airport names]. I have determined that they are proficient of 14 CFR § 61.93(b)(2) to conduct repeated solo cross-country flights over that route, subject to the following conditions: [List any applicable conditions or limitations.]",
+   "page": "A-9",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.12",
+   "title": "Solo flight in Class B airspace: 14 CFR § 61.95(a)",
+   "wording": "I certify that [First name, MI, Last name] has received the required training of 14 CFR § 61.95(a). I have determined they are proficient to conduct solo flights in [name of Class B] airspace. [List any applicable conditions or limitations.]",
+   "page": "A-9",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.13",
+   "title": "Solo flight to, from, or at an airport located in Class B airspace: 14 CFR §§ 61.95(b) and 91.131(b)(1)",
+   "wording": "I certify that [First name, MI, Last name] has received the required training of 14 CFR § 61.95(b)(1). I have determined that they are proficient to conduct solo flight operations at [name of airport]. [List any applicable conditions or limitations.]",
+   "page": "A-9",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.14",
+   "title": "Endorsement of U.S. citizenship recommended by the Transportation Security Administration (TSA): Title 49 of the Code of Federal Regulations (49 CFR) § 1552.15(c)",
+   "note": "The flight instructor must keep a copy of the documents used to provide proof of citizenship for 5 years or make the following endorsement in the student’s logbook and the instructor’s logbook or other record used to record flight student endorsements with the following:",
+   "wording": "I certify that [First name, MI, Last name] has presented me a [type of document presented, such as a U.S. birth certificate or U.S. passport, and the relevant control or sequential number on the document, if any] establishing that they are a U.S. citizen or national in accordance with 49 CFR § 1552.7(a).",
+   "page": "A-9",
+   "requiredByRule": false,
+   "ruleNote": "This rule gives a choice: this endorsement in both logbooks, or copies of the documents."
+  },
+  {
+   "id": "A.36",
+   "title": "Aeronautical knowledge test: 14 CFR §§ 61.35(a)(1), 61.103(d), and 61.105",
+   "wording": "I certify that [First name, MI, Last name] has received the required training in accordance with 14 CFR § 61.105. I have determined they are prepared for the [name of] knowledge test.",
+   "page": "A-13",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.37",
+   "title": "Flight proficiency/practical test: 14 CFR §§ 61.103(f), 61.107(b), and 61.109",
+   "note": "The endorsement for a practical test is required in addition to the 14 CFR § 61.39 endorsements provided in paragraphs A.1 and A.2.",
+   "wording": "I certify that [First name, MI, Last name] has received the required training in accordance with 14 CFR §§ 61.107 and 61.109. I have determined they are prepared for the [name of] practical test.",
+   "page": "A-14",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.38",
+   "title": "Aeronautical knowledge test: 14 CFR §§ 61.35(a)(1), 61.123(c), and 61.125",
+   "wording": "I certify that [First name, MI, Last name] has received the required training of 14 CFR § 61.125. I have determined that they are prepared for the [name of] knowledge test.",
+   "page": "A-14",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.39",
+   "title": "Flight proficiency/practical test: 14 CFR §§ 61.123(e), 61.127, and 61.129",
+   "note": "The endorsement for a practical test is required in addition to the 14 CFR § 61.39 endorsements provided in paragraphs A.1 and A.2.",
+   "wording": "I certify that [First name, MI, Last name] has received the required training of 14 CFR §§ 61.127 and 61.129. I have determined that they are prepared for the [name of] practical test.",
+   "page": "A-14",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.42",
+   "title": "Aeronautical knowledge test: 14 CFR §§ 61.35(a)(1) and 61.65(a) and (b)",
+   "wording": "I certify that [First name, MI, Last name] has received the required training of 14 CFR § 61.65(b). I have determined that they are prepared for the Instrument–[airplane, helicopter, or powered-lift] knowledge test.",
+   "page": "A-15",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.43",
+   "title": "Flight proficiency/practical test: 14 CFR § 61.65(a)(6)",
+   "wording": "I certify that [First name, MI, Last name] has received the required training of 14 CFR § 61.65(c) and (d). I have determined they are prepared for the Instrument–[airplane, helicopter, or powered-lift] practical test.",
+   "page": "A-15",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.44",
+   "title": "Prerequisites for instrument practical tests: 14 CFR § 61.39(a)",
+   "wording": "I certify that [First name, MI, Last name] has received and logged the required flight time/training of 14 CFR § 61.39(a) in preparation for the practical test within 2 calendar months preceding the date of the test and has satisfactory knowledge of the subject areas in which they were shown to be deficient by the FAA Airman Knowledge Test Report. I have determined they are prepared for the Instrument–[airplane, helicopter, or powered-lift] practical test.",
+   "page": "A-15",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.45",
+   "title": "Fundamentals of instructing knowledge test: 14 CFR § 61.183(d)",
+   "wording": "I certify that [First name, MI, Last name] has received the required fundamentals of instruction training of 14 CFR § 61.185(a)(1). I have determined that they are prepared for the Fundamentals of Instructing knowledge test.",
+   "page": "A-15",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.46",
+   "title": "Flight instructor aeronautical knowledge test: 14 CFR § 61.183(f)",
+   "wording": "I certify that [First name, MI, Last name] has received the required training of 14 CFR § 61.185(a)[(2) or (3) (as appropriate to the flight instructor rating sought)]. I have determined that they are prepared for the [name of] knowledge test.",
+   "page": "A-15",
+   "requiredByRule": false,
+   "ruleNote": "This rule asks for a knowledge test, not a separate endorsement."
+  },
+  {
+   "id": "A.47",
+   "title": "Flight instructor ground and flight proficiency/practical test: 14 CFR § 61.183(g)",
+   "note": "Note: The endorsement for a practical test is required in addition to the 14 CFR § 61.39 endorsements provided in endorsements 1 and 2 (see paragraphs A.1 and A.2).",
+   "wording": "I certify that [First name, MI, Last name] has received the required training of 14 CFR § 61.187(b). I have determined that they are prepared for the certificated flight instructor – [aircraft category and class] practical test.",
+   "page": "A-15",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.49",
+   "title": "Spin training: 14 CFR § 61.183(i)(1)",
+   "note": "The spin training endorsement is only required of flight instructor airplane and flight instructor glider applicants.",
+   "wording": "I certify that [First name, MI, Last name] has received the required training of 14 CFR § 61.183(i) in [an airplane, a glider]. I have determined that they are competent and possess instructional proficiency in stall awareness, spin entry, spins, and spin recovery procedures.",
+   "page": "A-16",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.69",
+   "title": "Completion of a flight review: 14 CFR § 61.56(a) and (c)",
+   "note": "No logbook entry reflecting unsatisfactory performance on a flight review is required.",
+   "wording": "I certify that [First name, MI, Last name], [grade of pilot certificate], [certificate number], has satisfactorily completed a flight review of 14 CFR § 61.56(a) on [date].",
+   "page": "A-20",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.72",
+   "title": "To act as PIC in a complex airplane: 14 CFR § 61.31(e)",
+   "wording": "I certify that [First name, MI, Last name], [grade of pilot certificate], [certificate number], has received the required training of 14 CFR § 61.31(e) in a [M/M] complex airplane. I have determined that they are proficient in the operation and systems of a complex airplane.",
+   "page": "A-20",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.73",
+   "title": "To act as PIC in a high-performance airplane: 14 CFR § 61.31(f)",
+   "wording": "I certify that [First name, MI, Last name], [grade of pilot certificate], [certificate number], has received the required training of 14 CFR § 61.31(f) in a [M/M] high-performance airplane. I have determined that they are proficient in the operation and systems of a high-performance airplane.",
+   "page": "A-21",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.74",
+   "title": "To act as PIC in a pressurized aircraft capable of high-altitude operations: 14 CFR § 61.31(g)",
+   "wording": "I certify that [First name, MI, Last name], [grade of pilot certificate], [certificate number], has received the required training of 14 CFR § 61.31(g) in a [M/M] pressurized aircraft. I have determined that they are proficient in the operation and systems of a pressurized aircraft.",
+   "page": "A-21",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.75",
+   "title": "To act as PIC in a tailwheel airplane: 14 CFR § 61.31(i)",
+   "note": "This endorsement may be given in a sport pilot aircraft by a sport pilot instructor or in an airplane by a flight instructor with a rating other than a sport pilot rating.",
+   "wording": "I certify that [First name, MI, Last name], [grade of pilot certificate], [certificate number], has received the required training of 14 CFR § 61.31(i) in a [M/M] of tailwheel airplane. I have determined that they are proficient in the operation of a tailwheel airplane.",
+   "page": "A-21",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.76",
+   "title": "To act as PIC of an aircraft in solo operations when the pilot does not hold an appropriate category/class rating: 14 CFR § 61.31(d)(2)",
+   "wording": "I certify that [First name, MI, Last name] has received the training as required by 14 CFR § 61.31(d)(2) to serve as a pilot in command in a [specific category and class] of aircraft. I have determined that they are prepared to solo that [M/M] aircraft. Limitations: [optional].",
+   "page": "A-21",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.77",
+   "title": "Retesting after failure of a knowledge or practical test: 14 CFR § 61.49",
+   "note": "In the case of a failed knowledge test, the instructor may complete the endorsement in the space provided at the bottom of the applicant’s Airman Knowledge Test Report (AKTR). The instructor must sign the block provided for the instructor’s recommendation on the reverse side of FAA Form 8710-1, Airman Certificate and/or Rating Application, for each retake of a practical test.",
+   "wording": "I certify that [First name, MI, Last name] has received the additional [flight and/or ground, as appropriate] training as required by 14 CFR § 61.49. I have determined that they are proficient to pass the [name of] knowledge/practical test.",
+   "page": "A-21",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.78",
+   "title": "Additional aircraft category or class rating (other than ATP): 14 CFR § 61.63(b) or (c)",
+   "wording": "I certify that [First name, MI, Last name], [grade of pilot certificate], [certificate number], has received the required training for an additional [aircraft category/class rating]. I have determined that they are prepared for the [name of] practical test for the addition of a [name of specific aircraft category/class/type] type rating.",
+   "page": "A-21",
+   "requiredByRule": true
+  }
+ ]
+}

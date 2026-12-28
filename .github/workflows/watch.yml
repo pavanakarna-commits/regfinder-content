@@ -19,7 +19,7 @@ jobs:
       - id: w
         run: python pipeline/watch.py state/watch.json
       - name: Record the new source state
-        if: steps.w.outputs.changed == 'true'
+        if: steps.w.outputs.record == 'true'
         run: |
           git config user.name "regfinder-content-bot"
           git config user.email "regfinder-content-bot@users.noreply.github.com"

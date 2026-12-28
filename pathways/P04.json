@@ -3,6 +3,7 @@
   "version": 8,
   "kind": "journey",
   "title": "Commercial to flight instructor, airplane single-engine",
+  "form": "ledger",
   "questions": [
     "what do I need to become a CFI",
     "flight instructor certificate airplane single engine requirements",
@@ -209,6 +210,9 @@
       "id": "R3",
       "kind": "requirement",
       "label": "Fundamentals of instructing: endorsement; test unless exempt",
+      "endorsements": [
+        "A.45"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.183",
@@ -247,6 +251,9 @@
       "kind": "requirement",
       "label": "Aeronautical knowledge: logged ground training and test",
       "summary": "Log ground training from an authorized instructor; pass the required knowledge tests within 24 calendar months before the practical test.",
+      "endorsements": [
+        "A.46"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.185",
@@ -299,6 +306,9 @@
       "id": "R5",
       "kind": "requirement",
       "label": "Spin training endorsement",
+      "endorsements": [
+        "A.49"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.183",
@@ -358,6 +368,11 @@
       "kind": "requirement",
       "label": "Training, practical test endorsement, test",
       "summary": "Train, get the endorsement (training within 2 calendar months), pass the practical test.",
+      "endorsements": [
+        "A.47",
+        "A.1",
+        "A.2"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.187",
@@ -420,6 +435,10 @@
       "kind": "requirement",
       "label": "Failed a test: more training and an endorsement to retest",
       "optional": true,
+      "when": "Failed a test",
+      "endorsements": [
+        "A.77"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.49",
@@ -483,7 +502,11 @@
           ]
         }
       ],
-      "optional": true
+      "optional": true,
+      "when": "Failed on spins",
+      "endorsements": [
+        "A.77"
+      ]
     },
     {
       "id": "L1",
@@ -835,7 +858,8 @@
           ]
         }
       ],
-      "optional": true
+      "optional": true,
+      "when": "Teaching in multiengine airplanes"
     },
     {
       "id": "O2",
@@ -882,7 +906,8 @@
           ]
         }
       ],
-      "optional": true
+      "optional": true,
+      "when": "Teaching that needs a CFII"
     },
     {
       "id": "F2",

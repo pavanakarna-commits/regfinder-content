@@ -3,6 +3,7 @@
   "version": 10,
   "kind": "journey",
   "title": "Zero to private pilot, airplane single-engine",
+  "form": "ledger",
   "questions": [
     "how do I get a private pilot license from scratch",
     "what are the requirements for a private pilot certificate airplane single engine",
@@ -106,6 +107,9 @@
       "id": "G0a",
       "kind": "requirement",
       "label": "U.S. citizen or U.S. national: proof and a record",
+      "endorsements": [
+        "A.14"
+      ],
       "cites": [
         {
           "key": "49 CFR 1552.7",
@@ -615,12 +619,16 @@
           ]
         }
       ],
-      "optional": true
+      "optional": true,
+      "when": "Using BasicMed"
     },
     {
       "id": "R0b",
       "kind": "requirement",
       "label": "Pre-solo knowledge test from your instructor",
+      "endorsements": [
+        "A.3"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -655,6 +663,9 @@
       "id": "R0p",
       "kind": "requirement",
       "label": "Pre-solo training, and proficiency judged by instructor",
+      "endorsements": [
+        "A.4"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -686,6 +697,9 @@
       "id": "R0c",
       "kind": "requirement",
       "label": "Solo endorsement: make and model, training within 90 days",
+      "endorsements": [
+        "A.6"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -737,7 +751,11 @@
           ]
         }
       ],
-      "optional": true
+      "optional": true,
+      "when": "Night solo",
+      "endorsements": [
+        "A.5"
+      ]
     },
     {
       "id": "N2",
@@ -772,7 +790,11 @@
           ]
         }
       ],
-      "optional": true
+      "optional": true,
+      "when": "Solo in Class B airspace",
+      "endorsements": [
+        "A.12"
+      ]
     },
     {
       "id": "N5",
@@ -837,12 +859,19 @@
           ]
         }
       ],
-      "optional": true
+      "optional": true,
+      "when": "Solo at a Class B airport",
+      "endorsements": [
+        "A.13"
+      ]
     },
     {
       "id": "L1",
       "kind": "limit",
       "label": "To stay current: instructor updates logbook every 90 days",
+      "endorsements": [
+        "A.7"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -962,6 +991,9 @@
       "id": "R0d",
       "kind": "requirement",
       "label": "Cross-country endorsements: category; make and model",
+      "endorsements": [
+        "A.9"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.93",
@@ -993,6 +1025,9 @@
       "id": "R0e",
       "kind": "requirement",
       "label": "Each cross-country flight: planning endorsement",
+      "endorsements": [
+        "A.10"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.93",
@@ -1089,7 +1124,11 @@
           ]
         }
       ],
-      "optional": true
+      "optional": true,
+      "when": "Landing practice within 25 NM",
+      "endorsements": [
+        "A.8"
+      ]
     },
     {
       "id": "N4",
@@ -1151,7 +1190,11 @@
           ]
         }
       ],
-      "optional": true
+      "optional": true,
+      "when": "Repeated flights within 50 NM",
+      "endorsements": [
+        "A.11"
+      ]
     },
     {
       "id": "M1",
@@ -1409,6 +1452,9 @@
       "kind": "requirement",
       "label": "Knowledge test: endorsement, test, 24 months",
       "summary": "Knowledge test: endorsement first; the pass counts for 24 calendar months.",
+      "endorsements": [
+        "A.36"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.103",
@@ -1611,6 +1657,10 @@
       "id": "R1k",
       "kind": "requirement",
       "label": "Practical test endorsement: recent training, missed topics",
+      "endorsements": [
+        "A.1",
+        "A.2"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.39",
@@ -1654,6 +1704,9 @@
       "id": "R1g",
       "kind": "requirement",
       "label": "Practical test endorsement and test",
+      "endorsements": [
+        "A.37"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.103",
@@ -1717,7 +1770,11 @@
           ]
         }
       ],
-      "optional": true
+      "optional": true,
+      "when": "Failed a test",
+      "endorsements": [
+        "A.77"
+      ]
     }
   ],
   "edges": [

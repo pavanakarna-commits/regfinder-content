@@ -3,6 +3,7 @@
   "version": 10,
   "kind": "journey",
   "title": "Zero to commercial SEL + MEL and CFI",
+  "form": "ledger",
   "questions": [
     "how do I get a new pilot from zero to commercial MEL and SEL and CFI",
     "zero to hero private instrument commercial multi and CFI",
@@ -92,6 +93,9 @@
       "kind": "milestone",
       "label": "Add multiengine as a class rating",
       "summary": "Add a multiengine class rating: authorized instructor's endorsement, practical test, no Part 61 minimum training time, and no extra knowledge test if you hold an airplane rating at that certificate level.",
+      "endorsements": [
+        "A.78"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.63",
@@ -226,6 +230,10 @@
       "id": "A3",
       "kind": "requirement",
       "label": "Practical test endorsement: recent training, missed topics",
+      "endorsements": [
+        "A.1",
+        "A.2"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.39",
@@ -283,7 +291,11 @@
           ]
         }
       ],
-      "optional": true
+      "optional": true,
+      "when": "Solo in a twin before the rating",
+      "endorsements": [
+        "A.76"
+      ]
     },
     {
       "id": "S04",
@@ -378,6 +390,9 @@
       "id": "K4",
       "kind": "requirement",
       "label": "Flight review to act as PIC, unless an exception applies",
+      "endorsements": [
+        "A.69"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.56",

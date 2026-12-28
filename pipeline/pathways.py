@@ -39,6 +39,12 @@ Format clarifications (also in SPEC-2 §5.2):
     with the other basis's nodes and their edges removed) is validated on its own: rule 5 (acyclic, connected,
     anyOf >= 2) and rule 6 (grounding against the ancestors in that view); every startAt id must be in >= 1 view.
     A basis tag on a subpathway node applies to all of its expanded nodes.
+  - ledger pathways (zero to hero, stage 2): optional top-level "form": "ledger"; every node with "optional": true then
+    needs "when" (<= WHEN_MAX characters, "Night solo"), which other pathways may give too. Its numbers must be in the
+    node's own spans.
+  - "endorsements": ["A.3"] on a cited node names FAA sample endorsements (AC 61-65, pipeline/endorsements.json). Never
+    a node's only support: the node also cites a section that the endorsement's own title names. The list ships as meta
+    "endorsements". App contract: docs/ENDORSEMENT-DATA.md in the app repo. Old builds ignore all of these fields.
 
 Usage:
   python pipeline/pathways.py check   [--pathways DIR] (--corpus FILE | --fetch prod|dev)   validate only
@@ -56,11 +62,16 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+import endorsements as EN  # noqa: E402
 
 SCHEMA_VERSION = 1
 SHORT_PARAGRAPH_WORDS = 25
 SPAN_MIN_WORDS, SPAN_MAX_WORDS = 3, 60
 LABEL_MAX = 60
+WHEN_MAX = 40
+FORMS = {"ledger"}
+ENDORSEMENTS_MAX = 4
 NODE_KINDS = {"milestone", "requirement", "limit", "decision", "subpathway", "outOfScope"}
 CITED_KINDS = {"milestone", "requirement", "limit"}
 PATHWAY_KINDS = {"journey", "topic"}
@@ -163,6 +174,7 @@ class Result:
     spans: list[tuple] = field(default_factory=list)
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    endorsements: dict | None = None    # meta "endorsements", when a compiled node uses one
 
 
 def load_sources(directory: Path) -> tuple[dict[str, dict], list[str]]:
@@ -332,7 +344,8 @@ def _expand(pid: str, sources: dict[str, dict], errs: list[str], stack: tuple = 
         pre = f"{n['id']}/"
         groups[n["id"]] = {"id": n["id"], "label": n.get("label") or sources[ref].get("title"), "pathway": ref,
                            **({"summary": n["summary"]} if n.get("summary") else {}),
-                           **({"optional": True} if n.get("optional") is True else {})}
+                           **({"optional": True} if n.get("optional") is True else {}),
+                           **({"when": n["when"]} if n.get("optional") is True and n.get("when") else {})}
         for gid, g in inner.items():
             groups[pre + gid] = dict(g, id=pre + gid)
         members = {m for s in snodes for m in (s.get("anyOf") or [])}
@@ -486,7 +499,40 @@ def _graph_rules(pid: str, nodes: dict[str, dict], edges: list[list[str]], errs:
     return anc
 
 
-def compile_one(pid: str, sources: dict[str, dict], cor: Corpus, amended: dict[str, str], res: Result, sort: int) -> None:
+def _ledger_rules(where: str, n: dict, ledger: bool, listed: dict[str, dict], errs: list[str]) -> None:
+    """`when` and `endorsements` on one source or expanded node (the shape; `when` grounding is in compile_one)."""
+    w = n.get("when")
+    if w is None:
+        if ledger and n.get("optional") is True:
+            errs.append(f"{where}: an optional node of a ledger pathway needs \"when\"")
+    elif n.get("optional") is not True:
+        errs.append(f"{where}: \"when\" is only for optional nodes")
+    elif not isinstance(w, str) or not w.strip() or w != w.strip():
+        errs.append(f"{where}: \"when\" must be a non-empty string")
+    elif len(w) > WHEN_MAX or w[0].islower() or w.endswith("."):
+        errs.append(f"{where}: \"when\" {w!r} must start with a capital, have no full stop and at most {WHEN_MAX} characters")
+    if "endorsements" not in n:
+        return
+    ends = n["endorsements"]
+    if not isinstance(ends, list) or not 1 <= len(ends) <= ENDORSEMENTS_MAX or not all(isinstance(x, str) for x in ends) \
+            or len(set(ends)) != len(ends):
+        errs.append(f"{where}: endorsements must be 1-{ENDORSEMENTS_MAX} different numbers")
+        return
+    keys = {c.get("key") for c in n.get("cites") or [] if isinstance(c, dict) and c.get("spans")}
+    if n.get("kind") not in CITED_KINDS or not keys:
+        errs.append(f"{where}: an endorsement can't be a node's only support; the node needs a regulation citation")
+        return
+    secs = {k.split(" ")[-1] for k in keys if isinstance(k, str)}
+    for e in ends:
+        if e not in listed:
+            errs.append(f"{where}: endorsement {e} isn't in the AC 61-65 list")
+        elif not secs & set(re.findall(r"\d+\.\d+[a-z]?", listed[e]["title"])):
+            errs.append(f"{where}: endorsement {e} ({listed[e]['title']}) is for a section this node doesn't cite")
+
+
+def compile_one(pid: str, sources: dict[str, dict], cor: Corpus, amended: dict[str, str], res: Result, sort: int,
+                listed: dict[str, dict] | None = None) -> None:
+    listed = listed or {}
     src = sources[pid]
     errs: list[str] = []
     if not ID_RX.match(pid):
@@ -546,6 +592,12 @@ def compile_one(pid: str, sources: dict[str, dict], cor: Corpus, amended: dict[s
             errs.append(f"{pid}: authoring.sourceEdition must be the edition label (e.g. 'eCFR Title 14, up to date as of 12/21/2026')")
         if "packVersion" not in auth or "sourceEdition" not in auth:
             res.warnings.append(f"{pid}: authoring.packVersion / sourceEdition missing (which text the spans were copied from)")
+    form = src.get("form")
+    if form is not None and form not in FORMS:
+        errs.append(f"{pid}: form must be one of {sorted(FORMS)} when present")
+    for n in raw_nodes:
+        if n.get("kind") == "subpathway":
+            _ledger_rules(f"{pid} node {n.get('id')}", n, form == "ledger", listed, errs)
     if errs:
         res.errors += errs
         return
@@ -592,6 +644,12 @@ def compile_one(pid: str, sources: dict[str, dict], cor: Corpus, amended: dict[s
             out["groupPath"] = n["groupPath"]
         if n.get("optional") is True:
             out["optional"] = True
+        _ledger_rules(where, n, form == "ledger", listed, errs)
+        if isinstance(n.get("when"), str):
+            _text_rules(f"{where} when", n["when"], own, errs)
+            out["when"] = n["when"]
+        if isinstance(n.get("endorsements"), list):
+            out["endorsements"] = list(n["endorsements"])
         if kind in CITED_KINDS:
             if not cites:
                 errs.append(f"{where}: a {kind} needs at least one citation")
@@ -670,6 +728,10 @@ def compile_one(pid: str, sources: dict[str, dict], cor: Corpus, amended: dict[s
                             f"(rule 4; paragraphs of <= {SHORT_PARAGRAPH_WORDS} words are exempt)")
         if out_cites:
             out["cites"] = out_cites
+        if out.get("when"):
+            have = set().union(set(), *(numbers(t) for t in node_spans.get(nid, [])))
+            if missing := sorted(numbers(CITE_LIKE_RX.sub(" ", out["when"]), skip_one=True) - have):
+                errs.append(f"{where}: \"when\" number(s) {missing} aren't in a span of this node (rule 6)")
         compiled_nodes.append(out)
     flags = []
     for f in src.get("flags") or []:
@@ -802,7 +864,7 @@ def compile_one(pid: str, sources: dict[str, dict], cor: Corpus, amended: dict[s
         res.warnings.append(f"{pid}: cited sections amended since the check on {checked_at}: {recheck} (rule 9)")
     graph = {"id": pid, "version": src["version"], "kind": src["kind"], "title": title, "questions": qs,
              "bases": bases if len(bases) > 1 else [], "startAt": start, "nodes": compiled_nodes, "edges": edges, "flags": flags,
-             "groups": list(groups.values()),
+             "groups": list(groups.values()), **({"form": form} if form else {}),
              "authoring": {k: auth[k] for k in ("by", "at", "packVersion", "sourceEdition") if k in auth}}
     res.compiled.append({"id": pid, "version": src["version"], "kind": src["kind"], "title": title, "sort": sort,
                          "needs_recheck": 1 if recheck or checked_at is None else 0, "recheck_keys": json.dumps(recheck),
@@ -812,11 +874,25 @@ def compile_one(pid: str, sources: dict[str, dict], cor: Corpus, amended: dict[s
     res.spans += spans_out
 
 
-def compile_all(con: sqlite3.Connection, sources: dict[str, dict], amended: dict[str, str] | None = None) -> Result:
+def compile_all(con: sqlite3.Connection, sources: dict[str, dict], amended: dict[str, str] | None = None,
+                endorsements: dict | None = None) -> Result:
+    """`endorsements`: the AC 61-65 list (default: pipeline/endorsements.json)."""
     res = Result()
     cor = Corpus(con)
+    data = EN.load() if endorsements is None else endorsements
+    if bad := EN.validate(data):
+        res.errors += bad
+        return res
+    listed = {it["id"]: it for it in data["items"]}
     for i, pid in enumerate(sorted(sources)):
-        compile_one(pid, sources, cor, amended or {}, res, i)
+        compile_one(pid, sources, cor, amended or {}, res, i, listed)
+    used = {e for c in res.compiled for n in c["graph"]["nodes"] for e in n.get("endorsements", [])}
+    if used:
+        res.endorsements = EN.packed(data)
+        if unused := [i for i in listed if i not in used]:
+            res.warnings.append(f"endorsements: in the list but on no node: {unused}")
+        if res.endorsements["source"]["newerEdition"]:
+            res.warnings.append(f"endorsements: {data['source']['doc']} may have been replaced (weekly check); re-verify the numbers")
     # renumber spans densely in compile order (ids are only referenced from graph JSON of the same build)
     return res
 
@@ -832,6 +908,10 @@ def write(con: sqlite3.Connection, res: Result) -> None:
                       json.dumps(c["graph"], ensure_ascii=False, sort_keys=True)) for c in res.compiled])
     con.executemany("INSERT INTO pathway_span VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", res.spans)
     con.execute("INSERT OR REPLACE INTO meta VALUES ('pathway_schema', ?)", (str(SCHEMA_VERSION),))
+    con.execute("DELETE FROM meta WHERE key='endorsements'")
+    if res.endorsements:
+        con.execute("INSERT INTO meta VALUES ('endorsements', ?)",
+                    (json.dumps(res.endorsements, ensure_ascii=False, sort_keys=True),))
     con.commit()
 
 
@@ -866,6 +946,8 @@ def verify_pack(con: sqlite3.Connection) -> dict:
     if not con.execute("SELECT 1 FROM sqlite_master WHERE name='pathways'").fetchone():
         return {"pathways": 0, "spans": 0, "bad": [], "missing_vectors": []}
     bad = []
+    row = con.execute("SELECT value FROM meta WHERE key='endorsements'").fetchone()
+    listed = {it["id"] for it in json.loads(row[0])["items"]} if row else set()
     cells: dict[int, list] = {}
     rows = con.execute("SELECT s.id, s.pathway_id, s.block_id, s.cell_row, s.cell_col, s.start, s.end, s.start_utf16, "
                        "s.end_utf16, s.start_utf8, s.end_utf8, s.text, b.text, b.table_id FROM pathway_span s "
@@ -890,6 +972,7 @@ def verify_pack(con: sqlite3.Connection) -> dict:
     ids = {r[0] for r in rows}
     for pid, graph in con.execute("SELECT id, graph FROM pathways"):
         for n in json.loads(graph)["nodes"]:
+            bad += [f"{pid} node {n['id']}: endorsement {e} isn't in the pack's list" for e in n.get("endorsements", []) if e not in listed]
             for cite in n.get("cites", []):
                 bad += [f"{pid} node {n['id']}: span {x} not stored" for x in cite["spans"] if x not in ids]
     have_vec = {r[0] for r in con.execute("SELECT DISTINCT pathway_id FROM pathway_vectors")}

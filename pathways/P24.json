@@ -3,6 +3,7 @@
   "version": 9,
   "kind": "journey",
   "title": "Private and instrument to commercial, airplane single-engine",
+  "form": "ledger",
   "questions": [
     "what are the requirements for a commercial pilot certificate single engine",
     "how many hours do I need for my commercial",
@@ -344,6 +345,9 @@
       "id": "R3",
       "kind": "requirement",
       "label": "Knowledge test: endorsement, test, 24 months",
+      "endorsements": [
+        "A.38"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.123",
@@ -603,6 +607,10 @@
       "id": "R9e",
       "kind": "requirement",
       "label": "Practical test endorsement: recent training, missed topics",
+      "endorsements": [
+        "A.1",
+        "A.2"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.39",
@@ -646,6 +654,9 @@
       "id": "R9",
       "kind": "requirement",
       "label": "Practical test endorsement and test",
+      "endorsements": [
+        "A.39"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.123",
@@ -690,6 +701,10 @@
       "kind": "requirement",
       "label": "Failed a test: more training and an endorsement to retest",
       "optional": true,
+      "when": "Failed a test",
+      "endorsements": [
+        "A.77"
+      ],
       "cites": [
         {
           "key": "14 CFR 61.49",
@@ -768,7 +783,11 @@
           ]
         }
       ],
-      "optional": true
+      "optional": true,
+      "when": "PIC of a complex airplane",
+      "endorsements": [
+        "A.72"
+      ]
     },
     {
       "id": "X2",
@@ -827,7 +846,11 @@
           ]
         }
       ],
-      "optional": true
+      "optional": true,
+      "when": "PIC, engine over 200 hp",
+      "endorsements": [
+        "A.73"
+      ]
     },
     {
       "id": "X3",
@@ -868,7 +891,11 @@
           ]
         }
       ],
-      "optional": true
+      "optional": true,
+      "when": "PIC, pressurized, can exceed 25,000 ft",
+      "endorsements": [
+        "A.74"
+      ]
     },
     {
       "id": "X4",
@@ -900,7 +927,11 @@
           ]
         }
       ],
-      "optional": true
+      "optional": true,
+      "when": "PIC of a tailwheel airplane",
+      "endorsements": [
+        "A.75"
+      ]
     },
     {
       "id": "L1",
