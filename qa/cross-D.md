@@ -57,7 +57,7 @@ One replacement fixes X-2 and X-3. Replace the note's last sentence ("Night flyi
 
 | Card | Result |
 |---|---|
-| P12 `D9c` conditions | All ten conditions in 68.9(a)(1) to (3) are in the note, with the 2-year limit on substance dependence only and "once per diagnosis" on heart conditions only. The license bar and 2-year certification match (c) and (d). Bars: X-1 |
+| P12 `D9c` conditions | All eleven conditions in 68.9(a)(1) to (3) are in the note, with the 2-year limit on substance dependence only and "once per diagnosis" on heart conditions only. The license bar and 2-year certification match (c) and (d). Bars: X-1 |
 | P12 `D2`, P25 `K2` | Match 61.23(a)(2)(ii), (iii) and (b)(5): gliders exempt, balloons second class for hire except flight training. Airships aren't exempted |
 | P12 `D3` | "Unless on BasicMed" is right for every operation listed; (a)(3)(i) to (iii) each carry that exception |
 | P12 `D4` | Label, summary and note match 61.23(b)(7), (b)(8), (a)(3)(ii) and 91.109(c)(1) |
