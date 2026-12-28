@@ -1,6 +1,6 @@
 {
   "id": "P03",
-  "version": 2,
+  "version": 3,
   "kind": "topic",
   "title": "CFI records and logbook signing",
   "questions": [
@@ -57,14 +57,14 @@
       "id": "R2",
       "kind": "requirement",
       "label": "Record solo and test endorsements",
-      "summary": "Keep a record of solo endorsements and of test endorsements with kind, date and result.",
+      "summary": "Keep a record of who you endorsed for solo and when, and of who you endorsed for a test, with kind, date and result.",
       "cites": [
         {
           "key": "14 CFR 61.189",
           "path": "(b)(1)",
           "spans": [
             {
-              "text": "endorsed for solo flight privileges, and the date of the endorsement"
+              "text": "The name of each person whose logbook that instructor has endorsed for solo flight privileges, and the date of the endorsement"
             }
           ]
         },
@@ -72,6 +72,9 @@
           "key": "14 CFR 61.189",
           "path": "(b)(2)",
           "spans": [
+            {
+              "text": "The name of each person"
+            },
             {
               "text": "the kind of test, the date, and the results"
             }
@@ -103,7 +106,7 @@
       "id": "R4",
       "kind": "requirement",
       "label": "What a training entry must contain",
-      "summary": "Each training entry is endorsed legibly and includes a description of the training, the lesson length, and the instructor's signature and certificate number.",
+      "summary": "Each training entry is endorsed legibly and includes a description of the training and the lesson length.",
       "cites": [
         {
           "key": "14 CFR 61.51",
@@ -120,13 +123,27 @@
           "spans": [
             {
               "text": "a description of the training given, the length of the training lesson"
-            },
-            {
-              "text": "the authorized instructor's signature, certificate number"
             }
           ]
         }
       ]
+    },
+    {
+      "id": "R4b",
+      "kind": "requirement",
+      "label": "Your signature, number, and expiration or end date",
+      "cites": [
+        {
+          "key": "14 CFR 61.51",
+          "path": "(h)(2)(ii)",
+          "spans": [
+            {
+              "text": "the authorized instructor's signature, certificate number, and certificate expiration date or recent experience end date"
+            }
+          ]
+        }
+      ],
+      "summary": "Each training entry also needs the instructor's signature, certificate number, and certificate expiration date or recent experience end date."
     },
     {
       "id": "R5",
@@ -210,21 +227,26 @@
     [
       "R1",
       "R7"
+    ],
+    [
+      "R4",
+      "R4b"
     ]
   ],
   "flags": [],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "at": "2026-12-28",
+    "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; questions-only update (routing), content and check unchanged",
-    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
+    "liveCorrections": "v3: corrections to published text: training entry contents, names in the records; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review + app QA QA-M2a)",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }
