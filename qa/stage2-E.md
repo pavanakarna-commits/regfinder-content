@@ -78,3 +78,45 @@ The rest of each chart matches its cited sections.
 - `ed6b8ac` compiles against pack 22 with 0 errors; 134 highlights in these three charts, 0 bad.
 - With every replacement applied to a scratch copy, it still compiles with 0 errors. P09 and P11 are then at the 200-word limit, and P07 is at 199.
 - Not checked: the FAA guidance and legal interpretations mentioned in notes, the pack against the current eCFR, and the app's display.
+
+## Final read of six texts
+
+**All six: APPROVE as written.** The texts are M2, S-2, Y-3 `F3` and Y-5 `P1` and `P4` in `qa/stage2-D.md` (`e35562b`), and S-1 in `qa/stage2-C.md` (`d1238c2`). I read each whole cited section in pack 22. No changes are proposed.
+
+**Independence:**
+- **Y-3 `F3` and Y-5:** they replace my own wording. I wrote none of the new words that were changed, but `F3` keeps most of my sentence, so I'm only partly independent there. Reviewers C and D both checked that part.
+- **S-1:** its phrase "acting as pilot in command ... with sport pilot privileges" is also in my X-19 and Y-1. The rest isn't mine. The phrase caused the Y-1 error when it was applied to training; S-1 uses it only for the medical, where 61.329(b) does apply to the pilot in command.
+- **M2 and S-2:** I had no part in them.
+
+| Text | Ruling | Why |
+|---|---|---|
+| M2, P33 summary and 61.413(a)(6) highlight | **APPROVE** | See below |
+| S-2, P12 `D9b` label | **APPROVE** | "Can bar it" is right: only the most recent medical, special issuance and application count (61.23(c)(3)(ii) to (iv)). The summary gives the "last" test and adds withdrawal |
+| Y-3 `F3`, P07 summary | **APPROVE** | 61.56(f) covers a flight instructor being reviewed, and "that 24-month period" is the one in 61.56(c), named in the first joined sentence. Both routes are right: 61.197, and a refresher course under 61.199(a)(1). Reinstating by practical test isn't in (f)(2); it replaces the whole review under (d)(2)(iv) |
+| Y-5 `P1`, P11 summary | **APPROVE** | Keeps both conditions in 61.113(b), joined by "and". "That work" refers to the business; the label and highlight say "business or employment" |
+| Y-5 `P4`, P11 summary | **APPROVE** | Keeps all of 61.113(e): only those four costs, sanctioned and directed, by a government agency or a search organization |
+| S-1, P12 `D3` note, cite and highlight | **APPROVE** | 61.329(b) has no glider or balloon exception. A pilot with a higher certificate but no rating for the aircraft must follow 61.315 (61.303(a), rows (1)(iii), (2)(iii) and (3)(iii)), and 61.315(c)(5) allows night flying only under 61.329. A pilot using a glider or balloon rating isn't using sport pilot privileges, so (b)(3) and (b)(4) still apply |
+
+### M2: is the "only" list complete?
+
+Yes, for airplanes, which is what the sentence covers.
+
+| 61.413 | In the new summary |
+|---|---|
+| (a)(1), (2), (5): student seeking a sport certificate, sport certificate, sport privileges | "Sport pilot training" |
+| (a)(3): sport instructor certificate | "Sport instructor training" |
+| (a)(4): powered parachute or weight-shift-control rating | Not airplanes |
+| (a)(6): flight review, operating privilege, keeping up or improving skills, all for a sport pilot | "Sport pilots' flight reviews" and "sport pilot training" |
+| (a)(7), (8): practical and knowledge tests | Endorsements that go with the training |
+| (a)(9): proficiency check for an added category or class | Doesn't arise for airplanes, which need a practical test instead (61.321(b), 61.419(e)) |
+
+- **Ground training and endorsements:** 61.413(a) covers ground training, flight training and endorsements for the same list. "Training" doesn't exclude any of them, and the card's first highlight names endorsements.
+- **61.415:** it limits how and in what the instructor teaches, and adds no one to the list. `K1` and `K2` carry those limits.
+- **"Pay allowed":** right for each item. 61.413(d) allows pay for flight training, and a flight review includes flight training (61.56(a)). Ground training isn't acting as pilot in command, so 61.315(c)(2) doesn't bar pay for it.
+
+### Checks
+
+- I put the six texts on a scratch copy of `ed6b8ac`, together with Y-3's other summaries and Y-4: 35 pathways, 0 errors against pack 22.
+- P33, P12, P07 and P11 are each at 200 words, the limit. The `D9b` label is 53 characters.
+- I read the four joined summaries as one paragraph each. None of the new sentences changes the meaning of the ones next to it.
+- `P1` and `P4` must go in together, as reviewer D says.
