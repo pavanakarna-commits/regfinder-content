@@ -159,3 +159,49 @@ No P0 or P1. Two P2, six P3. All eight P1s and nine P2s from audit C are fixed. 
 - I read all of P02, P07, P11 and P35 at this commit. In the other five I read the changed cards in depth and relied on audit C for the unchanged ones.
 - How the cards look in the app.
 - **Due 2027-03-01:** an amendment to 61.51 (89 FR 80050) changes the certificate-date item in a training entry. Read P03 `R4b` and P35 `G12` again then.
+
+## Final
+
+- **Content:** `wip/live-corrections-audit` @ `50fa317`, compared line by line with `a1619af` and with the replacements above. This section replaces the sign-off table at the top.
+- **Standard:** PASS means I would publish the chart as it stands. That is stricter than the "P0 or P1 only" rule used above.
+
+| Pathway at `50fa317` | Decision | Open |
+|---|---|---|
+| P02 v6 CFI limitations | **PASS** | none |
+| P03 v3 CFI records | **PASS** | none; file identical to `a1619af` |
+| P05 v3 CFII and MEI | **PASS** | none; file identical to `a1619af` |
+| P06 v4 Instructor recent experience | **PASS** | none |
+| P07 v4 Giving a flight review or IPC | **FAIL** | Y-1 (P2) |
+| P08 v5 Additional endorsements | **PASS** | Y-2 (P3) |
+| P11 v5 Private pilot privileges | **PASS** | Y-3 (P3) |
+| P13 v6 PIC currency | **PASS** | none; file identical to `a1619af` |
+| P35 v4 Logging time | **PASS** | none |
+
+### Changes checked
+
+- X-1 to X-8 are applied word for word. The only card difference from this report is the P35 `G4` highlight. The other edits are version numbers, the `liveCorrections` line and the authoring notes.
+- **P35 `G4` is safe.** The three highlights show that the supervising PIC logs the training, certifies it and attests with a signature, which is what 61.51(e)(1)(iv)(D) requires. "Certifies it" in the summary is true, and the card shows the logging step.
+- None of the six changed charts has start points or training-basis views, and no other chart embeds them, so each has one joined summary. I read each in the app's own sentence order (requirements, then limits; `AnswerLayout` on `wip/m2c`). The review above used file order.
+- Compiler, 35 pathways at `50fa317`: 0 errors. All 325 highlights in the nine are exact.
+
+### Findings
+
+**Y-1 (P2, blocks P07). `LP` says every instructor needs a medical, which is wrong for gliders and balloons.** It reads "The instructor needs a medical or BasicMed as PIC or required crew, ...". 61.23(b)(6)(ii) requires none for a flight instructor with a glider rating, and 61.23(b)(5) and (b)(6)(i) require none for balloon training. This chart covers gliders (`F2`, `I3`), and P12 `D2` already makes the glider exception. The wording was my own X-2 replacement. The published text had the same gap but was less absolute. It is stricter than the rule, so not a P1.
+
+- **P07 `LP`**
+  - summary: Except in gliders and balloons, instructors as PIC, required crew or safety pilot need a medical or BasicMed.
+  - add highlight, 61.23 (b)(5): "in a balloon if the person is providing flight training"
+  - add highlight, 61.23 (b)(6)(ii): "A glider category rating"
+  - add to the end of the note: No medical is needed to instruct in a glider or balloon. An instructor with a sport pilot rating may be able to use a U.S. driver's license instead; see 61.23(c).
+
+**Y-2 (P3). P08 `D2`:** the same fault as X-3, which I missed. In the joined summary, "Tailwheel PIC time logged before April 15, 1991." doesn't say it is an exemption. The published text is the same.
+
+- **P08 `D2`** summary: Exempt: tailwheel PIC logged before April 15, 1991.
+
+**Y-3 (P3). P11 `P5`:** the joined summary doesn't say that this applies only to aircraft salesmen. The published text has the same gap; the label and highlight are right.
+
+- **P11 `P5`** summary: Aircraft salesmen with 200+ hours logged: demonstrate aircraft to prospective buyers.
+
+All three together compile with 0 errors on a scratch copy (P07 199 words, P08 200, P11 200). Y-2 and Y-3 are optional. If they are applied, P08 and P11 need a diff check at the new commit.
+
+Several joined sentences in P07, P08 and P35 still depend on their card labels for the subject, such as P35 `G5` and `G7`. They are unclear alone but not wrong, and most were already published that way.
