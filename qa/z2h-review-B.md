@@ -23,7 +23,7 @@ No P0. Appendix A has the exact replacement for every finding marked "App. A". I
 
 ### P1
 
-**B-1. P26 `A`: "no minimum training time" is wrong for a Part 141 course.** The sentence appears in both views. It is right for Part 61 (61.63(c)(3): "the specified training time requirements prescribed by this part"). A Part 141 add-on course for a commercial multiengine class rating "requires 55 hours flight training" (Part 141 App. I, Section 4(b)(2)) and "a 15-hour ground training course" (Section 3(c)). A school can get a shorter course approved under 141.55(d) or (e), so these are the standard minimums, not absolute ones. `main` has the same error. **Fix (App. A):** "no Part 61 minimum training time", plus a new Part 141 card `A2`.
+**B-1. P26 `A`: "no minimum training time" is wrong for a Part 141 course.** The sentence appears in both views. It is right for Part 61 (61.63(c)(3): "the specified training time requirements prescribed by this part"). A Part 141 add-on course for a commercial multiengine class rating "requires 10 hours of training" (Part 141 App. I, Section 4(k)(2), the class-only course) and "a 15-hour ground training course" (Section 3(c)). A school can get a shorter course approved under 141.55(d) or (e), so these are the standard minimums, not absolute ones. `main` has the same error. **Fix (App. A):** "no Part 61 minimum training time", plus a new Part 141 card `A2`. *Corrected 2026-12-28: this first cited Section 4(b)(2), 55 hours, which covers an additional category and class.*
 
 **B-2. P18 `R6` and P26 `A`: the 61.39(a)(6) items are missing.** Steps 5, 7 and 9 show training within 2 calendar months, readiness for the test, and the areas missed on the knowledge test. Steps 6 and 8 don't, so the route reads as if instrument and multiengine applicants don't need them. They do (rulings a and b). **Fix (App. A):** new cards P18 `R6e` and P26 `A3`.
 
@@ -870,7 +870,7 @@ Each JSON block replaces the whole card with that id, or adds it. The summaries 
 {
  "id": "A2",
  "kind": "requirement",
- "label": "Part 141 add-on course: 15 h ground, 55 h flight",
+ "label": "Part 141 add-on course: 15 h ground, 10 h flight",
  "cites": [
   {
    "key": "14 CFR Part 141, Appendix I to Part 141",
@@ -883,10 +883,10 @@ Each JSON block replaces the whole card with that id, or adds it. The summaries 
   },
   {
    "key": "14 CFR Part 141, Appendix I to Part 141",
-   "path": "Section 4(b)(2)",
+   "path": "Section 4(k)(2)",
    "spans": [
     {
-     "text": "For the commercial pilot certificate, the course requires 55 hours flight training"
+     "text": "For the commercial pilot certificate, the course requires 10 hours of training"
     }
    ]
   }
