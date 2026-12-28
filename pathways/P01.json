@@ -1,6 +1,6 @@
 {
   "id": "P01",
-  "version": 9,
+  "version": 10,
   "kind": "topic",
   "title": "Endorsements a CFI gives a student",
   "questions": [
@@ -249,6 +249,9 @@
           "spans": [
             {
               "text": "flight training in both directions over the route"
+            },
+            {
+              "text": "takeoffs, and landings at the airports to be used"
             }
           ]
         },
@@ -288,7 +291,7 @@
       "id": "E6",
       "kind": "requirement",
       "label": "Class B solo endorsement, 90 days",
-      "summary": "Class B solo: ground and flight training on that airspace, flown in it, and an endorsement dated within 90 days.",
+      "summary": "Class B solo: ground and flight training on that airspace (the flights in it) and an endorsement dated within 90 days.",
       "cites": [
         {
           "key": "14 CFR 61.95",
@@ -622,7 +625,7 @@
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4 applies QA recheck 1 (qa/pathways-m2a-recheck1.md); v5: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v6: QA re-sign RS-A fix (E3 solo airport)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
-    "zeroToHero": "v7: the E2 note names the edition of AC 61-65; v8: legal QA fixes (E2 and E3 follow the word order of 61.87(n) and (o)(3): the 90 days date the training); v9: QA re-check fixes (E5a, E6b and other conditions on training and on who may sign); not checked yet"
+    "zeroToHero": "v7: the E2 note names the edition of AC 61-65; v8: legal QA fixes (E2 and E3 follow the word order of 61.87(n) and (o)(3): the 90 days date the training); v9: QA re-check fixes (E5a, E6b and other conditions on training and on who may sign); v10: final QA fixes D-2, D-4; not checked yet"
   },
   "check": {
     "by": null,
