@@ -1,6 +1,6 @@
 {
   "id": "P01",
-  "version": 8,
+  "version": 9,
   "kind": "topic",
   "title": "Endorsements a CFI gives a student",
   "questions": [
@@ -65,7 +65,7 @@
       "id": "E2",
       "kind": "requirement",
       "label": "Solo endorsement: make and model, training within 90 days",
-      "summary": "Solo needs a make-and-model endorsement from an instructor who gave the training within the 90 days before the flight. It stays current only if an authorized instructor updates the logbook every 90 days after that.",
+      "summary": "Solo needs a make-and-model endorsement from an instructor who gave the training within the 90 days before the flight. The endorsement stays current only if an authorized instructor updates the logbook every 90 days thereafter.",
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -91,7 +91,7 @@
       "id": "E3",
       "kind": "requirement",
       "label": "Night solo endorsement",
-      "summary": "Night solo: night training at, and navigation near, the solo airport, and a make-and-model endorsement from an instructor who gave that training within the 90 days before the flight.",
+      "summary": "Night solo: night training at the solo airport, night navigation training near it, and a make-and-model endorsement from an instructor who gave that training within the 90 days before the flight.",
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -139,7 +139,10 @@
           "path": "(c)(1)",
           "spans": [
             {
-              "text": "for the specific category of aircraft to be flown"
+              "text": "solo cross-country endorsement from the authorized instructor who conducted the training"
+            },
+            {
+              "text": "for the specific category"
             }
           ]
         },
@@ -167,7 +170,7 @@
       "id": "E5a",
       "kind": "requirement",
       "label": "Solo to a nearby airport (25 nm): practice only",
-      "summary": "Solo to an airport within 25 nm: training there and its own endorsement, only to practise takeoffs and landings.",
+      "summary": "Solo to an airport within 25 nm: training there and both ways over the route, a solo endorsement and that instructor's own endorsement; only to practice takeoffs and landings.",
       "cites": [
         {
           "key": "14 CFR 61.93",
@@ -183,7 +186,34 @@
           "path": "(b)(1)(i)",
           "spans": [
             {
-              "text": "flight training at the other airport"
+              "text": "flight training at the other airport, and that training includes flight in both directions over the route"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(b)(1)(ii)",
+          "spans": [
+            {
+              "text": "The authorized instructor who gave the training endorses the student pilot's logbook authorizing the flight"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(b)(1)(iii)",
+          "spans": [
+            {
+              "text": "has a solo flight endorsement in accordance with § 61.87"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(b)(1)(iv)",
+          "spans": [
+            {
+              "text": "has determined that the student pilot is proficient to make the flight"
             }
           ]
         },
@@ -233,6 +263,15 @@
         },
         {
           "key": "14 CFR 61.93",
+          "path": "(b)(2)(iii)",
+          "spans": [
+            {
+              "text": "has a solo flight endorsement in accordance with § 61.87"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
           "path": "(b)(2)(iv)",
           "spans": [
             {
@@ -249,12 +288,15 @@
       "id": "E6",
       "kind": "requirement",
       "label": "Class B solo endorsement, 90 days",
-      "summary": "Class B solo: training in that airspace and an endorsement within 90 days.",
+      "summary": "Class B solo: ground and flight training on that airspace, flown in it, and an endorsement dated within 90 days.",
       "cites": [
         {
           "key": "14 CFR 61.95",
           "path": "(a)(1)",
           "spans": [
+            {
+              "text": "both ground and flight training"
+            },
             {
               "text": "the flight training was received in the specific Class B airspace area"
             }
@@ -265,7 +307,19 @@
           "path": "(a)(2)",
           "spans": [
             {
-              "text": "endorsement is dated within the 90-day period preceding the date of the flight"
+              "text": "who gave the student pilot flight training"
+            },
+            {
+              "text": "dated within the 90-day period preceding the date of the flight"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.95",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "found proficient to conduct solo flight in that specific Class B airspace area"
             }
           ]
         }
@@ -275,7 +329,7 @@
       "id": "E6b",
       "kind": "requirement",
       "label": "Class B airport solo endorsement, 90 days",
-      "summary": "Class B airport solo: its own endorsement within 90 days; listed airports bar student solo.",
+      "summary": "Class B airport solo: ground and flight training at that airport and its own endorsement dated within 90 days; listed airports bar student solo.",
       "cites": [
         {
           "key": "14 CFR 61.95",
@@ -288,10 +342,25 @@
         },
         {
           "key": "14 CFR 61.95",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "both ground and flight training from an instructor authorized"
+            },
+            {
+              "text": "received at the specific airport for which the solo flight is authorized"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.95",
           "path": "(b)(2)",
           "spans": [
             {
-              "text": "the endorsement is dated within the 90-day period preceding the date of the flight at that airport"
+              "text": "who gave the student pilot flight training"
+            },
+            {
+              "text": "dated within the 90-day period preceding the date of the flight"
             }
           ]
         },
@@ -301,6 +370,15 @@
           "spans": [
             {
               "text": "no person may take off or land a civil aircraft at those airports listed in section 4 of appendix D to this part"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.95",
+          "path": "(b)(3)",
+          "spans": [
+            {
+              "text": "found proficient to conduct solo flight operations at that specific airport"
             }
           ]
         }
@@ -322,6 +400,15 @@
         },
         {
           "key": "14 CFR 61.103",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "Conducted the training or reviewed the person's home study"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.103",
           "path": "(d)(2)",
           "spans": [
             {
@@ -334,9 +421,18 @@
     {
       "id": "E8",
       "kind": "requirement",
-      "label": "Practical test endorsement: training in last 2 months",
+      "label": "Practical test endorsement: training, last 2 calendar months",
       "summary": "Practical test: endorse after training within 2 calendar months, certifying satisfactory knowledge of the missed knowledge-test areas.",
       "cites": [
+        {
+          "key": "14 CFR 61.103",
+          "path": "(f)(1)",
+          "spans": [
+            {
+              "text": "Conducted the training in the areas of operation"
+            }
+          ]
+        },
         {
           "key": "14 CFR 61.103",
           "path": "(f)(2)",
@@ -382,6 +478,15 @@
         },
         {
           "key": "14 CFR 61.195",
+          "path": "(d)(1)(ii)",
+          "spans": [
+            {
+              "text": "Determined that the student is prepared to conduct the flight safely"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
           "path": "(d)(2)",
           "spans": [
             {
@@ -394,7 +499,34 @@
           "path": "(d)(3)(i)",
           "spans": [
             {
-              "text": "ground and flight training in that Class B airspace"
+              "text": "ground and flight training in that Class B airspace or at that airport"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.195",
+          "path": "(d)(3)(ii)",
+          "spans": [
+            {
+              "text": "Determined that the student is proficient to operate the aircraft safely."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "Reviewed the current and forecast weather conditions and has determined that the flight can be completed under VFR"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(d)(5)",
+          "spans": [
+            {
+              "text": "Determined that the student's solo flight endorsement is current"
             }
           ]
         }
@@ -490,7 +622,7 @@
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4 applies QA recheck 1 (qa/pathways-m2a-recheck1.md); v5: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v6: QA re-sign RS-A fix (E3 solo airport)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
-    "zeroToHero": "v7: the E2 note names the edition of AC 61-65; v8: legal QA fixes (E2 and E3 follow the word order of 61.87(n) and (o)(3): the 90 days date the training); not checked yet"
+    "zeroToHero": "v7: the E2 note names the edition of AC 61-65; v8: legal QA fixes (E2 and E3 follow the word order of 61.87(n) and (o)(3): the 90 days date the training); v9: QA re-check fixes (E5a, E6b and other conditions on training and on who may sign); not checked yet"
   },
   "check": {
     "by": null,
