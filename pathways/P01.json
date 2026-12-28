@@ -1,6 +1,6 @@
 {
   "id": "P01",
-  "version": 7,
+  "version": 8,
   "kind": "topic",
   "title": "Endorsements a CFI gives a student",
   "questions": [
@@ -64,18 +64,15 @@
     {
       "id": "E2",
       "kind": "requirement",
-      "label": "Solo endorsement: make and model, 90 days",
-      "summary": "Solo needs a make-and-model endorsement within 90 days of the flight, renewed every 90 days.",
+      "label": "Solo endorsement: make and model, training within 90 days",
+      "summary": "Solo needs a make-and-model endorsement from an instructor who gave the training within the 90 days before the flight. It stays current only if an authorized instructor updates the logbook every 90 days after that.",
       "cites": [
         {
           "key": "14 CFR 61.87",
           "path": "(n)",
           "spans": [
             {
-              "text": "received an endorsement in the student's logbook for the specific make and model aircraft to be flown"
-            },
-            {
-              "text": "within the 90 days preceding the date of the flight"
+              "text": "for the specific make and model aircraft to be flown by an authorized instructor who gave the training within the 90 days preceding the date of the flight"
             }
           ]
         },
@@ -84,7 +81,7 @@
           "path": "(p)(4)",
           "spans": [
             {
-              "text": "updates the student's logbook every 90 days thereafter"
+              "text": "provided an authorized instructor updates the student's logbook every 90 days thereafter"
             }
           ]
         }
@@ -122,10 +119,10 @@
           "path": "(o)(3)",
           "spans": [
             {
-              "text": "specific make and model aircraft to be flown for night solo flight"
+              "text": "specific make and model"
             },
             {
-              "text": "within the 90-day period preceding the date of the flight"
+              "text": "by an authorized instructor who gave the training within the 90-day period preceding the date of the flight"
             }
           ]
         }
@@ -493,7 +490,7 @@
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4 applies QA recheck 1 (qa/pathways-m2a-recheck1.md); v5: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v6: QA re-sign RS-A fix (E3 solo airport)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
-    "zeroToHero": "v7: the E2 note names the edition of AC 61-65; not checked yet"
+    "zeroToHero": "v7: the E2 note names the edition of AC 61-65; v8: legal QA fixes (E2 and E3 follow the word order of 61.87(n) and (o)(3): the 90 days date the training); not checked yet"
   },
   "check": {
     "by": null,
