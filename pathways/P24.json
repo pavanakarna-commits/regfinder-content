@@ -1,6 +1,6 @@
 {
   "id": "P24",
-  "version": 7,
+  "version": 8,
   "kind": "journey",
   "title": "Private and instrument to commercial, airplane single-engine",
   "questions": [
@@ -162,6 +162,15 @@
         },
         {
           "key": "14 CFR 61.123",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "prepared for the required knowledge test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.123",
           "path": "(d)",
           "spans": [
             {
@@ -295,17 +304,17 @@
       "id": "R6",
       "kind": "requirement",
       "label": "Part 61: Dual 2-hour cross-countries, day and night",
-      "summary": "Dual 2-hour cross-countries by day and night, each over 100 nm straight-line from departure.",
+      "summary": "Dual 2-hour cross-countries in a single-engine airplane by day and night, each over 100 nm straight-line from departure.",
       "cites": [
         {
           "key": "14 CFR 61.129",
           "path": "(a)(3)(iii)",
           "spans": [
             {
-              "text": "One 2-hour cross country flight"
+              "text": "One 2-hour cross country flight in a single engine airplane"
             },
             {
-              "text": "more than 100 nautical miles from the original point of departure"
+              "text": "more than 100 nautical miles"
             }
           ]
         },
@@ -346,7 +355,7 @@
       "id": "R8",
       "kind": "requirement",
       "label": "Part 61: 10 h solo or PIC; 300 nm cross-country",
-      "summary": "10 hours solo, or performing PIC duties with an authorized instructor on board, including a 300 nm, three-point cross-country with one point at least 250 nm straight-line away.",
+      "summary": "10 hours in a single-engine airplane, solo or performing PIC duties with an authorized instructor on board, including a 300 nm, three-point cross-country with one point at least 250 nm straight-line away.",
       "cites": [
         {
           "key": "14 CFR 61.129",
@@ -397,6 +406,49 @@
       "basis": "61"
     },
     {
+      "id": "R9e",
+      "kind": "requirement",
+      "label": "Practical test endorsement: recent training, missed topics",
+      "cites": [
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)",
+          "spans": [
+            {
+              "text": "Have an endorsement, if required by this part"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(i)",
+          "spans": [
+            {
+              "text": "Has received and logged training time within 2 calendar months preceding the month of application"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(ii)",
+          "spans": [
+            {
+              "text": "Is prepared for the required practical test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(iii)",
+          "spans": [
+            {
+              "text": "demonstrated satisfactory knowledge of the subject areas in which the applicant was deficient on the airman knowledge test"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "R9",
       "kind": "requirement",
       "label": "Practical test endorsement and test",
@@ -440,43 +492,26 @@
       ]
     },
     {
-      "id": "R9e",
+      "id": "N6",
       "kind": "requirement",
-      "label": "Practical test endorsement: last 2 months, weak areas",
+      "label": "Failed a test: more training and an endorsement to retest",
+      "optional": true,
       "cites": [
         {
-          "key": "14 CFR 61.39",
-          "path": "(a)(6)",
+          "key": "14 CFR 61.49",
+          "path": "(a)(1)",
           "spans": [
             {
-              "text": "Have an endorsement, if required by this part"
+              "text": "The necessary training from an authorized instructor who has determined that the applicant is proficient to pass the test"
             }
           ]
         },
         {
-          "key": "14 CFR 61.39",
-          "path": "(a)(6)(i)",
+          "key": "14 CFR 61.49",
+          "path": "(a)(2)",
           "spans": [
             {
-              "text": "Has received and logged training time within 2 calendar months preceding the month of application"
-            }
-          ]
-        },
-        {
-          "key": "14 CFR 61.39",
-          "path": "(a)(6)(ii)",
-          "spans": [
-            {
-              "text": "Is prepared for the required practical test"
-            }
-          ]
-        },
-        {
-          "key": "14 CFR 61.39",
-          "path": "(a)(6)(iii)",
-          "spans": [
-            {
-              "text": "demonstrated satisfactory knowledge of the subject areas in which the applicant was deficient on the airman knowledge test"
+              "text": "An endorsement from an authorized instructor who gave the applicant the additional training."
             }
           ]
         }
@@ -485,14 +520,26 @@
     {
       "id": "X1",
       "kind": "requirement",
-      "label": "Only as PIC of a complex airplane: endorsement",
+      "label": "Only as PIC of a complex airplane: training, endorsement",
       "cites": [
+        {
+          "key": "14 CFR 61.31",
+          "path": "(e)(1)",
+          "spans": [
+            {
+              "text": "no person may act as pilot in command of a complex airplane, unless the person has"
+            }
+          ]
+        },
         {
           "key": "14 CFR 61.31",
           "path": "(e)(1)(i)",
           "spans": [
             {
-              "text": "Received and logged ground and flight training from an authorized instructor"
+              "text": "Received and logged ground and flight training from an authorized instructor in a complex airplane"
+            },
+            {
+              "text": "found proficient in the operation and systems of the airplane"
             }
           ]
         },
@@ -501,16 +548,28 @@
           "path": "(e)(1)(ii)",
           "spans": [
             {
-              "text": "Received a one-time endorsement in the pilot's logbook from an authorized instructor"
+              "text": "Received a one-time endorsement in the pilot's logbook from an authorized instructor who certifies the person is proficient to operate a complex airplane"
             }
           ]
         },
         {
           "key": "14 CFR 61.31",
-          "path": "(e)(2)",
+          "path": "(e)(2)(i)",
           "spans": [
             {
-              "text": "The training and endorsement required by paragraph (e)(1) of this section is not required if"
+              "text": "has logged flight time as pilot in command of a complex airplane"
+            },
+            {
+              "text": "prior to August 4, 1997"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(e)(2)(ii)",
+          "spans": [
+            {
+              "text": "under an approved training program and has satisfactorily completed a competency check under § 135.293"
             }
           ]
         }
@@ -520,14 +579,14 @@
     {
       "id": "X2",
       "kind": "requirement",
-      "label": "Only as PIC with an engine over 200 hp: endorsement",
+      "label": "Only as PIC, an engine over 200 hp: training, endorsement",
       "cites": [
         {
           "key": "14 CFR 61.31",
           "path": "(f)(1)",
           "spans": [
             {
-              "text": "an airplane with an engine of more than 200 horsepower"
+              "text": "no person may act as pilot in command of a high-performance airplane (an airplane with an engine of more than 200 horsepower)"
             }
           ]
         },
@@ -536,7 +595,10 @@
           "path": "(f)(1)(i)",
           "spans": [
             {
-              "text": "Received and logged ground and flight training from an authorized instructor"
+              "text": "Received and logged ground and flight training from an authorized instructor in a high-performance airplane"
+            },
+            {
+              "text": "found proficient in the operation and systems of the airplane"
             }
           ]
         },
@@ -545,16 +607,28 @@
           "path": "(f)(1)(ii)",
           "spans": [
             {
-              "text": "Received a one-time endorsement in the pilot's logbook from an authorized instructor"
+              "text": "Received a one-time endorsement in the pilot's logbook from an authorized instructor who certifies the person is proficient to operate a high-performance airplane"
             }
           ]
         },
         {
           "key": "14 CFR 61.31",
-          "path": "(f)(2)",
+          "path": "(f)(2)(i)",
           "spans": [
             {
-              "text": "The training and endorsement required by paragraph (f)(1) of this section is not required if"
+              "text": "has logged flight time as pilot in command of a high-performance airplane"
+            },
+            {
+              "text": "prior to August 4, 1997"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(f)(2)(ii)",
+          "spans": [
+            {
+              "text": "under an approved training program and has satisfactorily completed a competency check under § 135.293"
             }
           ]
         }
@@ -564,14 +638,14 @@
     {
       "id": "X3",
       "kind": "requirement",
-      "label": "Only as PIC of high-altitude pressurized: endorsements",
+      "label": "PIC, pressurized, can exceed 25,000 ft: train, endorsements",
       "cites": [
         {
           "key": "14 CFR 61.31",
           "path": "(g)(1)",
           "spans": [
             {
-              "text": "a service ceiling or maximum operating altitude, whichever is lower, above 25,000 feet MSL"
+              "text": "no person may act as pilot in command of a pressurized aircraft (an aircraft that has a service ceiling or maximum operating altitude, whichever is lower, above 25,000 feet MSL)"
             },
             {
               "text": "received and logged ground training from an authorized instructor and obtained an endorsement"
@@ -584,6 +658,9 @@
           "spans": [
             {
               "text": "received and logged training from an authorized instructor in a pressurized aircraft, or in a full flight simulator or flight training device"
+            },
+            {
+              "text": "found the person proficient in the operation of a pressurized aircraft"
             }
           ]
         },
@@ -592,7 +669,7 @@
           "path": "(g)(3)",
           "spans": [
             {
-              "text": "are not required if that person can document satisfactory accomplishment"
+              "text": "are not required if that person can document satisfactory accomplishment of any of the following in a pressurized aircraft"
             }
           ]
         }
@@ -602,12 +679,15 @@
     {
       "id": "X4",
       "kind": "requirement",
-      "label": "Only as PIC of a tailwheel airplane: endorsement",
+      "label": "Only as PIC of a tailwheel airplane: training, endorsement",
       "cites": [
         {
           "key": "14 CFR 61.31",
           "path": "(i)(1)",
           "spans": [
+            {
+              "text": "no person may act as pilot in command of a tailwheel airplane unless"
+            },
             {
               "text": "received and logged flight training from an authorized instructor in a tailwheel airplane"
             },
@@ -766,17 +846,17 @@
       "id": "D5",
       "kind": "requirement",
       "label": "Part 141: 2 h dual cross-countries, day and night",
-      "summary": "Dual 2-hour cross-countries by day and night, each over 100 nm straight-line from departure.",
+      "summary": "Dual 2-hour cross-countries in a single-engine airplane by day and night, each over 100 nm straight-line from departure.",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix D to Part 141",
           "path": "Section 4(b)(1)(iii)",
           "spans": [
             {
-              "text": "One 2-hour cross country flight in daytime conditions"
+              "text": "flight in daytime conditions in a single engine airplane"
             },
             {
-              "text": "more than 100 nautical miles from the original point of departure"
+              "text": "more than 100 nautical miles"
             }
           ]
         },
@@ -785,7 +865,7 @@
           "path": "Section 4(b)(1)(iv)",
           "spans": [
             {
-              "text": "One 2-hour cross country flight in nighttime conditions"
+              "text": "One 2-hour cross country flight in nighttime conditions in a single engine airplane"
             }
           ]
         }
@@ -796,7 +876,7 @@
       "id": "D6",
       "kind": "requirement",
       "label": "Part 141: 10 h solo or PIC; 250 nm leg",
-      "summary": "10 hours solo, or performing PIC duties with an authorized instructor on board, including a three-point cross-country with one segment of at least 250 nm straight-line.",
+      "summary": "10 hours in a single-engine airplane, solo or performing PIC duties with an authorized instructor on board, including a three-point cross-country with one segment of at least 250 nm straight-line.",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix D to Part 141",
@@ -918,6 +998,10 @@
       "M0"
     ],
     [
+      "R9e",
+      "M0"
+    ],
+    [
       "R9",
       "M0"
     ],
@@ -954,7 +1038,7 @@
       "M0"
     ],
     [
-      "R9e",
+      "N6",
       "M0"
     ],
     [
@@ -991,12 +1075,17 @@
     {
       "node": "R3",
       "kind": "interpretation",
-      "note": "In a Part 141 course, the school's graduation certificate or a statement of accomplishment for the ground school is accepted as authorization for the knowledge test (FAA AC 61-65K, 10.2). The knowledge test itself is still required."
+      "note": "In a Part 141 course, FAA guidance (AC 61-65K, 10.2) lists as evidence of ground training for the knowledge test the school's graduation certificate for a course appropriate to the certificate or rating sought, or its statement that the ground school was completed. The knowledge test itself is still required."
     },
     {
       "node": "D3",
       "kind": "interpretation",
       "note": "The rule doesn't say what happens after the 60 days. Read plainly, the graduate must then show the Part 61 experience."
+    },
+    {
+      "node": "M0",
+      "kind": "interpretation",
+      "note": "If you aren't a U.S. citizen, U.S. national or DoD endorsee, TSA rules apply to this training too: a valid TSA Determination of Eligibility, notice to TSA by the training provider, and a waiting period before training starts. You can't train after the eligibility expires (49 CFR 1552.7, 1552.31, 1552.51)."
     }
   ],
   "authoring": {
@@ -1007,7 +1096,7 @@
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v4: QA re-sign RS-B fixes (R5c training; R8/D6 instructor on board); D4 'before the test' (RS-A note 1, RS-B rec 3); v5: QA re-sign 2 fix (R7/D4 single-engine airplane); R8/D6 authorized instructor on board (N1)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v6: D3 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
-    "zeroToHero": "v7: training and endorsement cites for the tests; optional endorsement cards (complex, high performance, pressurized, tailwheel); AC 61-65K; not checked yet"
+    "zeroToHero": "v7: training and endorsement cites for the tests; optional endorsement cards (complex, high performance, pressurized, tailwheel); AC 61-65K; v8: legal QA fixes (training and \"as pilot in command\" on the four optional cards, single-engine in summaries, retest, TSA note); not checked yet"
   },
   "check": {
     "by": null,
