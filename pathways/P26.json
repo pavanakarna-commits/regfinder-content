@@ -231,9 +231,9 @@
     "liveCorrections": "v7: corrections to published text: Part 141 hours for the multiengine class, instrument rating named, 61.39(a)(6), note; v8: final QA fix F-1, step A label; not checked yet"
   },
   "check": {
-    "by": null,
-    "at": null,
-    "packVersion": null,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 21,
     "cfiReviewed": false
   }
 }
