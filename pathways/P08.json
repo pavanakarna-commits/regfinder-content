@@ -1,6 +1,6 @@
 {
   "id": "P08",
-  "version": 3,
+  "version": 4,
   "kind": "topic",
   "title": "Complex, high-performance, high-altitude and tailwheel endorsements",
   "questions": [
@@ -107,7 +107,7 @@
       "id": "A2",
       "kind": "requirement",
       "label": "What counts as a complex airplane",
-      "summary": "Retractable gear, flaps and a controllable-pitch propeller, including where a FADEC controls it; seaplanes: flaps and a controllable-pitch propeller.",
+      "summary": "Retractable gear, flaps and a controllable-pitch propeller (FADEC-controlled included); retractable gear not needed on seaplanes.",
       "cites": [
         {
           "key": "14 CFR 61.1",
@@ -131,7 +131,7 @@
       "id": "B1",
       "kind": "requirement",
       "label": "High-performance: training and a one-time endorsement",
-      "summary": "An engine of more than 200 horsepower (each engine, not added together): the same training and one-time endorsement.",
+      "summary": "An engine of more than 200 horsepower (per engine, not combined): similar training in one, and its own endorsement.",
       "cites": [
         {
           "key": "14 CFR 61.31",
@@ -165,13 +165,16 @@
     {
       "id": "X1",
       "kind": "requirement",
-      "label": "Complex/high-performance: who is exempt",
-      "summary": "Not needed with PIC time in one before August 4, 1997, or approved training plus an operator competency check, documented.",
+      "label": "Exempt from complex or high-performance: each separately",
+      "summary": "Logged PIC time in that kind of airplane before August 4, 1997, or approved training plus a documented operator competency check in that kind.",
       "cites": [
         {
           "key": "14 CFR 61.31",
           "path": "(e)(2)(i)",
           "spans": [
+            {
+              "text": "has logged flight time as pilot in command of a complex airplane"
+            },
             {
               "text": "prior to August 4, 1997"
             }
@@ -182,6 +185,9 @@
           "path": "(f)(2)(i)",
           "spans": [
             {
+              "text": "has logged flight time as pilot in command of a high-performance airplane"
+            },
+            {
               "text": "prior to August 4, 1997"
             }
           ]
@@ -191,7 +197,10 @@
           "path": "(e)(2)(ii)",
           "spans": [
             {
-              "text": "satisfactorily completed a competency check under § 135.293"
+              "text": "has received ground and flight training under an approved training program"
+            },
+            {
+              "text": "a competency check under § 135.293 of this chapter in a complex airplane"
             }
           ]
         },
@@ -200,7 +209,10 @@
           "path": "(f)(2)(ii)",
           "spans": [
             {
-              "text": "satisfactorily completed a competency check under § 135.293"
+              "text": "has received ground and flight training under an approved training program"
+            },
+            {
+              "text": "a competency check under § 135.293 of this chapter in a high performance airplane"
             }
           ]
         }
@@ -210,7 +222,7 @@
       "id": "C1",
       "kind": "requirement",
       "label": "Pressurized high-altitude: ground training",
-      "summary": "Service ceiling or maximum operating altitude, whichever is lower, above 25,000 feet MSL: logged high-altitude ground training (hypoxia and more) and an endorsement.",
+      "summary": "Service ceiling or maximum operating altitude (the lower) above 25,000 feet MSL: logged high-altitude ground training and an endorsement.",
       "cites": [
         {
           "key": "14 CFR 61.31",
@@ -268,7 +280,7 @@
       "id": "C3",
       "kind": "requirement",
       "label": "Pressurized: who is exempt",
-      "summary": "Not needed with documented pressurized PIC time or a check before April 15, 1991, a U.S. military PIC check, or an operator PIC check.",
+      "summary": "Not needed if documented in a pressurized aircraft or its simulator: PIC time or a pilot check before April 15, 1991, or a U.S. military or operator PIC check.",
       "cites": [
         {
           "key": "14 CFR 61.31",
@@ -294,6 +306,24 @@
           "spans": [
             {
               "text": "Completing a pilot-in-command proficiency check"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(g)(3)",
+          "spans": [
+            {
+              "text": "can document satisfactory accomplishment of any of the following in a pressurized aircraft, or in a full flight simulator or flight training device"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(g)(3)(ii)",
+          "spans": [
+            {
+              "text": "Completing a pilot proficiency check for a pilot certificate or rating before April 15, 1991"
             }
           ]
         }
@@ -442,15 +472,16 @@
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-26",
-    "packVersion": 18,
+    "at": "2026-12-28",
+    "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
-    "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)"
+    "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)",
+    "liveCorrections": "v4: corrections to published text: who is exempt from the endorsements; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review qa/M2c-review-batchA + app QA QA-M2c)",
-    "at": "2026-12-26",
-    "packVersion": 18,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }
