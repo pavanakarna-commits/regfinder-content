@@ -1,6 +1,6 @@
 {
   "id": "P18",
-  "version": 6,
+  "version": 7,
   "kind": "journey",
   "title": "Private to instrument rating, airplane",
   "questions": [
@@ -338,7 +338,7 @@
       "id": "C2",
       "kind": "requirement",
       "label": "Part 141 course: simulator credit limit",
-      "summary": "Simulator credit at most 50 percent of flight training hours, training devices 40 percent, less for a basic aviation training device.",
+      "summary": "Simulator credit at most 50 percent of flight training hours, training devices 40 percent, and 50 percent combined; less for a basic aviation training device.",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix C to Part 141",
@@ -361,6 +361,15 @@
             },
             {
               "text": "cannot exceed 25 percent"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR Part 141, Appendix C to Part 141",
+          "path": "Section 4(b)(4)",
+          "spans": [
+            {
+              "text": "if used in combination, cannot exceed 50 percent"
             }
           ]
         }
@@ -540,7 +549,7 @@
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v5: C3 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
-    "liveCorrections": "v6: corrections to published text: 61.39(a)(6), basic training device limit, AC 61-65K; not checked yet"
+    "liveCorrections": "v6: corrections to published text: 61.39(a)(6), basic training device limit, AC 61-65K; v7: final QA fix F-2, combined credit limit; not checked yet"
   },
   "check": {
     "by": null,

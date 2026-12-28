@@ -1,6 +1,6 @@
 {
   "id": "P10",
-  "version": 6,
+  "version": 7,
   "kind": "journey",
   "title": "Zero to private pilot, airplane single-engine",
   "questions": [
@@ -112,7 +112,7 @@
       "id": "R0b",
       "kind": "requirement",
       "label": "Pre-solo knowledge test and training",
-      "summary": "Before solo: pass the instructor's knowledge test and log the pre-solo training.",
+      "summary": "Before solo: pass the instructor's knowledge test, log the pre-solo training and show proficiency to an authorized instructor.",
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -138,6 +138,15 @@
           "spans": [
             {
               "text": "Received and logged flight training for the maneuvers and procedures of this section"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.87",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "Demonstrated satisfactory proficiency and safety, as judged by an authorized instructor"
             }
           ]
         }
@@ -181,6 +190,15 @@
           "spans": [
             {
               "text": "solo cross-country endorsement from the authorized instructor who conducted the training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.93",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "for the specific make and model of aircraft"
             }
           ]
         },
@@ -911,7 +929,7 @@
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v5: B4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
-    "liveCorrections": "v6: corrections to published text: 61.87(n) dates the training, traffic pattern, medical for the practical test, 61.39(a)(6), AC 61-65K; not checked yet"
+    "liveCorrections": "v6: corrections to published text: 61.87(n) dates the training, traffic pattern, medical for the practical test, 61.39(a)(6), AC 61-65K; v7: final QA fixes D-3, D-6; not checked yet"
   },
   "check": {
     "by": null,
