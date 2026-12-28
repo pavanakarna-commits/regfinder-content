@@ -1,6 +1,6 @@
 {
   "id": "P08",
-  "version": 4,
+  "version": 5,
   "kind": "topic",
   "title": "Complex, high-performance, high-altitude and tailwheel endorsements",
   "questions": [
@@ -166,7 +166,7 @@
       "id": "X1",
       "kind": "requirement",
       "label": "Exempt from complex or high-performance: each separately",
-      "summary": "Logged PIC time in that kind of airplane before August 4, 1997, or approved training plus a documented operator competency check in that kind.",
+      "summary": "Exempt: logged PIC time in that kind of airplane before August 4, 1997, or approved training plus a documented operator competency check in that kind.",
       "cites": [
         {
           "key": "14 CFR 61.31",
@@ -476,7 +476,7 @@
     "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)",
-    "liveCorrections": "v4: corrections to published text: who is exempt from the endorsements; not checked yet"
+    "liveCorrections": "v5: corrections to published text: who is exempt from the endorsements; cross-check fixes; not checked yet"
   },
   "check": {
     "by": null,
