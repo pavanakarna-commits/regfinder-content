@@ -1,6 +1,6 @@
 {
   "id": "P07",
-  "version": 3,
+  "version": 4,
   "kind": "topic",
   "title": "Giving a flight review or an IPC",
   "questions": [
@@ -294,7 +294,7 @@
       "id": "LP",
       "kind": "limit",
       "label": "Instructor as PIC or required crew: medical or BasicMed",
-      "summary": "Needed when acting as PIC or required crew, including safety pilot in simulated instrument flight.",
+      "summary": "The instructor needs a medical or BasicMed as PIC or required crew, including safety pilot in simulated instrument flight.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -383,7 +383,10 @@
           "path": "(c)(3)",
           "spans": [
             {
-              "text": "simulated instrument flight may be conducted in a single-engine airplane"
+              "text": "equipped with fully functioning dual controls"
+            },
+            {
+              "text": "in a single-engine airplane, equipped with a single, functioning, throwover control wheel"
             }
           ]
         }
@@ -436,7 +439,7 @@
       "id": "I2",
       "kind": "requirement",
       "label": "IPC content: the instrument ACS areas",
-      "summary": "The applicable ACS areas of operation, as appropriate to the rating held.",
+      "summary": "The applicable ACS areas for the rating held.",
       "cites": [
         {
           "key": "14 CFR 61.57",
@@ -594,6 +597,11 @@
       "node": "LP",
       "kind": "interpretation",
       "note": "An instructor acting as safety pilot in simulated instrument flight is required crew and needs a medical certificate or BasicMed, even when the other pilot is pilot in command. BasicMed holders may use the BasicMed exception when acting as pilot in command or required crew. A pilot whose flight review has lapsed may not act as pilot in command, so on that review the instructor normally does."
+    },
+    {
+      "node": "LD",
+      "kind": "interpretation",
+      "note": "In an airplane with only a throwover wheel, the pilot being reviewed must be able to act as pilot in command and do so for the whole flight. A pilot whose flight review has lapsed can't, so that review needs an aircraft with fully functioning dual controls."
     }
   ],
   "authoring": {
@@ -602,7 +610,7 @@
     "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)",
-    "liveCorrections": "v3: corrections to published text: type rating, safety pilot medical, dual controls; not checked yet"
+    "liveCorrections": "v4: corrections to published text: type rating, safety pilot medical, dual controls; cross-check fixes; not checked yet"
   },
   "check": {
     "by": null,
