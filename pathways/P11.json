@@ -1,6 +1,6 @@
 {
   "id": "P11",
-  "version": 5,
+  "version": 6,
   "kind": "topic",
   "title": "Private pilot privileges and limits, including cost sharing",
   "questions": [
@@ -211,7 +211,7 @@
       "id": "P5",
       "kind": "limit",
       "label": "Aircraft salesman: 200 hours to demonstrate",
-      "summary": "With 200+ hours logged, demonstrate an aircraft to a prospective buyer.",
+      "summary": "Aircraft salesmen with 200+ hours logged: demonstrate aircraft to prospective buyers.",
       "cites": [
         {
           "key": "14 CFR 61.113",
@@ -501,7 +501,7 @@
     "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)",
-    "liveCorrections": "v5: corrections to published text: BasicMed conditions, event flights, towing; cross-check fixes; not checked yet"
+    "liveCorrections": "v6: corrections to published text: BasicMed conditions, event flights, towing; cross-check fixes; not checked yet"
   },
   "check": {
     "by": null,
