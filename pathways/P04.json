@@ -866,9 +866,9 @@
     "liveCorrections": "v5: corrections to published text: logged ground training, test windows, 61.39(a)(6), limits on training instructor applicants, instrument privileges; v6: R2: an instructor acting as safety pilot is required crew; not checked yet"
   },
   "check": {
-    "by": null,
-    "at": null,
-    "packVersion": null,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 21,
     "cfiReviewed": false
   }
 }
