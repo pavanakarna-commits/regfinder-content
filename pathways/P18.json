@@ -1,6 +1,6 @@
 {
   "id": "P18",
-  "version": 5,
+  "version": 6,
   "kind": "journey",
   "title": "Private to instrument rating, airplane",
   "questions": [
@@ -482,7 +482,7 @@
     {
       "node": "R2",
       "kind": "interpretation",
-      "note": "In a Part 141 course, the school's graduation certificate or a statement of accomplishment for the ground school is accepted as authorization for the knowledge test (FAA AC 61-65J, 10.2). The knowledge test itself is still required."
+      "note": "In a Part 141 course, the school's graduation certificate or a statement of accomplishment for the ground school is accepted as authorization for the knowledge test (FAA AC 61-65K, 10.2). The knowledge test itself is still required."
     },
     {
       "node": "C3",
@@ -492,17 +492,18 @@
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-23",
-    "packVersion": 14,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "at": "2026-12-28",
+    "packVersion": 21,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
-    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v5: C3 flag: removed the 'ask an examiner or FSDO' line (the app appends it)"
+    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v5: C3 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
+    "zeroToHero": "v6: knowledge test note cites the current edition, AC 61-65K; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review + app QA QA-M2a)",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }
