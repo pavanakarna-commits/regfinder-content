@@ -40,6 +40,8 @@ Replace the note's last sentence ("A mental health or neurological condition als
 
 **X-3. P14 `WX4` note: pilots flying as sport pilots on a driver's license aren't mentioned.** A private pilot flying a sport-eligible aircraft on only a driver's license must follow the 61.315 limits (61.303(a) table, row (2)(ii)), including 3 miles. The card names only "sport" pilots, so that pilot could take the 1-mile Class G minimum.
 
+**Superseded:** this replacement was incomplete. Use the text under X-8 and X-9 in the Final section.
+
 One replacement fixes X-2 and X-3. Replace the note's last sentence ("Night flying has its own limits: ... night endorsement.") with:
 
 > A pilot with a higher certificate who flies with sport pilot privileges on a driver's license alone follows the sport pilot limit. Night flying as pilot in command has its own limits: a student seeking a sport pilot certificate may not; a recreational pilot may not, except solo under an instructor's supervision toward another certificate or rating, with at least 5 statute miles; and a sport pilot needs the night training and endorsement, and a medical certificate or BasicMed.
@@ -78,3 +80,43 @@ One replacement fixes X-2 and X-3. Replace the note's last sentence ("Night flyi
 - `a1619af` compiles with 0 errors (35 pathways, 1708 highlights). In these 11 charts, 427 highlights were checked for exact, unique text: 0 bad.
 - With all the replacements above applied to a scratch copy, it still compiles with 0 errors. P12, P14 and P17 are then at the 200-word limit, so any further summary text needs a cut.
 - **Not checked:** the AC 120-12A wording in P25's `K3` note (the download didn't return the document; the author's notes say it was read on faa.gov), the pack against the current eCFR, and the app's display of these charts.
+
+## Final
+
+**Sign-off check of `50fa317`** on `wip/live-corrections-audit`, compared with `a1619af`.
+
+| Pathway | At `50fa317` |
+|---|---|
+| P12 v8 | **PASS** |
+| P14 v5 | **FAIL** (X-8, X-9) |
+| P15 v4 | **PASS** (unchanged) |
+| P16 v5 | **PASS** (unchanged) |
+| P17 v6 | **PASS** |
+| P19 v7 | **PASS** (unchanged) |
+| P20 v4 | **PASS** (unchanged) |
+| P21 v4 | **PASS** (unchanged) |
+| P22 v3 | **PASS** (unchanged) |
+| P23 v4 | **PASS** (unchanged) |
+| P25 v3 | **PASS** (unchanged) |
+
+### P14 `WX4` note: two P1s
+
+Both are in the last two sentences, which were applied exactly as this report proposed. The first error is in this check's own wording. The second was already in the note at `a1619af` and was missed here.
+
+- **X-8. The sport limits are tied to the driver's license only.** The note says a pilot with a higher certificate follows them when flying "on a driver's license alone". The table in 61.303(a), row (1)(iii), also applies the 61.315 limits to a pilot who has a medical certificate but flies a category or class on a sport pilot endorsement, without a rating for it. That pilot could take the note to mean that the medical lifts the 3-mile limit, and use 1 mile in Class G.
+- **X-9. The recreational pilot limit starts at sunset, not at night.** 61.101(e)(6) and (i)(3) say "between sunset and sunrise". This chart's own note on `W` defines night as starting at the end of evening civil twilight, so a recreational pilot could believe that flying just after sunset is allowed.
+
+Replace everything in the `WX4` note from "A pilot with a higher certificate" to the end with:
+
+> A pilot with a recreational certificate or higher follows the sport pilot limits in this note too when relying on a driver's license alone (no medical certificate or BasicMed), or when flying on a sport pilot endorsement instead of a category and class rating. Night flying as pilot in command has its own limits: a student seeking a sport pilot certificate may not; a recreational pilot may not between sunset and sunrise, except solo under an instructor's supervision toward another certificate or rating, with at least 5 statute miles flight or surface visibility; and a sport pilot needs the night training and endorsement, and a medical certificate or BasicMed.
+
+With this text in a scratch copy of `50fa317`, all 35 pathways compile with 0 errors. It is a note, so the summary word count doesn't change. After it is applied, P14 needs only a check of that one note.
+
+### What was checked
+
+- **Changes:** in P12, P14 and P17 the only text changes are the ones this report asked for, word for word. The rest is version numbers, authoring history and the matching entries in `pathways/notes`. No label, citation, highlight, edge or `check` block changed.
+- **Unchanged charts:** P15, P16, P19 to P23 and P25 have no differences in their pathway or notes files.
+- **P12 `D9c` note:** matches 68.9(a), (c) and (d). It is long but clear: the listed conditions first, then the bars for any diagnosed condition, "listed or not".
+- **P12 and P17 joined summaries:** read correctly. P17 `K7` is terse, but it keeps "only as needed" and "if possible".
+- **P14 joined summary:** correct. The problems are only in the note.
+- **Compile:** `50fa317` has 0 errors; 427 highlights in these 11 charts, 0 bad.
