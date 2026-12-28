@@ -987,7 +987,7 @@
     {
       "node": "R0a",
       "kind": "interpretation",
-      "note": "BasicMed needs an FAA medical certificate held at some point after July 14, 2006, so a new student usually needs a medical certificate. It also needs a valid U.S. driver's license, a course and a physician exam. Some mental health, neurological or heart conditions need a completed special issuance first, and a condition that may affect flying needs a physician's care. See the medical pathway."
+      "note": "BasicMed needs an FAA medical certificate held at some point after July 14, 2006, so a new student usually needs a medical certificate. It also needs a valid U.S. driver's license, a course and a physician exam. Some mental health, neurological or heart conditions need a completed special issuance first, and a diagnosed condition that may affect flying needs a physician's care. See the medical pathway."
     },
     {
       "node": "R1d",
