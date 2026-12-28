@@ -37,7 +37,7 @@ They were missing before this change too. Every other condition in 61.23(c)(3) i
 
 Also add a highlight on 61.23 (c)(3)(i)(A): "Comply with all medical requirements or restrictions associated with his or her U.S. driver's license".
 
-**Y-3. P07 joined summary: several sentences lose their subject.** The app joins them without labels. "Instead of the flight hour; each flight goes to traffic pattern altitude" no longer says it is only for gliders, and "If, in the same period, they met the instructor recent experience rules" no longer says it is only for instructors, or what it allows. These are in the published chart too. The labels and highlights are right. Replacements, which bring the chart to 200 words:
+**Y-3. P07 joined summary: several sentences lose their subject.** The app joins them without labels. "Instead of the flight hour; each flight goes to traffic pattern altitude" no longer says it is only for gliders, and "If, in the same period, they met the instructor recent experience rules" no longer says it is only for instructors, or what it allows. These are in the published chart too. The labels and highlights are right. Replacements, which keep the chart at 199 words:
 
 | Card | Summary |
 |---|---|
@@ -76,5 +76,5 @@ The rest of each chart matches its cited sections.
 ## Checks
 
 - `ed6b8ac` compiles against pack 22 with 0 errors; 134 highlights in these three charts, 0 bad.
-- With every replacement applied to a scratch copy, it still compiles with 0 errors. P07, P09 and P11 are then at 200 words.
+- With every replacement applied to a scratch copy, it still compiles with 0 errors. P09 and P11 are then at the 200-word limit, and P07 is at 199.
 - Not checked: the FAA guidance and legal interpretations mentioned in notes, the pack against the current eCFR, and the app's display.
