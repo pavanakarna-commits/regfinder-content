@@ -7,11 +7,11 @@
 
 | Chart | Decision at ed6b8ac | P2 | P3 |
 |---|---|---|---|
-| P12 v10 Which medical | **PASS** | S-1 | S-2, S-3 |
+| P12 v10 Which medical | **FAIL** (S-0, P1; corrected, was PASS) | S-1, S-5 | S-2, S-3 |
 | P14 v8 VFR minimums | **PASS** | none | S-4 |
 | P33 v7 Sport pilot and instructor | **PASS** | none | none |
 
-No P0 or P1.
+**Correction, same day:** I first passed P12. That was wrong: I missed S-0, which reviewer E found through the same sentence in P07. Details are in the last section.
 
 **Not fully independent.** I audited P33 last time and wrote its new M2 sentence (X-11 in `cross-E.md`), word for word. I also wrote part of P14's `WX4` note (X-12 to X-15). The changes in P12, the L3 note, and the make and model, 90-day and "safe reading" words in `WX4` are not mine. If sign-off needs a reader who wrote none of it, P33 M2 needs one.
 
@@ -56,7 +56,7 @@ All replacement text here is mine, so **another reviewer must approve it**.
 | Change | Finding |
 |---|---|
 | P12 D3 summary and highlights | Correct; S-1 |
-| P12 D4 note, 61.329(b) highlight | Correct. 61.329 is about acting as PIC and needs the training and endorsement as well; 61.415(n) requires the same of instructors. |
+| P12 D4 note, 61.329(b) highlight | **Wrong, S-0.** The medical part and the highlight are right. The training and endorsement apply to any instructor with a sport pilot rating who trains at night, not only as PIC (61.415(n)). |
 | P12 D9 | Correct. "Every 48" reads as 48 calendar months after "24 calendar months". No condition lost. |
 | P12 D9b | Correct; S-2, S-3 |
 | P12 D9c | Correct. "Complete special issuance first" keeps 68.9(a), and the physician's care clause keeps 61.23(c)(3)(i)(E). |
@@ -66,7 +66,7 @@ All replacement text here is mine, so **another reviewer must approve it**.
 | P33 M2 | Correct. 61.411 asks for 150 hours as a pilot, not all in airplanes; C4 has the breakdown. |
 | P33 L3 note | Correct: 61.315(c)(12) bars flying if either visibility is below 3 miles, and (c)(13) requires visual reference to the surface. |
 
-**Whole charts.** I read all three charts through, with each joined summary as one paragraph. Nothing contradicts the changes, and P14 and P33 agree on sport visibility and night flying.
+**Whole charts.** I read all three charts through, with each joined summary as one paragraph. Apart from S-0, nothing contradicts the changes, and P14 and P33 agree on sport visibility and night flying.
 
 ## Checks run
 
@@ -76,3 +76,63 @@ All replacement text here is mine, so **another reviewer must approve it**.
 - Gold rows for these charts: 18, no misses.
 - With S-1 to S-4 applied to a scratch copy: 0 errors, P12's summary stays at 200 words, no gold misses.
 - Not run: app build, Swift tests, simulator.
+
+## Reviewer E's texts, and the corrected P12 verdict
+
+Checked: Y-1 to Y-8 in `qa/stage2-E.md` (`94a2cbf`), against the whole of each section in pack 22. I wrote none of them.
+
+### S-0 (P1). P12 D4 note: **P12 v10 FAILS at ed6b8ac**
+
+D4's last sentence is the same as P07's. It ties the night training and endorsement to "an instructor acting as pilot in command". 61.415(n) bars an instructor with a sport pilot rating from training in an aircraft at night without them, whoever is pilot in command. D4 is the card about instructing while **not** pilot in command, so the reader it misleads is the one it is for. I had read 61.415(n) and still passed the sentence.
+
+Replace D4's last sentence ("At night, however, ... endorsement.") with Y-1, word for word:
+
+> At night, however, an instructor acting as pilot in command with sport pilot privileges needs a medical certificate or BasicMed in any aircraft, including a glider or balloon. Whether or not they act as pilot in command, instructors with a sport pilot rating may not give training at night until they have completed the night training and endorsement in 14 CFR 61.329 for that category and class (14 CFR 61.415(n)).
+
+No other chart at `ed6b8ac` has the old sentence.
+
+### Rulings on Y-1 to Y-8
+
+| Text | Ruling | Reason |
+|---|---|---|
+| Y-1, P07 LP (and P12 D4) | **APPROVE** | Medical: 61.329(b), 61.23(c)(1)(vi), for the pilot in command in any aircraft. Training and endorsement: 61.415(n), for the category and class taught, whoever is pilot in command. By day, (c)(1)(iii) still allows a driver's license, as the note says. |
+| Y-2, P11 P8 note | **CORRECT one word** | See below. The driver's license and logbook parts and the highlight match 61.23(c)(3)(i)(A) and 61.113(i)(3). |
+| Y-3, P07 F0, F2, F6, I1, I3 | **APPROVE** | Match 61.56(b), (c)(1), (i) and 61.57(d)(2), (d)(3). |
+| Y-3, P07 F5, I2 (no summary) | **APPROVE** | The labels and highlights keep the content. |
+| Y-3, P07 F3 | **CORRECT** | See below. |
+| Y-4, P11 P8 summary | **APPROVE** | 61.23(c)(3)(ii) to (iv): "last" is on all three. Same sense as S-3. |
+| Y-5, P11 P1 | **CORRECT, for room only** | The text is right; one word goes to make room for P4. |
+| Y-5, P11 P4 | **CORRECT** | See below. |
+| Y-6, P09 S0 note | **APPROVE** | 61.89(c)(1) to (5), 61.94(a) and (b); 61.95(c) excludes both groups. |
+| Y-7, P09 S1 highlight | **APPROVE** | Exact words of 61.89(a)(6). |
+| Y-8, P09 S10 | **APPROVE** | 61.93(b)(1); the other conditions are highlighted on the card. |
+
+### My corrections (another reviewer must approve these)
+
+- **Y-2:** "helicopters" becomes "rotorcraft", the word in 61.113(i)(1). The last sentence reads:
+
+> Transport category rotorcraft are excluded.
+
+- **Y-3, F3:** this chart is for the instructor giving the review. Joined, "Instructors may skip the ground hour" can be read as that instructor skipping it for the pilot. 61.56(f) is only for a flight instructor who is being reviewed, and the published summary's "they" didn't have this problem. "Being reviewed" is added, and "through a" becomes "by" for room:
+
+> Instructors being reviewed may skip the ground hour if, in that period, they met the instructor recent experience rules or reinstated by refresher course.
+
+- **Y-5, P4:** the draft drops "government", so any "agency" would do. 61.113(e)(1) says "local, State, or Federal agency". "It" also pointed at the reimbursement, not the search:
+
+> Search flights: fuel, oil, airport and rental reimbursement if sanctioned and directed by a government agency or search organization.
+
+- **Y-5, P1:** "and carrying" becomes ", carrying", to stay at 200 words:
+
+> Business flights: only if incidental to that business or job, carrying no passengers or property for hire.
+
+### S-5 (P2). P12 leaves out the same BasicMed conditions as P11
+
+E noted that P12 has no driver's license medical restrictions (61.23(c)(3)(i)(A)). It also lacks the transport category rotorcraft exclusion. P12 is the chart P11 sends readers to. Add this note to `D8`, and a cite to 61.23(c)(3)(i)(A) with the highlight `Comply with all medical requirements or restrictions associated with his or her U.S. driver's license`. This text is mine and needs approval:
+
+> Follow every medical requirement or restriction on your driver's license (14 CFR 61.23(c)(3)(i)(A)). Transport category rotorcraft are excluded (14 CFR 61.113(i)(1)).
+
+### Checks
+
+- All of Y-1 to Y-8 with my corrections, plus S-0 to S-5, on one scratch copy of `ed6b8ac` against pack 22: 35 pathways, 0 errors. P07, P09, P11 and P12 are each at 200 words, the limit.
+- Gold rows for P07, P09, P11, P12, P14 and P33: 36, no misses.
+- P14 and P33 stay **PASS**.
