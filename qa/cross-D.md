@@ -88,7 +88,7 @@ One replacement fixes X-2 and X-3. Replace the note's last sentence ("Night flyi
 | Pathway | At `50fa317` |
 |---|---|
 | P12 v8 | **PASS** |
-| P14 v5 | **FAIL** (X-8, X-9) |
+| P14 v5 | **FAIL** (X-8, X-9). See "P14 after the new `WX4` note" below for the current result |
 | P15 v4 | **PASS** (unchanged) |
 | P16 v5 | **PASS** (unchanged) |
 | P17 v6 | **PASS** |
@@ -106,6 +106,8 @@ Both are in the last two sentences, which were applied exactly as this report pr
 - **X-8. The sport limits are tied to the driver's license only.** The note says a pilot with a higher certificate follows them when flying "on a driver's license alone". The table in 61.303(a), row (1)(iii), also applies the 61.315 limits to a pilot who has a medical certificate but flies a category or class on a sport pilot endorsement, without a rating for it. That pilot could take the note to mean that the medical lifts the 3-mile limit, and use 1 mile in Class G.
 - **X-9. The recreational pilot limit starts at sunset, not at night.** 61.101(e)(6) and (i)(3) say "between sunset and sunrise". This chart's own note on `W` defines night as starting at the end of evening civil twilight, so a recreational pilot could believe that flying just after sunset is allowed.
 
+**Superseded:** use the full note in `qa/cross-E.md` at `248d405` instead.
+
 Replace everything in the `WX4` note from "A pilot with a higher certificate" to the end with:
 
 > A pilot with a recreational certificate or higher follows the sport pilot limits in this note too when relying on a driver's license alone (no medical certificate or BasicMed), or when flying on a sport pilot endorsement instead of a category and class rating. Night flying as pilot in command has its own limits: a student seeking a sport pilot certificate may not; a recreational pilot may not between sunset and sunrise, except solo under an instructor's supervision toward another certificate or rating, with at least 5 statute miles flight or surface visibility; and a sport pilot needs the night training and endorsement, and a medical certificate or BasicMed.
@@ -120,3 +122,29 @@ With this text in a scratch copy of `50fa317`, all 35 pathways compile with 0 er
 - **P12 and P17 joined summaries:** read correctly. P17 `K7` is terse, but it keeps "only as needed" and "if possible".
 - **P14 joined summary:** correct. The problems are only in the note.
 - **Compile:** `50fa317` has 0 errors; 427 highlights in these 11 charts, 0 bad.
+
+### P14 after the new `WX4` note
+
+**Text: PASS. Commit: not in yet, so there is nothing to sign.** The branch is still at `78b6d73`, which has the old sentences and is a **FAIL** on X-12.
+
+The text checked is the whole note in the "P14 WX4" section of `qa/cross-E.md` at `248d405`. X-12 was right, and this check missed it: "3 statute miles flight or surface visibility" can be read as either one being enough. The rules bar the flight when either is below 3.
+
+| Sentence in the new note | Result |
+|---|---|
+| "on top of the airspace minimums; the higher one governs" | Right. It also stops a student, sport or recreational pilot from using the 1 mile on the Class G and special VFR cards |
+| "if either the flight visibility or the surface visibility is below" 3, or 5 for a student at night | Matches 61.89(a)(6), 61.101(e)(9) and 61.315(c)(12). It can't be read as either being enough |
+| Visual reference to the surface | Matches 61.89(a)(7), 61.101(e)(10) and 61.315(c)(13) |
+| Who else follows the sport limits | Matches the 61.303(a) table. "With sport pilot privileges" also covers privileges gained by practical test under 61.321(b) |
+| Student at night | 61.89(c)(2) bars a student seeking a sport certificate; 61.87(o) requires training and an endorsement for the others |
+| Recreational pilot, sunset to sunrise | Matches 61.101(e)(6), (i) and (j) |
+| Sport pilot at night | Matches 61.315(c)(5) and 61.329(a) to (c) |
+
+The label and summary give the right numbers without saying which visibility counts. The highlights and note do. 61.89(b) concerns required crew, not visibility, so its absence is fine.
+
+**Other P14 cards:** none has the "either is enough" problem. `WX2` allows flight visibility only when ground visibility isn't reported, as 91.155(d) does. `WX3` says "1 mile visibility" and highlights both the flight and ground limits in 91.157.
+
+**For a later version (P3, neither blocks):**
+- **X-16.** The recreational night exception still says "flight or surface visibility of at least 5 statute miles". Those are the rule's own words in 61.101(i)(3), so the note is no looser than the rule, but it reads differently from the first sentence. Possible text: "with the instructor's logbook endorsement for that flight and at least 5 statute miles (the rule says "flight or surface visibility"; the safe reading is both)".
+- **X-17.** The student's night solo endorsement must be for that make and model, from training within the 90 days before the flight (61.87(o)(3)). Possible text: "any other student needs night training and a night solo endorsement for that make and model, from training within the preceding 90 days".
+
+With the new note in a scratch copy of `78b6d73`, all 35 pathways compile with 0 errors.
