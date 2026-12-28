@@ -1,6 +1,6 @@
 {
   "id": "P10",
-  "version": 7,
+  "version": 8,
   "kind": "journey",
   "title": "Zero to private pilot, airplane single-engine",
   "questions": [
@@ -363,7 +363,7 @@
     {
       "id": "K0",
       "kind": "requirement",
-      "label": "Not a citizen, national or DoD endorsee: TSA still valid",
+      "label": "Not citizen, national or DoD endorsee: TSA valid, wait over",
       "cites": [
         {
           "key": "49 CFR 1552.31",
@@ -398,6 +398,33 @@
           "spans": [
             {
               "text": "must notify TSA through the FTSP Portal of all proposed and actual flight training events"
+            }
+          ]
+        },
+        {
+          "key": "49 CFR 1552.51",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "if more than 30 days have elapsed since TSA acknowledged receipt"
+            }
+          ]
+        },
+        {
+          "key": "49 CFR 1552.51",
+          "path": "(f)(1)",
+          "spans": [
+            {
+              "text": "More than 5 business days have elapsed since TSA acknowledged receipt"
+            }
+          ]
+        },
+        {
+          "key": "49 CFR 1552.51",
+          "path": "(f)(2)",
+          "spans": [
+            {
+              "text": "the candidate is eligible for expedited processing"
             }
           ]
         }
@@ -684,6 +711,71 @@
           "spans": [
             {
               "text": "found proficient to conduct solo flight in that specific Class B airspace area"
+            }
+          ]
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "N5",
+      "kind": "requirement",
+      "label": "Only at Class B airports: training, endorsement; some barred",
+      "cites": [
+        {
+          "key": "14 CFR 61.95",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "to, from, or at an airport located within Class B airspace"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.95",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "both ground and flight training from an instructor authorized"
+            },
+            {
+              "text": "received at the specific airport for which the solo flight is authorized"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.95",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "the endorsement is dated within the 90-day period preceding the date of the flight at that airport"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.95",
+          "path": "(b)(3)",
+          "spans": [
+            {
+              "text": "found proficient to conduct solo flight operations at that specific airport"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.131",
+          "path": "(b)(1)(iv)",
+          "spans": [
+            {
+              "text": "The aircraft is operated by a student pilot who has met the requirements of § 61.94 or § 61.95"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.131",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "those airports listed in section 4 of appendix D to this part unless the pilot in command holds at least a private pilot certificate"
             }
           ]
         }
@@ -995,71 +1087,6 @@
             },
             {
               "text": "separate endorsements are not required to be made for each flight"
-            }
-          ]
-        }
-      ],
-      "optional": true
-    },
-    {
-      "id": "N5",
-      "kind": "requirement",
-      "label": "Only at Class B airports: training, endorsement; some barred",
-      "cites": [
-        {
-          "key": "14 CFR 61.95",
-          "path": "(b)",
-          "spans": [
-            {
-              "text": "to, from, or at an airport located within Class B airspace"
-            }
-          ]
-        },
-        {
-          "key": "14 CFR 61.95",
-          "path": "(b)(1)",
-          "spans": [
-            {
-              "text": "both ground and flight training from an instructor authorized"
-            },
-            {
-              "text": "received at the specific airport for which the solo flight is authorized"
-            }
-          ]
-        },
-        {
-          "key": "14 CFR 61.95",
-          "path": "(b)(2)",
-          "spans": [
-            {
-              "text": "the endorsement is dated within the 90-day period preceding the date of the flight at that airport"
-            }
-          ]
-        },
-        {
-          "key": "14 CFR 61.95",
-          "path": "(b)(3)",
-          "spans": [
-            {
-              "text": "found proficient to conduct solo flight operations at that specific airport"
-            }
-          ]
-        },
-        {
-          "key": "14 CFR 91.131",
-          "path": "(b)(1)(iv)",
-          "spans": [
-            {
-              "text": "The aircraft is operated by a student pilot who has met the requirements of § 61.94 or § 61.95"
-            }
-          ]
-        },
-        {
-          "key": "14 CFR 91.131",
-          "path": "(b)(2)",
-          "spans": [
-            {
-              "text": "those airports listed in section 4 of appendix D to this part unless the pilot in command holds at least a private pilot certificate"
             }
           ]
         }
@@ -1731,6 +1758,14 @@
       "FS"
     ],
     [
+      "M0",
+      "N5"
+    ],
+    [
+      "N5",
+      "FS"
+    ],
+    [
       "FS",
       "L1"
     ],
@@ -1780,14 +1815,6 @@
     ],
     [
       "N4",
-      "XC"
-    ],
-    [
-      "FS",
-      "N5"
-    ],
-    [
-      "N5",
       "XC"
     ],
     [
@@ -1977,7 +2004,7 @@
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v5: B4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
-    "zeroToHero": "v6: citizenship and TSA, application, first solo and solo cross-country stages; optional cards; practical test endorsement; retest; neutral wording for the solo endorsement and its 90 days; AC 61-65K; v7: legal QA fixes (TSA waiting period and expiry, medical moved to first solo, BasicMed exclusions, 90 days in the first solo summary, traffic pattern); not checked yet"
+    "zeroToHero": "v6: citizenship and TSA, application, first solo and solo cross-country stages; optional cards; practical test endorsement; retest; neutral wording for the solo endorsement and its 90 days; AC 61-65K; v7: legal QA fixes (TSA waiting period and expiry, medical moved to first solo, BasicMed exclusions, 90 days in the first solo summary, traffic pattern); v8: QA re-check fixes (waiting period on the TSA validity card, Class B airports in the first solo step); not checked yet"
   },
   "check": {
     "by": null,
