@@ -1,6 +1,6 @@
 {
   "id": "P11",
-  "version": 4,
+  "version": 5,
   "kind": "topic",
   "title": "Private pilot privileges and limits, including cost sharing",
   "questions": [
@@ -91,7 +91,7 @@
       "id": "P2",
       "kind": "limit",
       "label": "Sharing costs: pay at least your pro rata share",
-      "summary": "With passengers, pay at least a pro rata share; only fuel, oil, airport expenditures or rental fees may be shared.",
+      "summary": "With passengers, pay at least a pro rata share; share only fuel, oil, airport expenditures or rental fees.",
       "cites": [
         {
           "key": "14 CFR 61.113",
@@ -228,7 +228,7 @@
       "id": "P6",
       "kind": "limit",
       "label": "Towing gliders or ultralights",
-      "summary": "Only with 100 hours PIC in the tow aircraft's category, class and type, tow endorsements and recent towing experience.",
+      "summary": "Tow only with 100 hours PIC in the tow aircraft's category, class and type, tow endorsements and recent towing experience.",
       "cites": [
         {
           "key": "14 CFR 61.113",
@@ -277,6 +277,27 @@
               "text": "Within 24 calendar months before the flight has"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.69",
+          "path": "(a)(6)(i)",
+          "spans": [
+            {
+              "text": "Made at least three actual or simulated tows"
+            },
+            {
+              "text": "while accompanied by a qualified pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.69",
+          "path": "(a)(6)(ii)",
+          "spans": [
+            {
+              "text": "Made at least three flights as pilot in command of a glider or unpowered ultralight vehicle towed by an aircraft."
+            }
+          ]
         }
       ]
     },
@@ -284,7 +305,7 @@
       "id": "P7",
       "kind": "limit",
       "label": "Production flight tests of some light-sport aircraft",
-      "summary": "Powered parachute or weight-shift only, 100 hours PIC in that category and class, production-test familiarity.",
+      "summary": "Production tests: powered parachute or weight-shift only, 100 hours PIC in that category and class, test familiarity.",
       "cites": [
         {
           "key": "14 CFR 61.113",
@@ -480,7 +501,7 @@
     "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)",
-    "liveCorrections": "v4: corrections to published text: BasicMed conditions, event flights, towing; not checked yet"
+    "liveCorrections": "v5: corrections to published text: BasicMed conditions, event flights, towing; cross-check fixes; not checked yet"
   },
   "check": {
     "by": null,
