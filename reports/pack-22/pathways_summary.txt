@@ -1,0 +1,8 @@
+pathways compiled: 35 (1761 spans); errors: 0; needs re-check: none
+routing card >= 0.90244 lead 0.012; open >= 0.92959 lead 0.05 (pathway + v1 gold dev splits: card <= 5% unrelated, open 0 unrelated, headroom >= 0.01)
+dev routing: 102/141 (open 40, card 62)
+holdout routing: 46/70 (open 15, card 31)
+dev negatives: 25/26 (open 0, card 1)
+holdout negatives: 11/11 (open 0, card 0)
+v1 dev: unrelated cards 8, unrelated opens 0 of 198
+v1 holdout: unrelated cards 11, unrelated opens 0 of 88
