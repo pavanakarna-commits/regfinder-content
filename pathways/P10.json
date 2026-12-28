@@ -1,6 +1,6 @@
 {
   "id": "P10",
-  "version": 7,
+  "version": 8,
   "kind": "journey",
   "title": "Zero to private pilot, airplane single-engine",
   "questions": [
@@ -77,7 +77,7 @@
       "id": "R0a",
       "kind": "requirement",
       "label": "Medical: solo, private flying, checkride in an aircraft",
-      "summary": "Solo and private flying need at least third class, unless using BasicMed.",
+      "summary": "Solo and private flying need at least third class, unless using BasicMed. No BasicMed if the last medical was suspended or revoked, or the last special issuance withdrawn or application denied.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -103,6 +103,90 @@
           "spans": [
             {
               "text": "When taking a practical test in an aircraft for a recreational pilot, private pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(c)(3)(ii)",
+          "spans": [
+            {
+              "text": "The most recently issued medical certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(c)(3)(ii)(C)",
+          "spans": [
+            {
+              "text": "Cannot have been suspended or revoked."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(c)(3)(iii)",
+          "spans": [
+            {
+              "text": "The most recently issued Authorization for a Special Issuance of a Medical Certificate cannot have been withdrawn"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(c)(3)(iv)",
+          "spans": [
+            {
+              "text": "The most recent application for an airman medical certificate submitted to the FAA cannot have been completed and denied"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(c)(3)(i)(E)",
+          "spans": [
+            {
+              "text": "diagnosed with any medical condition that may impact the ability of the individual to fly"
+            },
+            {
+              "text": "under the care and treatment of a State-licensed physician"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 68.9",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must have completed the process for obtaining an Authorization for Special Issuance of a Medical Certificate for each of the following"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 68.9",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "A mental health disorder, limited to an established medical history or clinical diagnosis"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 68.9",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "A neurological disorder, limited to an established medical history or clinical diagnosis"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 68.9",
+          "path": "(a)(3)",
+          "spans": [
+            {
+              "text": "A cardiovascular condition, limited to a one-time special issuance for each diagnosis"
             }
           ]
         }
@@ -903,7 +987,7 @@
     {
       "node": "R0a",
       "kind": "interpretation",
-      "note": "BasicMed needs an FAA medical certificate held at some point after July 14, 2006, so a new student usually needs a medical certificate."
+      "note": "BasicMed needs an FAA medical certificate held at some point after July 14, 2006, so a new student usually needs a medical certificate. It also needs a valid U.S. driver's license, a course and a physician exam. Some mental health, neurological or heart conditions need a completed special issuance first, and a condition that may affect flying needs a physician's care. See the medical pathway."
     },
     {
       "node": "R1d",
@@ -929,7 +1013,7 @@
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v5: B4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
-    "liveCorrections": "v6: corrections to published text: 61.87(n) dates the training, traffic pattern, medical for the practical test, 61.39(a)(6), AC 61-65K; v7: final QA fixes D-3, D-6; not checked yet"
+    "liveCorrections": "v6: corrections to published text: 61.87(n) dates the training, traffic pattern, medical for the practical test, 61.39(a)(6), AC 61-65K; v7: final QA fixes D-3, D-6; v8: R0a: who can't use BasicMed; not checked yet"
   },
   "check": {
     "by": null,
