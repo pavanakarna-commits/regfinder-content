@@ -66,8 +66,10 @@ def validate(data: dict) -> list[str]:
             errs.append(f"endorsements: {i} note must be text when present")
         if not isinstance(it.get("requiredByRule"), bool):
             errs.append(f"endorsements: {i} needs requiredByRule true or false")
-        elif it["requiredByRule"] == ("ruleNote" in it):
-            errs.append(f"endorsements: {i} needs a ruleNote exactly when the rule doesn't require it")
+        elif not it["requiredByRule"] and "ruleNote" not in it:
+            errs.append(f"endorsements: {i} needs a ruleNote: the rule doesn't require it")
+        if "ruleNote" in it and not (isinstance(it["ruleNote"], str) and it["ruleNote"].strip()):
+            errs.append(f"endorsements: {i} ruleNote must be text when present")
     if not seen:
         errs.append("endorsements: the list is empty")
     return errs

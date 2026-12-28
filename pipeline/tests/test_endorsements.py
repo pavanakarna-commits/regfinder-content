@@ -137,11 +137,20 @@ class TheList(unittest.TestCase):
         self.assertIn("twice", bad(lambda d: d["items"].append(d["items"][1])))
         self.assertIn("out of order", bad(lambda d: d["items"].reverse()))
         self.assertIn("ruleNote", bad(lambda d: d["items"][1].pop("ruleNote")))
-        self.assertIn("ruleNote", bad(lambda d: d["items"][0].update(ruleNote="x")))
+        self.assertIn("ruleNote must be text", bad(lambda d: d["items"][0].update(ruleNote=" ")))
         self.assertIn("requiredByRule", bad(lambda d: d["items"][0].pop("requiredByRule")))
         self.assertIn("mustInclude", bad(lambda d: d["source"].pop("mustInclude")))
         self.assertIn("SHA-256", bad(lambda d: d["source"].update(sha256="x")))
         self.assertTrue(run(ledger(), data={"schema": 2}).errors)
+
+    def test_rule_note_on_a_required_endorsement(self):
+        d = copy.deepcopy(LIST)
+        d["items"][0]["ruleNote"] = "The rule asks for more than this sample says."
+        self.assertEqual(EN.validate(d), [])
+        res = run(ledger(), data=d)
+        self.assertEqual(res.errors, [])
+        got = res.endorsements["items"][0]
+        self.assertEqual((got["requiredByRule"], got["ruleNote"]), (True, d["items"][0]["ruleNote"]))
 
     def test_newer_edition_flag(self):
         with tempfile.TemporaryDirectory() as t:

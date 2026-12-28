@@ -1,6 +1,6 @@
 {
   "id": "P04",
-  "version": 9,
+  "version": 10,
   "kind": "journey",
   "title": "Commercial to flight instructor, airplane single-engine",
   "form": "ledger",
@@ -58,6 +58,15 @@
           "spans": [
             {
               "text": "18 years of age"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.183",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "Be able to read, speak, write, and understand the English language"
             }
           ]
         },
@@ -856,10 +865,51 @@
               "text": "airplane category and multiengine class rating"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.183",
+          "path": "(g)",
+          "spans": [
+            {
+              "text": "Receive a logbook endorsement from an authorized instructor on the areas of operation"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(i)",
+          "spans": [
+            {
+              "text": "within 2 calendar months preceding the month of application"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(ii)",
+          "spans": [
+            {
+              "text": "Is prepared for the required practical test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(iii)",
+          "spans": [
+            {
+              "text": "demonstrated satisfactory knowledge of the subject areas in which the applicant was deficient on the airman knowledge test"
+            }
+          ]
         }
       ],
       "optional": true,
-      "when": "Teaching in multiengine airplanes"
+      "when": "Teaching in multiengine airplanes",
+      "endorsements": [
+        "A.47",
+        "A.1",
+        "A.2"
+      ]
     },
     {
       "id": "O2",
@@ -904,10 +954,51 @@
               "text": "the instrument training required for commercial pilot and airline transport pilot certificates"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.183",
+          "path": "(g)",
+          "spans": [
+            {
+              "text": "Receive a logbook endorsement from an authorized instructor on the areas of operation"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(i)",
+          "spans": [
+            {
+              "text": "within 2 calendar months preceding the month of application"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(ii)",
+          "spans": [
+            {
+              "text": "Is prepared for the required practical test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(iii)",
+          "spans": [
+            {
+              "text": "demonstrated satisfactory knowledge of the subject areas in which the applicant was deficient on the airman knowledge test"
+            }
+          ]
         }
       ],
       "optional": true,
-      "when": "Teaching that needs a CFII"
+      "when": "Teaching that needs a CFII",
+      "endorsements": [
+        "A.48",
+        "A.1",
+        "A.2"
+      ]
     },
     {
       "id": "F2",
@@ -1057,7 +1148,7 @@
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
-    "zeroToHero": "v5: practical test endorsement cites; spin retest; multiengine and instrument instructor ratings are optional items of the one step; v6: legal QA fixes (instrument instructor scope, ground training and test window, retest, first-attempt and 24-month conditions, 61.193 privileges); v7: QA re-check fixes (ground training limit for initial instructor applicants, order of the Part 141 course card); v8: R2: an instructor acting as safety pilot is required crew; v9: R2 names airplanes; endorsements; not checked yet"
+    "zeroToHero": "v5: practical test endorsement cites; spin retest; multiengine and instrument instructor ratings are optional items of the one step; v6: legal QA fixes (instrument instructor scope, ground training and test window, retest, first-attempt and 24-month conditions, 61.193 privileges); v7: QA re-check fixes (ground training limit for initial instructor applicants, order of the Part 141 course card); v8: R2: an instructor acting as safety pilot is required crew; v9: R2 names airplanes; endorsements; v10: O1 and O2 endorsements, M0 English; not checked yet"
   },
   "check": {
     "by": null,

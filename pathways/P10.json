@@ -1,6 +1,6 @@
 {
   "id": "P10",
-  "version": 11,
+  "version": 12,
   "kind": "journey",
   "title": "Zero to private pilot, airplane single-engine",
   "form": "ledger",
@@ -52,7 +52,7 @@
       "id": "T0",
       "kind": "milestone",
       "label": "Before training: citizenship or TSA check",
-      "summary": "Before flight training, the provider must establish that you are a U.S. citizen, U.S. national, DoD endorsee, or candidate with a valid TSA Determination of Eligibility.",
+      "summary": "Before flight training, the provider must establish you are a U.S. citizen, U.S. national, DoD endorsee, or candidate with a valid TSA Determination of Eligibility.",
       "cites": [
         {
           "key": "49 CFR 1552.7",
@@ -266,7 +266,7 @@
       "id": "M0",
       "kind": "milestone",
       "label": "Student pilot certificate",
-      "summary": "Student pilot certificate: at least 16 and able to read, speak, write and understand English.",
+      "summary": "Student pilot certificate: at least 16, able to read, speak, write and understand English.",
       "cites": [
         {
           "key": "14 CFR 61.83",
@@ -351,7 +351,7 @@
       "id": "FS",
       "kind": "milestone",
       "label": "First solo",
-      "summary": "First solo: only after the instructor's knowledge test, logged pre-solo training, proficiency judged by an authorized instructor, and a solo endorsement for the specific make and model from an instructor who gave the training within 90 days before the flight.",
+      "summary": "Every solo: only after instructor's knowledge test, logged pre-solo training, proficiency judged by an authorized instructor, and a make-and-model solo endorsement from an instructor who gave the training within 90 days before the flight.",
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -438,7 +438,7 @@
       "id": "R0a",
       "kind": "requirement",
       "label": "Medical: solo, private flying, checkride in an aircraft",
-      "summary": "Solo and private flying need at least third class, unless using BasicMed.",
+      "summary": "Solo and private flying need at least third class, unless using BasicMed (conditions include an FAA medical held after July 14, 2006).",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -464,6 +464,15 @@
           "spans": [
             {
               "text": "When taking a practical test in an aircraft for a recreational pilot, private pilot"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(c)(3)(i)(B)",
+          "spans": [
+            {
+              "text": "At any point after July 14, 2006, have held a medical certificate"
             }
           ]
         }
@@ -931,7 +940,7 @@
       "id": "XC",
       "kind": "milestone",
       "label": "Solo cross-country: over 25 NM, or landing elsewhere",
-      "summary": "Solo cross-country: ground and flight training, category and make-and-model endorsements, and a planning endorsement for each flight, with limited exceptions.",
+      "summary": "Solo cross-country: ground and flight training, category and make-and-model endorsements, and planning endorsement for each flight, with limited exceptions.",
       "cites": [
         {
           "key": "14 CFR 61.93",
@@ -1125,7 +1134,7 @@
         }
       ],
       "optional": true,
-      "when": "Landing practice within 25 NM",
+      "when": "Landing practice elsewhere within 25 NM",
       "endorsements": [
         "A.8"
       ]
@@ -1451,7 +1460,7 @@
       "id": "R1b",
       "kind": "requirement",
       "label": "Knowledge test: endorsement, test, 24 months",
-      "summary": "Knowledge test: endorsement first; the pass counts 24 calendar months.",
+      "summary": "Knowledge test: endorsement first; pass counts 24 calendar months.",
       "endorsements": [
         "A.36"
       ],
@@ -2126,7 +2135,7 @@
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v5: B4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
-    "zeroToHero": "v6: citizenship and TSA, application, first solo and solo cross-country stages; optional cards; practical test endorsement; retest; neutral wording for the solo endorsement and its 90 days; AC 61-65K; v7: legal QA fixes (TSA waiting period and expiry, medical moved to first solo, BasicMed exclusions, 90 days in the first solo summary, traffic pattern); v8: QA re-check fixes (waiting period on the TSA validity card, Class B airports in the first solo step); v9: final QA fix D-2; v10: R0h: conditions that need a special issuance before BasicMed; v11: BasicMed note, shorter hour summaries; endorsements; not checked yet"
+    "zeroToHero": "v6: citizenship and TSA, application, first solo and solo cross-country stages; optional cards; practical test endorsement; retest; neutral wording for the solo endorsement and its 90 days; AC 61-65K; v7: legal QA fixes (TSA waiting period and expiry, medical moved to first solo, BasicMed exclusions, 90 days in the first solo summary, traffic pattern); v8: QA re-check fixes (waiting period on the TSA validity card, Class B airports in the first solo step); v9: final QA fix D-2; v10: R0h: conditions that need a special issuance before BasicMed; v11: BasicMed note, shorter hour summaries; endorsements; v12: R0a BasicMed condition, every solo, N3 when; not checked yet"
   },
   "check": {
     "by": null,

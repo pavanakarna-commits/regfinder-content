@@ -1,6 +1,6 @@
 {
   "id": "P24",
-  "version": 10,
+  "version": 11,
   "kind": "journey",
   "title": "Private and instrument to commercial, airplane single-engine",
   "form": "ledger",
@@ -532,7 +532,7 @@
       "id": "R7",
       "kind": "requirement",
       "label": "Part 61: 3 h checkride prep within 2 months",
-      "summary": "3 hours of dual test prep in a single-engine airplane within 2 calendar months.",
+      "summary": "3 hours of dual test prep in a single-engine airplane within the 2 calendar months before the month of the test.",
       "cites": [
         {
           "key": "14 CFR 61.129",
@@ -1127,7 +1127,7 @@
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v4: QA re-sign RS-B fixes (R5c training; R8/D6 instructor on board); D4 'before the test' (RS-A note 1, RS-B rec 3); v5: QA re-sign 2 fix (R7/D4 single-engine airplane); R8/D6 authorized instructor on board (N1)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v6: D3 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
-    "zeroToHero": "v7: training and endorsement cites for the tests; optional endorsement cards (complex, high performance, pressurized, tailwheel); AC 61-65K; v8: legal QA fixes (training and \"as pilot in command\" on the four optional cards, single-engine in summaries, retest, TSA note); v9: QA re-check fixes (traffic pattern in the night VFR cards, Part 141 course before the tests); v10: endorsements; not checked yet"
+    "zeroToHero": "v7: training and endorsement cites for the tests; optional endorsement cards (complex, high performance, pressurized, tailwheel); AC 61-65K; v8: legal QA fixes (training and \"as pilot in command\" on the four optional cards, single-engine in summaries, retest, TSA note); v9: QA re-check fixes (traffic pattern in the night VFR cards, Part 141 course before the tests); v10: endorsements; v11: R7 counting month; not checked yet"
   },
   "check": {
     "by": null,

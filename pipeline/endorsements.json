@@ -39,7 +39,7 @@
    "wording": "I certify that [First name, MI, Last name] has received and logged pre-solo flight training for the maneuvers and procedures that are appropriate to the [M/M] aircraft. I have determined they have demonstrated satisfactory proficiency and safety on the maneuvers and procedures required by 14 CFR § 61.87 in this or similar make and model of aircraft to be flown.",
    "page": "A-8",
    "requiredByRule": false,
-   "ruleNote": "This rule asks for the training and the instructor's judgment, not a separate endorsement."
+   "ruleNote": "This rule asks for logged training and the instructor's judgment, not a separate endorsement."
   },
   {
    "id": "A.5",
@@ -47,7 +47,8 @@
    "note": "Flight training must be received within the 90-calendar-day period preceding the date of the flight.",
    "wording": "I certify that [First name, MI, Last name] has received flight training at night on night flying procedures that include takeoffs, approaches, landings, and go-arounds at night at the [airport name] airport where the solo flight will be conducted; navigation training at night in the vicinity of the [airport name] airport where the solo flight will be conducted. This endorsement expires 90 calendar days from the date the flight training at night was received.",
    "page": "A-8",
-   "requiredByRule": true
+   "requiredByRule": true,
+   "ruleNote": "FAA sample A.5 has no blank for the make and model. This rule requires the night solo endorsement to be for the specific make and model."
   },
   {
    "id": "A.6",
@@ -61,7 +62,8 @@
    "title": "Solo flight (each additional 90-calendar-day period): 14 CFR § 61.87(p)",
    "wording": "I certify that [First name, MI, Last name] has received the required training to qualify for solo flying. I have determined that they meet the applicable requirements of 14 CFR § 61.87(p) and are proficient to make solo flights in [M/M].",
    "page": "A-8",
-   "requiredByRule": true
+   "requiredByRule": true,
+   "ruleNote": "This rule requires an authorized instructor to update the logbook every 90 days, but doesn't call the update an endorsement. Every solo flight still needs the endorsement in 14 CFR 61.87(n), from an instructor who gave the training within the 90 days before the flight."
   },
   {
    "id": "A.8",
@@ -82,7 +84,8 @@
    "title": "Solo cross-country flight: 14 CFR § 61.93(c)(3)",
    "wording": "I have reviewed the cross-country planning of [First name, MI, Last name]. I find the planning and preparation to be correct to make the solo flight from [origination airport] to [origination airport] via [route of flight] with landings at [names of the airports] in a [M/M] aircraft on [date]. [List any applicable conditions or limitations.]",
    "page": "A-8",
-   "requiredByRule": true
+   "requiredByRule": true,
+   "ruleNote": "FAA sample A.10 leaves out two statements this rule requires: that the student is prepared to make the flight safely under the known conditions, and that any limitations required by the student's authorized instructor are met."
   },
   {
    "id": "A.11",
@@ -112,7 +115,7 @@
    "wording": "I certify that [First name, MI, Last name] has presented me a [type of document presented, such as a U.S. birth certificate or U.S. passport, and the relevant control or sequential number on the document, if any] establishing that they are a U.S. citizen or national in accordance with 49 CFR § 1552.7(a).",
    "page": "A-9",
    "requiredByRule": false,
-   "ruleNote": "This rule gives a choice: this endorsement in both logbooks, or copies of the documents."
+   "ruleNote": "The provider can record this check with an endorsement in both the instructor's and the student's logbooks, or keep copies of the documents instead. The rule prints its own wording for the endorsement, and it differs slightly from this FAA sample."
   },
   {
    "id": "A.36",
@@ -163,7 +166,8 @@
    "title": "Prerequisites for instrument practical tests: 14 CFR § 61.39(a)",
    "wording": "I certify that [First name, MI, Last name] has received and logged the required flight time/training of 14 CFR § 61.39(a) in preparation for the practical test within 2 calendar months preceding the date of the test and has satisfactory knowledge of the subject areas in which they were shown to be deficient by the FAA Airman Knowledge Test Report. I have determined they are prepared for the Instrument–[airplane, helicopter, or powered-lift] practical test.",
    "page": "A-15",
-   "requiredByRule": true
+   "requiredByRule": true,
+   "ruleNote": "FAA sample A.44 counts the 2 calendar months back from the date of the test. This rule counts them back from the month of application."
   },
   {
    "id": "A.45",
@@ -186,6 +190,14 @@
    "note": "Note: The endorsement for a practical test is required in addition to the 14 CFR § 61.39 endorsements provided in endorsements 1 and 2 (see paragraphs A.1 and A.2).",
    "wording": "I certify that [First name, MI, Last name] has received the required training of 14 CFR § 61.187(b). I have determined that they are prepared for the certificated flight instructor – [aircraft category and class] practical test.",
    "page": "A-15",
+   "requiredByRule": true
+  },
+  {
+   "id": "A.48",
+   "title": "Flight instructor certificate with instrument–(category/class) rating/practical test: 14 CFR §§ 61.183(g) and 61.187(a) and (b)(7)",
+   "note": "The endorsement for a practical test is required in addition to the 14 CFR § 61.39 endorsements provided in endorsements 1 and 2 (see paragraphs A.1 and A.2).",
+   "wording": "I certify that [First name, MI, Last name] has received the required certificated flight instructor - instrument training of 14 CFR § 61.187(b)(7). I have determined they are prepared for the certificated flight instructor - instrument–[airplane, helicopter, or powered-lift] practical test.",
+   "page": "A-16",
    "requiredByRule": true
   },
   {
@@ -253,7 +265,8 @@
    "title": "Additional aircraft category or class rating (other than ATP): 14 CFR § 61.63(b) or (c)",
    "wording": "I certify that [First name, MI, Last name], [grade of pilot certificate], [certificate number], has received the required training for an additional [aircraft category/class rating]. I have determined that they are prepared for the [name of] practical test for the addition of a [name of specific aircraft category/class/type] type rating.",
    "page": "A-21",
-   "requiredByRule": true
+   "requiredByRule": true,
+   "ruleNote": "FAA sample A.78 says the applicant is prepared for the practical test. This rule requires the endorsement to say the person was found competent in the aeronautical knowledge areas and proficient in the areas of operation."
   }
  ]
 }
