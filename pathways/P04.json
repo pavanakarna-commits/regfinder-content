@@ -1151,9 +1151,9 @@
     "zeroToHero": "v5: practical test endorsement cites; spin retest; multiengine and instrument instructor ratings are optional items of the one step; v6: legal QA fixes (instrument instructor scope, ground training and test window, retest, first-attempt and 24-month conditions, 61.193 privileges); v7: QA re-check fixes (ground training limit for initial instructor applicants, order of the Part 141 course card); v8: R2: an instructor acting as safety pilot is required crew; v9: R2 names airplanes; endorsements; v10: O1 and O2 endorsements, M0 English; not checked yet"
   },
   "check": {
-    "by": null,
-    "at": null,
-    "packVersion": null,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 22,
     "cfiReviewed": false
   }
 }

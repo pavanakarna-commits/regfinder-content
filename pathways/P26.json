@@ -676,9 +676,9 @@
     "zeroToHero": "v7: ten steps; \"Keeping it\" replaces the optional multiengine instructor step, now an optional item under Flight instructor; embedded P04, P10, P18 and P24 changed; v8: legal QA fixes (Part 141 add-on course, practical test endorsement for multiengine, reinstatement and expiry conditions, summary); v9: QA re-check fixes (Part 61 scope of applying for both, reinstatement not optional, pressurized card from the commercial start); v10: final QA fix F-3, TSA note; v11: ledger form, endorsements; v12: commercial start: retest and tailwheel cards; not checked yet"
   },
   "check": {
-    "by": null,
-    "at": null,
-    "packVersion": null,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 22,
     "cfiReviewed": false
   }
 }

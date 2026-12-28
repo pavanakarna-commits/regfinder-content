@@ -626,9 +626,9 @@
     "zeroToHero": "v3: legal QA fix: S7 dates the training, not only the endorsement (61.87(o)(3)); S6 label; four summaries lose an article to stay within 200 words; v4: QA re-check fixes (S11 endorsements, night navigation, 90-day logbook update, ground and flight training in Class B); v5: final QA fixes D-1, D-2, D-5: summary sentences that stand on their own; v6: night solo named; S0 note; v7: S0 note, S1 highlight, S10 summary; not checked yet"
   },
   "check": {
-    "by": null,
-    "at": null,
-    "packVersion": null,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 22,
     "cfiReviewed": false
   }
 }

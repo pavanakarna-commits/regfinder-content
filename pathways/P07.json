@@ -629,9 +629,9 @@
     "liveCorrections": "v5: corrections to published text: type rating, safety pilot medical, dual controls; cross-check fixes; v6: LP note, night; v7: LP night training, joined summary; not checked yet"
   },
   "check": {
-    "by": null,
-    "at": null,
-    "packVersion": null,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 22,
     "cfiReviewed": false
   }
 }

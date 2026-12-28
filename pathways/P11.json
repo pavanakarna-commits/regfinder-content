@@ -513,9 +513,9 @@
     "liveCorrections": "v6: corrections to published text: BasicMed conditions, event flights, towing; cross-check fixes; v7: P8: most recent application, 68.9; v8: P8 all BasicMed conditions, P1 and P4; not checked yet"
   },
   "check": {
-    "by": null,
-    "at": null,
-    "packVersion": null,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 22,
     "cfiReviewed": false
   }
 }

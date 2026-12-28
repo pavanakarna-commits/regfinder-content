@@ -612,9 +612,9 @@
     "zeroToHero": "v6: knowledge test note cites the current edition, AC 61-65K; v7: legal QA fixes (practical test endorsement, retest, TSA note); v8: QA re-check fixes (basic training device limit, Part 141 course before the tests); v9: final QA fix F-2, combined credit limit; v10: C2 whichever is less; endorsements; v11: C2 required hours; not checked yet"
   },
   "check": {
-    "by": null,
-    "at": null,
-    "packVersion": null,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 22,
     "cfiReviewed": false
   }
 }

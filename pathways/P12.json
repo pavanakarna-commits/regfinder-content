@@ -883,9 +883,9 @@
     "liveCorrections": "v9: corrections to published text: balloon second class, BasicMed conditions, durations by operation, safety pilot; cross-check fixes; v10: D3 gliders and balloons, D9b most recent, D4 night; v11: D4 night training, D3 and D8 notes, D9b; not checked yet"
   },
   "check": {
-    "by": null,
-    "at": null,
-    "packVersion": null,
+    "by": "qa-engineer agent (independent legal text review)",
+    "at": "2026-12-28",
+    "packVersion": 22,
     "cfiReviewed": false
   }
 }
