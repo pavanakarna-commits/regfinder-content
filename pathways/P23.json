@@ -1,6 +1,6 @@
 {
   "id": "P23",
-  "version": 3,
+  "version": 4,
   "kind": "topic",
   "title": "IFR equipment and checks",
   "questions": [
@@ -163,7 +163,7 @@
       "id": "Q2",
       "kind": "requirement",
       "label": "VOR check within 30 days for IFR",
-      "summary": "To fly IFR using VORs, check the VOR equipment within the preceding 30 days unless it is maintained under an approved procedure. Allowed error: plus or minus 4 degrees with a test signal or ground checkpoint at the departure airport, 6 with an airborne checkpoint or airway check if neither is available, 4 between dual receivers.",
+      "summary": "To fly IFR using VORs, check the VOR equipment within the preceding 30 days unless it is maintained under an approved procedure. Allowed error: plus or minus 4 degrees with a test signal or ground checkpoint at the departure airport; if neither is available, 6 with an airborne checkpoint or, failing that, an airway check; 4 between two independent receivers.",
       "cites": [
         {
           "key": "14 CFR 91.171",
@@ -242,7 +242,19 @@
           "path": "(c)",
           "spans": [
             {
+              "text": "units independent of each other except for the antenna"
+            },
+            {
               "text": "The maximum permissible variation between the two indicated bearings is 4 degrees."
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.171",
+          "path": "(b)(4)",
+          "spans": [
+            {
+              "text": "If no check signal or point is available, while in flight"
             }
           ]
         }
@@ -259,6 +271,12 @@
           "spans": [
             {
               "text": "enter the date, place, bearing error, and sign the aircraft log or other record"
+            },
+            {
+              "text": "if a test signal radiated by a repair station"
+            },
+            {
+              "text": "an entry must be made in the aircraft log or other record by the repair station"
             }
           ]
         }
@@ -267,7 +285,7 @@
     {
       "id": "Q4",
       "kind": "requirement",
-      "label": "Altimeter, static, altitude reporting: 24 months",
+      "label": "Altimeter, static, altitude reporting: 24 calendar months",
       "summary": "IFR in controlled airspace needs the static system, altimeters and altitude reporting tested within 24 calendar months, and no flight above the altitude they were tested to.",
       "cites": [
         {
@@ -294,6 +312,15 @@
           "spans": [
             {
               "text": "at an altitude above the maximum altitude at which all altimeters and the automatic altitude reporting system"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 91.411",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "following any opening and closing of the static pressure system, that system has been tested and inspected"
             }
           ]
         }
@@ -392,16 +419,17 @@
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-26",
-    "packVersion": 18,
+    "at": "2026-12-28",
+    "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchB.md)",
-    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v3: Q1 highlights (d)(4) 'Slip-skid indicator.' (whole short paragraph, Lead J5)"
+    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v3: Q1 highlights (d)(4) 'Slip-skid indicator.' (whole short paragraph, Lead J5)",
+    "liveCorrections": "v4: corrections to published text: VOR check order, log entries, calendar months; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review qa/M2c-review-batchB + app QA QA-M2c)",
-    "at": "2026-12-26",
-    "packVersion": 18,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }
