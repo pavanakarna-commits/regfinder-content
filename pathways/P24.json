@@ -1,6 +1,6 @@
 {
   "id": "P24",
-  "version": 6,
+  "version": 7,
   "kind": "journey",
   "title": "Private and instrument to commercial, airplane single-engine",
   "questions": [
@@ -156,7 +156,7 @@
           "path": "(c)",
           "spans": [
             {
-              "text": "Receive a logbook endorsement"
+              "text": "Receive a logbook endorsement from an authorized instructor who"
             }
           ]
         },
@@ -403,6 +403,15 @@
       "cites": [
         {
           "key": "14 CFR 61.123",
+          "path": "(e)",
+          "spans": [
+            {
+              "text": "Receive the required training and a logbook endorsement from an authorized instructor"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.123",
           "path": "(e)(2)",
           "spans": [
             {
@@ -418,8 +427,197 @@
               "text": "Pass the required practical test"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.127",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "must receive and log ground and flight training from an authorized instructor on the areas of operation"
+            }
+          ]
         }
       ]
+    },
+    {
+      "id": "R9e",
+      "kind": "requirement",
+      "label": "Practical test endorsement: last 2 months, weak areas",
+      "cites": [
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(i)",
+          "spans": [
+            {
+              "text": "Has received and logged training time within 2 calendar months preceding the month of application"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(ii)",
+          "spans": [
+            {
+              "text": "Is prepared for the required practical test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(iii)",
+          "spans": [
+            {
+              "text": "demonstrated satisfactory knowledge of the subject areas in which the applicant was deficient on the airman knowledge test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "X1",
+      "kind": "requirement",
+      "label": "Only as PIC of a complex airplane: endorsement",
+      "cites": [
+        {
+          "key": "14 CFR 61.31",
+          "path": "(e)(1)(i)",
+          "spans": [
+            {
+              "text": "Received and logged ground and flight training from an authorized instructor"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(e)(1)(ii)",
+          "spans": [
+            {
+              "text": "Received a one-time endorsement in the pilot's logbook from an authorized instructor"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(e)(2)",
+          "spans": [
+            {
+              "text": "The training and endorsement required by paragraph (e)(1) of this section is not required if"
+            }
+          ]
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "X2",
+      "kind": "requirement",
+      "label": "Only as PIC with an engine over 200 hp: endorsement",
+      "cites": [
+        {
+          "key": "14 CFR 61.31",
+          "path": "(f)(1)",
+          "spans": [
+            {
+              "text": "an airplane with an engine of more than 200 horsepower"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(f)(1)(i)",
+          "spans": [
+            {
+              "text": "Received and logged ground and flight training from an authorized instructor"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(f)(1)(ii)",
+          "spans": [
+            {
+              "text": "Received a one-time endorsement in the pilot's logbook from an authorized instructor"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(f)(2)",
+          "spans": [
+            {
+              "text": "The training and endorsement required by paragraph (f)(1) of this section is not required if"
+            }
+          ]
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "X3",
+      "kind": "requirement",
+      "label": "Only as PIC of high-altitude pressurized: endorsements",
+      "cites": [
+        {
+          "key": "14 CFR 61.31",
+          "path": "(g)(1)",
+          "spans": [
+            {
+              "text": "a service ceiling or maximum operating altitude, whichever is lower, above 25,000 feet MSL"
+            },
+            {
+              "text": "received and logged ground training from an authorized instructor and obtained an endorsement"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(g)(2)",
+          "spans": [
+            {
+              "text": "received and logged training from an authorized instructor in a pressurized aircraft, or in a full flight simulator or flight training device"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(g)(3)",
+          "spans": [
+            {
+              "text": "are not required if that person can document satisfactory accomplishment"
+            }
+          ]
+        }
+      ],
+      "optional": true
+    },
+    {
+      "id": "X4",
+      "kind": "requirement",
+      "label": "Only as PIC of a tailwheel airplane: endorsement",
+      "cites": [
+        {
+          "key": "14 CFR 61.31",
+          "path": "(i)(1)",
+          "spans": [
+            {
+              "text": "received and logged flight training from an authorized instructor in a tailwheel airplane"
+            },
+            {
+              "text": "received an endorsement in the person's logbook from an authorized instructor who found the person proficient in the operation of a tailwheel airplane"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.31",
+          "path": "(i)(2)",
+          "spans": [
+            {
+              "text": "is not required if the person logged pilot-in-command time in a tailwheel airplane before April 15, 1991"
+            }
+          ]
+        }
+      ],
+      "optional": true
     },
     {
       "id": "L1",
@@ -747,6 +945,26 @@
       "M0"
     ],
     [
+      "R9e",
+      "M0"
+    ],
+    [
+      "X1",
+      "M0"
+    ],
+    [
+      "X2",
+      "M0"
+    ],
+    [
+      "X3",
+      "M0"
+    ],
+    [
+      "X4",
+      "M0"
+    ],
+    [
       "M0",
       "R2"
     ],
@@ -774,17 +992,18 @@
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-23",
-    "packVersion": 14,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "at": "2026-12-28",
+    "packVersion": 21,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v4: QA re-sign RS-B fixes (R5c training; R8/D6 instructor on board); D4 'before the test' (RS-A note 1, RS-B rec 3); v5: QA re-sign 2 fix (R7/D4 single-engine airplane); R8/D6 authorized instructor on board (N1)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
-    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v6: D3 flag: removed the 'ask an examiner or FSDO' line (the app appends it)"
+    "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v6: D3 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
+    "zeroToHero": "v7: training and endorsement cites for the tests; optional endorsement cards (complex, high performance, pressurized, tailwheel); AC 61-65K; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review + app QA QA-M2a)",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }
