@@ -189,3 +189,76 @@ F-6 and F-7 were compiled together on a copy of each commit: 0 errors.
 ## Still not verified
 
 Everything under "Not verified" above still applies: no build or simulator, PDF lengths not measured, no flight instructor's review.
+
+# P10 live: `8bc611e`
+
+| Pathway | Content commit | Decision |
+|---|---|---|
+| **P10 v9**, whole chart, live branch | `8bc611e` | **PASS** |
+| **P26 v8**, live branch, now showing P10 v9 | `8bc611e` | **PASS** |
+
+No P0 or P1. This replaces my "P10 v8, card R0a only" PASS at `b3f465d`.
+
+**Correction to that PASS.** Reviewer B was right to fail R0a at `b3f465d`. I recorded that the July 14, 2006 condition was only in the note, but didn't treat it as a gap. The summary listed who can't use BasicMed and left out the condition that stops most new students.
+
+## The commit
+
+- `8bc611e` is the only commit since `b3f465d`. It changes two files: `pathways/P10.json` and `pathways/notes/P10.md`.
+- I applied F-1 from reviewer B's "Final" section (`0924429`) to a copy of `b3f465d` and compared the two. The six summaries and the new highlight match word for word. Apart from those, only the version number and the authoring log line differ.
+- P18, P24 and P26 are byte-identical to `b3f465d`.
+- Compiler: 0 errors for all 35 pathways. All 183 highlights in P10, P18, P24 and P26 are exact.
+
+## R0a, read as a new student who has never had a medical
+
+The summary now says "No BasicMed without an FAA medical held after July 14, 2006". This student has held none, so the answer is no, and they need at least a third-class medical to fly solo. The new highlight quotes 61.23(c)(3)(i)(B) exactly.
+
+"Held after" also fits the rule for a medical issued before that date and still valid after it. The bars that follow still match (c)(3)(ii)(C), (iii) and (iv).
+
+The license, course and exam, (c)(3)(i)(A), (C) and (D), are still only in the note. That matters to someone who has held a medical, not to a new student. "Using BasicMed" points to a program with its own steps, and the summary doesn't say that anyone qualifies. See F-9.
+
+## The shortened summaries
+
+| Card | Rule | Result |
+|---|---|---|
+| R0b | 61.87(b), (c)(1), (c)(2) | All three conditions kept. "Pass" is gone, but the highlight says "demonstrate satisfactory aeronautical knowledge": F-10 |
+| R0d | 61.93(c)(1)-(3) | Same meaning |
+| M1 | 61.103(a) | Same meaning. The card's label still says "Private pilot, airplane single-engine" |
+| R1c | 61.109(a), (a)(1)-(3) | Hours correct. "Including" is gone: see below |
+| B5 | App. B 4(a)(1), 4(b)(1)(i)-(iii) | Hours correct. Same point |
+
+**"3 hours each" without "including": acceptable for this release.** A reader could take the 9 hours as extra to the 40 or 35. That reading is stricter than the rule, so nobody would think they had finished early. The old "Including" wasn't clear either: in the joined summary it came after the knowledge test sentence (Part 61) or the graduation sentence (Part 141). It is a P3: F-10.
+
+## The whole chart
+
+I read all 23 cards against their rules and the joined summary in each case below. None reads as looser than the rule.
+
+| View | From "Nothing" | From "Student pilot" |
+|---|---|---|
+| Part 61 | 200 words, 15 cards | 186 words, 14 cards |
+| Part 141 | 199 words, 16 cards | 185 words, 15 cards |
+
+Starting from "Student pilot" removes only the student certificate step. The medical, solo and cross-country cards all stay.
+
+This chart still has no TSA card or note, as on main. That is outside a text correction, and `wip/zero-to-hero` adds them.
+
+## P26 with P10 v9
+
+- The joined summary now says "Then the private certificate (age 17)." It is 114 words in both views, down from 115. The meaning is the same.
+- R0a shows from "Nothing" and "Student pilot", with the new highlight.
+- Nothing else changed in any of the 12 walks.
+
+## For a later version
+
+**F-9 (P3). R0a's highlights don't include the BasicMed course and exam.**
+- Add 61.23(c)(3)(i)(C): `Complete the medical education course` and `during the 24 calendar months before`
+- Add 61.23(c)(3)(i)(D): `Receive a comprehensive medical examination from a State-licensed physician during the 48 calendar months before`
+
+**F-10 (P3). Two short summaries could be clearer.** The R0c and R1f edits make room.
+- R1c and B5: `Training includes 3 hours each of cross-country, night and instrument.`
+- R0b: `Before solo: passed instructor's knowledge test, logged pre-solo training, proficiency judged by an authorized instructor.`
+- R0c: `Solo needs a make-and-model endorsement from an instructor who gave the training within 90 days before the flight. The endorsement stays current only if an authorized instructor updates the logbook every 90 days.`
+- R1f: `3 hours dual test prep within 2 calendar months.`
+
+F-9 and F-10 were compiled together on a copy of `8bc611e`: 0 errors, no summary over 200 words. F-7 still applies to R0a's note.
+
+**Not verified:** no build or simulator was run, and no flight instructor has reviewed the text. The walks use a Python port of the app's layout code.
