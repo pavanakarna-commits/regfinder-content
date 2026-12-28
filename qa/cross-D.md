@@ -83,7 +83,51 @@ One replacement fixes X-2 and X-3. Replace the note's last sentence ("Night flyi
 
 ## Final
 
-**Sign-off check of `50fa317`** on `wip/live-corrections-audit`, compared with `a1619af`.
+**Sign-off result at `3d1888a`** on `wip/live-corrections-audit`. This replaces every earlier verdict in this file.
+
+| Pathway | At `3d1888a` | Since `50fa317` |
+|---|---|---|
+| P12 v9 | **PASS** | `D4` note and two highlights changed |
+| P14 v7 | **PASS** | `WX4` note changed (`9dd290b`) |
+| P15 v4 | **PASS** | unchanged |
+| P16 v5 | **PASS** | unchanged |
+| P17 v6 | **PASS** | unchanged |
+| P19 v7 | **PASS** | unchanged |
+| P20 v4 | **PASS** | unchanged |
+| P21 v4 | **PASS** | unchanged |
+| P22 v3 | **PASS** | unchanged |
+| P23 v4 | **PASS** | unchanged |
+| P25 v3 | **PASS** | unchanged |
+
+`3d1888a` compiles with 0 errors; 429 highlights in these 11 charts, 0 bad. In P12 and P14, the only other changes are the version, the authoring line and the notes files.
+
+### P14 `WX4`
+
+The note at `3d1888a` matches `qa/cross-E.md` (`248d405`) word for word. The independent read is under "P14 after the new `WX4` note" below: no sentence allows something the rules forbid.
+
+### P12 `D4`
+
+| Sentence in the note | Result |
+|---|---|
+| Instructor as PIC "except in a glider or balloon, needs a medical certificate or BasicMed" | Matches 61.23(a)(3)(ii), (b)(5) and (b)(6). The driver's license option for sport instructors comes three sentences later |
+| Safety pilot is required crew | Matches 91.109(c)(1) and 61.23(b)(7). Read alone it is too strict for gliders; the next sentence corrects that |
+| "No medical is needed to instruct in a glider or balloon" | Matches (b)(5) for commercial balloon pilots and (b)(6)(i) and (ii) for instructors with a sport or glider rating. The last sentence gives the night exception |
+| Sport instructor "may be able to use a U.S. driver's license instead" | Matches (c)(1)(iii). "May be able" and the pointer to 61.23(c) cover its conditions |
+| At night with sport pilot privileges: medical or BasicMed "in any aircraft, including a glider or balloon" | Right for a pilot in command: 61.329(b), and 61.23(c)(1)(vi), which overrides (b)(2) and (b)(6). 61.415(n) itself names only the night experience and endorsement. For an instructor who isn't PIC or required crew, (b)(7) still applies, so the sentence is stricter than the rule there |
+
+Both new highlights are the right paragraphs. The label and summary are unchanged and correct. Nothing on the card lets an instructor fly without a medical that the rules require.
+
+**`D3` can wait.** "Instructing as PIC" under third class has no glider or balloon exception. A glider or balloon instructor who reads only `D3` or the joined summary could think a medical is needed when it isn't. It can't lead anyone to fly without a required one, and the notes on `D4` and `G` point to the exception.
+
+**For a later version (P3, none blocks):**
+- **X-18, `D3` summary:** "instructing as PIC (except in gliders and balloons)". This needs a cut elsewhere, because P12 is at 200 words.
+- **X-19, `D4` note, last sentence:** "At night, however, an instructor acting as pilot in command with sport pilot privileges needs a medical certificate or BasicMed in any aircraft, including a glider or balloon, as well as the night training and endorsement." This limits it to PIC and adds what 61.415(n) requires. P07 `LP` has the same sentence.
+- **X-20, `D4` highlights:** add 61.329(b) for the night sentence, which has no highlight.
+- **X-21, `G` note:** it says glider and balloon rules "aren't charted here", but `D2` and `D4` now chart part of them. Use "aren't fully charted here".
+
+### Earlier check at `50fa317`
+
+**Check of `50fa317`** on `wip/live-corrections-audit`, compared with `a1619af`.
 
 | Pathway | At `50fa317` |
 |---|---|
