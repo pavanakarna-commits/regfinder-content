@@ -1,6 +1,6 @@
 {
   "id": "P18",
-  "version": 9,
+  "version": 10,
   "kind": "journey",
   "title": "Private to instrument rating, airplane",
   "form": "ledger",
@@ -177,14 +177,14 @@
       "id": "C2",
       "kind": "requirement",
       "label": "Part 141 course: simulator credit limit",
-      "summary": "Simulator credit at most 50 percent of flight training hours, training devices 40 percent, and 50 percent combined; less for a basic aviation training device.",
+      "summary": "Of the course's flight hours or the rule's minimum, whichever is less: simulator credit at most 50 percent, training devices 40 percent, and 50 percent combined; less for a basic aviation training device.",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix C to Part 141",
           "path": "Section 4(b)(2)",
           "spans": [
             {
-              "text": "cannot exceed 50 percent of the total flight training hour requirements"
+              "text": "cannot exceed 50 percent of the total flight training hour requirements of the course or of this section, whichever is less"
             }
           ]
         },
@@ -609,7 +609,7 @@
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v5: C3 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
-    "zeroToHero": "v6: knowledge test note cites the current edition, AC 61-65K; v7: legal QA fixes (practical test endorsement, retest, TSA note); v8: QA re-check fixes (basic training device limit, Part 141 course before the tests); v9: final QA fix F-2, combined credit limit; not checked yet"
+    "zeroToHero": "v6: knowledge test note cites the current edition, AC 61-65K; v7: legal QA fixes (practical test endorsement, retest, TSA note); v8: QA re-check fixes (basic training device limit, Part 141 course before the tests); v9: final QA fix F-2, combined credit limit; v10: C2 whichever is less; endorsements; not checked yet"
   },
   "check": {
     "by": null,

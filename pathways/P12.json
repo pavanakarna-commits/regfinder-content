@@ -1,6 +1,6 @@
 {
   "id": "P12",
-  "version": 9,
+  "version": 10,
   "kind": "topic",
   "title": "Which medical? Class, duration, BasicMed, deficiency",
   "questions": [
@@ -156,7 +156,7 @@
       "id": "D3",
       "kind": "requirement",
       "label": "Third class: student, private, CFI as PIC, checkrides",
-      "summary": "Third class: student, recreational, private, instructing as PIC, and practical tests in an aircraft, unless on BasicMed.",
+      "summary": "Third class, except in gliders and balloons: student, recreational, private, instructing as PIC, and practical tests in an aircraft, unless on BasicMed.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -194,6 +194,63 @@
             },
             {
               "text": "commercial pilot, or airline transport pilot certificate, or for a flight instructor certificate"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(b)(1)(ii)",
+          "spans": [
+            {
+              "text": "A pilot certificate with a glider category rating or balloon class rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(b)(3)",
+          "spans": [
+            {
+              "text": "a pilot certificate with a glider category rating in a glider"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(b)(4)",
+          "spans": [
+            {
+              "text": "a private pilot certificate with a balloon class rating in a balloon"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(b)(6)(ii)",
+          "spans": [
+            {
+              "text": "A glider category rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(b)(10)",
+          "spans": [
+            {
+              "text": "When taking a practical test"
+            },
+            {
+              "text": "conducted in a glider, balloon"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.23",
+          "path": "(b)(5)",
+          "spans": [
+            {
+              "text": "in a balloon if the person is providing flight training"
             }
           ]
         }
@@ -256,6 +313,15 @@
           "spans": [
             {
               "text": "A glider category rating"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.329",
+          "path": "(b)",
+          "spans": [
+            {
+              "text": "hold a medical certificate issued under part 67 of this chapter or meet the conditions of § 61.113(i)"
             }
           ]
         }
@@ -499,7 +565,7 @@
       "id": "D9b",
       "kind": "requirement",
       "label": "BasicMed: not after a denial, suspension or revocation",
-      "summary": "Not if the last medical was suspended or revoked, a special issuance withdrawn, or an application denied.",
+      "summary": "Not if the last medical was suspended or revoked, or last special issuance withdrawn or application denied.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -524,7 +590,7 @@
           "path": "(c)(3)(iii)",
           "spans": [
             {
-              "text": "Special Issuance of a Medical Certificate cannot have been withdrawn"
+              "text": "The most recently issued Authorization for a Special Issuance of a Medical Certificate cannot have been withdrawn"
             }
           ]
         },
@@ -533,7 +599,7 @@
           "path": "(c)(3)(iv)",
           "spans": [
             {
-              "text": "cannot have been completed and denied"
+              "text": "The most recent application for an airman medical certificate submitted to the FAA cannot have been completed and denied"
             }
           ]
         }
@@ -543,7 +609,7 @@
       "id": "D9c",
       "kind": "requirement",
       "label": "BasicMed: some conditions need a special issuance first",
-      "summary": "With certain mental health, neurological or heart conditions, complete the special issuance process first; be under a physician's care for any diagnosed condition that may affect flying.",
+      "summary": "With certain mental health, neurological or heart conditions, complete special issuance first; be under a physician's care for any diagnosed condition that may affect flying.",
       "cites": [
         {
           "key": "14 CFR 68.9",
@@ -599,7 +665,7 @@
       "id": "D9",
       "kind": "requirement",
       "label": "BasicMed: course 24 months, exam 48 months",
-      "summary": "Course every 24 calendar months, a State-licensed physician exam every 48 calendar months; a medical held after July 14, 2006.",
+      "summary": "Course every 24 calendar months, State-licensed physician exam every 48; a medical held after July 14, 2006.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -765,7 +831,7 @@
     {
       "node": "D4",
       "kind": "interpretation",
-      "note": "If the person receiving instruction can't act as pilot in command (for example a student pilot not endorsed for that flight, or a pilot not rated or not current for it), the instructor is pilot in command and, except in a glider or balloon, needs a medical certificate or BasicMed. An instructor acting as safety pilot in simulated instrument flight is required crew and needs a medical certificate or BasicMed, even when the other pilot is pilot in command. No medical is needed to instruct in a glider or balloon. An instructor with a sport pilot rating may be able to use a U.S. driver's license instead; see 61.23(c). At night, however, an instructor flying with sport pilot privileges needs a medical certificate or BasicMed in any aircraft, including a glider or balloon."
+      "note": "If the person receiving instruction can't act as pilot in command (for example a student pilot not endorsed for that flight, or a pilot not rated or not current for it), the instructor is pilot in command and, except in a glider or balloon, needs a medical certificate or BasicMed. An instructor acting as safety pilot in simulated instrument flight is required crew and needs a medical certificate or BasicMed, even when the other pilot is pilot in command. No medical is needed to instruct in a glider or balloon. An instructor with a sport pilot rating may be able to use a U.S. driver's license instead; see 61.23(c). At night, however, an instructor acting as pilot in command with sport pilot privileges needs a medical certificate or BasicMed in any aircraft, including a glider or balloon, as well as the night training and endorsement."
     },
     {
       "node": "D9c",
@@ -775,7 +841,7 @@
     {
       "node": "G",
       "kind": "interpretation",
-      "note": "Sport pilots, glider and balloon pilots, and military pilots have other medical rules that aren't charted here."
+      "note": "Sport pilots, glider and balloon pilots, and military pilots have other medical rules that aren't fully charted here."
     }
   ],
   "authoring": {
@@ -786,12 +852,12 @@
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes; v4: QA re-sign RS-B fix (D8 U.S. driver's license); D11 treatment (RS-B rec 1); v5: QA re-sign 2 fix (D9 State-licensed physician)",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v6: D4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
-    "liveCorrections": "v9: corrections to published text: balloon second class, BasicMed conditions, durations by operation, safety pilot; cross-check fixes; not checked yet"
+    "liveCorrections": "v9: corrections to published text: balloon second class, BasicMed conditions, durations by operation, safety pilot; cross-check fixes; v10: D3 gliders and balloons, D9b most recent, D4 night; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent legal text review)",
-    "at": "2026-12-28",
-    "packVersion": 21,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "P11",
-  "version": 6,
+  "version": 7,
   "kind": "topic",
   "title": "Private pilot privileges and limits, including cost sharing",
   "questions": [
@@ -349,7 +349,7 @@
       "id": "P8",
       "kind": "limit",
       "label": "Without a medical: only if every BasicMed condition is met",
-      "summary": "BasicMed: a valid U.S. driver's license, an FAA medical held after July 14, 2006, a course and physician exam; no last medical suspended or revoked, special issuance withdrawn, or application denied. Up to 7 occupants, 12,500 pounds and 6 passengers; not above 18,000 feet MSL or 250 knots; U.S. unless authorized.",
+      "summary": "BasicMed: a valid U.S. driver's license, an FAA medical held after July 14, 2006, course and physician exam; last medical not suspended or revoked, special issuance not withdrawn, application not denied. Up to 7 occupants, 12,500 pounds and 6 passengers; not above 18,000 feet MSL or 250 knots; U.S. unless authorized.",
       "cites": [
         {
           "key": "14 CFR 61.113",
@@ -428,7 +428,7 @@
           "path": "(c)(3)(iii)",
           "spans": [
             {
-              "text": "Special Issuance of a Medical Certificate cannot have been withdrawn"
+              "text": "The most recently issued Authorization for a Special Issuance of a Medical Certificate cannot have been withdrawn"
             }
           ]
         },
@@ -437,7 +437,7 @@
           "path": "(c)(3)(iv)",
           "spans": [
             {
-              "text": "cannot have been completed and denied"
+              "text": "The most recent application for an airman medical certificate submitted to the FAA cannot have been completed and denied"
             }
           ]
         }
@@ -492,7 +492,7 @@
     {
       "node": "P8",
       "kind": "interpretation",
-      "note": "The course must be within the 24 calendar months, and the exam within the 48 calendar months, before the flight. Some mental health, neurological or heart conditions need a completed special issuance first, and a condition that may affect flying needs a physician's care. See the medical pathway. Carrying passengers also needs PIC currency; see the PIC currency pathway."
+      "note": "The course must be within the 24 calendar months, and the exam within the 48 calendar months, before the flight. Some mental health, neurological or heart conditions need a completed special issuance first, and a diagnosed mental health or neurological condition can rule BasicMed out (14 CFR 68.9). Any diagnosed condition that may affect flying needs a physician's care. See the medical pathway. Carrying passengers also needs PIC currency; see the PIC currency pathway."
     }
   ],
   "authoring": {
@@ -501,12 +501,12 @@
     "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)",
-    "liveCorrections": "v6: corrections to published text: BasicMed conditions, event flights, towing; cross-check fixes; not checked yet"
+    "liveCorrections": "v6: corrections to published text: BasicMed conditions, event flights, towing; cross-check fixes; v7: P8: most recent application, 68.9; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent legal text review)",
-    "at": "2026-12-28",
-    "packVersion": 21,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }

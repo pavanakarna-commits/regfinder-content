@@ -1,6 +1,6 @@
 {
   "id": "P33",
-  "version": 6,
+  "version": 7,
   "kind": "journey",
   "title": "Sport pilot and sport flight instructor, airplane",
   "questions": [
@@ -757,7 +757,7 @@
       "id": "M2",
       "kind": "milestone",
       "label": "Sport flight instructor: sport training only",
-      "summary": "Sport instructor: age 18, 150 hours (airplane) and tests. In airplanes, teach (pay allowed) only for sport pilot and sport instructor certificates and privileges.",
+      "summary": "Sport instructor (airplane): age 18, 150 hours and tests. In airplanes, teach (pay allowed) only for sport pilot and sport instructor certificates and privileges.",
       "cites": [
         {
           "key": "14 CFR 61.413",
@@ -1027,6 +1027,11 @@
       "node": "M0",
       "kind": "interpretation",
       "note": "If you aren't a U.S. citizen, U.S. national or DoD endorsee, TSA rules apply to this training too: a valid TSA Determination of Eligibility, notice to TSA by the training provider, and a waiting period before training starts. You can't train after the eligibility expires (49 CFR 1552.7, 1552.31, 1552.51). TSA decides eligibility, so ask TSA first."
+    },
+    {
+      "node": "L3",
+      "kind": "interpretation",
+      "note": "The 3 miles apply to both the flight visibility and the surface visibility: flying is barred if either is below 3 statute miles (14 CFR 61.315(c)(12)). You also need visual reference to the surface (14 CFR 61.315(c)(13))."
     }
   ],
   "authoring": {
@@ -1036,12 +1041,12 @@
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude, qa-engineer agent), M2c batch C, 2026-12-26; v2 applies the review fixes: L3 label no longer says day-only (night with the 61.329 endorsement); L2 adds 'in furtherance of a business'; L1 highlights 'since its original certification'",
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v3: L1 flag: removed the 'ask an examiner or FSDO' line (the app appends it); 'Sport pilot' chip holds sport (start rule); R2 summary names the driver's-license conditions (license restrictions, FAA medical record, no known disqualifying condition) and cites 61.23(c)(2)(i) (Lead J33-2); words trimmed in M1, L2, L3, E2, K1 to stay at 200 without dropping a qualifier",
-    "liveCorrections": "v6: corrections to published text: sport instructor limits, training behind each endorsement, driver's license conditions, TSA note; cross-check fixes; not checked yet"
+    "liveCorrections": "v6: corrections to published text: sport instructor limits, training behind each endorsement, driver's license conditions, TSA note; cross-check fixes; v7: M2 hours, L3 visibility; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent legal text review)",
-    "at": "2026-12-28",
-    "packVersion": 21,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }

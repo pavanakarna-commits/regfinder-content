@@ -23,7 +23,7 @@ jobs:
       # numpy: the routing calibration (and its synthetic test) uses it; same pin as pipeline/requirements.txt
       - run: pip install -q cryptography==51.0.1 numpy==2.5.5 requests==2.34.2
       - name: Compiler tests (every rule has a failing case)
-        run: python -m unittest discover -s pipeline/tests -p "test_pathways.py" -v
+        run: cd pipeline/tests && python -m unittest -v test_pathways test_endorsements
       - name: Validate pathways against the published pack
         run: |
           if ! ls pathways/*.json >/dev/null 2>&1; then echo "no pathways/ yet"; exit 0; fi

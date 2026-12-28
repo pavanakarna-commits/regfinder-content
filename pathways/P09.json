@@ -1,6 +1,6 @@
 {
   "id": "P09",
-  "version": 5,
+  "version": 6,
   "kind": "topic",
   "title": "Student pilot limitations and solo rules",
   "questions": [
@@ -67,7 +67,7 @@
       "id": "S1",
       "kind": "limit",
       "label": "Visibility 3 SM day, 5 SM night; see the surface",
-      "summary": "Not below 3 statute miles visibility by day or 5 at night, or without visual reference to the surface.",
+      "summary": "Not below 3 statute miles visibility by day, 5 at night, or without visual reference to the surface.",
       "cites": [
         {
           "key": "14 CFR 61.89",
@@ -157,7 +157,7 @@
       "id": "S4",
       "kind": "requirement",
       "label": "Before solo: knowledge test from your instructor",
-      "summary": "Before solo: instructor's knowledge test (rules, local airspace, aircraft), with wrong answers reviewed.",
+      "summary": "Before solo: instructor's knowledge test (rules, local airspace, aircraft), wrong answers reviewed.",
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -243,7 +243,7 @@
       "id": "S7",
       "kind": "requirement",
       "label": "Night solo: night training and its own endorsement",
-      "summary": "Night pattern work at, and night navigation near, the solo airport; make-and-model endorsement from an instructor who gave that training within 90 days before the flight.",
+      "summary": "Night solo: night pattern work at, and night navigation near, the solo airport; make-and-model endorsement from an instructor who gave that training within 90 days before the flight.",
       "cites": [
         {
           "key": "14 CFR 61.87",
@@ -609,7 +609,7 @@
     {
       "node": "S0",
       "kind": "interpretation",
-      "note": "Students seeking a sport or recreational certificate have extra limits (night, altitude, Class B, C and D airspace and towered airports) not shown here."
+      "note": "Students seeking a sport pilot certificate have extra limits not shown here: night, altitude, which aircraft, and Class B, C and D airspace and towered airports (14 CFR 61.89(c)). Students seeking a recreational certificate also need the training and endorsement in 14 CFR 61.94 for that airspace and those airports."
     },
     {
       "node": "S9",
@@ -623,12 +623,12 @@
     "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)",
-    "zeroToHero": "v3: legal QA fix: S7 dates the training, not only the endorsement (61.87(o)(3)); S6 label; four summaries lose an article to stay within 200 words; v4: QA re-check fixes (S11 endorsements, night navigation, 90-day logbook update, ground and flight training in Class B); v5: final QA fixes D-1, D-2, D-5: summary sentences that stand on their own; not checked yet"
+    "zeroToHero": "v3: legal QA fix: S7 dates the training, not only the endorsement (61.87(o)(3)); S6 label; four summaries lose an article to stay within 200 words; v4: QA re-check fixes (S11 endorsements, night navigation, 90-day logbook update, ground and flight training in Class B); v5: final QA fixes D-1, D-2, D-5: summary sentences that stand on their own; v6: night solo named; S0 note; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent legal text review)",
-    "at": "2026-12-28",
-    "packVersion": 21,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }

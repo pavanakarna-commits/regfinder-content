@@ -1,6 +1,6 @@
 {
   "id": "P07",
-  "version": 5,
+  "version": 6,
   "kind": "topic",
   "title": "Giving a flight review or an IPC",
   "questions": [
@@ -614,7 +614,7 @@
     {
       "node": "LP",
       "kind": "interpretation",
-      "note": "An instructor acting as safety pilot in simulated instrument flight is required crew and needs a medical certificate or BasicMed, even when the other pilot is pilot in command. BasicMed holders may use the BasicMed exception when acting as pilot in command or required crew. A pilot whose flight review has lapsed may not act as pilot in command, so on that review the instructor normally does. No medical is needed to instruct in a glider or balloon. An instructor with a sport pilot rating may be able to use a U.S. driver's license instead; see 61.23(c). At night, however, an instructor flying with sport pilot privileges needs a medical certificate or BasicMed in any aircraft, including a glider or balloon."
+      "note": "An instructor acting as safety pilot in simulated instrument flight is required crew and needs a medical certificate or BasicMed, even when the other pilot is pilot in command. BasicMed holders may use the BasicMed exception when acting as pilot in command or required crew. A pilot whose flight review has lapsed may not act as pilot in command, so on that review the instructor normally does. No medical is needed to instruct in a glider or balloon. An instructor with a sport pilot rating may be able to use a U.S. driver's license instead; see 61.23(c). At night, however, an instructor acting as pilot in command with sport pilot privileges needs a medical certificate or BasicMed in any aircraft, including a glider or balloon, as well as the night training and endorsement."
     },
     {
       "node": "LD",
@@ -628,12 +628,12 @@
     "packVersion": 21,
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude, qa-engineer agent), 2026-12-26; v2 applies the review fixes (app repo qa/M2c-review-batchA.md)",
-    "liveCorrections": "v5: corrections to published text: type rating, safety pilot medical, dual controls; cross-check fixes; not checked yet"
+    "liveCorrections": "v5: corrections to published text: type rating, safety pilot medical, dual controls; cross-check fixes; v6: LP note, night; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent legal text review)",
-    "at": "2026-12-28",
-    "packVersion": 21,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }

@@ -1,6 +1,6 @@
 {
   "id": "P10",
-  "version": 10,
+  "version": 11,
   "kind": "journey",
   "title": "Zero to private pilot, airplane single-engine",
   "form": "ledger",
@@ -1321,7 +1321,7 @@
       "id": "B5",
       "kind": "requirement",
       "label": "Part 141 course: 3 h XC, 3 h night, 3 h instrument",
-      "summary": "3 hours each of cross-country, night and instrument.",
+      "summary": "Training includes 3 hours each of cross-country, night and instrument.",
       "cites": [
         {
           "key": "14 CFR Part 141, Appendix B to Part 141",
@@ -1451,7 +1451,7 @@
       "id": "R1b",
       "kind": "requirement",
       "label": "Knowledge test: endorsement, test, 24 months",
-      "summary": "Knowledge test: endorsement first; the pass counts for 24 calendar months.",
+      "summary": "Knowledge test: endorsement first; the pass counts 24 calendar months.",
       "endorsements": [
         "A.36"
       ],
@@ -1507,7 +1507,7 @@
       "id": "R1c",
       "kind": "requirement",
       "label": "Part 61: 3 h cross-country, 3 h night, 3 h instrument",
-      "summary": "3 hours each of cross-country, night and instrument.",
+      "summary": "Training includes 3 hours each of cross-country, night and instrument.",
       "cites": [
         {
           "key": "14 CFR 61.109",
@@ -1636,7 +1636,7 @@
       "id": "R1f",
       "kind": "requirement",
       "label": "Part 61: 3 h checkride prep within 2 months",
-      "summary": "3 hours of dual test prep within 2 calendar months.",
+      "summary": "3 hours dual test prep within 2 calendar months.",
       "cites": [
         {
           "key": "14 CFR 61.109",
@@ -2115,7 +2115,7 @@
     {
       "node": "R0h",
       "kind": "interpretation",
-      "note": "BasicMed is ruled out if the last medical was suspended or revoked, or the last special issuance withdrawn or application denied. Some mental health, neurological or heart conditions need a completed special issuance first, and a diagnosed condition that may affect flying needs a physician's care. See the medical pathway."
+      "note": "BasicMed is ruled out if you have held no FAA medical certificate after July 14, 2006, if the last medical was suspended or revoked, or if the last special issuance was withdrawn or application denied. The course must be within the 24 calendar months, and the exam within the 48 calendar months, before the flight. Some mental health, neurological or heart conditions need a completed special issuance first. A diagnosed mental health or neurological condition also rules BasicMed out if your State-licensed medical specialist judges that it makes you unable to fly safely or may reasonably be expected to, or if your driver's license is revoked because of it (14 CFR 68.9). Any diagnosed condition that may affect flying needs a physician's care. See the medical pathway."
     }
   ],
   "authoring": {
@@ -2126,7 +2126,7 @@
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v5: B4 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
-    "zeroToHero": "v6: citizenship and TSA, application, first solo and solo cross-country stages; optional cards; practical test endorsement; retest; neutral wording for the solo endorsement and its 90 days; AC 61-65K; v7: legal QA fixes (TSA waiting period and expiry, medical moved to first solo, BasicMed exclusions, 90 days in the first solo summary, traffic pattern); v8: QA re-check fixes (waiting period on the TSA validity card, Class B airports in the first solo step); v9: final QA fix D-2; v10: R0h: conditions that need a special issuance before BasicMed; not checked yet"
+    "zeroToHero": "v6: citizenship and TSA, application, first solo and solo cross-country stages; optional cards; practical test endorsement; retest; neutral wording for the solo endorsement and its 90 days; AC 61-65K; v7: legal QA fixes (TSA waiting period and expiry, medical moved to first solo, BasicMed exclusions, 90 days in the first solo summary, traffic pattern); v8: QA re-check fixes (waiting period on the TSA validity card, Class B airports in the first solo step); v9: final QA fix D-2; v10: R0h: conditions that need a special issuance before BasicMed; v11: BasicMed note, shorter hour summaries; endorsements; not checked yet"
   },
   "check": {
     "by": null,

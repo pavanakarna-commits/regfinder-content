@@ -1,6 +1,6 @@
 {
   "id": "P04",
-  "version": 8,
+  "version": 9,
   "kind": "journey",
   "title": "Commercial to flight instructor, airplane single-engine",
   "form": "ledger",
@@ -140,7 +140,7 @@
       "id": "R2",
       "kind": "limit",
       "label": "Instructor as PIC or required crew: medical or BasicMed",
-      "summary": "Later, a medical or BasicMed is needed only when acting as PIC or required crew, including safety pilot in simulated instrument flight.",
+      "summary": "Later, instructing in airplanes needs a medical or BasicMed only as PIC or required crew, including safety pilot in simulated instrument flight.",
       "cites": [
         {
           "key": "14 CFR 61.23",
@@ -1057,7 +1057,7 @@
     "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
-    "zeroToHero": "v5: practical test endorsement cites; spin retest; multiengine and instrument instructor ratings are optional items of the one step; v6: legal QA fixes (instrument instructor scope, ground training and test window, retest, first-attempt and 24-month conditions, 61.193 privileges); v7: QA re-check fixes (ground training limit for initial instructor applicants, order of the Part 141 course card); v8: R2: an instructor acting as safety pilot is required crew; not checked yet"
+    "zeroToHero": "v5: practical test endorsement cites; spin retest; multiengine and instrument instructor ratings are optional items of the one step; v6: legal QA fixes (instrument instructor scope, ground training and test window, retest, first-attempt and 24-month conditions, 61.193 privileges); v7: QA re-check fixes (ground training limit for initial instructor applicants, order of the Part 141 course card); v8: R2: an instructor acting as safety pilot is required crew; v9: R2 names airplanes; endorsements; not checked yet"
   },
   "check": {
     "by": null,
