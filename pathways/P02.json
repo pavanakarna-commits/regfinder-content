@@ -1,6 +1,6 @@
 {
   "id": "P02",
-  "version": 5,
+  "version": 6,
   "kind": "topic",
   "title": "CFI limitations",
   "questions": [
@@ -72,7 +72,7 @@
       "id": "L2",
       "kind": "limit",
       "label": "Category and class on both certificates",
-      "summary": "Teach only in a category and class on both certificates, except as the instrument card allows.",
+      "summary": "Teach only in a category and class on both certificates, except some instrument training.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -259,7 +259,7 @@
           ]
         }
       ],
-      "summary": "Cross-country and Class B solo add checks."
+      "summary": "Endorse solo only for prepared students you trained; cross-country and Class B add checks."
     },
     {
       "id": "L5",
@@ -361,13 +361,13 @@
           ]
         }
       ],
-      "summary": "A single throwover control wheel is allowed only in limited cases."
+      "summary": "Flight instruction needs dual controls, with limited throwover-wheel exceptions."
     },
     {
       "id": "L8g",
       "kind": "limit",
       "label": "Ground training initial CFI applicants",
-      "summary": "Ground training an initial instructor applicant needs 24 calendar months and 40 hours of ground training given, or 100 hours in an approved course.",
+      "summary": "Ground training an initial instructor applicant needs 24 calendar months and 40 hours given, or 100 hours in an approved course.",
       "cites": [
         {
           "key": "14 CFR 61.195",
@@ -527,7 +527,7 @@
     "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
-    "liveCorrections": "v5: corrections to published text: CFII category and class rule, dual controls, solo endorsement limits; not checked yet"
+    "liveCorrections": "v6: corrections to published text: CFII category and class rule, dual controls, solo endorsement limits; cross-check fixes; not checked yet"
   },
   "check": {
     "by": null,
