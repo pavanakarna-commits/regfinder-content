@@ -1,6 +1,6 @@
 {
   "id": "P18",
-  "version": 6,
+  "version": 7,
   "kind": "journey",
   "title": "Private to instrument rating, airplane",
   "questions": [
@@ -220,6 +220,49 @@
       "basis": "61"
     },
     {
+      "id": "R6e",
+      "kind": "requirement",
+      "label": "Practical test endorsement: recent training, missed topics",
+      "cites": [
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)",
+          "spans": [
+            {
+              "text": "Have an endorsement, if required by this part"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(i)",
+          "spans": [
+            {
+              "text": "Has received and logged training time within 2 calendar months preceding the month of application"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(ii)",
+          "spans": [
+            {
+              "text": "Is prepared for the required practical test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.39",
+          "path": "(a)(6)(iii)",
+          "spans": [
+            {
+              "text": "demonstrated satisfactory knowledge of the subject areas in which the applicant was deficient on the airman knowledge test"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "R6",
       "kind": "requirement",
       "label": "Practical test endorsement and test",
@@ -239,6 +282,32 @@
           "spans": [
             {
               "text": "Pass the required practical test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N6",
+      "kind": "requirement",
+      "label": "Failed a test: more training and an endorsement to retest",
+      "optional": true,
+      "cites": [
+        {
+          "key": "14 CFR 61.49",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "The necessary training from an authorized instructor who has determined that the applicant is proficient to pass the test"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.49",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "An endorsement from an authorized instructor who gave the applicant the additional training."
             }
           ]
         }
@@ -453,7 +522,15 @@
       "M0"
     ],
     [
+      "R6e",
+      "M0"
+    ],
+    [
       "R6",
+      "M0"
+    ],
+    [
+      "N6",
       "M0"
     ],
     [
@@ -482,12 +559,17 @@
     {
       "node": "R2",
       "kind": "interpretation",
-      "note": "In a Part 141 course, the school's graduation certificate or a statement of accomplishment for the ground school is accepted as authorization for the knowledge test (FAA AC 61-65K, 10.2). The knowledge test itself is still required."
+      "note": "In a Part 141 course, FAA guidance (AC 61-65K, 10.2) lists as evidence of ground training for the knowledge test the school's graduation certificate for a course appropriate to the certificate or rating sought, or its statement that the ground school was completed. The knowledge test itself is still required."
     },
     {
       "node": "C3",
       "kind": "interpretation",
       "note": "The rule doesn't say what happens after the 60 days. Read plainly, the graduate must then show the Part 61 experience."
+    },
+    {
+      "node": "M0",
+      "kind": "interpretation",
+      "note": "If you aren't a U.S. citizen, U.S. national or DoD endorsee, TSA rules apply to this training too: a valid TSA Determination of Eligibility, notice to TSA by the training provider, and a waiting period before training starts. You can't train after the eligibility expires (49 CFR 1552.7, 1552.31, 1552.51)."
     }
   ],
   "authoring": {
@@ -498,7 +580,7 @@
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; summaries trimmed to <=150 words per view; deferred QA minor notes",
     "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
     "integration": "M2c integration (Claude, ios-engineer agent), 2026-12-26, Lead decisions build/m2c-lead-decisions.md; v5: C3 flag: removed the 'ask an examiner or FSDO' line (the app appends it)",
-    "zeroToHero": "v6: knowledge test note cites the current edition, AC 61-65K; not checked yet"
+    "zeroToHero": "v6: knowledge test note cites the current edition, AC 61-65K; v7: legal QA fixes (practical test endorsement, retest, TSA note); not checked yet"
   },
   "check": {
     "by": null,
