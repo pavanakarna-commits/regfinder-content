@@ -1,6 +1,6 @@
 {
   "id": "P26",
-  "version": 6,
+  "version": 7,
   "kind": "journey",
   "title": "Zero to commercial SEL + MEL and CFI",
   "questions": [
@@ -34,12 +34,12 @@
   ],
   "startAt": [
     {
-      "id": "S10/M0",
+      "id": "S10/T0",
       "label": "Nothing",
       "holds": "none"
     },
     {
-      "id": "S10/M1",
+      "id": "S10/FS",
       "label": "Student pilot",
       "holds": "student"
     },
@@ -87,7 +87,7 @@
       "id": "A",
       "kind": "milestone",
       "label": "Add multiengine as a class rating",
-      "summary": "Then add multiengine as a class rating: an endorsement and a practical test, with no minimum training time.",
+      "summary": "Then add multiengine as a class rating: an endorsement and a practical test, with no minimum training time, and no extra knowledge test if you hold an airplane rating at that certificate level.",
       "cites": [
         {
           "key": "14 CFR 61.63",
@@ -115,14 +115,215 @@
               "text": "Need not meet the specified training time requirements"
             }
           ]
+        },
+        {
+          "key": "14 CFR 61.63",
+          "path": "(c)(4)",
+          "spans": [
+            {
+              "text": "Need not take an additional knowledge test, provided the applicant holds an airplane"
+            }
+          ]
         }
       ]
+    },
+    {
+      "id": "A1",
+      "kind": "requirement",
+      "label": "Only to solo a twin before the rating: endorsement",
+      "cites": [
+        {
+          "key": "14 CFR 61.31",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "Have received training required by this part"
+            },
+            {
+              "text": "have received an endorsement for solo flight in that aircraft from an authorized instructor"
+            }
+          ]
+        }
+      ],
+      "optional": true
     },
     {
       "id": "S04",
       "kind": "subpathway",
       "label": "Flight instructor, airplane single-engine",
       "pathway": "P04"
+    },
+    {
+      "id": "K",
+      "kind": "milestone",
+      "label": "Keeping it: instructor privileges and flight review",
+      "summary": "Keeping it: use instructor privileges only if you met one of the recent experience requirements within the preceding 24 calendar months, and keep the required records at least 3 years.",
+      "cites": [
+        {
+          "key": "14 CFR 61.197",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "only if, within the preceding 24 calendar months, that person has satisfied one of the recent experience requirements"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K1",
+      "kind": "requirement",
+      "label": "Instructor records: solo and test endorsements, 3 years",
+      "cites": [
+        {
+          "key": "14 CFR 61.189",
+          "path": "(b)(1)",
+          "spans": [
+            {
+              "text": "endorsed for solo flight privileges, and the date of the endorsement"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.189",
+          "path": "(b)(2)",
+          "spans": [
+            {
+              "text": "shall also indicate the kind of test, the date, and the results"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.189",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "must retain the records required by this section for at least 3 years"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K2",
+      "kind": "requirement",
+      "label": "CFI certificate expires only if issued before Dec 1, 2024",
+      "cites": [
+        {
+          "key": "14 CFR 61.19",
+          "path": "(d)(1)",
+          "spans": [
+            {
+              "text": "issued under this part on or after December 1, 2024, is issued without an expiration date"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.19",
+          "path": "(d)(2)",
+          "spans": [
+            {
+              "text": "expires 24 calendar months from the month in which it was issued, renewed, or reinstated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K4",
+      "kind": "requirement",
+      "label": "Flight review to act as PIC, unless an exception applies",
+      "cites": [
+        {
+          "key": "14 CFR 61.56",
+          "path": "(c)",
+          "spans": [
+            {
+              "text": "Except as provided in paragraphs"
+            },
+            {
+              "text": "since the beginning of the 24th calendar month before the month in which that pilot acts as pilot in command"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.56",
+          "path": "(c)(2)",
+          "spans": [
+            {
+              "text": "A logbook endorsed from an authorized instructor who gave the review"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.56",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "a minimum of 1 hour of flight training and 1 hour of ground training"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.56",
+          "path": "(f)",
+          "spans": [
+            {
+              "text": "need not accomplish the one hour of ground training specified in paragraph (a) of this section if that person has"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "K3",
+      "kind": "requirement",
+      "label": "Only if recent experience lapsed: reinstatement",
+      "cites": [
+        {
+          "key": "14 CFR 61.199",
+          "path": "(a)",
+          "spans": [
+            {
+              "text": "may reinstate their flight instructor privileges by filing a completed and signed application with the FAA"
+            },
+            {
+              "text": "satisfactorily completing one of the following reinstatement requirements"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.199",
+          "path": "(a)(1)",
+          "spans": [
+            {
+              "text": "If 3 calendar months or less have passed"
+            },
+            {
+              "text": "successfully complete an approved flight instructor refresher course"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.199",
+          "path": "(a)(2)",
+          "spans": [
+            {
+              "text": "If more than 3 calendar months have passed"
+            }
+          ]
+        },
+        {
+          "key": "14 CFR 61.199",
+          "path": "(a)(2)(i)",
+          "spans": [
+            {
+              "text": "A flight instructor certification practical test"
+            }
+          ]
+        }
+      ],
+      "optional": true
     }
   ],
   "edges": [
@@ -136,11 +337,55 @@
     ],
     [
       "S24/M0",
+      "A1"
+    ],
+    [
+      "A1",
+      "A"
+    ],
+    [
+      "S24/M0",
       "A"
     ],
     [
       "A",
       "S04"
+    ],
+    [
+      "S04",
+      "K"
+    ],
+    [
+      "S04/M0",
+      "K1"
+    ],
+    [
+      "K1",
+      "K"
+    ],
+    [
+      "S04/M0",
+      "K2"
+    ],
+    [
+      "K2",
+      "K"
+    ],
+    [
+      "S04/M0",
+      "K4"
+    ],
+    [
+      "K4",
+      "K"
+    ],
+    [
+      "S04/M0",
+      "K3"
+    ],
+    [
+      "K3",
+      "K"
     ]
   ],
   "flags": [
@@ -152,16 +397,17 @@
   ],
   "authoring": {
     "by": "studio (Claude, product-manager agent)",
-    "at": "2026-12-23",
-    "packVersion": 14,
-    "sourceEdition": "eCFR Title 14, up to date as of 12/21/2026",
+    "at": "2026-12-28",
+    "packVersion": 21,
+    "sourceEdition": "eCFR Title 14, up to date as of 12/22/2026",
     "review": "independently reviewed (Claude), R1–R4, 2026-12-23; v3 applies QA sign-off fixes (qa/pathways-m2a-QA-A.md, QA-B.md); v4: routing questions; re-sign because the embedded P04, P10, P18 and P24 changed; v5: re-sign because the embedded P24 changed (RS-B); v6: re-sign because the embedded P24 changed (QA re-sign 2)",
-    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md"
+    "reviewFiles": "pathways/reviews/R1.md–R4.md, response in pathways/reviews/RESPONSE.md",
+    "zeroToHero": "v7: ten steps; \"Keeping it\" replaces the optional multiengine instructor step, now an optional item under Flight instructor; embedded P04, P10, P18 and P24 changed; not checked yet"
   },
   "check": {
-    "by": "qa-engineer agent (independent review + app QA QA-M2a)",
-    "at": "2026-12-23",
-    "packVersion": 14,
+    "by": null,
+    "at": null,
+    "packVersion": null,
     "cfiReviewed": false
   }
 }
