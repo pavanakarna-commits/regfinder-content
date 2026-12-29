@@ -8,7 +8,8 @@ blocks [{path "(c)(1)(i)", label, level, kind, text, markup, xrefs[{start,end,..
 tables (with colspan/rowspan), images, defined terms (definition sections such as 1.1), last amended date.
 Removed sections (in the version history, no longer in the text) are kept as status "removed" (DOC-6).
 
-Text rule: block text = the source element's text with whitespace collapsed (common.norm_ws). Nothing else.
+Text rule: block text = the source element's text with whitespace collapsed (common.norm_ws), after inline_text.fix_xml
+has written out what the source says only in markup (mixed fractions, superscripts, line breaks). Nothing else.
 """
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ from collections import Counter
 from lxml import etree
 
 import common as C
+import inline_text
 
 ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv",
          "xv", "xvi", "xvii", "xviii", "xix", "xx", "xxi", "xxii", "xxiii", "xxiv", "xxv", "xxvi",
@@ -43,7 +45,9 @@ def inline_markup(el) -> str:
     for ch in el:
         tag = ch.tag.lower() if isinstance(ch.tag, str) else ""
         inner = inline_markup(ch)
-        if tag in ("i", "em", "e"):
+        if tag == "e" and ch.get("T") in inline_text.E_SUB:
+            parts.append(f"<sub>{inner}</sub>")
+        elif tag in ("i", "em", "e"):
             parts.append(f"<i>{inner}</i>")
         elif tag in ("strong", "b"):
             parts.append(f"<b>{inner}</b>")
@@ -62,13 +66,17 @@ def inline_markup(el) -> str:
 def plain(el) -> str:
     """Text of an element. Block-level children (a note's HED and P) end with a space: they are separate lines in the
     source, and gluing them gave "Editorial Note:For the text…" (BUG-39)."""
+    return C.norm_ws(_plain(el))
+
+
+def _plain(el) -> str:
     out = [el.text or ""]
     for ch in el:
-        out.append(plain(ch) if isinstance(ch.tag, str) else "")
+        out.append(_plain(ch) if isinstance(ch.tag, str) else "")  # not normalised yet: "V<I>s </I>is" keeps its space
         if isinstance(ch.tag, str) and ch.tag.lower() in BLOCK_CHILDREN:
             out.append(" ")
         out.append(ch.tail or "")
-    return C.norm_ws("".join(out))
+    return "".join(out)
 
 
 # ---------------------------------------------------------------- paragraph hierarchy (spike, unchanged)
@@ -434,6 +442,7 @@ def main() -> None:
         title, part = p["title"], p["part"]
         raw = C.DATA / "ecfr" / "raw"
         root = etree.fromstring((raw / f"{title}-{part}.xml").read_bytes())
+        inline_text.fix_xml(root)
         secs = walk(root, title)
         vers = json.loads((raw / f"versions-{title}-{part}.json").read_text())["content_versions"]
         by_id: dict[str, list] = {}

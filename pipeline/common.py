@@ -168,9 +168,13 @@ def norm_ws(s: str) -> str:
     return WS.sub(" ", s).strip()
 
 
+SUPER_FOLD = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻\u2044\u2212", "0123456789+-/-")
+
+
 def strip_ws(s: str) -> str:
-    """For the exact-text QA gate: drop all whitespace so the comparison is about characters only."""
-    return WS.sub("", unicodedata.normalize("NFC", s))
+    """For the exact-text QA gate: drop all whitespace so the comparison is about characters only. Superscript digits and
+    the fraction slash compare as their plain forms (inline_text writes them out); G4b (fidelity.py) checks those."""
+    return WS.sub("", unicodedata.normalize("NFC", s)).translate(SUPER_FOLD)
 
 
 def write_json(p: Path, obj) -> None:

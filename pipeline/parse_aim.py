@@ -9,7 +9,8 @@ Labels come from the <ol> level class (FAA atc-lists.css generates them; they ar
 
 Text rule: a block's text is the source text with whitespace collapsed; block-level element boundaries inside
 a block become a line break. Inline styles (<em>, <strong>, <sup>, <sub>) and links (<a class="xref">) are
-kept as spans over that text. Nothing is added or reworded.
+kept as spans over that text. inline_text.fix_html first writes out what the source says only in markup (mixed fractions,
+superscript marks). Nothing else is added or reworded.
 """
 from __future__ import annotations
 
@@ -20,6 +21,7 @@ from collections import Counter
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 import common as C
+import inline_text
 
 LEVELS = {"level-one": (1, "alpha", "{}."), "level-two": (2, "dec", "{}."),
           "level-three": (3, "alpha", "({})"), "level-four": (4, "dec", "({})"),
@@ -105,7 +107,7 @@ class Runs:
                     n += 1
                     pending_ws = ""
                 out.append(ch)
-                for st in styles:
+                for st in sorted(styles):  # a fixed order, so the same source gives the same pack
                     if spans_s and spans_s[-1][2] == st and spans_s[-1][1] >= n - 1:
                         spans_s[-1][1] = n + 1
                     else:
@@ -360,6 +362,7 @@ def source_text(els: list[Tag]) -> str:
 
 def parse_page(fname: str, url: str) -> list[dict]:
     soup = BeautifulSoup((C.DATA / "aim" / "raw" / fname).read_text(encoding="utf-8"), "lxml")
+    inline_text.fix_html(soup)
     art = soup.find("article") or soup.find("main")
     chap_el, sect_el = art.find(class_="chapter-title"), art.find(class_="section-title")
     chap = C.norm_ws(chap_el.get_text()) if chap_el else ""
@@ -417,6 +420,7 @@ def parse_pcg(pages: list[dict]) -> list[dict]:
     seen: Counter = Counter()
     for pg in pages:
         soup = BeautifulSoup((C.DATA / "aim" / "raw" / pg["file"]).read_text(encoding="utf-8"), "lxml")
+        inline_text.fix_html(soup)
         main = soup.find("article") or soup.find("main") or soup.body
         letter = re.search(r"glossary-([a-z])\.html", pg["url"]).group(1).upper()
         flat: list[Tag] = []
@@ -468,6 +472,7 @@ def source_tables(pages: list[dict]) -> int:
     n = 0
     for pg in pages:
         soup = BeautifulSoup((C.DATA / "aim" / "raw" / pg["file"]).read_text(encoding="utf-8"), "lxml")
+        inline_text.fix_html(soup)
         root = soup.find("article") or soup.find("main") or soup.body
         n += sum(1 for t in root.find_all("table") if t.find_parent("table") is None)
     return n

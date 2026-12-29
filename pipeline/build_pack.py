@@ -749,7 +749,7 @@ def main() -> None:
     size_no_fts = db.stat().st_size
     con.executescript(f"""
     CREATE VIRTUAL TABLE chunk_fts USING fts5(heading, context, text, content='chunk', content_rowid='id',
-        tokenize='porter unicode61 remove_diacritics 2', prefix='{FTS_PREFIX}');
+        tokenize='porter unicode61 remove_diacritics 2 separators ''⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻''', prefix='{FTS_PREFIX}');
     INSERT INTO chunk_fts(rowid, heading, context, text) SELECT id, heading, context, text FROM chunk;
     INSERT INTO chunk_fts(chunk_fts) VALUES('optimize');
     """)

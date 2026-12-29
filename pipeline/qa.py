@@ -8,6 +8,8 @@ Gates
                      (whitespace-insensitive). Per AIM paragraph / P/CG term: parsed source text == DB blocks.
                      Every table cell == source cell. chunk.text == "\n".join(its blocks) (NFR-6 pipeline side).
                      Every top-level AIM / P/CG source <table> is a parsed table (count).
+ G4b source fidelity every number token and word of the raw source, in source order, == the DB text (fidelity.py, which shares no
+                     code with the parsers): sees what G4 can't, "11/4" for 1 1/4 or a footnote mark stuck to a value
  G5 table headers    every table whose source declares a header row has header text, or is listed in qa_baseline.json with a reason
  G6 figures          every source image (figures, inline symbols, table-cell images) is referenced by the pack and exists
  G7 cross-refs       in-corpus reference resolution >= baseline; AIM links whose text is a paragraph number resolve to
@@ -35,6 +37,7 @@ from lxml import etree
 
 import common as C
 import parse_ecfr as PE
+import fidelity
 import patches
 
 
@@ -194,6 +197,12 @@ def main() -> int:
          cfr_checked=sum(1 for k in db_blocks if " CFR " in k), cfr_fail=cfr_fail[:10], aim_fail=aim_fail[:10],
          pcg_fail=pcg_fail[:10], chunk_text_fail=chunk_fail[:10], table_cell_fail=cell_fail,
          aim_tables_parsed_vs_source=list(aim_tables), pcg_tables_parsed_vs_source=list(pcg_tables))
+
+    # G4b: every number and word of the raw source, in order, read by a checker that shares no code with the parsers
+    fid = fidelity.check(con)
+    C.write_json(C.REPORTS / "fidelity.json", fid)
+    gate("G4b_source_fidelity", fid["pass"], units=fid["units"], numbers_compared=fid["numbers_compared"],
+         words_compared=fid["words_compared"], findings=fid["findings"][:10], not_in_source=fid["not_in_source"][:10])
 
     # A table whose source declares header rows (thead / th) must have header text. Tables the source publishes
     # without any header row (fee schedules, code/definition lists, layout tables) are counted, not failed.

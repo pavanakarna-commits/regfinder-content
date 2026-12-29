@@ -23,6 +23,7 @@ from urllib.parse import urlencode, urljoin
 from bs4 import BeautifulSoup
 
 import common as C
+import inline_text
 
 
 def fetch_ecfr(refresh: bool) -> dict:
@@ -216,6 +217,7 @@ def fetch_fr(refresh: bool, up_to_date: dict[str, str] | None = None) -> dict:
                 continue
             xml = C.http_get(r["full_text_xml_url"], refresh=refresh)
             root = etree.fromstring(xml)
+            inline_text.fix_xml(root)
             blocks, sections = [], set()
             for rt in root.iter("REGTEXT"):
                 if rt.get("TITLE") != title or rt.get("PART") not in corpus[title] or rt.get("PART") in FR_EXCLUDE_PARTS:

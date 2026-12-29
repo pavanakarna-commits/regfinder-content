@@ -37,5 +37,8 @@ optional `key_map`, computed by `build` against the current prod pack (`pipeline
 - `baseline` is the pack this one was diffed against; `publish` refuses a prod pack whose baseline isn't the
   channel's current pack.
 - The field is additive: app builds that don't know it ignore it.
+- `pipeline/fidelity.py` gates every build (G4b): every number and word of the raw eCFR XML and FAA HTML, in source order,
+  must be in the pack unchanged. It doesn't use the parsers. `pipeline/inline_text.py` writes out what the sources say only
+  in markup: mixed fractions ("1 1/4"), superscript marks and exponents ("123.400¹", "10⁻⁵"), line breaks.
 - `pipeline/saved_keys.py` gates every build: it lists where builds 1.0.0 (1)-(5) (which don't read the map) would
   send saved items differently. Each finding needs a reviewed entry in `pipeline/saved_keys_reviewed.json`.
