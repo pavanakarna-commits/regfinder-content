@@ -76,7 +76,15 @@ class Fix(unittest.TestCase):
     def test_marks_lose_superscript_styling_and_fractions_keep_it(self):
         el = etree.fromstring("<P>45,000<sup>1</sup> or 1<sup>1</sup>&#x2044;<sub>4</sub> V<E T='52'>S</E></P>")
         T.fix_xml(el)
-        self.assertEqual(E.inline_markup(el), "45,000¹ or 1 <sup>1</sup>/<sub>4</sub> V<sub>S</sub>")
+        self.assertEqual(E.inline_markup(el), "45,000¹ or 1 <sup>1</sup>/<sub>4</sub> V<i>S</i>")
+
+    def test_only_denominators_stay_sub(self):
+        el = etree.fromstring("<P>V<sub>so</sub> <sup>5/</sup><sub>8</sub> N<sub>1</sub>/<sub>2</sub></P>")
+        T.fix_xml(el)
+        self.assertEqual(E.inline_markup(el), "V<i>so</i> <sup>5/</sup><sub>8</sub> N<i>1</i>/<i>2</i>")
+        soup = BeautifulSoup("<div><p>V<sub>REF</sub> 1<sup>1</sup>/<sub>2</sub></p></div>", "lxml")
+        T.fix_html(soup)
+        self.assertEqual(A.rich(soup.find("div"))[:2], ("VREF 1 1/2", [[1, 4, "i"], [7, 8, "sup"], [9, 10, "sub"]]))
 
 
 class Gate(unittest.TestCase):

@@ -61,6 +61,8 @@ jobs:
         run: python pipeline/build_pack.py
       - name: Text fidelity (every number and word against the raw source, no parser code; also QA gate G4b)
         run: python pipeline/fidelity.py
+      - name: Installed apps (no style may stop builds 1.0.0 (1)-(6); also QA gate G13)
+        run: python pipeline/old_apps.py
       - name: Text fidelity report (when the gate fails)
         if: failure()
         uses: actions/upload-artifact@v4
@@ -126,7 +128,7 @@ jobs:
           mkdir -p $d
           cp build/reports/qa.json build/reports/eval_python.json build/reports/pack_metrics.json build/reports/calibrate.txt build/reports/goldset_summary.txt $d/ 2>/dev/null || true
           cp build/reports/pathways.json build/reports/pathway_routing.json build/reports/pathways_summary.txt $d/ 2>/dev/null || true
-          cp build/reports/key_map_report.json build/reports/saved_keys.json build/reports/fidelity.json $d/ 2>/dev/null || true
+          cp build/reports/key_map_report.json build/reports/saved_keys.json build/reports/fidelity.json build/reports/old_apps.json $d/ 2>/dev/null || true
           cp Tests/Fixtures/reference_eval.json Tests/Fixtures/citations_corpus.json $d/ 2>/dev/null || true
           python - "$v" "$GITHUB_RUN_ID" > $d/build.json <<'PY'
           import json, sys

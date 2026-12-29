@@ -40,5 +40,7 @@ optional `key_map`, computed by `build` against the current prod pack (`pipeline
 - `pipeline/fidelity.py` gates every build (G4b): every number and word of the raw eCFR XML and FAA HTML, in source order,
   must be in the pack unchanged. It doesn't use the parsers. `pipeline/inline_text.py` writes out what the sources say only
   in markup: mixed fractions ("1 1/4"), superscript marks and exponents ("123.400¹", "10⁻⁵"), line breaks.
+- `pipeline/old_apps.py` gates every build (G13): it replays how builds 1.0.0 (1)-(6) speak raised and lowered text around
+  pathway highlights, and fails if a style would stop them. Lowered text is italic unless it is a fraction's denominator.
 - `pipeline/saved_keys.py` gates every build: it lists where builds 1.0.0 (1)-(5) (which don't read the map) would
   send saved items differently. Each finding needs a reviewed entry in `pipeline/saved_keys_reviewed.json`.

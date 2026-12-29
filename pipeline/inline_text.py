@@ -9,6 +9,8 @@ The parsers build plain text by dropping tags. Three tags change what the text s
   line break       based on<br/>number of       was "based onnumber of" -> a space
 
 Everything else stays: ordinals ("53<sup>rd</sup>" -> "53rd"), subscripts ("V<sub>so</sub>" -> "Vso", "SO<sub>2</sub>" -> "SO2").
+Lowered text that isn't a fraction's denominator is styled italic, not "sub": RegFinder 1.0.0 builds 1 to 6 can crash on a
+"sub" style outside a pathway highlight (old_apps.py says when this can go).
 Works on the parsed tree (lxml for eCFR and Federal Register XML, BeautifulSoup for the AIM and P/CG), so body text,
 tables, captions, headings, notes and definitions all get it. pipeline/fidelity.py checks the result against the raw
 source without using this module.
@@ -29,12 +31,14 @@ HTML_BLOCKS = {"p", "div", "li", "br", "h1", "h2", "h3", "h4", "h5", "h6", "tr",
 
 
 class Slot:
-    """One text node: `kind` is "sup", "sub", "frac" (GPO <FR>) or "" for ordinary text; None text = a block boundary."""
+    """One text node: `kind` is "sup", "sub", "frac" (GPO <FR>) or "" for ordinary text; None text = a block boundary.
+    `mark` runs when a superscript became characters, or when lowered text isn't a denominator."""
 
-    __slots__ = ("text", "kind", "put", "mark", "new")
+    __slots__ = ("text", "kind", "put", "mark", "new", "denominator")
 
     def __init__(self, text, kind="", put=None, mark=None):
         self.text, self.kind, self.put, self.mark, self.new = text, kind, put, mark, text
+        self.denominator = False
 
 
 def resolve(slots: list[Slot]) -> None:
@@ -47,6 +51,10 @@ def resolve(slots: list[Slot]) -> None:
             prev = live[i - 1] if i else None
             if prev is not None and prev.new and prev.new[-1].isdecimal() and not s.text[0].isspace():
                 prev.new += " "
+            for d in live[i + 1:i + 3]:
+                if d.text is None or d.kind == "sub":
+                    d.denominator = d.text is not None
+                    break
             if s.kind == "sup":
                 s.new = s.new.replace("\u2044", "/")
                 j = i + 1  # the slash's own slot, if it isn't in the superscript
@@ -56,6 +64,9 @@ def resolve(slots: list[Slot]) -> None:
             s.new = s.text.translate(SUPERSCRIPT)
             if s.mark:
                 s.mark()  # the characters are superscripts now; superscript styling on top would shrink them twice
+    for s in live:
+        if s.kind == "sub" and s.mark and s.text.strip() and not s.denominator:
+            s.mark()
 
 
 def _fraction(live: list[Slot], i: int) -> bool:
@@ -76,7 +87,7 @@ def _fraction(live: list[Slot], i: int) -> bool:
 
 
 def fix_xml(root) -> None:
-    """eCFR / Federal Register XML (lxml), in place. Superscript marks become a neutral <X> element."""
+    """eCFR / Federal Register XML (lxml), in place. Superscript marks become a neutral <X> element, lowered text <I>."""
     slots: list[Slot] = []
 
     def kind_of(el) -> str:
@@ -97,7 +108,8 @@ def fix_xml(root) -> None:
         if el.tag.lower() == "br":
             el.tail = " " + (el.tail or "")  # a line break is white space
         slots.append(Slot(el.text or "", k, lambda t, e=el: setattr(e, "text", t),
-                          (lambda e=el: setattr(e, "tag", "X")) if k == "sup" else None))
+                          (lambda e=el: setattr(e, "tag", "X")) if k == "sup" else
+                          (lambda e=el: setattr(e, "tag", "I")) if kind_of(el) == "sub" else None))
         for ch in el:
             rec(ch, k)
             slots.append(Slot(ch.tail or "", k, lambda t, e=ch: setattr(e, "tail", t)))
@@ -112,7 +124,7 @@ def fix_xml(root) -> None:
 
 
 def fix_html(soup) -> None:
-    """AIM / P/CG HTML (BeautifulSoup), in place. Superscript marks lose their <sup>."""
+    """AIM / P/CG HTML (BeautifulSoup), in place. Superscript marks lose their <sup>, lowered text becomes <em>."""
     from bs4 import NavigableString, Tag
     slots: list[Slot] = []
     unwrap: list = []
@@ -129,7 +141,8 @@ def fix_html(soup) -> None:
                     slots.append(Slot(None))
             elif type(ch) is NavigableString:
                 slots.append(Slot(str(ch), kind, lambda t, n=ch: n.replace_with(NavigableString(t)),
-                                  (lambda e=sup: unwrap.append(e)) if kind == "sup" else None))
+                                  (lambda e=sup: unwrap.append(e)) if kind == "sup" else
+                                  (lambda e=el: setattr(e, "name", "em")) if el.name == "sub" else None))
 
     rec(soup, "", None)
     resolve(slots)

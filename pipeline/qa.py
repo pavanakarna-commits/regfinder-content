@@ -21,6 +21,7 @@ Gates
                      starts with a marker it wasn't given (BUG-46/47); every [Term] block starts with its term (BUG-48)
  G12 pathways        every curated pathway span's stored offsets give exactly its text (scalar/UTF-16/UTF-8); graph span ids
                      exist; question vectors present. needs_recheck pathways are listed for the approver (SPEC-2 §5.3.9)
+ G13 old apps        no sup/sub style gives builds 1.0.0 (1)-(6) a reversed text range, which stops them (old_apps.py)
  G10 table patches   AIM heading patches (pipeline/table_patches.json) are verbatim on the cited page of the recorded
                      FAA PDF of the same edition; every patched table is stored with provenance, and header_source=pdf
                      exactly when the patch filled an empty cell
@@ -38,6 +39,7 @@ from lxml import etree
 import common as C
 import parse_ecfr as PE
 import fidelity
+import old_apps
 import patches
 
 
@@ -204,6 +206,12 @@ def main() -> int:
     gate("G4b_source_fidelity", fid["pass"], units=fid["units"], numbers_compared=fid["numbers_compared"],
          words_compared=fid["words_compared"], cells_compared=fid["cells_compared"],
          findings=fid["findings"][:10], unknown_markup=fid["unknown_markup"][:10], not_in_source=fid["not_in_source"][:10])
+
+    # G13: installed apps load new packs too
+    old = old_apps.check(con)
+    C.write_json(C.REPORTS / "old_apps.json", old)
+    gate("G13_old_apps", old["pass"], protects=old["protects"], blocks_with_marks=old["blocks_with_marks"],
+         findings=old["findings"][:12], lowered_not_a_fraction=old["lowered_not_a_fraction"][:12])
 
     # A table whose source declares header rows (thead / th) must have header text. Tables the source publishes
     # without any header row (fee schedules, code/definition lists, layout tables) are counted, not failed.

@@ -35,6 +35,8 @@ HIDDEN = {"sr-only", "usa-sr-only", "visually-hidden"}
 SKIP = {"script", "style", "nav", "footer", "header", "button"}
 # Every tag and GPO typeface code in today's sources, and plain ones of the same families. Anything else must be looked at and
 # given a rule (here and in the parsers, if it changes what the text says) before a pack can pass.
+# Lowered text: this gate compares its characters. Its style in the pack is one of two named mappings, checked by old_apps.py
+# (G13): "sub" for a fraction's denominator, "i" (italic) for everything else, such as V-speeds.
 KNOWN_E = {"01", "03", "04", "9145", "51", "52", "53", "54"}
 KNOWN_XML = set("""appro auth br caption cita div div5 div6 div7 div8 div9 e ecfr ednote effdnot em extract fp fp-1 fp-2 fp-dash
  fp1 fp1-2 fr ftnt ftref hd1 hd2 hd3 head hed i img note p p2 pspace secauth source strong su sub sup table tbody td tfoot th
