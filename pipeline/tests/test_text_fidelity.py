@@ -99,6 +99,51 @@ class Gate(unittest.TestCase):
                          {"source": ["1", "1/4"], "pack": ["11/4"], "after": "6,000"})
 
 
+def unknown(s: str, is_xml: bool = True) -> list[str]:
+    f = F.Source(lambda tag, a, cls: "u" if tag == "p" else None, xml=is_xml)
+    f.feed(f"<p>{s}</p>")
+    f.close()
+    return f.unknown_markup()
+
+
+class UnknownMarkup(unittest.TestCase):
+    def test_unknown_raised_or_lowered_text_and_codes_fail(self):
+        for cases, is_xml in ((CASES_XML, True), (CASES_HTML, False)):
+            for s, _ in cases:
+                self.assertEqual(unknown(s, is_xml), [], s)
+        for s in ("x<sup>a</sup>", "10<sup>2.5</sup>", "note <sup>(1)</sup>", "x<sup>th</sup>", "10<sub>5</sub>",
+                  "x<sub>\u22121</sub>", "10<E T=\"55\">5</E>", "10<E>5</E>", "10<SUPER>5</SUPER>", "10<sup>5<sub>2</sub></sup>"):
+            self.assertTrue(unknown(s), s)
+        for s in ("10<span style=\"vertical-align: super\">5</span>", "10<span class=\"ph superscript\">5</span>", "10<math>5</math>"):
+            self.assertTrue(unknown(s, False), s)
+
+
+class TablePositions(unittest.TestCase):
+    RAW = ("<p><table><tr><th rowspan='2'>Class</th><th colspan='2'>Minimum</th></tr><tr><th>Day</th><th>Night</th></tr>"
+           "<tr><td>G</td><td>1<sup>1</sup>/<sub>4</sub></td><td>3</td></tr></table></p>")
+
+    def test_moved_or_resized_cells_fail(self):
+        f = F.Source(lambda tag, a, cls: "u" if tag == "p" else None)
+        f.feed(self.RAW)
+        f.close()
+        src = f.table_grids()
+        rows = [[(1, 2, "Class"), (2, 1, "Minimum")], [(1, 1, "Day"), (1, 1, "Night")], [(1, 1, "G"), (1, 1, "1 1/4"), (1, 1, "3")]]
+        self.assertEqual(F.table_diffs(src, {"u": [F.grid(rows)]}), ([], 7))
+        self.assertIn((1, 1, 1, 1, "Day"), F.grid(rows))  # column 1: "Class" covers column 0
+        swapped = rows[:2] + [[rows[2][0], rows[2][2], rows[2][1]]]
+        other_row = [rows[0], rows[1] + rows[2][:1], rows[2][1:]]       # same words in the same order
+        narrow = [[(1, 2, "Class"), (1, 1, "Minimum")]] + rows[1:]
+        short = [[(1, 1, "Class"), (2, 1, "Minimum")]] + rows[1:]
+        for bad in (swapped, other_row, narrow, short):
+            self.assertTrue(F.table_diffs(src, {"u": [F.grid(bad)]})[0], bad)
+        self.assertTrue(F.table_diffs(src, {})[0])
+        blank = [("u", F.grid([[(2, 1, "")], [(1, 1, "a"), (1, 1, "b")]]))]
+        pack = {"u": [F.grid([[(1, 1, "a"), (1, 1, "b")]])]}
+        self.assertTrue(F.table_diffs(blank, pack)[0])                       # a lost row, unless a reviewed patch lists it
+        self.assertFalse(F.table_diffs(blank, pack, {"u": [0]})[0])
+        self.assertEqual(F.drop_blank(blank[0][1], [1]), blank[0][1])        # a row with text is never dropped
+
+
 class ExactTextFold(unittest.TestCase):
     def test_strip_ws_folds_what_the_fix_writes(self):
         self.assertEqual(C.strip_ws("10⁻⁵ 1 1/4"), C.strip_ws("10−511⁄4"))

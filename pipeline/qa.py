@@ -202,7 +202,8 @@ def main() -> int:
     fid = fidelity.check(con)
     C.write_json(C.REPORTS / "fidelity.json", fid)
     gate("G4b_source_fidelity", fid["pass"], units=fid["units"], numbers_compared=fid["numbers_compared"],
-         words_compared=fid["words_compared"], findings=fid["findings"][:10], not_in_source=fid["not_in_source"][:10])
+         words_compared=fid["words_compared"], cells_compared=fid["cells_compared"],
+         findings=fid["findings"][:10], unknown_markup=fid["unknown_markup"][:10], not_in_source=fid["not_in_source"][:10])
 
     # A table whose source declares header rows (thead / th) must have header text. Tables the source publishes
     # without any header row (fee schedules, code/definition lists, layout tables) are counted, not failed.
