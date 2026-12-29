@@ -1,0 +1,8 @@
+{
+ "pass": true,
+ "protects": "1.0.0 (1) to 1.0.0 (6)",
+ "blocks_with_marks": 41,
+ "highlighted_blocks": 942,
+ "findings": [],
+ "lowered_not_a_fraction": []
+}
